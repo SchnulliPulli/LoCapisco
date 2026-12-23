@@ -1,137 +1,137 @@
 export default `
-# r-b2-silencio ; Un restaurante sin música
-- Cuando Aurelio Sanz abrió su restaurante, lo primero que hizo fue desconectar los altavoces que había dejado el dueño anterior. Le advirtieron de que sería un fracaso: sin música, decían, la gente se siente observada, come deprisa y no vuelve. Ocho años más tarde hay que reservar con tres semanas de antelación.
-- Sanz no es un enemigo de la música. Tocó el bajo en una banda durante media vida, y de ahí le viene, precisamente, una ligera sordera que le impide seguir una conversación si hay ruido de fondo. «Yo solo quería un sitio en el que pudiera oír a mi hija», explica. No se le ocurrió que hubiera tanta gente en su misma situación.
-- Quitar la música no bastó. Las conversaciones rebotaban en las paredes y cada mesa subía la voz para imponerse a la de al lado. Tuvo que forrar el techo de corcho, poner fieltro debajo de las sillas y separar las mesas, con lo que perdió doce plazas. El banco le preguntó si se había vuelto loco.
-- Los clientes suelen tardar un rato en acostumbrarse. Algunas parejas, cuenta un camarero, se miran con cierto pánico hasta que llega el pan. Luego empiezan a hablar bajito, como en una biblioteca, y al final se quedan más tiempo del previsto. En la cocina, eso sí, suena la radio a todo volumen. «Una cosa es el negocio», dice el cocinero, «y otra trabajar en un convento».
-w altavoces=Lautsprecher | fracaso=Misserfolg | antelación=Vorlauf, im Voraus | sordera=Schwerhörigkeit | rebotaban=prallten ab, hallten | corcho=Kork | fieltro=Filz | convento=Kloster
-? Aurelio decidió no poner música porque… # no oía bien con ruido de fondo. # odiaba la música desde joven. # quería atraer a gente famosa.
-> una ligera sordera que le impide seguir una conversación
-? Al principio, los demás pensaban que… # el negocio saldría mal. # la idea era muy moderna. # necesitaba más mesas.
-> Le advirtieron de que sería un fracaso
-? Al quitar la música, el ruido… # siguió siendo un problema. # desapareció por completo. # molestaba solo en la cocina.
-> Quitar la música no bastó
-? Las reformas supusieron… # menos sitio para clientes. # un premio de arquitectura. # precios más altos.
-> con lo que perdió doce plazas
-? Lo que dice el cocinero es… # una broma sobre el silencio. # una queja sobre su sueldo. # una crítica a los clientes.
-> otra trabajar en un convento
+# r-b2-silenzio ; Un ristorante senza musica
+- Quando Aurelio Sanna aprì il suo ristorante, la prima cosa che fece fu staccare gli altoparlanti lasciati dal proprietario precedente. Lo avvertirono che sarebbe stato un fiasco: senza musica, dicevano, la gente si sente osservata, mangia in fretta e non torna più. Otto anni dopo bisogna prenotare con tre settimane di anticipo.
+- Sanna non è un nemico della musica. Ha suonato il basso in un gruppo per mezza vita, e proprio da lì gli viene una leggera sordità che gli impedisce di seguire una conversazione se c'è rumore di fondo. «Volevo solo un posto in cui potessi sentire mia figlia», spiega. Non gli era venuto in mente che ci fosse tanta gente nella sua stessa situazione.
+- Togliere la musica non bastò. Le conversazioni rimbalzavano sulle pareti e ogni tavolo alzava la voce per superare quello accanto. Dovette rivestire il soffitto di sughero, mettere del feltro sotto le sedie e distanziare i tavoli, perdendo così dodici posti. La banca gli chiese se fosse impazzito.
+- Di solito i clienti ci mettono un po' ad abituarsi. Alcune coppie, racconta un cameriere, si guardano con un certo panico finché non arriva il pane. Poi cominciano a parlare piano, come in biblioteca, e alla fine restano più del previsto. In cucina, invece, la radio va a tutto volume. «Una cosa sono gli affari», dice il cuoco, «un'altra è lavorare in un convento».
+w altoparlanti=Lautsprecher | fiasco=Misserfolg, Reinfall | anticipo=Vorlauf, im Voraus | sordità=Schwerhörigkeit | rimbalzavano=prallten ab, hallten | sughero=Kork | feltro=Filz | convento=Kloster
+? Aurelio decise di non mettere musica perché… # con il rumore di fondo sentiva male. # odiava la musica fin da giovane. # voleva attirare persone famose.
+> una leggera sordità che gli impedisce di seguire una conversazione
+? All'inizio gli altri pensavano che… # gli affari sarebbero andati male. # l'idea fosse molto moderna. # servissero più tavoli.
+> Lo avvertirono che sarebbe stato un fiasco
+? Una volta tolta la musica, il rumore… # continuò a essere un problema. # scomparve del tutto. # disturbava solo in cucina.
+> Togliere la musica non bastò
+? I lavori comportarono… # meno spazio per i clienti. # un premio di architettura. # prezzi più alti.
+> perdendo così dodici posti
+? Quello che dice il cuoco è… # una battuta sul silenzio. # una lamentela sul suo stipendio. # una critica ai clienti.
+> un'altra è lavorare in un convento
 
-# r-b2-mapa ; Perderse a propósito
-- Hace un año borré del teléfono la aplicación de mapas. No fue por principios, sino por vergüenza: me di cuenta de que la abría para ir a casa de mi hermano, donde como todos los domingos desde hace una década. Si alguien me hubiera pedido que dibujara el camino, habría sido incapaz.
-- Las primeras semanas llegué tarde a todas partes. Preguntaba a la gente, que se sorprendía como si le pidiera fuego en una gasolinera. Una mujer sacó su propio móvil, me enseñó la pantalla y se marchó sin haber abierto la boca. Otros, en cambio, parecían encantados de que alguien necesitara lo que sabían. Un señor me acompañó tres calles para asegurarse de que no me equivocaba y acabó enseñándome el portal donde había nacido.
-- Con el tiempo, la ciudad cambió de forma. Antes era una línea azul; ahora tiene cuestas, olores y atajos. Sé que la calle de la imprenta sube, que por la del mercado no conviene pasar los martes y que hay un limonero detrás de la comisaría.
-- No pretendo convencer a nadie. Cuando viajo por trabajo vuelvo a instalar la aplicación, y me parece un invento extraordinario. Lo que me asusta no es que exista, sino lo deprisa que había olvidado que yo también sabía orientarme.
-w década=Jahrzehnt | gasolinera=Tankstelle | portal=Hauseingang | cuestas=Steigungen | atajos=Abkürzungen | imprenta=Druckerei | comisaría=Polizeiwache
-? El autor borró la aplicación porque… # dependía de ella hasta para lo más conocido. # quería proteger mejor sus datos personales. # el teléfono no funcionaba bien.
-> la abría para ir a casa de mi hermano
-? La gente a la que preguntaba… # reaccionaba de formas muy distintas. # se negaba casi siempre a ayudarlo. # tampoco conocía la ciudad.
-> Otros, en cambio, parecían encantados
-? «Antes era una línea azul» significa que… # solo conocía la ciudad por la pantalla. # la ciudad estaba pintada de azul. # vivía cerca del mar.
-> Antes era una línea azul; ahora tiene cuestas, olores y atajos
-? Respecto a la aplicación, el autor… # reconoce que es útil. # recomienda borrarla. # la considera peligrosa.
-> me parece un invento extraordinario
-? Lo que de verdad le preocupa es… # haber perdido una capacidad propia. # llegar tarde al trabajo. # el precio de la tecnología.
-> lo deprisa que había olvidado que yo también sabía orientarme
+# r-b2-mappa ; Perdersi apposta
+- Un anno fa ho cancellato dal telefono l'applicazione delle mappe. Non l'ho fatto per principio, ma per vergogna: mi sono accorto che la aprivo per andare a casa di mio fratello, dove pranzo ogni domenica da un decennio. Se qualcuno mi avesse chiesto di disegnare la strada, non ne sarei stato capace.
+- Le prime settimane sono arrivato tardi dappertutto. Chiedevo alla gente, che si stupiva come se chiedessi da accendere a un distributore di benzina. Una donna ha tirato fuori il suo cellulare, mi ha mostrato lo schermo e se n'è andata senza aver aperto bocca. Altri, invece, sembravano felicissimi che qualcuno avesse bisogno di quello che sapevano. Un signore mi ha accompagnato per tre strade per assicurarsi che non sbagliassi e ha finito per mostrarmi il portone dove era nato.
+- Con il tempo la città ha cambiato forma. Prima era una linea azzurra; adesso ha salite, odori e scorciatoie. So che la via della tipografia è in salita, che in quella del mercato non conviene passare il martedì e che c'è un limone dietro la questura.
+- Non pretendo di convincere nessuno. Quando viaggio per lavoro reinstallo l'applicazione, e mi sembra un'invenzione straordinaria. Quello che mi spaventa non è che esista, ma la velocità con cui avevo dimenticato che anch'io sapevo orientarmi.
+w decennio=Jahrzehnt | distributore=hier: Tankstelle | portone=Haustor, Hauseingang | salite=Steigungen | scorciatoie=Abkürzungen | tipografia=Druckerei | questura=Polizeipräsidium
+? L'autore ha cancellato l'applicazione perché… # ne dipendeva perfino per i percorsi più noti. # voleva proteggere meglio i suoi dati personali. # il telefono non funzionava bene.
+> la aprivo per andare a casa di mio fratello
+? Le persone a cui chiedeva… # reagivano in modi molto diversi. # si rifiutavano quasi sempre di aiutarlo. # non conoscevano la città nemmeno loro.
+> Altri, invece, sembravano felicissimi
+? «Prima era una linea azzurra» significa che… # conosceva la città solo dallo schermo. # la città era dipinta di azzurro. # viveva vicino al mare.
+> Prima era una linea azzurra; adesso ha salite, odori e scorciatoie
+? Riguardo all'applicazione, l'autore… # riconosce che è utile. # consiglia di cancellarla. # la considera pericolosa.
+> mi sembra un'invenzione straordinaria
+? Quello che lo preoccupa davvero è… # aver perso una propria capacità. # arrivare tardi al lavoro. # il prezzo della tecnologia.
+> la velocità con cui avevo dimenticato che anch'io sapevo orientarmi
 
-# r-b2-vino ; La cata a ciegas
-- Durante años dirigí una revista de vinos. Escribía frases como «recuerdos de frutos rojos y cuero» con la tranquilidad de quien no espera que nadie lo compruebe. Hasta que un colega propuso, en una cena, que probáramos seis botellas tapadas con papel de aluminio.
-- El resultado fue humillante. Mi favorito, al que dediqué elogios durante diez minutos, costaba tres euros con cuarenta. El que describí como «plano y sin ambición» era el orgullo de una bodega centenaria a la que habíamos concedido un premio en primavera. Lo peor fue que repetimos la prueba con el mismo vino en dos copas y casi todos encontramos diferencias.
-- Podría concluir que todo es un engaño, y hay quien lo hace. No estoy de acuerdo. Que nos influyan la etiqueta y el precio no quiere decir que el placer sea falso: quiere decir que bebemos también con la memoria, con los ojos y con las expectativas. El vino que tomé en la boda de mi mejor amigo era, objetivamente, vinagre. Lo recuerdo como el mejor de mi vida.
-- Dejé la dirección de la revista aquel mismo otoño, aunque sigo escribiendo una columna. La diferencia es que ahora la firmo después de probar los vinos con las botellas tapadas. Mis lectores han bajado un poco. Mi vergüenza, bastante más.
-w cuero=Leder | humillante=demütigend | elogios=Lob | bodega=Weinkellerei | centenaria=hundertjährig | engaño=Betrug, Täuschung | etiqueta=Etikett
-? El autor reconoce que en sus artículos… # escribía sin temor a que lo contradijeran. # copiaba las opiniones de otros expertos. # solo hablaba de vinos caros.
-> con la tranquilidad de quien no espera que nadie lo compruebe
-? ¿Qué ocurrió con el vino al que habían premiado? # Le pareció malo sin saber cuál era. # Fue el más barato de la noche. # Lo reconoció enseguida.
-> El que describí como «plano y sin ambición»
-? Según el autor, el placer del vino… # depende también del contexto. # es una mentira de la publicidad. # se puede medir con exactitud.
-> bebemos también con la memoria, con los ojos y con las expectativas
-? El ejemplo de la boda muestra que… # un mal vino puede dejar un gran recuerdo. # en las bodas se suele beber demasiado. # su amigo no entendía de vinos.
-> Lo recuerdo como el mejor de mi vida
-? Actualmente, el autor… # trabaja con más honestidad. # ha dejado de escribir. # dirige otra revista.
-> la firmo después de probar los vinos con las botellas tapadas
+# r-b2-vino ; La degustazione alla cieca
+- Per anni ho diretto una rivista di vini. Scrivevo frasi come «sentori di frutti rossi e cuoio» con la tranquillità di chi non si aspetta che qualcuno controlli. Finché un collega propose, durante una cena, di assaggiare sei bottiglie coperte con la carta stagnola.
+- Il risultato fu umiliante. Il mio preferito, che riempii di elogi per dieci minuti, costava tre euro e quaranta. Quello che descrissi come «piatto e senza ambizione» era l'orgoglio di una cantina centenaria alla quale in primavera avevamo assegnato un premio. Il peggio fu che ripetemmo la prova con lo stesso vino in due bicchieri e quasi tutti trovammo delle differenze.
+- Potrei concludere che è tutto un inganno, e c'è chi lo fa. Non sono d'accordo. Che ci influenzino l'etichetta e il prezzo non vuol dire che il piacere sia falso: vuol dire che beviamo anche con la memoria, con gli occhi e con le aspettative. Il vino che bevvi al matrimonio del mio migliore amico era, oggettivamente, aceto. Lo ricordo come il migliore della mia vita.
+- Lasciai la direzione della rivista quello stesso autunno, anche se continuo a scrivere una rubrica. La differenza è che adesso la firmo dopo aver assaggiato i vini con le bottiglie coperte. I miei lettori sono diminuiti un po'. La mia vergogna, parecchio di più.
+w cuoio=Leder | umiliante=demütigend | elogi=Lob | cantina=Weinkellerei | centenaria=hundertjährig | inganno=Betrug, Täuschung | aspettative=Erwartungen
+? L'autore ammette che nei suoi articoli… # scriveva senza temere di essere smentito. # copiava le opinioni di altri esperti. # parlava solo di vini cari.
+> con la tranquillità di chi non si aspetta che qualcuno controlli
+? Che cosa successe con il vino che avevano premiato? # Gli sembrò scadente, senza sapere quale fosse. # Risultò il più economico di tutta la serata. # Lo riconobbe subito.
+> Quello che descrissi come «piatto e senza ambizione»
+? Secondo l'autore, il piacere del vino… # dipende anche dal contesto. # è una bugia della pubblicità. # si può misurare con precisione.
+> beviamo anche con la memoria, con gli occhi e con le aspettative
+? L'esempio del matrimonio mostra che… # un cattivo vino può lasciare un bel ricordo. # ai matrimoni di solito si beve troppo. # il suo amico non si intendeva di vini.
+> Lo ricordo come il migliore della mia vita
+? Attualmente l'autore… # lavora con più onestà. # ha smesso di scrivere. # dirige un'altra rivista.
+> la firmo dopo aver assaggiato i vini con le bottiglie coperte
 
-# r-b2-heredar ; Lo que cabe en un cajón
-- Tras la muerte de mi tía Amparo, los cinco sobrinos nos reunimos para vaciar su piso. Nadie se peleó por los muebles, que eran feos, ni por las joyas, que eran falsas. La discusión, de casi dos horas, fue por un cajón de la cocina.
-- Era ese cajón que hay en todas las casas y que no tiene nombre. Contenía pilas gastadas, un metro de costurera, velas de cumpleaños, la llave de un coche vendido en 1991, gomas, un silbato y las instrucciones de una batidora que nadie recordaba. No había un solo objeto que valiera más de un euro.
-- Todos queríamos algo de allí, y todos por motivos que a los demás les parecían absurdos. Mi prima reclamó el silbato con el que nos llamaba a comer. Mi hermano se quedó con la llave: en aquel coche había aprendido a conducir. Yo pedí las velas. Tenían la mecha negra; eran las mismas que había soplado, año tras año, cada uno de nosotros.
-- He leído que hoy se recomienda ordenar la casa antes de morir, para no dejar ese trabajo a los hijos. Me parece sensato, y yo mismo he empezado a tirar cosas. Pero he decidido no tocar el cajón de la cocina. Que se peleen por él.
-w se peleó=stritt sich | se peleen=sollen sie sich streiten | pilas=Batterien | silbato=Trillerpfeife | batidora=Mixer | mecha=Docht | soplado=ausgeblasen | sensato=vernünftig
-? Los sobrinos discutieron por… # objetos sin valor económico. # las joyas antiguas de la tía. # la venta del piso.
-> No había un solo objeto que valiera más de un euro
-? El hermano quería la llave porque… # le recordaba un momento de su vida. # pensaba volver a usar aquel coche. # abría la puerta del piso.
-> en aquel coche había aprendido a conducir
-? Las velas tenían valor para el narrador porque… # las habían usado todos los primos. # las había hecho su tía a mano. # estaban sin estrenar.
-> eran las mismas que había soplado, año tras año, cada uno de nosotros
-? Sobre la recomendación de ordenar la casa, el narrador… # la acepta con una excepción. # la rechaza por completo. # la considera imposible.
-> he decidido no tocar el cajón de la cocina
-? La última frase expresa… # un deseo cariñoso. # un enfado con sus hijos. # miedo a la muerte.
-> Que se peleen por él
+# r-b2-ereditare ; Quello che sta in un cassetto
+- Dopo la morte di mia zia Amalia, noi cinque nipoti ci riunimmo per svuotare il suo appartamento. Nessuno litigò per i mobili, che erano brutti, né per i gioielli, che erano falsi. La discussione, di quasi due ore, fu per un cassetto della cucina.
+- Era quel cassetto che c'è in tutte le case e che non ha un nome. Conteneva pile scariche, un metro da sarta, candeline di compleanno, la chiave di una macchina venduta nel 1991, elastici, un fischietto e le istruzioni di un frullatore che nessuno ricordava. Non c'era un solo oggetto che valesse più di un euro.
+- Tutti volevamo qualcosa da lì, e tutti per motivi che agli altri sembravano assurdi. Mia cugina pretese il fischietto con cui la zia ci chiamava a tavola. Mio fratello si tenne la chiave: su quella macchina aveva imparato a guidare. Io chiesi le candeline. Avevano lo stoppino nero; erano le stesse su cui aveva soffiato, anno dopo anno, ognuno di noi.
+- Ho letto che oggi si consiglia di riordinare la casa prima di morire, per non lasciare questo lavoro ai figli. Mi sembra sensato, e io stesso ho cominciato a buttare delle cose. Ma ho deciso di non toccare il cassetto della cucina. Che litighino pure per quello.
+w litigò=stritt sich | litighino=sollen sie sich streiten | pile=Batterien | fischietto=Trillerpfeife | frullatore=Mixer | stoppino=Docht | soffiato=gepustet | sensato=vernünftig
+? I nipoti litigarono per… # oggetti senza valore economico. # i gioielli antichi della zia. # la vendita dell'appartamento.
+> Non c'era un solo oggetto che valesse più di un euro
+? Il fratello voleva la chiave perché… # gli ricordava un momento della sua vita. # pensava di usare di nuovo quella macchina. # apriva la porta dell'appartamento.
+> su quella macchina aveva imparato a guidare
+? Le candeline avevano valore per il narratore perché… # le avevano usate tutti i cugini. # le aveva fatte la zia a mano. # non erano mai state usate.
+> erano le stesse su cui aveva soffiato, anno dopo anno, ognuno di noi
+? Riguardo al consiglio di riordinare la casa, il narratore… # lo accetta con un'eccezione. # lo rifiuta completamente. # lo considera impossibile.
+> ho deciso di non toccare il cassetto della cucina
+? L'ultima frase esprime… # un augurio affettuoso. # rabbia verso i figli. # paura della morte.
+> Che litighino pure per quello
 
-# h-b2-podcast ; La mujer que no contesta correos
-- H: Hoy nos acompaña Begoña Lara, directora de una empresa de sesenta personas en la que está prohibido mandar correos internos. Begoña, ¿cómo se le ocurrió?
-- M: Por una jarra. Pedí una nueva para la sala de reuniones y, tres días después, había cuarenta y siete correos sobre la jarra. Y seguíamos sin jarra.
-- H: ¿Y cómo se comunican?
-- M: Hablando. O por teléfono. O dejamos una nota en una pizarra que ve todo el mundo. Lo sorprendente es que, cuando uno tiene que levantarse para preguntar algo, descubre que la mitad de las preguntas ya se las sabía contestar.
-- H: Habrá habido quejas.
-- M: Muchísimas, sobre todo de quienes usaban el correo para cubrirse las espaldas. Ya sabe: «te lo puse por escrito el martes». Dos personas se fueron por ese motivo, y una de ellas era muy buena. Eso lo lamento.
-- H: ¿Diría que han mejorado los resultados?
-- M: Los económicos, un poco. Lo que ha cambiado de verdad es que nos conocemos. Antes yo no sabía que nuestro contable canta en un coro. Tampoco sabía que me consideraba una pesada, y ahora lo sé.
-- H: ¿Lo recomendaría a otras empresas?
-- M: A una con sesenta empleados en un mismo edificio, sí. A una con gente en cuatro países sería una tontería. No vendo recetas.
-w jarra=Krug | pizarra=Tafel | cubrirse las espaldas=sich absichern | lamento=ich bedaure | contable=Buchhalter | coro=Chor | pesada=Nervensäge
-? La idea de prohibir los correos surgió… # de una anécdota sin importancia. # de un estudio científico. # de una crisis económica.
-> Por una jarra
-? Al tener que preguntar en persona, los empleados… # se dan cuenta de que ya saben mucho. # pierden más tiempo que antes. # prefieren no preguntar.
-> la mitad de las preguntas ya se las sabía contestar
-? Begoña lamenta que… # se marchara un buen profesional. # el contable cante en un coro. # los resultados hayan empeorado.
-> una de ellas era muy buena
-? Sobre aplicar la medida en otros sitios, opina que… # depende del tipo de empresa. # funcionaría en todas partes. # nadie debería intentarlo.
-> No vendo recetas
+# h-b2-podcast ; La donna che non risponde alle mail
+- H: Oggi è con noi Benedetta Lari, direttrice di un'azienda di sessanta persone in cui è vietato mandare mail interne. Benedetta, come le è venuto in mente?
+- M: Per una caraffa. Ne avevo chiesta una nuova per la sala riunioni e, tre giorni dopo, c'erano quarantasette mail sulla caraffa. E la caraffa ancora non c'era.
+- H: E come comunicate?
+- M: Parlando. O per telefono. Oppure lasciamo un appunto su una lavagna che vedono tutti. La cosa sorprendente è che, quando uno deve alzarsi per chiedere qualcosa, scopre che a metà delle domande sapeva già rispondere.
+- H: Ci saranno state delle lamentele.
+- M: Tantissime, soprattutto da parte di chi usava le mail per pararsi le spalle. Sa com'è: «te l'ho messo per iscritto martedì». Due persone se ne sono andate per questo motivo, e una delle due era molto brava. Questo mi rincresce.
+- H: Direbbe che i risultati sono migliorati?
+- M: Quelli economici, un po'. Quello che è cambiato davvero è che ci conosciamo. Prima non sapevo che il nostro contabile canta in un coro. Non sapevo nemmeno che mi considerava una rompiscatole, e adesso lo so.
+- H: Lo consiglierebbe ad altre aziende?
+- M: A una con sessanta dipendenti nello stesso edificio, sì. Per una con gente in quattro paesi sarebbe una sciocchezza. Non vendo ricette.
+w caraffa=Karaffe, Krug | lavagna=Tafel | pararsi le spalle=sich absichern | mi rincresce=tut mir leid, bedaure ich | contabile=Buchhalter | coro=Chor | rompiscatole=Nervensäge
+? L'idea di vietare le mail è nata… # da un episodio di poca importanza. # da uno studio scientifico. # da una crisi economica.
+> Per una caraffa
+? Dovendo chiedere di persona, i dipendenti… # si accorgono di sapere già molto. # perdono più tempo di prima. # preferiscono non chiedere.
+> a metà delle domande sapeva già rispondere
+? A Benedetta dispiace che… # sia andata via una persona in gamba. # il contabile canti in un coro. # i risultati siano peggiorati.
+> una delle due era molto brava
+? Sull'idea di applicare la regola altrove, pensa che… # dipenda dal tipo di azienda. # funzionerebbe dappertutto. # nessuno dovrebbe provarci.
+> Non vendo ricette
 
-# h-b2-seguro ; La reclamación
-- M: Seguros Horizonte, le atiende Patricia. ¿En qué puedo ayudarle?
-- H: Mire, llamo por tercera vez. Se me inundó el baño el día cinco y todavía no ha venido nadie a verlo.
-- M: Lo lamento mucho. ¿Me dice su número de póliza?
-- H: Terminado en cuatro, dos, siete. Pero si me va a decir que el perito está de vacaciones, ahórreselo, que ya me lo han dicho dos veces.
-- M: Aquí veo que el perito fue a su casa el día nueve y que no había nadie.
-- H: ¿El nueve? Si estuve todo el día en casa, precisamente esperándolo.
-- M: Un momento… Usted vive en la calle Fresno, treinta y uno.
-- H: Trece. Uno, tres.
-- M: Ay. Pues está al revés en la ficha. El error es nuestro, se lo corrijo ahora mismo.
-- H: O sea, que en el treinta y uno se habrán encontrado una nota del perito sin entender nada.
-- M: Me imagino. Le mando al perito mañana a primera hora y, por las molestias, no le cobraremos la franquicia.
-- H: Eso ya suena mejor. ¿Me lo puede mandar por escrito?
-- M: Lo tendrá en su correo antes de que cuelgue.
-w póliza=Versicherungspolice | perito=Gutachter | inundó=lief voll, wurde überflutet | ahórreselo=sparen Sie sich das | franquicia=Selbstbeteiligung | molestias=Unannehmlichkeiten | cuelgue=(Sie) auflegen
-? El hombre está enfadado porque… # nadie ha ido a ver los daños. # el seguro no quiere pagar. # la reparación salió mal.
-> todavía no ha venido nadie a verlo
-? El perito no lo encontró porque… # la dirección estaba mal apuntada. # el hombre había salido esa mañana. # estaba de vacaciones.
-> Pues está al revés en la ficha
-? Como compensación, la empresa… # le perdona una parte del coste. # le regala un baño nuevo. # le devuelve la póliza.
-> no le cobraremos la franquicia
-? El hombre pide… # una confirmación escrita. # hablar con el director. # otra visita por la tarde.
-> ¿Me lo puede mandar por escrito?
+# h-b2-assicurazione ; Il reclamo
+- M: Assicurazioni Orizzonte, sono Patrizia. Come posso aiutarla?
+- H: Guardi, è la terza volta che chiamo. Il cinque mi si è allagato il bagno e non è ancora venuto nessuno a vederlo.
+- M: Mi dispiace molto. Mi dice il suo numero di polizza?
+- H: Finisce con quattro, due, sette. Ma se sta per dirmi che il perito è in ferie, me lo risparmi, me l'hanno già detto due volte.
+- M: Qui vedo che il perito è venuto a casa sua il giorno nove e che non c'era nessuno.
+- H: Il nove? Ma se sono stato a casa tutto il giorno, proprio ad aspettare lui.
+- M: Un momento… Lei abita in via del Frassino, trentuno.
+- H: Tredici. Uno, tre.
+- M: Ahi. Allora nella scheda è scritto al contrario. L'errore è nostro, glielo correggo subito.
+- H: Quindi al trentuno avranno trovato un avviso del perito senza capirci niente.
+- M: Immagino di sì. Le mando il perito domani mattina presto e, per il disturbo, non le faremo pagare la franchigia.
+- H: Così va già meglio. Me lo può mandare per iscritto?
+- M: Lo avrà nella sua posta prima di riattaccare.
+w polizza=Versicherungspolice | perito=Gutachter | allagato=überflutet | me lo risparmi=ersparen Sie mir das | franchigia=Selbstbeteiligung | disturbo=Unannehmlichkeit, Störung | riattaccare=auflegen
+? L'uomo è arrabbiato perché… # nessuno è andato a vedere i danni. # l'assicurazione non vuole pagare. # la riparazione è riuscita male.
+> non è ancora venuto nessuno a vederlo
+? Il perito non l'ha trovato perché… # l'indirizzo era registrato male. # l'uomo era uscito quella mattina. # era in ferie.
+> Allora nella scheda è scritto al contrario
+? Come risarcimento, l'azienda… # rinuncia a una parte dei costi. # gli regala un bagno nuovo. # gli restituisce la polizza.
+> non le faremo pagare la franchigia
+? L'uomo chiede… # una conferma scritta. # di parlare con il direttore. # un'altra visita nel pomeriggio.
+> Me lo può mandare per iscritto?
 
-# h-b2-hermanos ; El perro de mamá
-- H: Tenemos que hablar del perro de mamá.
-- M: Ya sé por dónde vas, Quique, y la respuesta es no. Vivo en un piso de cuarenta metros.
-- H: No he dicho que te lo quedes tú. Digo que hay que decidir algo, porque ella con la cadera así no puede sacarlo.
-- M: ¿Y si contratamos a alguien que lo saque?
-- H: Ya lo pensé. Son trescientos euros al mes. Aparte de que a Trueno no le cae bien nadie.
-- M: A Trueno le cae bien el vecino del segundo, el que toca el clarinete.
-- H: ¿El que mamá no soporta?
-- M: Ese. Se lo encontró el otro día en el portal y el perro casi se lo come a besos. Mamá estaba indignada.
-- H: Pues habría que proponérselo. Al vecino, digo.
-- M: Ya se lo he propuesto yo. Está encantado. El problema es quién se lo cuenta a mamá.
-- H: Tú, que eres la pequeña.
-- M: Ni hablar. Se lo decimos los dos el domingo, después del postre, y salimos corriendo.
-w cadera=Hüfte | sacarlo=(ihn) ausführen | no soporta=kann nicht ausstehen | portal=Hauseingang | indignada=empört | ni hablar=kommt nicht infrage | postre=Nachtisch
-? ¿Cuál es el problema? # La madre no puede pasear al perro. # La madre se va a mudar a otro piso. # El perro está enfermo.
-> ella con la cadera así no puede sacarlo
-? Descartan contratar a alguien, entre otras cosas, porque… # sale caro. # el perro muerde. # la madre no quiere extraños.
-> Son trescientos euros al mes
-? La relación entre la madre y el vecino es… # mala. # de amistad. # inexistente.
-> ¿El que mamá no soporta?
-? ¿Qué falta por hacer? # Informar a la madre. # Convencer al vecino. # Encontrar otro piso.
-> El problema es quién se lo cuenta a mamá
+# h-b2-fratelli ; Il cane di mamma
+- H: Dobbiamo parlare del cane di mamma.
+- M: So già dove vuoi arrivare, Chicco, e la risposta è no. Vivo in un appartamento di quaranta metri quadri.
+- H: Non ho detto che devi prenderlo tu. Dico che bisogna decidere qualcosa, perché lei, con l'anca così, non può portarlo fuori.
+- M: E se pagassimo qualcuno che lo porti fuori?
+- H: Ci ho già pensato. Sono trecento euro al mese. A parte il fatto che a Tuono non sta simpatico nessuno.
+- M: A Tuono sta simpatico il vicino del secondo piano, quello che suona il clarinetto.
+- H: Quello che mamma non sopporta?
+- M: Proprio lui. L'altro giorno l'ha incontrato nell'androne e per poco il cane non se lo mangiava di baci. Mamma era indignata.
+- H: Allora bisognerebbe proporglielo. Al vicino, dico.
+- M: Gliel'ho già proposto io. È entusiasta. Il problema è chi lo dice a mamma.
+- H: Tu, che sei la più piccola.
+- M: Non se ne parla. Glielo diciamo insieme domenica, dopo il dolce, e poi scappiamo via.
+w l'anca=die Hüfte | portarlo fuori=ihn ausführen | non sopporta=kann nicht ausstehen | nell'androne=im Hausflur | indignata=empört | non se ne parla=kommt nicht infrage | dolce=Nachtisch
+? Qual è il problema? # La madre non può portare a spasso il cane. # La madre sta per cambiare appartamento. # Il cane è malato.
+> lei, con l'anca così, non può portarlo fuori
+? Scartano l'idea di pagare qualcuno, tra l'altro, perché… # costa troppo. # il cane morde. # la madre non vuole estranei.
+> Sono trecento euro al mese
+? Il rapporto tra la madre e il vicino è… # cattivo. # di amicizia. # inesistente.
+> Quello che mamma non sopporta?
+? Che cosa resta da fare? # Informare la madre. # Convincere il vicino. # Trovare un'altra casa.
+> Il problema è chi lo dice a mamma
 `;

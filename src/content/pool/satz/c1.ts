@@ -74,7 +74,7 @@ export default `
 > Verwende „purché“ # Te lo presto se me lo restituisci. # Te lo presto, ^ purché (tu) me lo restituisca. # purché + Congiuntivo = vorausgesetzt.
 ! Qualora ci *saranno* problemi, mi chiami. # [fossero/siano] # qualora + Congiuntivo.
 ! Nel caso in cui *piove*, restiamo a casa. # [piova/piovesse] # nel caso in cui + Congiuntivo.
-! Puoi uscire, a patto che *sei* a casa prima di mezzanotte. # sia # a patto che + Congiuntivo.
+! Puoi uscire, a patto che tu *sei* a casa prima di mezzanotte. # sia # a patto che + Congiuntivo.
 = Basta che tu mi avvisi un giorno prima. # basta che + Congiuntivo = es genügt, wenn. Richtig.
 @ c1-relativi-avanzati
 > Verbinde die Sätze mit „cui“ # Conosco un ragazzo. Sua madre è pilota. # Conosco un ragazzo ^ la cui madre è pilota. # Der Artikel vor cui richtet sich nach dem Besitz: la madre → la cui madre.

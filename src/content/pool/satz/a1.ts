@@ -1,149 +1,149 @@
 export default `
 @ a1-articoli
-> Setze in den Plural # El gato es negro. # Los gatos ^ son negros. # Artikel, Nomen, Verb und Adjektiv gehen gemeinsam in den Plural.
-> Setze in den Plural # La ciudad es grande. # Las ciudades ^ son grandes. # Endet ein Wort auf Konsonant, kommt -es dazu: ciudad → ciudades.
-> Setze in den Singular # Los lápices son rojos. # El lápiz ^ es rojo. # Im Plural wird z zu c: lápiz → lápices.
-> Setze in die weibliche Form # El profesor es alemán. # La profesora ^ es alemana. # profesor → profesora, alemán → alemana (ohne Tilde).
-! *La* problema es muy difícil. # El # Viele Wörter auf -ma sind männlich: el problema, el tema, el sistema.
-! Tengo *el* mano fría. # la # mano endet auf -o, ist aber weiblich: la mano.
-! Las casas son muy *bonita*. # bonitas # Das Adjektiv richtet sich nach dem Nomen: las casas → bonitas.
-= El agua está fría. # agua ist weiblich (deshalb fría), hat im Singular aber den Artikel el, weil es mit betontem a beginnt.
+> Setze in den Plural # Il gatto è nero. # I gatti ^ sono neri. # Artikel, Nomen, Verb und Adjektiv gehen gemeinsam in den Plural.
+> Setze in den Plural # La città è grande. # Le città ^ sono grandi. # Wörter mit betontem Endvokal bleiben im Plural gleich: la città → le città.
+> Setze in den Singular # Gli zaini sono rossi. # Lo zaino ^ è rosso. # Vor z steht lo, im Plural gli: lo zaino → gli zaini.
+> Setze in die weibliche Form # Il professore è tedesco. # La professoressa ^ è tedesca. # professore → professoressa, tedesco → tedesca.
+! *La* problema è molto difficile. # Il | Questo | Quel # Viele Wörter auf -ma sind männlich: il problema, il tema, il sistema.
+! Ho *il* mano fredda. # la # mano endet auf -o, ist aber weiblich: la mano.
+! Le case sono molto *bella*. # belle # Das Adjektiv richtet sich nach dem Nomen: le case → belle.
+= L'acqua è fredda. # Vor Vokal wird la zu l': l'acqua. Das Wort bleibt weiblich, deshalb fredda.
 @ a1-presente-regolare
-> Ändere die Person zu „nosotros“ # Vivo en Berlín. # Vivimos en Berlín. # -ir-Verben haben bei nosotros -imos: vivimos.
-> Ändere die Person zu „ellos“ # Trabajo en un hospital. # Trabajan en un hospital. # -ar-Verben: ellos → -an.
-> Ändere die Person zu „tú“ # Bebo mucho café. # Bebes mucho café. # -er-Verben: tú → -es.
-> Ändere die Person zu „yo“ # Marta estudia español por la noche. # Estudio español por la noche. | Yo estudio español por la noche. # Die Endung -o zeigt die Person, yo ist nicht nötig.
-! Mi hermana y yo *vivemos* en Madrid. # vivimos # -ir-Verben: nosotros → -imos, nicht -emos.
-! Los niños *come* mucha fruta. # comen # los niños = sie (Plural) → comen.
-! ¿Dónde *trabaja* tú? # trabajas | =¿Dónde trabaja usted? | =¿Dónde trabaja él? | =¿Dónde trabaja ella? # tú → Endung -as.
-= Mis padres hablan inglés y francés. # mis padres → hablan. Alles richtig.
+> Ändere die Person zu „noi“ # Vivo a Berlino. # Viviamo a Berlino. # Bei noi enden alle Verben auf -iamo: viviamo.
+> Ändere die Person zu „loro“ # Lavoro in un ospedale. # Lavorano in un ospedale. # Verben auf -are: loro → -ano.
+> Ändere die Person zu „tu“ # Capisco l'italiano. # Capisci l'italiano. # capire schiebt -isc- ein: capisco, capisci. Bei tu ist die Endung immer -i.
+> Ändere die Person zu „io“ # Marta studia l'italiano la sera. # Studio [l'italiano/italiano] la sera. # Die Endung -o zeigt die Person, io ist nicht nötig.
+! Mia sorella e io *vivemo* a Roma. # viviamo # noi hat bei allen Verben -iamo: viviamo.
+! I bambini *mangia* molta frutta. # mangiano # i bambini = sie (Plural) → mangiano.
+! Dove *lavora* tu? # lavori | =Dove lavora Lei? | =Dove lavora lui? # tu → Endung -i.
+= I miei genitori parlano inglese e francese. # i miei genitori → parlano. Alles richtig.
 @ a1-essere-avere-stare
-> Verwende „tener“ # Mi edad es veinte años. # Tengo ^ veinte años. # Das Alter gibt man mit tener an.
-> Ändere die Person zu „nosotros“ # Soy de Austria. # Somos de Austria. # ser: soy, eres, es, somos, sois, son.
-> Ändere die Person zu „ellas“ # Estoy muy cansada. # Están muy cansadas. # Verb und Adjektiv ändern sich: cansadas.
-> Verneine den Satz # Hay un banco en esta calle. # No hay ^ [un banco/ningún banco/banco] en esta calle. # no steht direkt vor dem Verb.
-! *Soy* treinta años. # Tengo # Alter = tener: Tengo treinta años.
-! Mi casa *es* en el centro. # está # Wo sich etwas befindet: estar.
-! Mis abuelos *están* muy simpáticos. # son # Charakter und Wesen: ser.
-! En mi barrio *está* un parque muy bonito. # hay # „Es gibt“ + unbestimmter Artikel: hay un …
-= Tenemos hambre y estamos cansados. # tener hambre, estar cansado – beides richtig.
+> Verwende „avere“ # La mia età è di vent'anni. # Ho ^ [vent'anni/venti anni]. # Das Alter gibt man mit avere an.
+> Ändere die Person zu „noi“ # Sono di Vienna. # Siamo di Vienna. # essere: sono, sei, è, siamo, siete, sono.
+> Ändere die Person zu „loro“ # Sto bene, ma sono stanca. # Stanno bene, ma sono [stanche/stanchi]. # Verb und Adjektiv ändern sich: stanno, stanche (oder stanchi, wenn Männer dabei sind).
+> Verneine den Satz # C'è una banca in questa via. # Non c'è ^ [una banca/nessuna banca/alcuna banca] in questa via. # non steht direkt vor c'è.
+! *Sono* trent'anni. # Ho # Alter = avere: Ho trent'anni.
+! Oggi non *sono* bene. # sto # Wie es einem geht, sagt man mit stare: sto bene, sto male.
+! I miei nonni *stanno* molto simpatici. # sono # Charakter und Wesen: essere.
+! Nel mio quartiere *è* un parco molto bello. # c'è | vi è # „Es gibt“ + unbestimmter Artikel: c'è un …
+= Abbiamo fame e siamo stanchi. # avere fame, essere stanco – beides richtig.
 @ a1-possessivi-dimostrativi
-> Setze in den Plural # Mi amigo es español. # Mis amigos ^ son españoles. # Der Begleiter richtet sich nach dem Nomen: mis amigos.
-> Setze in den Singular # Nuestras hijas son pequeñas. # Nuestra hija ^ es pequeña. # nuestro/-a/-os/-as passt sich in Geschlecht und Zahl an.
-> Setze in den Plural # Este libro es interesante. # Estos libros ^ son interesantes. # este → estos (nicht „estes“).
-! *Mis* hermano estudia medicina. # Mi # hermano ist Singular → mi.
-! *Nuestro* casa tiene un jardín. # Nuestra # la casa ist weiblich → nuestra.
-! *Esto* chico es mi primo. # Este # Vor einem Nomen: este chico. esto steht allein.
-= Ana y Luis venden su coche. # su heißt auch „ihr“ (Plural). Ein Auto → Singular su.
+> Setze in den Plural # Il mio amico è spagnolo. # I miei amici ^ sono spagnoli. # Artikel und Possessiv richten sich nach dem Nomen: i miei amici.
+> Setze in den Singular # Le nostre figlie sono piccole. # Nostra figlia ^ è piccola. # Ein einzelnes Familienmitglied steht ohne Artikel: nostra figlia.
+> Setze in den Plural # Questo libro è interessante. # Questi libri ^ sono interessanti. # questo → questi, interessante → interessanti.
+! Oggi *il* mio fratello compie vent'anni. # - # Bei einzelnen Verwandten steht kein Artikel: mio fratello.
+! *Mia* casa ha un giardino. # La mia # Sonst gehört der Artikel dazu: la mia casa.
+! *Quello* ragazzo è mio cugino. # Quel | Questo # Vor einem Nomen verhält sich quello wie der Artikel: il ragazzo → quel ragazzo.
+= Anna e Luca vendono la loro macchina. # loro ist unveränderlich und steht immer mit Artikel.
 @ a1-negazione-domande
-> Verneine den Satz # Hablo inglés. # No hablo inglés. # no steht immer vor dem Verb.
-> Verneine den Satz # Me gusta el pescado. # No me gusta el pescado. # no steht vor dem Pronomen: no me gusta.
-> Verwende „nunca“ # No como carne. # Nunca ^ como carne. # Steht nunca vor dem Verb, entfällt no.
-> Frage mit „dónde“ # Vivo en Sevilla. # ¿Dónde ^ [vives/vive/vive usted]? # Fragewörter tragen immer eine Tilde.
-> Frage mit „cuántos“ # Tengo tres hermanos. # ¿Cuántos ^ hermanos [tienes/tiene/tiene usted]? # cuántos richtet sich nach dem Nomen: cuántos hermanos.
-! ¿*Donde* está la estación? # Dónde # Fragewörter haben eine Tilde: dónde.
-! ¿*Cuánto* habitaciones tiene el piso? # Cuántas # habitaciones ist weiblich Plural → cuántas.
-! No hay *algo* en la nevera. # nada # Nach no: nada (nichts).
-= ¿Por qué no vienes con nosotros? # Als Frage getrennt und mit Tilde: por qué.
+> Verneine den Satz # Parlo inglese. # Non parlo inglese. # non steht immer vor dem Verb.
+> Verneine den Satz # Mi piace il pesce. # Non mi piace il pesce. # non steht vor dem Pronomen: non mi piace.
+> Verwende „mai“ # Non mangio carne. # Non mangio ^ mai [carne/la carne]. # nie = non + Verb + mai.
+> Frage mit „dove“ # Abito a Firenze. # Dove ^ [abiti/abita/abita Lei]? # Das Fragewort steht vorn, danach gleich das Verb.
+> Frage mit „quanti“ # Ho tre fratelli. # Quanti ^ fratelli [hai/ha/avete]? # quanto richtet sich nach dem Nomen: quanti fratelli.
+! *Perche* non vieni con noi? # Perché # perché hat immer einen Akzent, und zwar é.
+! *Quanto* camere ha l'appartamento? # Quante # camere ist weiblich Plural → quante.
+! Non c'è *qualcosa* nel frigo. # niente | nulla # Nach non: niente (nichts).
+= Dov'è la stazione? # dove + è verschmelzen zu dov'è.
 @ a1-piacere
-> Verwende „me gusta“ # Adoro el chocolate. # Me gusta ^ (mucho) el chocolate. # Das Ding ist das Subjekt: el chocolate → gusta. Der Artikel bleibt stehen.
-> Setze in den Plural # Me gusta la película. # Me gustan ^ las películas. # Mehrere Dinge → gustan.
-> Ändere die Person zu „nosotros“ # Me encanta bailar. # Nos encanta bailar. | A nosotros nos encanta bailar. # Nur das Pronomen ändert sich: me → nos.
-! *Yo* gusta mucho el café. # Me # gustar braucht ein Pronomen im Dativ: me gusta.
-! Me *gusta* los gatos. # gustan # los gatos ist Plural → gustan.
-! A mi hermano *se* gusta el fútbol. # le # a mi hermano → le gusta.
-! A mis padres *le* gusta viajar. # les # a mis padres (Plural) → les.
-= A mí no me gusta cocinar. # Vor einem Infinitiv immer Singular: gusta.
+> Verwende „mi piace“ # Adoro il cioccolato. # Mi piace ^ [/molto /tanto /moltissimo /tantissimo ]il cioccolato. # Das Ding ist das Subjekt: il cioccolato → piace. Der Artikel bleibt stehen.
+> Setze in den Plural # Mi piace questo libro. # Mi piacciono ^ questi libri. # Mehrere Dinge → piacciono.
+> Ändere die Person zu „noi“ # Mi piace ballare. # Ci piace ballare. | A noi piace ballare. # Nur das Pronomen ändert sich: mi → ci.
+! *Io* piace molto il caffè. # Mi | A me # piacere braucht ein Pronomen im Dativ: mi piace.
+! Mi *piace* i gatti. # piacciono # i gatti ist Plural → piacciono.
+! Anna è contenta: il regalo *la* piace molto. # le # Das Geschenk gefällt ihr (Dativ) → le piace.
+! Ai miei genitori *piacciono* viaggiare. # piace # Vor einem Infinitiv immer Singular: piace viaggiare.
+= A me non piace cucinare. # Entweder a me oder mi, aber nicht beides zusammen.
 @ a1-presente-irregolare
-> Ändere die Person zu „yo“ # Haces muchas preguntas. # Hago muchas preguntas. # hacer → hago.
-> Ändere die Person zu „nosotros“ # Quiero un helado. # Queremos un helado. # Bei nosotros bleibt der Stamm: queremos (nicht „quieremos“).
-> Ändere die Person zu „ellos“ # Podemos venir mañana. # Pueden venir mañana. # o → ue in der betonten Silbe: pueden.
-> Ändere die Person zu „yo“ # Pone la mesa y sale. # Pongo la mesa y salgo. # poner → pongo, salir → salgo.
-! No *puedemos* ir al cine. # podemos # Bei nosotros kein Stammwechsel: podemos.
-! Los niños *jugan* en el parque. # juegan # jugar: u → ue → juegan.
-! Yo *conoco* a tu hermana. # conozco # conocer → conozco.
-! Mi padre *dorme* muy poco. # duerme # dormir: o → ue → duerme.
-= Pido una ensalada y él pide pescado. # pedir: e → i in beiden Formen.
+> Ändere die Person zu „io“ # Fai molte domande. # Faccio molte domande. # fare → faccio.
+> Ändere die Person zu „noi“ # Voglio un gelato. # Vogliamo un gelato. # volere: voglio, vuoi, vuole, vogliamo, volete, vogliono.
+> Ändere die Person zu „loro“ # Possiamo venire domani. # Possono venire domani. # potere: loro → possono.
+> Ändere die Person zu „io“ # Rimane a casa e beve un tè. # Rimango a casa e bevo un tè. # rimanere → rimango, bere → bevo.
+! Non *potiamo* andare al cinema. # possiamo # potere: noi → possiamo.
+! I bambini *uscono* alle otto. # escono # uscire: u → e in den betonten Formen → escono.
+! Io non *sapo* la risposta. # so # sapere → io so.
+! Mia nonna *vene* domani. # viene # venire: lei → viene.
+= Io vado al mercato e lui va in ufficio. # andare: io vado, lui va (ohne Akzent). Alles richtig.
 @ a1-riflessivi
-> Ändere die Person zu „nosotros“ # Me levanto a las siete. # Nos levantamos a las siete. # Pronomen und Verb ändern sich gemeinsam.
-> Ändere die Person zu „tú“ # Me acuesto muy tarde. # Te acuestas muy tarde. # acostarse: o → ue.
-> Verneine den Satz # Me ducho por la mañana. # No me ducho por la mañana. # no steht vor dem Pronomen.
-> Verwende „voy a“ # Me ducho. # Me voy a duchar. | Voy a ducharme. # Das Pronomen steht ganz vorn oder hängt am Infinitiv.
-! Mi hija *me* viste sola. # se # mi hija → se viste.
-! Nosotros *se* acostamos a las once. # nos # nosotros → nos.
-! Yo me *levanta* a las seis. # levanto # Zu yo me gehört die yo-Form: levanto.
-= ¿A qué hora te despiertas? # despertarse: e → ie. Alles richtig.
+> Ändere die Person zu „noi“ # Mi alzo alle sette. # Ci alziamo alle sette. # Pronomen und Verb ändern sich gemeinsam.
+> Ändere die Person zu „tu“ # Mi vesto in fretta. # Ti vesti in fretta. # vestirsi: mi vesto, ti vesti.
+> Verneine den Satz # Mi faccio la doccia la mattina. # Non mi faccio la doccia la mattina. # non steht vor dem Pronomen.
+> Verwende „devo“ # Mi alzo presto. # Devo alzarmi presto. | Mi devo alzare presto. # Das Pronomen hängt am Infinitiv oder steht ganz vorn.
+! Mia figlia *mi* veste da sola. # si # mia figlia → si veste.
+! Noi *si* addormentiamo alle undici. # ci # noi → ci.
+! Io mi *alza* alle sei. # alzo # Zu io mi gehört die io-Form: alzo.
+= A che ora ti svegli? # svegliarsi: ti svegli. Alles richtig.
 @ a1-preposizioni
-> Verwende „en“ # Voy al trabajo con el autobús. # Voy al trabajo ^ en autobús. # Verkehrsmittel: en + Nomen ohne Artikel.
-> Verwende „de“ # Mi país es México. # Soy ^ de México. # Herkunft: ser de.
-> Verwende „a“ # El destino de mi viaje es Perú. # Viajo ^ a Perú. # Richtung: a.
-! Mañana voy *en* Barcelona. # a # Bewegung zu einem Ort: ir a.
-! El café es *por* mi madre. # para | de # Empfänger: para.
-! Vivo *a* un pueblo pequeño. # en | =Voy a un pueblo pequeño. # Wo man wohnt: en.
-! La tienda está cerca *del* mi casa. # de # Vor mi steht kein Artikel, also de mi casa.
-= Trabajo de lunes a viernes. # Von … bis bei Tagen: de … a.
+> Verwende „in“ # Vado al lavoro con l'autobus. # Vado al lavoro ^ in autobus. # Verkehrsmittel: in + Nomen ohne Artikel.
+> Verwende „di“ # La mia città è Torino. # Sono ^ di Torino. # Herkunft: essere di + Stadt.
+> Verwende „a“ # La meta del mio viaggio è Palermo. # Vado ^ a Palermo. # Städte: andare a.
+! Domani vado *in* Bologna. # a # Vor Städtenamen steht a: vado a Bologna.
+! Stasera ceno *a* mia nonna. # da | con # Bei einer Person: da mia nonna.
+! Vivo *a* Italia da due anni. # in # Vor Ländern steht in: in Italia.
+! Le chiavi sono *su* tavolo. # sul | sopra il # su + il verschmelzen zu sul.
+= Lavoro dal lunedì al venerdì. # Von … bis bei Tagen: dal … al.
 @ a1-numeri
-! Mi abuela tiene ochenta *e* dos años. # y # Zwischen Zehnern und Einern: y.
-! El libro cuesta *ciento* euros. # cien # Genau 100 vor einem Nomen: cien.
-! Hay *quinientos* personas en la plaza. # quinientas # Hunderter richten sich nach dem Nomen: quinientas personas.
-! *Son* la una y media. # Es # Bei la una steht der Singular: es la una.
-= Tengo veintiún años. # Vor männlichen Nomen: veintiún (mit Tilde).
+! Mia nonna ha *ottantaedue* anni. # ottantadue | 82 # Zwischen Zehnern und Einern steht kein „und“: ottantadue.
+! Il libro costa *uno* euro. # un | 1 # Vor einem männlichen Nomen: un euro.
+! In questo paese vivono *duemille* persone. # duemila | 2000 | 2.000 # mille wird im Plural zu -mila: duemila.
+! *Sono* l'una e mezza. # È # Bei l'una steht der Singular: è l'una.
+= Ho ventun anni. # Vor einem Nomen kann ventuno zu ventun werden; ventuno anni geht auch.
 @ a1-passato-prossimo
-> Setze ins Perfecto # Hoy como con Ana. # Hoy he comido con Ana. # haber + Partizip: he comido.
-> Setze ins Perfecto # Esta semana escribimos muchos correos. # Esta semana hemos escrito muchos correos. # escribir → escrito.
-> Setze ins Perfecto # ¿Haces los deberes? # ¿Has hecho los deberes? # hacer → hecho.
-> Verneine den Satz # He visto la película. # No he visto la película. # no steht vor haber, haber und Partizip bleiben zusammen.
-> Verwende „todavía no“ # Ya he terminado. # Todavía no ^ he terminado. # ya ↔ todavía no.
-! Hoy he *hacido* la compra. # hecho # hacer hat ein unregelmäßiges Partizip: hecho.
-! Las llaves, las he *perdidas*. # perdido # Nach haber bleibt das Partizip unverändert.
-! Esta mañana *soy* ido al médico. # he # Immer mit haber, auch bei Bewegung: he ido.
-= Mis amigos ya han vuelto de Italia. # volver → vuelto. Alles richtig.
+> Setze ins Passato prossimo # Oggi mangio con Anna. # Oggi ho mangiato con Anna. # avere + Partizip: ho mangiato.
+> Setze ins Passato prossimo # Questa settimana scriviamo molte mail. # Questa settimana abbiamo scritto molte mail. # scrivere → scritto.
+> Setze ins Passato prossimo # Fai i compiti? # Hai fatto i compiti? # fare → fatto.
+> Verneine den Satz # Ho visto il film. # Non ho visto il film. # non steht vor avere, avere und Partizip bleiben zusammen.
+> Verwende „non ancora“ # Ho già finito. # Non ho ^ ancora finito. # già ↔ non … ancora; ancora steht zwischen Hilfsverb und Partizip.
+! Oggi ho *faciuto* la spesa. # fatto # fare hat ein unregelmäßiges Partizip: fatto.
+! Marta è *andato* al mercato. # andata # Mit essere richtet sich das Partizip nach dem Subjekt: Marta è andata.
+! Stamattina *ho* andato dal medico. # sono # andare bildet das Passato prossimo mit essere: sono andato.
+= I miei amici sono già tornati dalla Spagna. # tornare mit essere, Plural → tornati. Alles richtig.
 @ a1-sapere-potere
-> Verwende „saber“ # He aprendido a nadar. # Sé ^ nadar. # Gelernte Fähigkeit: saber + Infinitiv.
-> Verwende „tener que“ # Debo estudiar hoy. # Tengo que ^ estudiar hoy. # müssen = tener que + Infinitiv.
-> Verwende „poder“ # ¿Es posible abrir la ventana? # ¿Puedo ^ abrir la ventana? # Erlaubnis: poder.
-! Mi hija ya *puede* leer y tiene solo cuatro años. # sabe # Lesen hat sie gelernt → saber.
-! Hoy no *sé* salir porque tengo fiebre. # puedo # Es ist gerade nicht möglich → poder.
-! Tengo *de* trabajar el sábado. # que # tener que + Infinitiv.
-= ¿Quieres venir a mi fiesta? # querer + Infinitiv ohne Präposition.
+> Verwende „sapere“ # Ho imparato a nuotare. # So ^ nuotare. # Gelernte Fähigkeit: sapere + Infinitiv.
+> Verwende „dovere“ # Ho il compito di preparare la cena. # Devo ^ preparare la cena. # müssen = dovere + Infinitiv.
+> Verwende „potere“ # È possibile aprire la finestra? # Posso ^ aprire la finestra? # Erlaubnis: potere.
+! Mia figlia *può* già leggere e ha solo quattro anni. # sa # Lesen hat sie gelernt → sapere.
+! Oggi non *so* uscire perché ho la febbre. # posso # Es ist gerade nicht möglich → potere.
+! Domani devo *lavoro* tutto il giorno. # lavorare # Nach dovere steht der Infinitiv.
+= Vuoi venire alla mia festa? # volere + Infinitiv ohne Präposition.
 @ a1-molto
-> Verwende „mucho“ # Bebo dos litros de agua. # Bebo ^ mucha agua. # Vor Nomen richtet sich mucho nach dem Geschlecht: mucha agua.
-> Verwende „muy“ # Esta sopa es superbuena. # Esta sopa ^ [es/está] muy buena. # Vor Adjektiven: muy.
-! Este ejercicio es *mucho* fácil. # [muy/más/bastante/demasiado] # Vor Adjektiven steht muy.
-! Tengo *mucho* sed. # mucha # la sed ist weiblich → mucha sed.
-! Mi hermano trabaja *muy*. # mucho # Nach dem Verb: mucho.
-! Hay *muchos* flores en el jardín. # muchas # las flores → muchas.
-= Hoy hace mucho calor. # hacer calor: calor ist ein Nomen → mucho.
+> Verwende „molto“ # Bevo due litri d'acqua. # Bevo ^ [molta acqua/molt'acqua]. # Vor Nomen richtet sich molto nach dem Geschlecht: molta acqua.
+> Verwende „molto“ # Questa zuppa è buonissima. # Questa zuppa ^ è molto buona. # Vor Adjektiven bleibt molto unverändert.
+! Questi esercizi sono *molti* facili. # [molto/troppo/più/abbastanza/davvero/piuttosto/tanto] # Vor Adjektiven steht immer molto mit -o.
+! Ho *molto* sete. # molta | tanta # la sete ist weiblich → molta sete.
+! Mio fratello ha *poco* amici. # pochi | molti | tanti # Vor einem Nomen angleichen: pochi amici.
+! In giardino ci sono *molto* fiori. # molti | tanti # i fiori → molti.
+= Mio padre lavora troppo. # Nach dem Verb ist troppo Adverb und bleibt unverändert.
 @ a1-luogo-strada
-> Verwende „hay“ # Mi calle tiene una farmacia. # En mi calle ^ hay una farmacia. # Etwas Unbestimmtes existiert: hay una …
-> Verwende „hay que“ # Es necesario girar a la derecha. # Hay que ^ girar a la derecha. # hay que = man muss.
-> Verwende „estar“ # El hotel se encuentra al lado del museo. # El hotel ^ está al lado del museo. # Etwas Bestimmtes an einem Ort: estar.
-! ¿Dónde *hay* la parada de metro? # está # Bestimmter Artikel → estar.
-! Cerca de aquí *está* un supermercado. # hay # Unbestimmter Artikel → hay.
-! La farmacia está al lado *de* supermercado. # del # de + el = del.
-= Sigue todo recto y gira a la izquierda. # Klassische Wegbeschreibung, alles richtig.
+> Verwende „c'è“ # La mia via ha una farmacia. # Nella mia via ^ c'è una farmacia. # Etwas Unbestimmtes existiert: c'è una …
+> Verwende „bisogna“ # È necessario girare a destra. # Bisogna ^ girare a destra. # bisogna + Infinitiv = man muss.
+> Verwende „essere“ # L'hotel si trova accanto al museo. # L'hotel ^ è accanto al museo. # Etwas Bestimmtes an einem Ort: essere.
+! Dove *c'è* la fermata dell'autobus? # è | si trova # Bestimmter Artikel → essere: dove è, meist dov'è.
+! Qui vicino *è* un supermercato. # c'è # Unbestimmter Artikel → c'è.
+! La farmacia è accanto *a* supermercato. # al # a + il = al.
+= Vada sempre dritto e poi giri a sinistra. # Klassische Wegbeschreibung in der Lei-Form, alles richtig.
 @ a1-pronomi-diretti
-> Ersetze das Objekt durch ein Pronomen # Compro el pan. # Lo compro. # el pan → lo, vor dem Verb.
-> Ersetze das Objekt durch ein Pronomen # Veo a mis amigas. # Las veo. # mis amigas → las.
-> Ersetze das Objekt durch ein Pronomen # Quiero leer los libros. # Los quiero leer. | Quiero leerlos. # Vor dem konjugierten Verb oder am Infinitiv.
-> Verwende „se“ # En España la gente cena tarde. # En España ^ se cena tarde. # se + 3. Person = man.
-! ¿La camisa? *Lo* compro mañana. # La # la camisa → la.
-! ¿Los tomates? Ya *las* tengo. # los # los tomates → los.
-! Aquí se *habla* muchos idiomas. # hablan # muchos idiomas ist Plural → se hablan.
-= No la conozco, pero su hermana es mi amiga. # la = sie; das Pronomen steht zwischen no und Verb.
+> Ersetze das Objekt durch ein Pronomen # Compro il pane. # Lo compro. # il pane → lo, vor dem Verb.
+> Ersetze das Objekt durch ein Pronomen # Vedo le mie amiche. # Le vedo. # le mie amiche → le.
+> Ersetze das Objekt durch ein Pronomen # Voglio leggere i libri. # Voglio leggerli. | Li voglio leggere. # Am Infinitiv oder vor dem konjugierten Verb.
+> Verwende „si“ # In Italia la gente cena tardi. # In Italia ^ si cena tardi. # si + 3. Person = man.
+! La camicia? *Lo* compro domani. # La # la camicia → la.
+! I pomodori? *Le* ho già. # Li # i pomodori → li.
+! Qui si *parla* molte lingue. # parlano # molte lingue ist Plural → si parlano.
+= Non la conosco, ma sua sorella è una mia amica. # la = sie; das Pronomen steht zwischen non und Verb.
 @ a1-che-quale
-> Frage mit „cuál“ # Mi número de teléfono es el 612. # ¿Cuál es ^ [tu/su] número de teléfono? # Mit ser + Nomen (Auswahl/Angabe): cuál.
-> Frage mit „qué“ # Leo una novela. # ¿Qué ^ [lees/lee/estás leyendo/está leyendo]? # Vor einem Verb: qué = was.
-! ¿*Qué* es tu nombre? # Cuál # Angaben zur Person: ¿Cuál es …?
-! ¿*Cuál* libro quieres? # Qué # Direkt vor einem Nomen: qué.
-! ¿*Cuál* son tus colores favoritos? # Cuáles # Plural → cuáles son.
-= ¿Qué hora es? # Feste Frage nach der Uhrzeit mit qué.
+> Frage mit „qual“ # Il mio numero di telefono è 340 612345. # Qual è ^ il [tuo/Suo] numero di telefono? # Mit essere + Nomen (Angabe): qual è – ohne Apostroph.
+> Frage mit „che cosa“ # Leggo un romanzo. # Che cosa ^ [leggi/legge/leggete/stai leggendo/sta leggendo/state leggendo]? # Vor einem Verb: che cosa = was.
+! *Che* è il tuo indirizzo? # Qual # Angaben zur Person: Qual è …?
+! *Cosa* libro vuoi? # Quale | Che # Direkt vor einem Nomen: quale oder che, nie cosa.
+! *Quale* sono i tuoi colori preferiti? # Quali # Plural → quali sono.
+= Che ore sono? # Feste Frage nach der Uhrzeit; auch „Che ora è?“ ist richtig.
 @ a1-ora-frequenza
-> Verwende „nunca“ # No voy al gimnasio. # Nunca ^ voy al gimnasio. # Vor dem Verb ersetzt nunca das no.
-> Verwende „a menudo“ # Voy al cine muchas veces. # Voy al cine ^ a menudo. # a menudo = oft.
-! La clase empieza *en* las nueve. # a # Um … Uhr: a las.
-! *Es* las tres y cuarto. # Son # Ab zwei Uhr Plural: son las …
-! Trabajo *en* la mañana y estudio por la tarde. # por # Tageszeiten (Spanien): por la mañana.
-! Nunca *no* llego tarde. # - # Steht nunca vor dem Verb, entfällt no.
-= La tienda abre a las diez de la mañana. # Mit Uhrzeit: de la mañana.
+> Verwende „mai“ # Non vado in palestra. # Non vado ^ mai in palestra. # nie = non + Verb + mai.
+> Verwende „spesso“ # Vado al cinema molte volte. # Vado ^ spesso al cinema. | Vado al cinema spesso. # spesso = oft; steht meist gleich nach dem Verb.
+! La lezione comincia *a* nove. # alle # Um … Uhr: alle (a + le ore).
+! *È* le tre e un quarto. # Sono # Ab zwei Uhr Plural: sono le …
+! *In* mattina lavoro e nel pomeriggio studio. # La | Di | Ogni # Tageszeiten: la mattina oder di mattina.
+! Vado in piscina due volte *in* settimana. # alla | la | a # zweimal pro Woche: due volte alla settimana.
+= Il negozio apre alle dieci di mattina. # Mit Uhrzeit: di mattina (auch: del mattino).
 `;

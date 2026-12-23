@@ -1,135 +1,135 @@
 export default `
-# r-b1-banco ; El banco de las cinco
-- Durante años, en la plaza de mi barrio hubo un banco en el que no se sentaba nadie. Estaba al sol en verano y a la sombra en invierno, justo al revés de lo que hace falta. Hasta que un día apareció un cartel escrito a mano: «Si te sientas aquí, es que no te importa que te hablen».
-- Al principio nos hizo gracia, pero nadie se atrevía. La primera fue Marisa, una enfermera que volvía del turno de noche. Se sentó porque estaba agotada y ni siquiera había leído el cartel. Cinco minutos después, un señor le estaba contando la historia de su boda.
-- Poco a poco, el banco empezó a tener su público. Sobre las cinco de la tarde siempre hay alguien: un estudiante que quiere practicar español, una mujer que acaba de divorciarse, un jubilado que lo sabe todo sobre trenes. No es obligatorio contar nada importante. De hecho, la mayoría habla del tiempo.
-- Todavía no sabemos quién puso el cartel. Marisa sospecha del panadero; el panadero, de Marisa. El ayuntamiento quiso cambiar el banco por uno más moderno, con enchufes para el móvil, y los vecinos protestamos. «Con enchufes», dijo el jubilado de los trenes, «la gente se sentaría a mirar la pantalla. Y para eso ya tenemos el salón de casa».
-w al revés=umgekehrt | se atrevía=traute sich | turno=Schicht | agotada=erschöpft | sospecha=verdächtigt | enchufes=Steckdosen
-? ¿Por qué no se sentaba nadie antes en el banco? # Porque estaba mal situado. # Porque era muy viejo. # Porque había un cartel.
-> Estaba al sol en verano y a la sombra en invierno
-? Marisa se sentó en el banco… # sin saber lo que significaba. # porque quería contar su boda. # para practicar español.
-> ni siquiera había leído el cartel
-? ¿De qué se suele hablar allí? # De cosas sin importancia. # De problemas graves. # De la vida en el trabajo.
-> la mayoría habla del tiempo
-? ¿Quién puso el cartel? # No se sabe. # El panadero. # El ayuntamiento.
-> Todavía no sabemos quién puso el cartel
-? Los vecinos no querían un banco nuevo porque… # la gente dejaría de conversar. # costaba demasiado dinero. # el antiguo era más cómodo.
-> la gente se sentaría a mirar la pantalla
+# r-b1-panchina ; La panchina delle cinque
+- Per anni, nella piazza del mio quartiere, c'è stata una panchina su cui non si sedeva nessuno. Era al sole d'estate e all'ombra d'inverno, proprio il contrario di quello che serve. Finché un giorno è comparso un cartello scritto a mano: «Se ti siedi qui, vuol dire che non ti dispiace se qualcuno ti parla».
+- All'inizio ci faceva ridere, ma nessuno osava sedersi. La prima è stata Marisa, un'infermiera che tornava dal turno di notte. Si è seduta perché era sfinita e non aveva nemmeno letto il cartello. Cinque minuti dopo, un signore le stava raccontando la storia del suo matrimonio.
+- A poco a poco la panchina ha trovato il suo pubblico. Verso le cinque del pomeriggio c'è sempre qualcuno: uno studente che vuole esercitarsi in italiano, una donna che ha appena divorziato, un pensionato che sa tutto sui treni. Non è obbligatorio raccontare cose importanti. Anzi, quasi tutti parlano del tempo.
+- Non sappiamo ancora chi abbia messo il cartello. Marisa sospetta del panettiere; il panettiere, di Marisa. Il comune voleva sostituire la panchina con una più moderna, con le prese per il cellulare, e noi vicini abbiamo protestato. «Con le prese», ha detto il pensionato dei treni, «la gente si siederebbe a guardare lo schermo. E per quello abbiamo già il salotto di casa».
+w contrario=Gegenteil | osava=traute sich | turno=Schicht | sfinita=erschöpft | sospetta=verdächtigt | prese=Steckdosen
+? Perché prima non si sedeva nessuno sulla panchina? # Perché era in un brutto posto. # Perché era molto vecchia. # Perché c'era un cartello.
+> Era al sole d'estate e all'ombra d'inverno
+? Marisa si è seduta sulla panchina… # senza sapere che cosa significava. # perché voleva raccontare il suo matrimonio. # per esercitarsi in italiano.
+> non aveva nemmeno letto il cartello
+? Di che cosa si parla di solito lì? # Di cose poco importanti. # Di problemi gravi. # Della vita al lavoro.
+> quasi tutti parlano del tempo
+? Chi ha messo il cartello? # Non si sa. # Il panettiere. # Il comune.
+> Non sappiamo ancora chi abbia messo il cartello
+? I vicini non volevano una panchina nuova perché… # la gente non avrebbe più chiacchierato. # costava troppi soldi. # quella vecchia era più comoda.
+> la gente si siederebbe a guardare lo schermo
 
-# r-b1-mudanza ; Aprender a los sesenta
-- Cuando mi madre anunció que se iba a vivir sola a Lisboa, en casa nos quedamos sin palabras. Tenía sesenta y un años, acababa de jubilarse y no hablaba ni una palabra de portugués. «Precisamente», nos dijo. «Si ya lo hablara, no tendría gracia.»
-- Mi hermano le preparó una lista de razones para que se quedara. Ella la leyó con atención, corrigió dos faltas de ortografía y siguió haciendo la maleta. Alquiló una habitación en casa de una señora que se llama Fátima y que cocina casi tan mal como ella.
-- Los primeros meses fueron duros. Me llamaba y decía que todo iba de maravilla, pero yo notaba en su voz que no era verdad. Un día se perdió en el tranvía y tuvo que pedir ayuda con las manos. Se sintió como una niña. «Y luego pensé: hace cincuenta años que no me siento como una niña», me contó.
-- Ya lleva tres años allí. Da clases de costura en una asociación y sueña en portugués. Cuando le pregunto si piensa volver, me contesta que sí, por supuesto. Que vuelve en Navidad, como todos los años.
-w jubilarse=in Rente gehen | ortografía=Rechtschreibung | duros=hart | tranvía=Straßenbahn | costura=Nähen
-? ¿Por qué eligió la madre un país cuya lengua no conocía? # Porque le parecía un reto divertido. # Porque la vida era más barata. # Porque allí tenía amigos.
-> Si ya lo hablara, no tendría gracia
-? El hermano… # intentó convencerla de que no se fuera. # la ayudó a preparar bien la maleta. # se fue a vivir con ella.
-> le preparó una lista de razones para que se quedara
-? Al principio, por teléfono, la madre… # ocultaba sus dificultades. # se quejaba de todo. # hablaba solo en portugués.
-> decía que todo iba de maravilla, pero yo notaba en su voz que no era verdad
-? Perderse en el tranvía fue para ella… # una experiencia difícil con un lado bueno. # el motivo por el que quiso volver a casa. # una aventura sin importancia.
-> hace cincuenta años que no me siento como una niña
-? La última respuesta de la madre significa que… # solo piensa ir de visita. # volverá a vivir en su país. # está cansada de Lisboa.
-> Que vuelve en Navidad, como todos los años
+# r-b1-trasloco ; Imparare a sessant'anni
+- Quando mia madre ha annunciato che andava a vivere da sola a Lisbona, in casa siamo rimasti senza parole. Aveva sessantun anni, era appena andata in pensione e non sapeva una parola di portoghese. «Appunto», ci ha detto. «Se lo parlassi già, non ci sarebbe gusto.»
+- Mio fratello le ha preparato una lista di motivi per farla restare. Lei l'ha letta con attenzione, ha corretto due errori di ortografia e ha continuato a fare la valigia. Ha preso in affitto una stanza a casa di una signora che si chiama Teresa e che cucina quasi male come lei.
+- I primi mesi sono stati duri. Mi chiamava e diceva che andava tutto a meraviglia, ma io sentivo dalla sua voce che non era vero. Un giorno si è persa in tram e ha dovuto chiedere aiuto con le mani. Si è sentita come una bambina. «E poi ho pensato: sono cinquant'anni che non mi sento una bambina», mi ha raccontato.
+- Ormai vive lì da tre anni. Tiene un corso di cucito in un'associazione e sogna in portoghese. Quando le chiedo se pensa di tornare, mi risponde di sì, certo. Che torna a Natale, come tutti gli anni.
+w in pensione=in Rente | ortografia=Rechtschreibung | duri=hart | tram=Straßenbahn | cucito=Nähen
+? Perché la madre ha scelto un paese di cui non conosceva la lingua? # Perché le sembrava una sfida divertente. # Perché la vita costava di meno. # Perché lì aveva degli amici.
+> Se lo parlassi già, non ci sarebbe gusto
+? Il fratello… # ha cercato di convincerla a non partire. # l'ha aiutata a preparare bene la valigia. # è andato a vivere con lei.
+> le ha preparato una lista di motivi per farla restare
+? All'inizio, al telefono, la madre… # nascondeva le sue difficoltà. # si lamentava di tutto. # parlava solo in portoghese.
+> diceva che andava tutto a meraviglia, ma io sentivo dalla sua voce che non era vero
+? Perdersi in tram è stata per lei… # un'esperienza difficile con un lato positivo. # la ragione per cui ha voluto tornare a casa. # un'avventura senza importanza.
+> sono cinquant'anni che non mi sento una bambina
+? L'ultima risposta della madre significa che… # pensa di tornare solo in visita. # tornerà a vivere nel suo paese. # è stanca di Lisbona.
+> Che torna a Natale, come tutti gli anni
 
-# r-b1-reparar ; El café donde se arregla todo
-- El primer sábado de cada mes, el centro cultural de mi ciudad huele a café y a metal caliente. La gente llega con tostadoras que no tuestan, radios mudas y pantalones sin cremallera. No es una tienda ni un taller: es un café de reparación, y nadie cobra.
-- La idea es sencilla. Uno trae su objeto roto y se sienta con un voluntario que sabe del tema. Lo importante es que no te lo arreglan: te ayudan a arreglarlo. Si te quedas mirando el móvil mientras otro trabaja, te lo dicen con educación. La segunda vez, con menos educación.
-- Ignacio, electricista jubilado, calcula que consiguen salvar seis de cada diez aparatos. «Los demás están hechos para que no se puedan abrir», se queja. «No llevan tornillos, sino pegamento. Eso no es mala suerte, es mala intención.»
-- El mes pasado fui con la lámpara de mi abuela. Tardamos una hora en encontrar el problema: la bombilla estaba fundida. Me puse roja de vergüenza, pero Ignacio me dijo que no me preocupara, que ocurre cada sábado. Al salir me fijé en un cartel: «Lo que no tiene arreglo son las cosas que no se intentan».
-w tostadoras=Toaster | cremallera=Reißverschluss | cobra=verlangt Geld | pegamento=Klebstoff | bombilla=Glühbirne | fundida=durchgebrannt
-? En este café, el dueño del objeto… # participa en la reparación. # espera mientras lo arreglan. # paga solo las piezas.
-> te ayudan a arreglarlo
-? Según Ignacio, muchos aparatos no se pueden salvar porque… # se fabrican así a propósito. # son demasiado viejos. # faltan voluntarios que sepan.
-> Eso no es mala suerte, es mala intención
-? ¿Qué le pasaba a la lámpara? # Solo necesitaba una bombilla nueva. # Estaba rota por dentro desde hacía años. # No tenía enchufe.
-> la bombilla estaba fundida
-? La persona que escribe sintió vergüenza porque… # el problema era muy fácil. # llegó demasiado tarde. # rompió la lámpara.
-> Me puse roja de vergüenza
-? El mensaje del cartel es que… # hay que probar antes de rendirse. # no todo se puede arreglar. # es mejor comprar cosas buenas.
-> Lo que no tiene arreglo son las cosas que no se intentan
+# r-b1-riparare ; Il caffè dove si aggiusta tutto
+- Il primo sabato di ogni mese, il centro culturale della mia città profuma di caffè e di metallo caldo. La gente arriva con tostapane che non tostano, radio mute e pantaloni senza cerniera. Non è un negozio né un'officina: è un caffè delle riparazioni, e nessuno si fa pagare.
+- L'idea è semplice. Porti il tuo oggetto rotto e ti siedi con un volontario che se ne intende. La cosa importante è che non te lo aggiustano: ti aiutano ad aggiustarlo. Se rimani a guardare il cellulare mentre un altro lavora, te lo dicono con gentilezza. La seconda volta, con meno gentilezza.
+- Ignazio, elettricista in pensione, calcola che riescono a salvare sei apparecchi su dieci. «Gli altri sono fatti in modo che non si possano aprire», si lamenta. «Non hanno viti, ma colla. Questa non è sfortuna, è cattiva volontà.»
+- Il mese scorso ci sono andata con la lampada di mia nonna. Ci abbiamo messo un'ora a trovare il problema: la lampadina era bruciata. Sono diventata rossa dalla vergogna, ma Ignazio mi ha detto di non preoccuparmi, che succede ogni sabato. Uscendo ho notato un cartello: «Le uniche cose senza rimedio sono quelle che non si provano».
+w tostapane=Toaster | cerniera=Reißverschluss | si fa pagare=verlangt Geld | colla=Klebstoff | lampadina=Glühbirne | bruciata=durchgebrannt
+? In questo caffè il proprietario dell'oggetto… # partecipa alla riparazione. # aspetta mentre glielo aggiustano. # paga solo i pezzi.
+> ti aiutano ad aggiustarlo
+? Secondo Ignazio, molti apparecchi non si possono salvare perché… # vengono fabbricati così apposta. # sono troppo vecchi. # mancano volontari esperti.
+> Questa non è sfortuna, è cattiva volontà
+? Che cosa aveva la lampada? # Aveva solo bisogno di una lampadina nuova. # Era rotta all'interno da molti anni. # Non aveva la spina.
+> la lampadina era bruciata
+? La persona che scrive si è vergognata perché… # il problema era molto semplice. # è arrivata troppo tardi. # ha rotto la lampada.
+> Sono diventata rossa dalla vergogna
+? Il messaggio del cartello è che… # bisogna provare prima di arrendersi. # non tutto si può aggiustare. # è meglio comprare cose di qualità.
+> Le uniche cose senza rimedio sono quelle che non si provano
 
-# r-b1-nombre ; Cinco personas con mi nombre
-- Me llamo Laura García López. En España, eso es casi como no tener nombre. En el instituto éramos tres; en la universidad me llegaban las notas de otra. Una vez el banco me felicitó por un cumpleaños que no era el mío.
-- Hace dos años, harta de tanta confusión, escribí en internet un mensaje que empezaba así: «Si te llamas Laura García López, lee esto». Esperaba un par de bromas. En una semana me contestaron veintitrés mujeres.
-- Quedamos un domingo en Madrid las cinco que podíamos ir. El camarero preguntó a nombre de quién estaba la mesa y contestamos todas a la vez. Había una veterinaria, una camionera, una profesora de yoga y una jueza. No nos parecíamos en nada, y sin embargo todas teníamos las mismas historias: el paquete perdido, la multa de otra, el médico que lee en voz alta los análisis equivocados.
-- Desde entonces nos vemos cada primavera. La jueza nos ha explicado cómo reclamar cuando nos confunden, y la camionera me trajo un sofá desde Valencia. Antes pensaba que mi nombre no decía nada de mí. Ahora pienso que dice que no estoy sola.
-w harta de=hatte … satt | camionera=Lkw-Fahrerin | jueza=Richterin | multa=Bußgeld | análisis=(Blut-)Werte | reclamar=sich beschweren, reklamieren
-? ¿Qué problema tenía Laura? # La confundían con otras personas. # No le gustaba su apellido. # Nadie recordaba su nombre.
-> me llegaban las notas de otra
-? Cuando escribió el mensaje, Laura… # no imaginaba tantas respuestas. # quería gastar una broma. # buscaba a una amiga.
-> Esperaba un par de bromas
-? Las cinco mujeres… # tenían experiencias parecidas. # tenían la misma profesión. # eran de la misma ciudad.
-> todas teníamos las mismas historias
-? Gracias al grupo, Laura… # ha recibido ayuda práctica. # ha cambiado de nombre. # ha encontrado trabajo.
-> la camionera me trajo un sofá desde Valencia
-? Hoy, Laura ve su nombre como… # algo que la une a otras. # una mala suerte sin remedio. # un secreto.
-> Ahora pienso que dice que no estoy sola
+# r-b1-nome ; Cinque persone con il mio nome
+- Mi chiamo Giulia Rossi. In Italia è quasi come non avere un nome. Al liceo eravamo in tre; all'università mi arrivavano i voti di un'altra. Una volta la banca mi ha fatto gli auguri per un compleanno che non era il mio.
+- Due anni fa, stufa di tanta confusione, ho scritto su internet un messaggio che cominciava così: «Se ti chiami Giulia Rossi, leggi qui». Mi aspettavo un paio di battute. In una settimana mi hanno risposto ventitré donne.
+- Una domenica ci siamo incontrate a Bologna, noi cinque che potevamo andarci. Il cameriere ha chiesto a nome di chi fosse il tavolo e abbiamo risposto tutte insieme. C'erano una veterinaria, una camionista, un'insegnante di yoga e una giudice. Non ci somigliavamo per niente, eppure avevamo tutte le stesse storie: il pacco perso, la multa di un'altra, il medico che legge ad alta voce le analisi sbagliate.
+- Da allora ci vediamo ogni primavera. La giudice ci ha spiegato come fare reclamo quando ci confondono, e la camionista mi ha portato un divano da Napoli. Prima pensavo che il mio nome non dicesse niente di me. Adesso penso che dica che non sono sola.
+w stufa di=genervt von, hatte … satt | camionista=Lkw-Fahrerin | giudice=Richterin | multa=Bußgeld | analisi=(Blut-)Werte | fare reclamo=sich beschweren, reklamieren
+? Che problema aveva Giulia? # La confondevano con altre persone. # Non le piaceva il suo cognome. # Nessuno ricordava il suo nome.
+> mi arrivavano i voti di un'altra
+? Quando ha scritto il messaggio, Giulia… # non immaginava tante risposte. # voleva fare uno scherzo. # cercava un'amica.
+> Mi aspettavo un paio di battute
+? Le cinque donne… # avevano esperienze simili. # facevano lo stesso lavoro. # erano della stessa città.
+> avevamo tutte le stesse storie
+? Grazie al gruppo, Giulia… # ha ricevuto un aiuto pratico. # ha cambiato nome. # ha trovato lavoro.
+> la camionista mi ha portato un divano da Napoli
+? Oggi Giulia vede il suo nome come… # qualcosa che la unisce ad altre. # una sfortuna senza rimedio. # un segreto.
+> Adesso penso che dica che non sono sola
 
-# h-b1-entrevista ; Una entrevista de trabajo diferente
-- H: Pase, pase. Usted es Nerea, ¿verdad? He visto en su currículum que estuvo dos años sin trabajar.
-- M: Sin cobrar, sí. Trabajar, trabajé bastante: cuidaba a mi padre, que estaba enfermo.
-- H: Entiendo. ¿Y qué aprendió en ese tiempo?
-- M: A tener paciencia, a organizar medicinas, médicos y papeles, y a dormir cuatro horas.
-- H: Aquí se duerme un poco más. Dígame, ¿por qué quiere trabajar en un hotel?
-- M: Porque me gusta que la gente se sienta en casa. Y porque hablo francés y casi no lo uso.
-- H: Buscamos a alguien para la recepción, pero el horario cambia cada semana.
-- M: No me importa, siempre que lo sepa con tiempo.
-- H: Se lo decimos quince días antes. Una última pregunta: un cliente se queja de que el mar hace ruido. ¿Qué le contesta?
-- M: Que lo siento mucho, que hablaré con el mar, y que mientras tanto puedo darle una habitación en la parte de atrás.
-- H: ¿Puede empezar el lunes?
-w currículum=Lebenslauf | cobrar=bezahlt werden | paciencia=Geduld | horario=Arbeitszeiten | se queja=beschwert sich
-? ¿Por qué no tuvo empleo Nerea durante dos años? # Porque se ocupó de un familiar. # Porque estuvo enferma. # Porque vivió en Francia.
-> cuidaba a mi padre, que estaba enfermo
-? Nerea acepta el horario con la condición de que… # se lo comuniquen con antelación. # no tenga que trabajar los lunes. # sea siempre el mismo.
-> siempre que lo sepa con tiempo
-? Con la pregunta sobre el mar, el director quiere saber… # cómo trata Nerea a clientes difíciles. # si a Nerea le gusta vivir cerca del mar. # si conoce bien el hotel.
-> un cliente se queja de que el mar hace ruido
-? Al final, el director… # le ofrece el puesto. # le pide otra entrevista. # tiene muchas dudas.
-> ¿Puede empezar el lunes?
+# h-b1-colloquio ; Un colloquio di lavoro diverso
+- H: Prego, si accomodi. Lei è Nadia, vero? Ho visto nel suo curriculum che è stata due anni senza lavorare.
+- M: Senza stipendio, sì. Lavorare, ho lavorato parecchio: mi occupavo di mio padre, che era malato.
+- H: Capisco. E che cosa ha imparato in quel periodo?
+- M: Ad avere pazienza, a organizzare medicine, medici e documenti, e a dormire quattro ore.
+- H: Qui si dorme un po' di più. Mi dica, perché vuole lavorare in un albergo?
+- M: Perché mi piace che la gente si senta a casa. E perché parlo francese e non lo uso quasi mai.
+- H: Cerchiamo qualcuno per la reception, ma l'orario cambia ogni settimana.
+- M: Non mi importa, purché lo sappia in tempo.
+- H: Glielo comunichiamo quindici giorni prima. Un'ultima domanda: un cliente si lamenta perché il mare fa rumore. Che cosa gli risponde?
+- M: Che mi dispiace molto, che parlerò con il mare, e che intanto posso dargli una camera sul retro.
+- H: Può cominciare lunedì?
+w curriculum=Lebenslauf | stipendio=Gehalt | pazienza=Geduld | l'orario=die Arbeitszeiten | si lamenta=beschwert sich
+? Perché Nadia non ha avuto un impiego per due anni? # Perché si è occupata di un familiare. # Perché è stata malata. # Perché ha vissuto in Francia.
+> mi occupavo di mio padre, che era malato
+? Nadia accetta l'orario a condizione che… # glielo dicano con anticipo. # non debba lavorare il lunedì. # sia sempre uguale.
+> purché lo sappia in tempo
+? Con la domanda sul mare, il direttore vuole sapere… # come tratta Nadia i clienti difficili. # se a Nadia piace vivere vicino al mare. # se conosce bene l'albergo.
+> un cliente si lamenta perché il mare fa rumore
+? Alla fine il direttore… # le offre il posto. # le chiede un altro colloquio. # ha molti dubbi.
+> Può cominciare lunedì?
 
-# h-b1-radio ; El objeto perdido
-- M: Y ahora, en «Objetos con historia», hablamos con Damián, que trabaja en la oficina de objetos perdidos del metro. Damián, ¿qué pierde la gente?
-- H: Lo de siempre: paraguas, guantes, móviles. Pero también una dentadura, un vestido de novia y una tarta de tres pisos.
-- M: ¿Y alguien fue a buscar la tarta?
-- H: Sí, llegó un chico corriendo a los veinte minutos. Iba tan nervioso que se dejó aquí la chaqueta.
-- M: ¿Qué pasa con lo que nadie recoge?
-- H: Lo guardamos un año. Después, la ropa se regala y lo demás se vende en una subasta.
-- M: ¿Hay algo que no hayan querido vender?
-- H: Una caja con cartas de amor de los años sesenta. No llevaban dirección. Me parecía mal venderlas, así que puse un anuncio en el periódico del barrio.
-- M: ¿Y apareció el dueño?
-- H: Apareció ella. Tenía ochenta y cuatro años. Me dijo que no las había perdido, que las había dejado en el metro porque se volvía a casar. Y luego me pidió que se las devolviera, por si acaso.
-w dentadura=Gebiss | subasta=Versteigerung | dueño=Besitzer | guantes=Handschuhe | por si acaso=für alle Fälle
-? El chico de la tarta… # olvidó otra cosa. # no volvió nunca. # llegó un año después.
-> se dejó aquí la chaqueta
-? ¿Qué se hace con la ropa que nadie recoge? # Se regala. # Se vende. # Se tira.
-> la ropa se regala
-? Damián no vendió las cartas porque… # no le parecía correcto. # nadie quería comprarlas. # conocía a la dueña.
-> Me parecía mal venderlas
-? La mujer de las cartas… # las había dejado a propósito. # las había perdido con pena. # nunca las había leído.
-> las había dejado en el metro porque se volvía a casar
+# h-b1-radio ; L'oggetto smarrito
+- M: E adesso, in «Oggetti con una storia», parliamo con Damiano, che lavora all'ufficio oggetti smarriti della metropolitana. Damiano, che cosa perde la gente?
+- H: Le solite cose: ombrelli, guanti, cellulari. Ma anche una dentiera, un vestito da sposa e una torta a tre piani.
+- M: E qualcuno è venuto a prendere la torta?
+- H: Sì, dopo venti minuti è arrivato di corsa un ragazzo. Era così nervoso che ha lasciato qui la giacca.
+- M: Che cosa succede con le cose che nessuno viene a prendere?
+- H: Le teniamo per un anno. Poi i vestiti si regalano e il resto si vende all'asta.
+- M: C'è qualcosa che non ha voluto vendere?
+- H: Una scatola con delle lettere d'amore degli anni Sessanta. Non c'era l'indirizzo. Mi sembrava brutto venderle, così ho messo un annuncio sul giornale del quartiere.
+- M: Ed è arrivato il proprietario?
+- H: È arrivata lei. Aveva ottantaquattro anni. Mi ha detto che non le aveva perse, che le aveva lasciate in metropolitana perché si risposava. E poi mi ha chiesto di restituirgliele, non si sa mai.
+w dentiera=Gebiss | all'asta=auf einer Auktion | proprietario=Besitzer | guanti=Handschuhe | non si sa mai=man weiß ja nie
+? Il ragazzo della torta… # ha dimenticato un'altra cosa. # non è più tornato. # è arrivato un anno dopo.
+> ha lasciato qui la giacca
+? Che cosa si fa con i vestiti che nessuno viene a prendere? # Si regalano. # Si vendono. # Si buttano.
+> i vestiti si regalano
+? Damiano non ha venduto le lettere perché… # non gli sembrava giusto. # nessuno voleva comprarle. # conosceva la proprietaria.
+> Mi sembrava brutto venderle
+? La donna delle lettere… # le aveva lasciate apposta. # le aveva perse con dispiacere. # non le aveva mai lette.
+> le aveva lasciate in metropolitana perché si risposava
 
-# h-b1-receta ; La receta secreta
-- H: Tía, tienes que darme la receta de tus croquetas.
-- M: Ya te la di en Navidad.
-- H: Sí, y me salieron horribles. O escribiste algo mal o te olvidaste de algo.
-- M: ¿Yo? A ver, ¿qué hiciste?
-- H: Lo que ponía: la harina, la mantequilla, la leche y el jamón. Lo mezclé todo y lo freí.
-- M: ¿Y no dejaste la masa en la nevera toda la noche?
-- H: Eso no lo ponía.
-- M: Pues claro que no. Pensaba que eso lo sabía todo el mundo.
-- H: ¿Y qué más «sabe todo el mundo»?
-- M: Que la leche se echa poco a poco y que hay que remover sin parar. Media hora, por lo menos.
-- H: ¡Media hora! Con razón. ¿Algo más?
-- M: Una pizca de nuez moscada. Pero eso no se lo digas a tu madre, que lleva veinte años preguntándomelo.
-w harina=Mehl | freí=briet, frittierte (freír) | masa=Teig | remover=umrühren | pizca=Prise | nuez moscada=Muskatnuss
-? ¿Por qué está descontento el chico? # Las croquetas no le salieron bien. # Su tía no quiso darle la receta. # No encontró los ingredientes.
-> me salieron horribles
-? En la receta faltaba… # dejar enfriar la masa. # la cantidad de jamón. # el tipo de leche.
-> ¿Y no dejaste la masa en la nevera toda la noche?
-? La tía no lo escribió porque… # le parecía evidente. # quería guardar el secreto. # se había equivocado de receta.
-> Pensaba que eso lo sabía todo el mundo
-? La madre del chico… # quiere saber el secreto desde hace mucho. # cocina mejor las croquetas que la tía. # odia la nuez moscada.
-> lleva veinte años preguntándomelo
+# h-b1-ricetta ; La ricetta segreta
+- H: Zia, devi darmi la ricetta dei tuoi arancini.
+- M: Te l'ho già data a Natale.
+- H: Sì, e mi sono venuti malissimo. O hai scritto male qualcosa o ti sei dimenticata di qualcosa.
+- M: Io? Vediamo, che cosa hai fatto?
+- H: Quello che c'era scritto: il riso, il brodo, il burro, il ragù. Ho fatto le palline e le ho fritte.
+- M: E non hai lasciato il riso in frigo tutta la notte?
+- H: Questo non c'era scritto.
+- M: Certo che no. Pensavo che lo sapessero tutti.
+- H: E che altro «sanno tutti»?
+- M: Che il brodo si aggiunge a poco a poco e che bisogna mescolare senza fermarsi mai. Venti minuti, come minimo.
+- H: Venti minuti! Ecco perché. C'è altro?
+- M: Un pizzico di noce moscata. Ma questo non dirlo a tua madre, che me lo chiede da vent'anni.
+w brodo=Brühe | palline=Bällchen | fritte=frittiert | mescolare=umrühren | pizzico=Prise | noce moscata=Muskatnuss
+? Perché è scontento il ragazzo? # Gli arancini non gli sono venuti bene. # La zia non ha voluto dargli la ricetta. # Non ha trovato gli ingredienti.
+> mi sono venuti malissimo
+? Nella ricetta mancava… # che il riso deve riposare al freddo. # la quantità di ragù da mettere dentro. # il tipo di riso.
+> E non hai lasciato il riso in frigo tutta la notte?
+? La zia non l'ha scritto perché… # le sembrava ovvio. # voleva mantenere il segreto. # aveva sbagliato ricetta.
+> Pensavo che lo sapessero tutti
+? La madre del ragazzo… # vuole sapere il segreto da molto tempo. # fa gli arancini meglio della zia. # odia la noce moscata.
+> me lo chiede da vent'anni
 `;

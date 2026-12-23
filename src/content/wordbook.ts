@@ -262,6 +262,581 @@ don|Don (Anrede, z. B. für Pfarrer)
 santo,san,santa,sant'|Sankt, heilig
 ok,okay|okay
 eccetera|und so weiter
+abituale|gewohnt, üblich
+abituato|gewohnt
+accanto|neben, daneben
+affare|Geschäft, Angelegenheit
+affermativo|bejahend
+affettivo|gefühlsmäßig, Gefühls-
+albergo|Hotel
+almeno|mindestens, wenigstens
+altrettanto|ebenso, gleichfalls
+amoroso|Liebes-, liebevoll
+angelo|Engel
+appartenenza|Zugehörigkeit
+artificiale|künstlich
+asino|Esel
+aspetto|Aussehen; Aspekt; ich warte (aspettare)
+assai|sehr, ziemlich
+beccato|erwischt!
+bensì|sondern
+bias|Verzerrung, Bias
+bisogno|Bedürfnis, Bedarf
+breve|kurz
+caffettino|Käffchen
+canotto|Schlauchboot
+cappuccino|Cappuccino
+cardiovascolare|Herz-Kreislauf-
+carta|Papier; Karte
+caso|Fall; Zufall
+cattedrale|Kathedrale
+certezza|Gewissheit
+chiaro|klar, hell
+chiarimento|Klärung
+chimerico|trügerisch, unerfüllbar
+cimitero|Friedhof
+classe|Klasse
+climatico|Klima-
+clinico|klinisch; Kliniker
+colmo|Gipfel, Höhe (è il colmo!)
+completamente|völlig
+complesso|komplex
+comunicazione|Kommunikation
+comunità|Gemeinschaft
+concentrazione|Konzentration
+concisione|Knappheit
+concreto|konkret
+confusione|Verwirrung, Durcheinander
+congiuntivo|Congiuntivo (Möglichkeitsform)
+conseguenza|Folge
+conservante|Konservierungsmittel
+considerevole|beträchtlich
+contatto|Kontakt
+continente|Kontinent
+contrario|Gegenteil; gegensätzlich
+contributo|Beitrag
+cornetto|Hörnchen
+cornice|Rahmen
+coscienza|Bewusstsein, Gewissen
+cosiddetto|sogenannt
+cotone|Baumwolle
+arabo|arabisch; Araber
+accesso|Zugang
+debole|schwach
+deficit|Defizit
+definitivo|endgültig
+opportunità|Gelegenheit, Chance
+dettaglio|Detail
+didattico|didaktisch, Lehr-
+differenza|Unterschied
+dipendente|Angestellte/-r; abhängig
+disconnessione|Abschalten, Trennung vom Netz
+divulgazione|Wissensvermittlung
+dolce|süß; Süßspeise
+doppio|doppelt
+drammaticità|Dramatik
+eclatante|aufsehenerregend
+efficacia|Wirksamkeit
+elegante|elegant
+elementare|elementar, Grundschul-
+energia|Energie
+entusiasta,entusiasti,entusiaste|begeistert
+esperto|Experte; erfahren
+euro|Euro
+evidenza|Offensichtlichkeit, Beleg
+famiglia,famiglie|Familie
+fattore|Faktor
+feriale|Werktags-
+ferie|Urlaub
+festival|Festival
+fiamma|Flamme
+fiero|stolz
+fiera|Messe, Jahrmarkt; stolz
+filiera|Lieferkette
+filosofico|philosophisch
+finto|falsch, unecht
+fitto|dicht
+fondo|Grund, Boden, Ende
+forma|Form
+forte|stark; laut
+forziere|Schatztruhe
+fruttivendolo,fruttivendola|Obsthändler, -in
+fuoco|Feuer
+gallo|Hahn
+genio|Genie
+giardiniere|Gärtner
+giovedì|Donnerstag
+giunta|Zusatz (per giunta: obendrein); Stadtrat
+giusto|richtig, gerecht
+globale|global
+grafico|grafisch; Grafik
+guarigione|Heilung
+idea|Idee
+identico|identisch
+impatto|Auswirkung, Aufprall
+imperfetto|Imperfetto; unvollkommen
+implicazione|Folge, Implikation
+importanza|Bedeutung
+indagine|Untersuchung, Ermittlung
+infedele|untreu
+ideale|ideal; Ideal
+intelligenza|Intelligenz
+intenzione|Absicht
+interesse|Interesse
+internazionale|international
+internet|Internet
+intoccabile|unantastbar
+irregolare|unregelmäßig
+iscritto|Eingeschriebene/-r, Mitglied; angemeldet
+ospite|Gast; Gastgeber
+lancetta|Zeiger (Uhr)
+lasagna|Lasagne
+legato|verbunden
+letteratura|Literatur
+limitato|begrenzt
+lince,linci|Luchs
+linguistico|sprachlich
+lirica|Oper; Lyrik
+lusso|Luxus
+maestra|Lehrerin
+malapena|(a malapena) mit Mühe, kaum
+mancanza|Mangel, Fehlen
+marginale|nebensächlich
+marmellata|Marmelade
+martedì|Dienstag
+matematica|Mathematik
+materiale|Material
+mezzanotte|Mitternacht
+migliaio,migliaia|(etwa) tausend; Tausende
+minuto|Minute
+miracolo|Wunder
+miscela|Mischung
+misto|gemischt
+modalità|Art und Weise
+modo|Art, Weise
+nastro|Band
+numeroso|zahlreich
+online|online
+orario|Uhrzeit, Fahrplan, Öffnungszeit
+osservabile|beobachtbar
+pallido|blass
+parallelo|parallel; Vergleich
+participio|Partizip
+pecca|Makel
+pelo|Haar, Fell
+penombra|Halbdunkel
+perfino,persino|sogar
+perizia|Gutachten; Sachkenntnis
+persona|Person
+pietà|Mitleid
+pizza|Pizza
+po|ein bisschen (richtig: un po')
+polveroso|staubig
+pompiere|Feuerwehrmann
+posizione|Position
+possibilità|Möglichkeit
+presenza|Anwesenheit
+preservativo|Kondom
+previsione|Vorhersage
+principale|Haupt-, wichtigste/-r
+privato|privat
+probabilità|Wahrscheinlichkeit
+produzione|Produktion
+professionale|beruflich, professionell
+profondamente|tief
+provvisorio|vorläufig
+pur,pure|auch, ruhig; obwohl
+quota|Anteil, Höhe
+rado|(di rado) selten
+raffinatezza|Raffinesse
+ragione|Grund, Recht, Vernunft
+rap|Rap
+rapido|schnell
+raro,rarissimo|selten
+rassegnazione|Resignation
+realtà|Wirklichkeit
+remoto|entfernt; Passato remoto
+ricevimento|Empfang, Sprechstunde
+riconoscibile|erkennbar
+rilievo|Bedeutung; Relief
+rinnovato|erneuert
+ripetitivo|eintönig
+riuscito|gelungen
+sacco|Sack; (un sacco di) jede Menge
+salute|Gesundheit
+schieramento|Lager, Aufstellung
+scontato|reduziert; selbstverständlich
+scontento|unzufrieden
+senso|Sinn
+serata|Abend
+sesso|Geschlecht; Sex
+simbolo|Symbol
+smagliante|strahlend
+smart|smart
+sociale|sozial
+soggettivo|subjektiv
+solare|Sonnen-, sonnig
+solito|üblich; (di solito) normalerweise
+somma|Summe
+soprattutto|vor allem
+sostenitore|Befürworter
+specialista|Fachmann, -frau
+spinoso|heikel, stachelig
+spirito|Geist
+stavolta|diesmal
+stradale|Straßen-, Verkehrs-
+straniero|Ausländer; ausländisch, fremd
+strutturato|strukturiert
+suol|(suol dire) pflegt
+tagliente|scharf, schneidend
+tardivo|spät
+tartaruga|Schildkröte
+team|Team
+tecnologia|Technologie
+televisivo|Fernseh-
+teorico|theoretisch
+tessile|Textil-
+tipico|typisch
+toc|klopf
+tradimento|Verrat, Seitensprung
+traditore|Verräter
+trainer|Trainer
+tramezzino|Sandwich, Toastdreieck
+trappola|Falle
+trentotto|achtunddreißig
+turismo|Tourismus
+turista|Tourist, -in
+ufficiale|offiziell
+agenzia|Agentur
+eccezione|Ausnahme
+equivalenza|Gleichwertigkeit
+opzione|Option
+osservazione|Beobachtung, Bemerkung
+unico|einzig, einzigartig
+unregelmäßige|unregelmäßige (deutsch)
+valido|gültig
+valore|Wert
+venditore|Verkäufer
+ventidue|zweiundzwanzig
+verbo|Verb
+versione|Version, Fassung
+visitatore|Besucher
+volume|Lautstärke; Band
+smart working|Homeoffice
+working|(smart working) Homeoffice
+zebra|Zebra
+be|na ja; (va be') schon gut
+ani|After (Mehrzahl; nicht: anni)
+calle|Gasse (Venedig)
+abisso|Abgrund
+accorto|umsichtig; bemerkt (accorgersi)
+aceto|Essig
+acquirente|Käufer
+aggettivo|Adjektiv
+erba|Gras, Kraut
+erbaccia,erbacce|Unkraut
+ombra|Schatten
+altrui|anderer, fremd
+analisi|Analyse
+annuo|jährlich
+anticipo|Vorschuss; (in anticipo) zu früh
+anziché|statt
+applicazione|Anwendung, App
+appunto|Notiz; genau, eben
+argentino|argentinisch, Argentinier
+aritmetica|Rechnen, Arithmetik
+assenza|Abwesenheit
+assessore|Stadtrat, Dezernent
+assiduo|eifrig, regelmäßig
+attesa|Warten, Erwartung
+atteso|erwartet
+atto|Akt, Handlung; Urkunde
+avanti|vorwärts; herein
+avi|Vorfahren
+badante|Pflegekraft
+banana|Banane
+banda|Bande, Kapelle
+base|Basis, Grundlage
+battaglia|Schlacht
+battuta|Witz, Spruch
+benevolenza|Wohlwollen
+benevolo|wohlwollend
+beninteso|wohlgemerkt
+benzina|Benzin
+bikini|Bikini
+bordo|Rand, Bord
+botanico|botanisch
+bravo|gut, tüchtig
+briga|Ärger, Mühe
+brillantemente|glänzend
+briscola|Briscola (Kartenspiel)
+burro|Butter
+cactus|Kaktus
+camionista|Lkw-Fahrer
+capotreno|Zugbegleiter
+caraffa|Karaffe
+carbonara|Carbonara
+cardiologo,cardiologa|Kardiologe, -in
+cassa|Kasse
+catena|Kette
+cattedratico|Lehrstuhlinhaber
+cattivo|schlecht, böse
+centenario|hundertjährig
+centesimo|Cent; Hundertstel
+centimetro|Zentimeter
+centoquattro|hundertvier
+cerniera|Reißverschluss; Scharnier
+chiunque|jeder; wer auch immer
+cifra|Ziffer, Betrag
+ciglio,ciglia|Rand; Wimper(n)
+clarinetto|Klarinette
+clientela|Kundschaft
+cognizione|Kenntnis
+colono,coloni|Siedler
+colto|gebildet; gepflückt (cogliere)
+comune|Gemeinde; gemeinsam, gewöhnlich
+consapevole|bewusst
+consolazione|Trost
+consunto|abgenutzt
+contabile|Buchhalter
+convento|Kloster
+convocazione|Einberufung
+costretto|gezwungen
+custode|Hausmeister, Wächter
+dappertutto|überall
+deformazione|Verformung; (professionale) Berufskrankheit
+defunto|verstorben
+dentiera|Gebiss
+diagonale|diagonal
+difesa|Verteidigung
+direzione|Richtung; Leitung
+diserbante|Unkrautvernichter
+distributore|Automat; Tankstelle
+divieto|Verbot
+dotato|begabt; ausgestattet
+dottrina|Lehre
+dritto|gerade; geradeaus
+eccome|und wie!
+efficienza|Effizienz
+egoismo|Egoismus
+elastico|elastisch; Gummiband
+elemento|Element
+elettronico|elektronisch
+emergenza|Notfall
+eppure|und doch
+esattamente|genau
+estivo|sommerlich
+falegname|Schreiner
+farfalla|Schmetterling
+fastidio|Ärger, Belästigung
+fede|Glaube; Ehering
+feltro|Filz
+ferramenta|Eisenwarenladen
+fiasco|Reinfall; Korbflasche
+figura|Figur; (bella/brutta) Eindruck
+filo|Faden, Draht
+filosofo|Philosoph
+fischietto|Trillerpfeife
+fissazione|fixe Idee
+fisso|fest
+fiuto|Spürsinn
+flagrante|offenkundig
+focaccia|Focaccia
+franchigia|Selbstbehalt; Freibetrag
+frattempo|(nel frattempo) inzwischen
+frequentazione|Umgang, Besuch
+frigo|Kühlschrank
+frullatore|Mixer
+genuino|echt, unverfälscht
+geranio|Geranie
+giallastro|gelblich
+giurista|Jurist, -in
+granché|(non … granché) nichts Besonderes
+grano|Weizen; Korn
+gruppo|Gruppe
+incompiuto|unvollendet
+infame|niederträchtig
+infelice|unglücklich
+intanto|inzwischen
+intero|ganz
+intorno|rundherum
+invasione|Invasion
+istruzione|Anweisung; Bildung
+opinionista|Kommentator, -in
+lamentela|Beschwerde
+lampada|Lampe
+lavatrice|Waschmaschine
+lavorativo|Arbeits-
+legatoria|Buchbinderei
+leggerezza|Leichtigkeit
+leone|Löwe
+letteralmente|wörtlich
+licenza|Lizenz, Genehmigung
+limite|Grenze
+linea|Linie
+lista|Liste
+logopedista|Logopäde, -in
+lumaca|Schnecke
+mail|E-Mail
+malva|Malve
+mappa|Karte, Plan
+margine|Rand, Spielraum
+matita|Bleistift
+mattone|Ziegelstein
+millanteria|Prahlerei
+millesimo|Tausendstel; Miteigentumsanteil
+minimo|minimal; Minimum
+momento|Moment
+moneta|Münze, Währung
+montato|montiert; eingebildet
+noce|Nuss; (moscata) Muskatnuss
+moscato|Muskat-
+motivo|Grund
+muro|Mauer, Wand
+muto|stumm
+androne|Hausflur, Eingangshalle
+allagato|überschwemmt
+nemico|Feind
+nondimeno|nichtsdestoweniger
+notevole|bemerkenswert
+novantotto|achtundneunzig
+numero|Nummer, Zahl
+odore|Geruch
+oggettivamente|objektiv
+ortografia|Rechtschreibung
+ottantaquattro|vierundachtzig
+ottantuno,ottantun|einundachtzig
+paio|Paar
+palcoscenico|Bühne
+panchina|(Park-)Bank
+panettiere|Bäcker
+panettone|Panettone
+panno,panni|Tuch; Wäsche
+papavero|Mohn
+pari|gleich, gerade
+parità|Gleichheit
+particolare|besonders; Einzelheit
+pazienza|Geduld
+pentimento|Reue
+perfezione|Perfektion
+periodo|Zeitraum; Satzgefüge
+perito|Gutachter
+pianerottolo|Treppenabsatz
+pieno|voll
+piglio|Schwung, Auftreten
+poliziotto|Polizist
+prato|Wiese
+preesistente|bereits vorhanden
+presente|anwesend; Gegenwart
+presidenza|Vorsitz, Präsidentschaft
+previdente|vorausschauend
+principio|Prinzip; Anfang
+privo|(privo di) ohne
+proprietà|Eigentum; Eigenschaft
+provincia|Provinz
+quarantacinque|fünfundvierzig
+quarantamila|vierzigtausend
+quarantasette|siebenundvierzig
+quattromila|viertausend
+questura|Polizeipräsidium
+ragù|Ragù (Hackfleischsoße)
+recente|neu, jüngst
+reception|Rezeption
+reputazione|Ruf
+retro|Rückseite
+riga|Zeile, Linie
+rimedio|Heilmittel, Abhilfe
+riparazione|Reparatur
+riserva|Vorrat, Vorbehalt
+ritardatario|Nachzügler, Zuspätkommender
+rivelatore,rivelatrice|aufschlussreich
+rivoluzione|Revolution
+rompiscatole|Nervensäge
+rovescio,rovescia|Rückseite; (alla rovescia) verkehrt herum
+saggezza|Weisheit
+sapore|Geschmack
+sarto,sarta|Schneider, -in
+sbafo|(a sbafo) auf fremde Kosten
+scarico|leer (Akku)
+scherno|Spott
+sciocchezza|Dummheit, Kleinigkeit
+scrivente|Schreiber, Unterzeichnende/-r
+sedia|Stuhl
+semmai|wenn überhaupt, allenfalls
+sensato|vernünftig
+sensazione|Gefühl, Eindruck
+sentore|Anzeichen; Duftnote
+sessantadue|zweiundsechzig
+sessantuno,sessantun|einundsechzig
+settantasei|sechsundsiebzig
+sfinito|erschöpft
+sfortuna|Pech
+sguardo|Blick
+sicurezza|Sicherheit
+silenzio|Stille
+sinuoso|kurvenreich
+situazione|Situation
+soffitto|Zimmerdecke
+solerzia|Eifer
+sordità|Taubheit
+spazio|Raum, Platz
+spazzaneve|Schneepflug
+spazzolino|Zahnbürste
+specie|Art; besonders
+stabilmente|dauerhaft
+stagnola|Alufolie
+stoppino|Docht
+straordinario|außergewöhnlich; Überstunde
+strategia|Strategie
+stufa|Ofen
+stufo|(essere stufo) die Nase voll haben
+stupidità|Dummheit
+sughero|Kork
+tamburello|Tamburin
+tappezzeria|Tapete, Polsterung
+tappo|Korken, Deckel
+targa|Schild, Kennzeichen
+tasca|Tasche (an Kleidung)
+taxi|Taxi
+teatrale|Theater-, theatralisch
+tecnico|Techniker; technisch
+teglia|Backblech
+telecamera|Kamera
+tenore|Tenor; (di vita) Standard
+tesoro|Schatz
+test|Test
+tipografia|Druckerei
+titolare|Inhaber, -in
+torneo|Turnier
+tostapane|Toaster
+trafelato|außer Atem
+tranquillità|Ruhe
+trecento|dreihundert
+trentuno|einunddreißig
+uccello|Vogel
+umiliante|demütigend
+allegria|Fröhlichkeit
+atmosfera|Atmosphäre
+utilità|Nutzen
+vallata|Tal
+vanto|Stolz
+varco|Durchgang
+velocità|Geschwindigkeit
+ventitré|dreiundzwanzig
+ventotto|achtundzwanzig
+verbale|Protokoll; mündlich, Verb-
+veterinario,veterinaria|Tierarzt, -ärztin
+video|Video
+vocale|Vokal; Sprachnachricht
+vuoto|leer
+yoga|Yoga
+zerbino|Fußmatte
+zona|Gegend, Zone
+dover|müssen (dovere)
+vuol|er/sie will; (vuol dire) bedeutet
+siederebbe|würde sitzen (sedere)
+persistette|dauerte an (persistere)
+completo|vollständig; Anzug
 `;
 
 export const BOOK_VERBS = `
@@ -275,4 +850,230 @@ toccare|berühren; an der Reihe sein
 esserci|da sein, geben
 andarsene|weggehen
 farcela|es schaffen
+abolire|abschaffen
+adorare|anbeten, sehr mögen
+affacciarsi|sich hinauslehnen, sich zeigen
+agire|handeln
+alzarsi|aufstehen
+ammettere|zugeben, zulassen
+apparire|erscheinen
+armonizzare|vereinheitlichen, harmonieren
+associare|verbinden
+attirare|anziehen
+attribuire|zuschreiben
+avvertire|warnen; spüren
+avvicinare|annähern
+avvicinarsi|sich nähern
+bastare|genügen
+calare|sinken, senken
+chiacchierare|plaudern
+coincidere|zusammenfallen, übereinstimmen
+combinare|kombinieren; anstellen
+concentrare|konzentrieren
+concentrarsi|sich konzentrieren
+condurre|führen
+contattare|kontaktieren
+convenire|sich lohnen, ratsam sein
+degradare|verschlechtern, abbauen
+diffidare|misstrauen
+discutere|diskutieren
+dispiacere|leidtun, missfallen
+equivalere|gleichwertig sein
+esporre|darlegen, ausstellen
+evincere|(sich) ergeben, folgern
+evidenziare|hervorheben
+fidarsi|vertrauen
+guardare|schauen, ansehen
+guarire|heilen, gesund werden
+imitare|nachahmen
+incidere|sich auswirken; einritzen
+incorniciare|einrahmen
+incorrere|geraten in
+indirizzare|richten an, lenken
+innamorarsi|sich verlieben
+insistere|bestehen auf
+intendere|meinen, beabsichtigen
+interessare|interessieren
+interessarsi|sich interessieren
+lamentare|beklagen
+lamentarsi|sich beschweren
+legare|binden, verbinden
+mandare|schicken
+mantenere|halten, erhalten
+nascondere|verstecken
+notare|bemerken
+osare|wagen
+partecipare|teilnehmen
+peccare|sündigen
+piantare|pflanzen; sitzen lassen
+presupporre|voraussetzen
+produrre|herstellen
+protrarre|hinausziehen
+protrarsi|sich hinziehen
+rappare|rappen
+razionalizzare|rationalisieren
+regolare|regeln
+replicare|erwidern; wiederholen
+resuscitare|wiederbeleben, auferstehen
+riaffiorare|wieder auftauchen
+ribattere|entgegnen
+rinnovare|erneuern
+riprovare|noch einmal versuchen
+risultare|sich ergeben, sich erweisen
+ritenere|meinen, halten für
+ritrovare|wiederfinden
+riuscire|gelingen, schaffen
+saltare|springen; ausfallen
+scontare|ermäßigen
+scopare|fegen; (vulgär) Sex haben
+segnalare|melden, hinweisen auf
+segnare|markieren, notieren
+sfumare|abtönen, abschwächen; sich zerschlagen
+smettere|aufhören
+sparire|verschwinden
+sposare|heiraten
+sposarsi|heiraten
+spostare|verschieben
+strutturare|strukturieren
+sussurrare|flüstern
+telefonare|telefonieren
+tentare|versuchen
+tradire|verraten, betrügen
+trarre|ziehen
+trapassare|durchbohren
+trasferire|verlegen, übertragen
+trasferirsi|umziehen
+trasformare|verwandeln
+unire|verbinden
+urlare|schreien
+valere|wert sein, gelten
+violare|verletzen, verstoßen gegen
+volare|fliegen
+volgere|wenden, zugehen auf
+abituarsi|sich gewöhnen
+accendere|anzünden, einschalten
+accorciare|kürzen
+accorgersi|bemerken
+accusare|beschuldigen; verspüren
+affrettarsi|sich beeilen
+affrettare|beschleunigen
+agitarsi|sich aufregen
+agitare|schütteln
+allagare|überschwemmen
+alzare|heben
+annoverare|zählen zu, aufführen
+annuire|nicken
+apporre|anbringen, setzen
+approfittarsi|ausnutzen
+approfittare|nutzen
+asciugare|trocknen
+aspettare|warten, erwarten
+assegnare|zuweisen, vergeben
+asserire|behaupten
+attendere|warten
+auspicare|erhoffen
+autorizzare|genehmigen
+badare|achten auf, sich kümmern
+bisognare|nötig sein, müssen
+bocciare|durchfallen lassen, ablehnen
+calcolare|berechnen
+cogliere|pflücken, erfassen
+colonizzare|kolonisieren
+commettere|begehen
+competere|zustehen; konkurrieren
+confessare|gestehen
+confondere|verwechseln, verwirren
+considerare|betrachten, berücksichtigen
+consistere|bestehen aus/in
+consultare|nachschlagen, konsultieren
+costituire|bilden, darstellen
+costringere|zwingen
+cucire|nähen
+descrivere|beschreiben
+difendere|verteidigen
+dimezzare|halbieren
+distanziare|Abstand schaffen
+dolersi|bedauern, klagen
+domandare|fragen
+falciare|mähen
+fotografare|fotografieren
+giungere|ankommen, gelangen
+immaginare|sich vorstellen
+importare|wichtig sein; importieren
+incasellare|einordnen
+inciampare|stolpern
+inclinare|neigen
+incuriosire|neugierig machen
+insediarsi|sich niederlassen, sein Amt antreten
+interpellare|befragen
+invocare|anrufen, sich berufen auf
+liberare|befreien
+liberarsi|loswerden, sich befreien
+liquidare|abfertigen; auflösen
+maneggiare|handhaben
+montare|aufbauen, montieren
+orientare|ausrichten
+orientarsi|sich orientieren
+osservare|beobachten
+parare|abwehren
+pararsi|sich schützen
+persistere|andauern, beharren
+preoccuparsi|sich Sorgen machen
+preoccupare|beunruhigen
+raffigurare|darstellen
+reinstallare|neu installieren
+ricorrere|zurückgreifen auf; sich jähren
+rileggere|noch einmal lesen
+rimbalzare|abprallen
+rincrescere|leidtun
+riordinare|aufräumen
+risicare|wagen (alt für rischiare)
+risiedere|wohnhaft sein; liegen in
+risolvere|lösen
+risposarsi|wieder heiraten
+risposare|wieder heiraten
+riunirsi|sich versammeln
+riunire|versammeln
+rivestire|bekleiden; beziehen
+rosicare|nagen
+scappare|weglaufen
+scapitare|Schaden erleiden
+scaricare|abladen, herunterladen
+scordare|vergessen
+sedere|sitzen
+sedersi|sich setzen
+sentenziare|urteilen
+soffiare|blasen, pusten
+somigliare|ähneln
+sopraggiungere|hinzukommen, plötzlich eintreten
+sorvegliare|überwachen
+spuntare|auftauchen, sprießen
+staccare|ablösen; Feierabend machen
+stringere|drücken, festziehen
+stupire|erstaunen
+stupirsi|staunen
+succedere|passieren, geschehen
+svignarsela|sich davonstehlen
+svuotare|leeren
+tacciare|bezichtigen
+tacere|schweigen
+tirare|ziehen, werfen
+togliere|wegnehmen, ausziehen
+tostare|toasten, rösten
+tramandare|überliefern
+tramare|(Ränke) schmieden
+trattenersi|sich zurückhalten; verweilen
+trattenere|zurückhalten
+travestire|verkleiden
+uccidere|töten
+vagabondare|umherstreifen
+valutare|bewerten, einschätzen
+vantare|rühmen, vorweisen
+verificare|überprüfen
+vertere|sich drehen um, handeln von
+vietare|verbieten
+volere|wollen
+basarsi|beruhen auf
+basare|stützen auf
+parere|scheinen
 `;

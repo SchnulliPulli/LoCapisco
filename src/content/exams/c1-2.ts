@@ -134,7 +134,7 @@ g b2-causali-consecutive
 ? [4] # ero # sia # essendo
 ~ Tatsache, die vor einem Moment der Vergangenheit liegt: Trapassato prossimo (Indikativ).
 g b1-trapassato-prossimo
-? [5] # vanta # crede # considera
+? [5] # vanta # ritiene # considera
 ~ vantarsi di = sich rühmen (reflexiv, mit „di“).
 g c2-reggenze
 ? [6] # fosse anche # come se # bensì

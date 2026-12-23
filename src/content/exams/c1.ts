@@ -28,7 +28,7 @@ o Tra questi figura, per esempio, il prezzo degli orologi.
 o Ma perdonarsi non equivale a giustificarsi.
 = Domani, senza falta
 - Chi procrastina non si sta riposando. Pulisce il forno, riordina le mail di tre anni fa, si informa sulla riproduzione dei polpi; fa qualunque cosa tranne quella che dovrebbe fare. Da fuori, questa attività frenetica non si vede: si vede solo che la relazione non arriva. [1]
-- Di solito si crede che il problema sia di agenda e che basterebbe organizzarsi meglio. [2] Gli psicologi ripetono da anni che chi rimanda tutto a domani calcola il tempo bene o male quanto gli altri. Quella che gli manca è la gestione delle emozioni: il compito gli suscita noia, insicurezza o paura, e scappare dà un sollievo immediato. [3]
+- Di solito si crede che il problema sia di agenda e che basterebbe organizzarsi meglio. [2] Gli psicologi ripetono da anni che chi rimanda tutto a domani calcola il tempo bene o male quanto gli altri. Quello che gli manca è la gestione delle emozioni: il compito gli suscita noia, insicurezza o paura, e scappare dà un sollievo immediato. [3]
 - In un esperimento si chiese a un gruppo di studenti di rimproverarsi duramente per non aver cominciato a studiare in tempo. Si supponeva che il senso di colpa li avrebbe spinti a lavorare. [4] All'esame successivo, chi era stato più severo con sé stesso si ridusse di nuovo all'ultimo, mentre i più indulgenti cominciarono prima.
 - La conclusione può sembrare comoda. [5] Si tratta di riconoscere l'errore senza trasformarlo in un tratto del carattere, e di fare un primo passo ridicolmente piccolo: aprire il documento, scrivere una brutta frase, andare avanti.
 ? [1] @B
@@ -187,7 +187,7 @@ g c2-modi-di-dire
 - M: Lavorate con un limite di caratteri molto rigido.
 - H: Circa trentasette per riga. All'inizio la vivi come una prigione. Con gli anni ti accorgi che ti obbliga a chiederti che cosa stia dicendo davvero il personaggio. Quasi sempre parliamo troppo.
 - M: La preoccupano i programmi di traduzione automatica?
-- H: Mi preoccupano le scadenze. Prima mi davano dieci giorni per un film; adesso mi mandano un testo fatto da una macchina e mi chiedono di «dargli una ripassata» in due. Ripassare una cosa fatta male costa più fatica che ricominciare da zero, ma la pagano la metà. Il problema non è lo strumento, ma il pretesto.
+- H: Mi preoccupano le scadenze. Prima mi davano dieci giorni per un film; adesso mi mandano un testo fatto da una macchina e mi chiedono di «rivederlo» in due. Rivedere una cosa fatta male costa più fatica che ricominciare da zero, ma la pagano la metà. Il problema non è lo strumento, ma il pretesto.
 - M: Guarda film nel tempo libero?
 - H: Sì, ma solo in lingue che non capisco. Così non posso correggere i colleghi.
 ? A Guido l'idea del sottotitolo invisibile… # dà in parte fastidio, anche se la trova un po' vera. # sembra l'ideale della sua professione. # risulta completamente falsa.
@@ -263,7 +263,7 @@ g c2-modi-di-dire
 - H: Alle undici di sera, a Roccabuia, non si vede niente. È esattamente quello che vogliono. Quattro anni fa, questo paese di trecento abitanti ha deciso di spegnere metà dei suoi lampioni e di orientare gli altri verso terra. Il motivo iniziale era prosaico: la bolletta della luce si mangiava i soldi della festa patronale.
 - H: Quello che è venuto dopo non l'aveva calcolato nessuno. Prima è arrivato un professore con un telescopio; poi, un'associazione di astrofili; oggi, due agriturismi vivono di chi vuole vedere la Via Lattea senza alzarsi da una sdraio. La sindaca riassume così: vendiamo quello che abbiamo tolto.
 - H: Non sono stati tutti applausi. Alcuni abitanti temevano che aumentassero i furti. I dati dei carabinieri indicano che non è andata così, anche se in un paese dove non si è mai rubato è difficile trarre conclusioni. Più peso ha un'altra lamentela: gli anziani si sentono insicuri quando camminano. Per loro sono state installate luci che si accendono al passaggio e si spengono da sole.
-- H: Chi non protesta sono i pipistrelli, che sono tornati nella chiesa, né le falene, che non muoiono più a centinaia intorno alle lampadine. Una biologa che studia il caso avverte, però, che un solo paese al buio è un'isola: a trenta chilometri, il bagliore del capoluogo continua a cancellare mezzo cielo.
+- H: A non protestare sono i pipistrelli, che sono tornati nella chiesa, e le falene, che non muoiono più a centinaia intorno alle lampadine. Una biologa che studia il caso avverte, però, che un solo paese al buio è un'isola: a trenta chilometri, il bagliore del capoluogo continua a cancellare mezzo cielo.
 ? All'inizio il paese ha spento i lampioni per… # risparmiare. # attirare turisti. # proteggere gli animali.
 > la bolletta della luce si mangiava i soldi della festa patronale
 ? La frase «vendiamo quello che abbiamo tolto» significa che… # il buio è diventato un'attrazione. # il paese ha venduto i suoi lampioni. # i prezzi sono scesi.
@@ -281,7 +281,7 @@ a H: Permettetemi di cominciare con un paradosso: i luoghi muoiono di successo. 
 * spiegare a chi il relatore attribuisce la responsabilità
 * presentare le misure citate
 * valutare le idee in modo argomentato
-## t ; In un ristorante è stato servito male e, dopo che ha pubblicato una recensione su internet, il proprietario ha minacciato di denunciarLa. Scriva una lettera formale a un'associazione dei consumatori. ; 180-220
+## t ; Un ristorante Le ha offerto un pessimo servizio e, dopo che Lei ha pubblicato una recensione su internet, il proprietario ha minacciato di denunciarLa. Scriva una lettera formale a un'associazione dei consumatori. ; 180-220
 * presentarsi ed esporre i fatti in ordine
 * riportare che cosa ha scritto nella recensione e come ha reagito il proprietario
 * spiegare con argomenti perché ritiene ingiusta la minaccia

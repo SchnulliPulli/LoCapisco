@@ -1,137 +1,137 @@
 export default `
-# r-c1-experto ; El prestigio de dudar
-- Hay una frase que apenas se oye en las tertulias de televisión y que, sin embargo, debería servir de aval: «Eso no lo sé». Quien la pronuncia suele perder el turno. El que habla a continuación, normalmente sin saber más, lo hace con aplomo, y es a este a quien recordaremos al día siguiente.
-- Confundimos la seguridad con la competencia, y no por estupidez, sino por economía. Evaluar lo que alguien sabe exige saber algo del asunto; evaluar cómo lo dice está al alcance de cualquiera. De ahí que la voz firme, la mirada fija y la ausencia de matices funcionen como un atajo. Un atajo que, dicho sea de paso, lleva con frecuencia al sitio equivocado.
-- Una cardióloga amiga mía sostiene que ha tenido que aprender a dudar en silencio. Si le dice a un paciente que hay dos caminos y que ninguno es claramente mejor, el paciente se busca otro médico. Si, en cambio, elige uno y calla sus reservas, sale de la consulta tranquilo. «Me agradecen precisamente el dato que les oculto», se lamenta.
-- No abogo por que los pilotos anuncien por megafonía sus vacilaciones. Hay momentos para la decisión, y la decisión pide una voz. Pero entre el piloto y el tertuliano media un abismo: al primero, si se equivoca, le va la vida en ello; al segundo, si acaso, lo invitan otra vez.
-- Quizá bastaría con un pequeño cambio de costumbres. Cuando alguien rectifique, en lugar de reprochárselo, podríamos preguntarle qué lo hizo cambiar de opinión. Es, casi siempre, lo más interesante que tiene que contar.
-w tertulias=Gesprächsrunden, Talkshows | aval=Gütesiegel, Bürgschaft | aplomo=Selbstsicherheit | matices=Nuancen | abogo por=ich trete dafür ein | megafonía=Lautsprecheranlage | vacilaciones=Zögern, Unsicherheiten | media un abismo=liegt ein Abgrund | rectifique=(sich) korrigiert
-? Según el autor, juzgamos a los demás por su seguridad porque… # resulta más fácil que valorar sus conocimientos. # quien habla con seguridad suele saber más. # la televisión nos obliga a hacerlo.
-> evaluar cómo lo dice está al alcance de cualquiera
-? La cardióloga lamenta que sus pacientes… # valoren que no les cuente sus dudas. # no sigan el tratamiento. # le exijan demasiada información.
-> Me agradecen precisamente el dato que les oculto
-? El autor menciona al piloto para… # admitir que a veces hay que mostrarse firme. # criticar a las compañías aéreas. # defender que se dude siempre en público.
-> Hay momentos para la decisión, y la decisión pide una voz
-? La diferencia entre el piloto y el tertuliano está en… # las consecuencias de sus errores. # los años de formación que tienen. # el tono de voz.
-> al segundo, si acaso, lo invitan otra vez
-? El autor propone que, cuando alguien cambie de opinión,… # nos interesemos por sus motivos. # se le pida que se disculpe. # se le retire la palabra.
-> podríamos preguntarle qué lo hizo cambiar de opinión
+# r-c1-esperto ; Il prestigio del dubbio
+- C'è una frase che nei salotti televisivi non si sente quasi mai e che, tuttavia, dovrebbe valere come garanzia: «Questo non lo so». Chi la pronuncia di solito perde il turno. Chi parla subito dopo, in genere senza saperne di più, lo fa con piglio sicuro, ed è di lui che ci ricorderemo il giorno seguente.
+- Confondiamo la sicurezza con la competenza, e non per stupidità, bensì per economia. Valutare ciò che qualcuno sa richiede di saperne qualcosa; valutare come lo dice è alla portata di chiunque. Ecco perché la voce ferma, lo sguardo fisso e l'assenza di sfumature funzionano come una scorciatoia. Una scorciatoia che, sia detto per inciso, porta spesso nel posto sbagliato.
+- Una mia amica cardiologa sostiene di aver dovuto imparare a dubitare in silenzio. Se dice a un paziente che ci sono due strade e che nessuna delle due è chiaramente migliore, il paziente si cerca un altro medico. Se invece ne sceglie una e tace le sue riserve, quello esce dall'ambulatorio tranquillo. «Mi ringraziano proprio per il dato che nascondo loro», si rammarica.
+- Non sto auspicando che i piloti annuncino all'altoparlante le loro esitazioni. Ci sono momenti per la decisione, e la decisione chiede una voce sola. Ma tra il pilota e l'opinionista corre un abisso: il primo, se sbaglia, ci rimette la vita; il secondo, semmai, viene invitato di nuovo.
+- Forse basterebbe un piccolo cambiamento di abitudini. Quando qualcuno si corregge, anziché rinfacciarglielo, potremmo chiedergli che cosa gli abbia fatto cambiare idea. È, quasi sempre, la cosa più interessante che ha da raccontare.
+w salotti televisivi=Talkshows | garanzia=Garantie, Gütesiegel | piglio=Auftreten, Miene | sfumature=Nuancen | auspicando=wünschend, befürwortend | l'opinionista=der Kommentator, der Talkshowgast | esitazioni=Zögern, Unsicherheiten | corre un abisso=liegt ein Abgrund | rinfacciarglielo=es ihm vorzuhalten
+? Secondo l'autore, giudichiamo gli altri dalla loro sicurezza perché… # è più facile che valutare le loro conoscenze. # chi parla con sicurezza di solito ne sa di più. # la televisione ci obbliga a farlo.
+> valutare come lo dice è alla portata di chiunque
+? La cardiologa si rammarica che i suoi pazienti… # apprezzino che lei taccia i suoi dubbi. # non seguano la terapia. # pretendano da lei troppe informazioni.
+> Mi ringraziano proprio per il dato che nascondo loro
+? L'autore cita il pilota per… # ammettere che a volte occorre mostrarsi decisi. # criticare le compagnie aeree. # sostenere che si debba sempre dubitare in pubblico.
+> Ci sono momenti per la decisione, e la decisione chiede una voce sola
+? La differenza tra il pilota e l'opinionista sta… # nelle conseguenze dei loro errori. # negli anni di formazione che hanno. # nel tono di voce.
+> il secondo, semmai, viene invitato di nuovo
+? L'autore propone che, quando qualcuno cambia idea,… # ci si interessi alle sue ragioni. # gli si chieda di scusarsi. # gli si tolga la parola.
+> potremmo chiedergli che cosa gli abbia fatto cambiare idea
 
-# r-c1-jardin ; Malas hierbas
-- La expresión es reveladora: no hay hierbas malas, sino hierbas que crecen donde no las hemos invitado. La amapola que arruina un campo de trigo es la misma que fotografiamos, embelesados, al borde de la carretera. Lo malo, en botánica, no es una propiedad de la planta, sino una opinión del jardinero.
-- Desde hace un par de años, varios ayuntamientos han dejado de segar algunos parques. No es dejadez, se apresuran a explicar los carteles, conscientes de que a primera vista lo parece. Donde antes había un césped impecable, que exigía agua, gasolina y herbicida, brotan ahora malvas, dientes de león y una treintena larga de especies que nadie ha plantado. Con ellas han vuelto las mariposas y, con las mariposas, las quejas.
-- Las quejas merecen atención, porque rara vez versan sobre botánica. Lo que molesta a muchos vecinos es la sensación de abandono. «A los barrios ricos no se lo hacen», me dijo una mujer, y no andaba desencaminada: en su distrito la hierba alta coincidía con dos farolas rotas y una biblioteca cerrada. Allí el diente de león no era biodiversidad, sino un síntoma.
-- De modo que la misma pradera puede leerse como un gesto de respeto hacia la naturaleza o como una falta de respeto hacia las personas. Depende de lo que haya alrededor. Un concejal con olfato lo resolvió de la manera más sencilla: mandó segar un camino, estrecho y sinuoso, en medio de la hierba. No servía para nada. Pero demostraba que alguien había pasado por allí y que lo demás estaba así a propósito.
-- Desde entonces, asegura, las quejas se han reducido a la mitad. Las mariposas no se han pronunciado.
-w reveladora=aufschlussreich | amapola=Mohnblume | dientes de león=Löwenzahn | diente de león=Löwenzahn | embelesados=hingerissen | segar=mähen | dejadez=Nachlässigkeit | césped=Rasen | herbicida=Unkrautvernichter | brotan=sprießen | versan sobre=handeln von | desencaminada=auf dem Holzweg | pradera=Wiese | concejal=Stadtrat | sinuoso=gewunden
-? El ejemplo de la amapola ilustra que… # lo «malo» depende de quien mira. # las flores dañan la agricultura. # los jardineros saben poco de botánica.
-> no es una propiedad de la planta, sino una opinión del jardinero
-? Los carteles de los parques intentan evitar que… # se piense en descuido. # la gente arranque flores. # los niños pisen el césped.
-> No es dejadez, se apresuran a explicar los carteles
-? Según el autor, las quejas de los vecinos… # expresan un malestar más profundo. # se deben al miedo a los insectos. # carecen de todo fundamento.
-> Lo que molesta a muchos vecinos es la sensación de abandono
-? El camino segado sirvió para… # mostrar que había una intención. # llegar antes a la biblioteca. # proteger a las mariposas.
-> demostraba que alguien había pasado por allí y que lo demás estaba así a propósito
-? La última frase del texto es… # irónica. # científica. # pesimista.
-> Las mariposas no se han pronunciado
+# r-c1-giardino ; Erbacce
+- La parola è rivelatrice: in natura non esistono erbacce, ma erbe che crescono dove non le abbiamo invitate. Il papavero che rovina un campo di grano è lo stesso che fotografiamo, incantati, sul ciglio della strada. Il male, in botanica, non è una proprietà della pianta, ma un'opinione del giardiniere.
+- Da un paio d'anni diversi comuni hanno smesso di falciare alcuni parchi. Non è incuria, si affrettano a spiegare i cartelli, consapevoli che a prima vista lo sembra. Dove prima c'era un prato impeccabile, che esigeva acqua, benzina e diserbante, spuntano ora malve, denti di leone e una trentina abbondante di specie che nessuno ha piantato. Con loro sono tornate le farfalle e, con le farfalle, le lamentele.
+- Le lamentele meritano attenzione, perché di rado vertono sulla botanica. Ciò che infastidisce molti abitanti è la sensazione di abbandono. «Nei quartieri ricchi non lo fanno», mi ha detto una donna, e non era fuori strada: nella sua zona l'erba alta coincideva con due lampioni rotti e una biblioteca chiusa. Lì il dente di leone non era biodiversità, ma un sintomo.
+- Sicché lo stesso prato può essere letto come un gesto di rispetto verso la natura o come una mancanza di rispetto verso le persone. Dipende da quello che c'è intorno. Un assessore dotato di fiuto risolse la questione nel modo più semplice: fece falciare un sentiero, stretto e sinuoso, in mezzo all'erba. Non serviva a niente. Ma dimostrava che qualcuno era passato di lì e che il resto era così di proposito.
+- Da allora, assicura, le lamentele si sono dimezzate. Le farfalle non si sono pronunciate.
+w rivelatrice=aufschlussreich | erbacce=Unkraut | papavero=Mohnblume | denti di leone=Löwenzahn | dente di leone=Löwenzahn | incantati=hingerissen | falciare=mähen | incuria=Nachlässigkeit | diserbante=Unkrautvernichter | spuntano=sprießen | vertono sulla=handeln von der | fuori strada=auf dem Holzweg | assessore=Stadtrat, Dezernent | sinuoso=gewunden | di proposito=absichtlich
+? L'esempio del papavero illustra che… # il «male» dipende da chi guarda. # i fiori danneggiano l'agricoltura. # i giardinieri sanno poco di botanica.
+> non è una proprietà della pianta, ma un'opinione del giardiniere
+? I cartelli dei parchi cercano di evitare che… # si pensi alla trascuratezza. # la gente strappi i fiori. # i bambini calpestino l'erba.
+> Non è incuria, si affrettano a spiegare i cartelli
+? Secondo l'autore, le lamentele degli abitanti… # esprimono un disagio più profondo. # sono dovute alla paura degli insetti. # sono prive di qualsiasi fondamento.
+> Ciò che infastidisce molti abitanti è la sensazione di abbandono
+? Il sentiero falciato è servito a… # mostrare che c'era un'intenzione. # arrivare prima in biblioteca. # proteggere le farfalle.
+> dimostrava che qualcuno era passato di lì e che il resto era così di proposito
+? L'ultima frase del testo è… # ironica. # scientifica. # pessimistica.
+> Le farfalle non si sono pronunciate
 
-# r-c1-apuntes ; Contra la eficiencia
-- Un consultor observó durante una semana el taller de encuadernación de Hilario Peña y le entregó un informe de treinta páginas. Señalaba, entre otras cosas, que Hilario se levantaba once veces al día para mirar por la ventana, y calculaba en euros el coste anual de tales paseos. La cifra no era despreciable. Hilario la enmarcó.
-- Cuando le pregunto por qué se levanta, se encoge de hombros. La cola tarda cuatro minutos en secar. Podría aprovecharlos para adelantar otro libro; de hecho, lo hizo durante años, y acabó con dos volúmenes cosidos al revés. Aprendió entonces que el tiempo de espera no es un hueco en el trabajo, sino una parte del trabajo que consiste en no tocar nada.
-- Me acuerdo de él cada vez que alguien me ofrece una herramienta para ahorrar tiempo. No niego que lo ahorren. Me intriga, más bien, el destino de lo ahorrado, porque no conozco a nadie que lo tenga. La lavadora debía liberar a mis abuelas; mi madre lavó el doble de ropa. El correo electrónico iba a acortar la jornada; ahora la jornada cabe en el bolsillo y nos la llevamos a la cama.
-- No es un argumento contra la lavadora, faltaría más. Es la sospecha de que la eficiencia, dejada a su aire, no crea tiempo libre, sino que lo coloniza: en cuanto se abre un claro, algo viene a ocuparlo. A no ser que alguien se levante, once veces al día, y lo defienda sin otro motivo que mirar por la ventana.
-- Por cierto, desde la ventana de Hilario se ve una pared de ladrillo. Se lo hice notar. «Ya», me dijo. «Pero la veo muy bien.»
-w encuadernación=Buchbinderei | despreciable=unerheblich | enmarcó=rahmte ein | se encoge de hombros=zuckt mit den Schultern | cola=Leim | cosidos=genäht, geheftet | faltaría más=versteht sich | a su aire=sich selbst überlassen | coloniza=besetzt | claro=Lichtung, Lücke | ladrillo=Ziegelstein
-? Al enmarcar la cifra, Hilario muestra que… # el informe le hizo gracia. # piensa aplicar los consejos. # se siente culpable.
-> Hilario la enmarcó
-? Trabajar mientras secaba la cola le llevó a… # cometer errores. # ganar más dinero. # enfermar.
-> acabó con dos volúmenes cosidos al revés
-? Con los ejemplos de la lavadora y el correo, el autor sostiene que… # el tiempo ahorrado se llena de más tareas. # la tecnología no funciona bien. # antes se trabajaba más que ahora.
-> en cuanto se abre un claro, algo viene a ocuparlo
-? La expresión «faltaría más» indica que el autor… # no rechaza los avances técnicos. # echa de menos los tiempos pasados. # necesita más pruebas.
-> No es un argumento contra la lavadora, faltaría más
-? La anécdota final sugiere que lo importante es… # la pausa en sí misma. # la belleza del paisaje. # tener un buen lugar de trabajo.
-> Pero la veo muy bien
+# r-c1-appunti ; Contro l'efficienza
+- Un consulente osservò per una settimana la legatoria di Ilario Penna e gli consegnò una relazione di trenta pagine. Segnalava, tra l'altro, che Ilario si alzava undici volte al giorno per guardare dalla finestra, e calcolava in euro il costo annuo di tali passeggiate. La cifra non era trascurabile. Ilario la incorniciò.
+- Quando gli chiedo perché si alzi, fa spallucce. La colla ci mette quattro minuti ad asciugare. Potrebbe approfittarne per portarsi avanti con un altro libro; di fatto lo ha fatto per anni, e si è ritrovato con due volumi cuciti alla rovescia. Imparò allora che il tempo dell'attesa non è un vuoto nel lavoro, ma una parte del lavoro che consiste nel non toccare niente.
+- Mi torna in mente ogni volta che qualcuno mi offre uno strumento per risparmiare tempo. Non nego che lo faccia risparmiare. Mi incuriosisce, piuttosto, la fine che fa il tempo risparmiato, perché non conosco nessuno che ne abbia. La lavatrice doveva liberare le mie nonne; mia madre ha lavato il doppio dei panni. La posta elettronica avrebbe accorciato la giornata lavorativa; ora la giornata lavorativa sta in tasca e ce la portiamo a letto.
+- Non è un argomento contro la lavatrice, ci mancherebbe. È il sospetto che l'efficienza, lasciata a sé stessa, non crei tempo libero, ma lo colonizzi: appena si apre un varco, qualcosa viene a occuparlo. A meno che qualcuno non si alzi, undici volte al giorno, e lo difenda senz'altro motivo che guardare dalla finestra.
+- A proposito, dalla finestra di Ilario si vede un muro di mattoni. Gliel'ho fatto notare. «Lo so», mi ha detto. «Ma lo vedo benissimo.»
+w legatoria=Buchbinderei | trascurabile=unerheblich | incorniciò=rahmte ein | fa spallucce=zuckt mit den Schultern | colla=Leim | cuciti=genäht, geheftet | ci mancherebbe=versteht sich, wo kämen wir hin | lasciata a sé stessa=sich selbst überlassen | colonizzi=besetzt | varco=Lücke, Durchgang | mattoni=Ziegelsteine
+? Incorniciando la cifra, Ilario mostra che… # la relazione lo ha divertito. # intende applicare i consigli. # si sente in colpa.
+> Ilario la incorniciò
+? Lavorare mentre la colla asciugava lo ha portato a… # commettere errori. # guadagnare di più. # ammalarsi.
+> si è ritrovato con due volumi cuciti alla rovescia
+? Con gli esempi della lavatrice e della posta elettronica, l'autore sostiene che… # il tempo risparmiato si riempie di altri compiti. # la tecnologia non funziona bene. # una volta si lavorava più di adesso.
+> appena si apre un varco, qualcosa viene a occuparlo
+? L'espressione «ci mancherebbe» indica che l'autore… # non respinge i progressi tecnici. # rimpiange i tempi passati. # ha bisogno di altre prove.
+> Non è un argomento contro la lavatrice, ci mancherebbe
+? L'aneddoto finale suggerisce che l'importante è… # la pausa in sé. # la bellezza del paesaggio. # avere un buon posto di lavoro.
+> Ma lo vedo benissimo
 
-# r-c1-acento ; ¿De dónde es usted?
-- Llevo veintiocho años en este país y sigo teniendo acento. No me molesta; me molesta la conversación que lo acompaña. Empieza siempre con un «¿de dónde es usted?» y termina, tras mi respuesta, con un «no, pero ¿de dónde de verdad?», como si hubiera un lugar verdadero y yo lo estuviera escondiendo.
-- Durante una época intenté librarme de él. Pagué a una logopeda que me hacía leer noticias con un corcho entre los dientes. Avancé bastante. Un día llamé a mi madre y me preguntó, con mucha educación, quién era. Aquella misma tarde tiré el corcho.
-- Un acento es, al fin y al cabo, la prueba de que uno habla más de una lengua. Resulta curioso que a quien solo domina una se le considere el modelo y a quien se mueve entre dos se le corrija. A mi vecino, que nunca ha salido de la comarca, nadie le ha preguntado de dónde es, pese a que a él tampoco se le entiende del todo.
-- También he sido injusta. Con los años he descubierto que muchos no preguntan para clasificarme, sino porque les ha recordado a alguien: una cuidadora, un amor de verano, un compañero de fábrica. No saben cómo empezar y tiran del hilo que tienen más a mano. Ahora, antes de ofenderme, espero a la segunda frase. Es la segunda frase la que lo dice todo.
-- Mi nieta, que nació aquí, me imita a la perfección. El otro día, en la panadería, pidió dos barras con mi acento, muy seria. La dependienta le preguntó de dónde era. «De mi abuela», contestó.
-w logopeda=Logopädin | corcho=Korken | comarca=Gegend, Landkreis | clasificarme=mich einordnen | cuidadora=Pflegerin | tiran del hilo=ziehen am Faden, knüpfen an | ofenderme=beleidigt sein | dependienta=Verkäuferin
-? A la autora le molesta, sobre todo, que… # duden de su respuesta. # la corrijan en público. # no entiendan lo que dice.
-> no, pero ¿de dónde de verdad?
-? Dejó de trabajar su pronunciación cuando… # su madre no la reconoció. # se quedó sin dinero. # la logopeda se marchó.
-> me preguntó, con mucha educación, quién era
-? Con el ejemplo del vecino critica que… # se mida a las personas con distinto criterio. # en los pueblos se hable peor que en la ciudad. # nadie quiera viajar.
-> A mi vecino, que nunca ha salido de la comarca, nadie le ha preguntado de dónde es
-? Con el tiempo, la autora ha aprendido a… # no juzgar demasiado pronto. # contestar con una broma. # evitar esas conversaciones.
-> antes de ofenderme, espero a la segunda frase
-? La respuesta de la nieta expresa… # orgullo por su origen familiar. # vergüenza por su acento. # que no ha entendido la pregunta.
-> «De mi abuela», contestó
+# r-c1-accento ; Lei di dov'è?
+- Vivo in questo paese da ventotto anni e continuo ad avere un accento. Non mi dà fastidio; mi dà fastidio la conversazione che lo accompagna. Comincia sempre con un «Lei di dov'è?» e finisce, dopo la mia risposta, con un «no, ma di dov'è veramente?», come se esistesse un luogo vero e io lo stessi nascondendo.
+- Per un certo periodo ho cercato di liberarmene. Ho pagato una logopedista che mi faceva leggere le notizie con un tappo di sughero tra i denti. Ho fatto notevoli progressi. Un giorno ho chiamato mia madre e lei mi ha chiesto, con molta cortesia, chi fossi. Quel pomeriggio stesso ho buttato il tappo.
+- Un accento, in fin dei conti, è la prova che si parla più di una lingua. È curioso che chi ne domina soltanto una sia considerato il modello e che chi si muove tra due venga corretto. Al mio vicino, che non è mai uscito dalla sua vallata, nessuno ha mai chiesto di dove sia, benché neanche lui si capisca del tutto.
+- Sono stata ingiusta anch'io. Con gli anni ho scoperto che molti non lo chiedono per incasellarmi, ma perché ho ricordato loro qualcuno: una badante, un amore estivo, un compagno di fabbrica. Non sanno da dove cominciare e tirano il filo che hanno più a portata di mano. Ora, prima di offendermi, aspetto la seconda frase. È la seconda frase a dire tutto.
+- Mia nipote, che è nata qui, mi imita alla perfezione. L'altro giorno, in panetteria, ha chiesto due filoni con il mio accento, serissima. La commessa le ha domandato di dove fosse. «Di mia nonna», ha risposto.
+w logopedista=Logopädin | tappo=Korken | vallata=Tal, Talgegend | incasellarmi=mich in eine Schublade stecken | badante=Pflegerin | tirano il filo=ziehen am Faden, knüpfen an | offendermi=beleidigt sein | commessa=Verkäuferin
+? All'autrice dà fastidio, soprattutto, che… # si metta in dubbio la sua risposta. # la correggano in pubblico. # non capiscano quello che dice.
+> no, ma di dov'è veramente?
+? Ha smesso di lavorare sulla pronuncia quando… # sua madre non l'ha riconosciuta. # è rimasta senza soldi. # la logopedista se n'è andata.
+> mi ha chiesto, con molta cortesia, chi fossi
+? Con l'esempio del vicino critica il fatto che… # le persone siano giudicate con criteri diversi. # nei paesi si parli peggio che in città. # nessuno voglia viaggiare.
+> Al mio vicino, che non è mai uscito dalla sua vallata, nessuno ha mai chiesto di dove sia
+? Con il tempo l'autrice ha imparato a… # non giudicare troppo in fretta. # rispondere con una battuta. # evitare quelle conversazioni.
+> prima di offendermi, aspetto la seconda frase
+? La risposta della nipote esprime… # orgoglio per le origini familiari. # vergogna per il proprio accento. # che non ha capito la domanda.
+> «Di mia nonna», ha risposto
 
-# h-c1-debate ; ¿Propinas, sí o no?
-- M: Yo, si pudiera, prohibiría las propinas mañana mismo. Me parecen un sueldo disfrazado de amabilidad.
-- H: Ya salió la jurista. Yo fui camarero seis años, Elisa, y te aseguro que aquellas monedas me pagaron la carrera.
-- M: Precisamente. Te la tendría que haber pagado tu jefe. Mientras el cliente ponga la diferencia, el dueño no tiene ningún motivo para subirte el sueldo.
-- H: En teoría, impecable. En la práctica, el día que quiten las propinas no me suben nada y encima me quedo sin ellas.
-- M: Por eso digo que tendría que ir unido a una subida de precios. Que la cuenta diga la verdad.
-- H: Hay otra cosa de la que no hablas. A mí me gustaba que alguien me dijera, aunque fuera con cincuenta céntimos, que lo había hecho bien.
-- M: ¿Y cuando la dejaban solo a la compañera rubia?
-- H: Ahí me has pillado. Eso pasaba, y mucho. Acabamos haciendo un bote común, y se repartía a partes iguales, cocina incluida.
-- M: O sea, que en cuanto os organizasteis lo convertisteis en un sueldo.
-- H: Mira, contigo no se puede. Venga, que hoy pago yo. Y pienso dejar propina.
-- M: Déjala. Pero pregunta antes si la reparten.
-w propinas=Trinkgelder | disfrazado de=verkleidet als | jurista=Juristin | encima=obendrein | pillado=erwischt | bote=gemeinsame Kasse
-? Elisa se opone a las propinas porque… # libran al empresario de pagar mejor. # encarecen demasiado la cuenta. # molestan a los clientes extranjeros.
-> el dueño no tiene ningún motivo para subirte el sueldo
-? El hombre teme que, sin propinas,… # los camareros salgan perdiendo. # los clientes dejen de ir. # suba el precio de la carrera.
-> no me suben nada y encima me quedo sin ellas
-? El hombre admite que las propinas… # se daban a veces de forma injusta. # apenas suponían dinero. # solo beneficiaban a la cocina.
-> Eso pasaba, y mucho
-? Elisa interpreta el bote común como… # una confirmación de su tesis. # una trampa de los camareros. # un gesto de caridad.
-> lo convertisteis en un sueldo
-? El tono de la conversación es… # polémico, pero cordial. # agresivo y tenso. # solemne y distante.
-> Venga, que hoy pago yo
+# h-c1-dibattito ; Mance, sì o no?
+- M: Io, se potessi, vieterei le mance domani stesso. Mi sembrano uno stipendio travestito da gentilezza.
+- H: Ecco la giurista. Io ho fatto il cameriere per sei anni, Elisa, e ti assicuro che quelle monete mi hanno pagato l'università.
+- M: Appunto. Te l'avrebbe dovuta pagare il tuo capo. Finché è il cliente a mettere la differenza, il titolare non ha nessun motivo per aumentarti lo stipendio.
+- H: In teoria, impeccabile. In pratica, il giorno che aboliscono le mance non mi aumentano niente e per giunta resto senza.
+- M: Per questo dico che dovrebbe andare di pari passo con un aumento dei prezzi. Che il conto dica la verità.
+- H: C'è un'altra cosa di cui non parli. A me piaceva che qualcuno mi dicesse, anche solo con cinquanta centesimi, che avevo lavorato bene.
+- M: E quando la lasciavano solo alla collega bionda?
+- H: Qui mi hai beccato. Succedeva, eccome. Alla fine abbiamo fatto una cassa comune, e si divideva in parti uguali, cucina compresa.
+- M: Cioè, appena vi siete organizzati l'avete trasformata in uno stipendio.
+- H: Guarda, con te è una battaglia persa. Dai, che oggi pago io. E ho intenzione di lasciare la mancia.
+- M: Lasciala. Ma prima chiedi se la dividono.
+w mance=Trinkgelder | travestito da=verkleidet als | giurista=Juristin | per giunta=obendrein | beccato=erwischt | cassa comune=gemeinsame Kasse
+? Elisa è contraria alle mance perché… # evitano all'imprenditore di pagare meglio. # rendono il conto troppo salato. # danno fastidio ai clienti stranieri.
+> il titolare non ha nessun motivo per aumentarti lo stipendio
+? L'uomo teme che, senza mance,… # i camerieri ci rimettano. # i clienti non vengano più. # aumentino le tasse universitarie.
+> non mi aumentano niente e per giunta resto senza
+? L'uomo ammette che le mance… # a volte venivano date in modo ingiusto. # erano una somma quasi insignificante. # andavano solo a vantaggio della cucina.
+> Succedeva, eccome
+? Elisa interpreta la cassa comune come… # una conferma della sua tesi. # un trucco dei camerieri. # un gesto di carità.
+> l'avete trasformata in uno stipendio
+? Il tono della conversazione è… # polemico, ma cordiale. # aggressivo e teso. # solenne e distaccato.
+> Dai, che oggi pago io
 
-# h-c1-conferencia ; Los inventos que no lo fueron
-- H: Me han pedido que hable de grandes inventos y voy a hablarles de los que fracasaron. Son muchos más, y nadie les pone una placa.
-- H: Mi preferido es un despertador que, llegada la hora, no sonaba: inclinaba la cama. Funcionaba a la perfección. El inventor vendió tres. Tenía razón en todo, salvo en una cosa: nadie quiere empezar el día en el suelo.
-- H: Solemos imaginar el fracaso como un fallo técnico. Rara vez lo es. La mayoría de estos aparatos hacían exactamente lo que prometían. Lo que falló fue la pregunta. Resolvían con brillantez un problema que nadie tenía, o que la gente prefería conservar.
-- H: Fíjense, porque aquí está lo interesante: tampoco los éxitos salieron según lo previsto. Muchas cosas que usamos a diario nacieron para otra finalidad. Alguien las vio, las entendió mal y, gracias a ese malentendido, funcionaron.
-- H: En mi facultad guardamos una vitrina con proyectos suspendidos. No para reírnos de ellos. Cada curso les pido a los alumnos que elijan uno y contesten a una sola pregunta: ¿para quién habría sido una buena idea? El del despertador, por cierto, encontró comprador el año pasado. Un parque de atracciones.
-w placa=Gedenktafel | inclinaba=kippte | finalidad=Zweck | malentendido=Missverständnis | vitrina=Vitrine | suspendidos=durchgefallen | parque de atracciones=Freizeitpark
-? El ejemplo del despertador demuestra que… # un invento puede funcionar y fracasar. # antes se dormía mejor. # los inventores trabajan solos.
-> Funcionaba a la perfección. El inventor vendió tres
-? Según el conferenciante, la mayoría de los fracasos se debió a… # no haber entendido qué quería la gente. # errores técnicos durante la fabricación. # la falta de publicidad.
-> Resolvían con brillantez un problema que nadie tenía
-? Sobre los inventos que triunfaron, dice que… # a menudo surgieron con otro propósito. # se planearon hasta el último detalle. # eran copias de otros.
-> Muchas cosas que usamos a diario nacieron para otra finalidad
-? La vitrina de la facultad sirve para… # aprender a mirar las ideas de otro modo. # avisar a los malos estudiantes. # vender proyectos antiguos.
-> ¿para quién habría sido una buena idea?
+# h-c1-conferenza ; Le invenzioni mancate
+- H: Mi hanno chiesto di parlare di grandi invenzioni e io vi parlerò di quelle che sono fallite. Sono molte di più, e nessuno dedica loro una targa.
+- H: La mia preferita è una sveglia che, giunta l'ora, non suonava: inclinava il letto. Funzionava alla perfezione. L'inventore ne vendette tre. Aveva ragione su tutto, tranne che su una cosa: nessuno vuole cominciare la giornata sul pavimento.
+- H: Siamo soliti immaginare il fallimento come un guasto tecnico. Di rado lo è. La maggior parte di questi apparecchi faceva esattamente ciò che prometteva. A essere sbagliata era la domanda. Risolvevano brillantemente un problema che nessuno aveva, o che la gente preferiva tenersi.
+- H: Fate attenzione, perché il bello viene adesso: nemmeno i successi andarono come previsto. Molte cose che usiamo ogni giorno nacquero per un altro scopo. Qualcuno le vide, le fraintese e, grazie a quel malinteso, funzionarono.
+- H: Nella mia facoltà teniamo una vetrina con i progetti bocciati. Non per riderne. Ogni anno chiedo agli studenti di sceglierne uno e di rispondere a una sola domanda: per chi sarebbe stata una buona idea? Quello della sveglia, per inciso, ha trovato un acquirente l'anno scorso. Un parco divertimenti.
+w targa=Gedenktafel | inclinava=kippte | scopo=Zweck | malinteso=Missverständnis | vetrina=Vitrine | bocciati=durchgefallen | parco divertimenti=Freizeitpark
+? L'esempio della sveglia dimostra che… # un'invenzione può funzionare e fallire. # una volta si dormiva meglio. # gli inventori lavorano da soli.
+> Funzionava alla perfezione. L'inventore ne vendette tre
+? Secondo il relatore, la maggior parte dei fallimenti fu dovuta… # al non aver capito che cosa volesse la gente. # a errori tecnici durante la fabbricazione. # alla mancanza di pubblicità.
+> Risolvevano brillantemente un problema che nessuno aveva
+? Delle invenzioni di successo dice che… # spesso nacquero con un altro fine. # furono pianificate nei minimi dettagli. # erano copie di altre.
+> Molte cose che usiamo ogni giorno nacquero per un altro scopo
+? La vetrina della facoltà serve a… # imparare a guardare le idee in un altro modo. # mettere in guardia gli studenti meno bravi. # vendere vecchi progetti.
+> per chi sarebbe stata una buona idea?
 
-# h-c1-alquiler ; Una casera poco corriente
-- M: Le enseño el piso, pero ya le aviso de que tengo mis manías.
-- H: Usted dirá.
-- M: No subo el alquiler mientras el inquilino siga siendo el mismo. A cambio, quien se va me busca a otro. Llevo así desde el noventa y ocho y no he puesto un anuncio en mi vida.
-- H: ¿Y no pierde dinero? En esta calle se paga el doble.
-- M: Lo que pierdo por un lado lo gano por otro. Nadie me ha dejado a deber un mes, ni me ha llamado de madrugada por una bombilla. Mi cuñado cobra el doble y se lo gasta en abogados.
-- H: Suena demasiado bien. ¿Dónde está la trampa?
-- M: En la cocina. Es de cuando se construyó la casa y no pienso cambiarla. Y en la del cuarto, que ensaya castañuelas los domingos.
-- H: Con lo que estoy pagando ahora, me ensaya un tablao entero y no protesto.
-- M: Otra cosa: nada de mandarme el dinero con esas aplicaciones. Viene usted el día uno, me lo trae y se toma un café. Si no viene el día tres, subo yo a ver si le ha pasado algo.
-- H: ¿Eso es una cláusula del contrato?
-- M: El café, no. Lo de subir, téngalo por seguro.
-w manías=Marotten | inquilino=Mieter | a cambio=im Gegenzug | dejado a deber=schuldig geblieben | trampa=Haken, Falle | ensaya=probt, übt | castañuelas=Kastagnetten | tablao=Flamencobühne | cláusula=Klausel
-? La casera encuentra inquilinos… # a través de los anteriores. # por anuncios en internet. # gracias a su cuñado.
-> quien se va me busca a otro
-? Cobra poco porque… # le compensa por la tranquilidad. # el piso está en mal estado. # no conoce los precios de la zona.
-> Lo que pierdo por un lado lo gano por otro
-? Menciona a su cuñado como ejemplo de… # quien gana más y tiene más problemas. # propietario que trata bien a sus inquilinos. # inquilino que no paga.
-> cobra el doble y se lo gasta en abogados
-? Con lo del tablao, el hombre da a entender que… # el ruido no le importaría. # es aficionado al flamenco. # quiere negociar el precio.
-> me ensaya un tablao entero y no protesto
-? La costumbre del café muestra que la casera… # se preocupa por sus inquilinos. # desconfía de los bancos extranjeros. # quiere vigilar el piso.
-> subo yo a ver si le ha pasado algo
+# h-c1-affitto ; Una padrona di casa fuori dal comune
+- M: Le faccio vedere l'appartamento, ma l'avverto che ho le mie fissazioni.
+- H: Mi dica.
+- M: Non aumento l'affitto finché l'inquilino resta lo stesso. In cambio, chi se ne va me ne trova un altro. Vado avanti così dal novantotto e non ho mai messo un annuncio in vita mia.
+- H: E non ci perde? In questa via si paga il doppio.
+- M: Quello che perdo da una parte lo guadagno dall'altra. Nessuno mi ha mai lasciato un mese da pagare, né mi ha chiamata in piena notte per una lampadina. Mio cognato chiede il doppio e se lo spende in avvocati.
+- H: Sembra troppo bello. Dov'è la fregatura?
+- M: Nella cucina. È di quando hanno costruito la casa e non ho intenzione di cambiarla. E in quella del quarto piano, che la domenica si esercita con il tamburello.
+- H: Con quello che pago adesso, può esercitarsi un'intera banda di paese e non protesto.
+- M: Un'altra cosa: niente soldi mandati con quelle applicazioni. Lei viene il giorno uno, me li porta e si beve un caffè. Se il tre non si è visto, salgo io a vedere se le è successo qualcosa.
+- H: È una clausola del contratto?
+- M: Il caffè no. Che io salga, può starne certo.
+w fissazioni=Marotten | l'inquilino=der Mieter | in cambio=im Gegenzug | lasciato un mese da pagare=eine Monatsmiete schuldig geblieben | fregatura=Haken, Falle | si esercita=übt | tamburello=Tamburin | banda=Blaskapelle | clausola=Klausel
+? La padrona di casa trova gli inquilini… # tramite quelli precedenti. # con annunci su internet. # grazie a suo cognato.
+> chi se ne va me ne trova un altro
+? Chiede poco perché… # la tranquillità la ripaga. # l'appartamento è in cattivo stato. # non conosce i prezzi della zona.
+> Quello che perdo da una parte lo guadagno dall'altra
+? Cita suo cognato come esempio di… # chi incassa di più e ha più problemi. # proprietario che tratta bene i suoi inquilini. # inquilino che non paga.
+> chiede il doppio e se lo spende in avvocati
+? Con la frase sulla banda, l'uomo lascia intendere che… # il rumore non gli darebbe fastidio. # è appassionato di musica popolare. # vuole trattare sul prezzo.
+> può esercitarsi un'intera banda di paese e non protesto
+? L'abitudine del caffè mostra che la padrona di casa… # ha a cuore i suoi inquilini. # diffida delle banche straniere. # vuole sorvegliare l'appartamento.
+> salgo io a vedere se le è successo qualcosa
 `;

@@ -20,7 +20,7 @@ Aufbau und Technik stammen von der Schwester-App LoEntiendo (Spanisch); die Inha
 | **Mein Weg** | Tagesplan, Vortests, Förder-Lektionen, Fehlertraining, Wiederholung, Kompetenzmodell |
 | **Übersetzer** | Italienisch ↔ Deutsch: KI mit eigenem Schlüssel, Gerät, MyMemory oder Offline-Wortanalyse |
 | **Spiele** | 18 Lernspiele |
-| **Prüfungen** | Einstufungstest, Überblick über CILS, CELI und PLIDA (Modelltests geplant) |
+| **Prüfungen** | Einstufungstest, Überblick über CILS, CELI und PLIDA, Probeprüfungen A1–C2 mit Zeitlimit und Auswertung (Aufbau wie PLIDA) |
 | **Motivation** | XP, Serie, Tagesziel, Stufen, Erfolge, Lernnachweis als PDF |
 | **Sonstiges** | Stimmen it-IT / it-CH, Oberfläche Deutsch oder Italienisch, hell/dunkel, zwei Designs, offline als PWA, Sync über Ordner/NAS/Google Drive |
 

@@ -1,175 +1,175 @@
 export default `
 @ b1-passato-remoto
-> Setze in die Vergangenheit # Es tarde y no hay nadie en la calle. (aquella noche) # Aquella noche era tarde ^ y no había nadie en la calle. # Beschreibung der Szene → Imperfecto.
-> Verbinde die Sätze mit „mientras“ # Yo leía. Mi hermano tocaba la guitarra. # Mientras yo leía, ^ mi hermano tocaba la guitarra. # Zwei gleichzeitige Handlungen → beide Imperfecto.
-> Setze in die Vergangenheit # Salgo de casa y me doy cuenta de que no llevo las llaves. # Salí de casa ^ y me di cuenta de que no llevaba las llaves. # Ereignisse Indefinido, Zustand Imperfecto.
-! Ayer *conocía* a mi nueva jefa en la reunión. # conocí # conocer im Indefinido = kennenlernen.
-! Cuando era pequeño, mi abuelo me *contó* un cuento todas las noches. # contaba # todas las noches = Gewohnheit → Imperfecto.
-! No fui a la fiesta porque *estuve* enferma en ese momento y no podía levantarme. # estaba # Grund und Zustand im Hintergrund → Imperfecto.
-= Íbamos a salir, pero empezó a llover. # iba a + Infinitiv = wollten gerade; dann das Ereignis im Indefinido.
+> Setze in die Vergangenheit # È tardi e non c'è nessuno per strada. (quella notte) # Quella notte era tardi ^ e non c'era nessuno per strada. # Beschreibung der Szene → Imperfetto.
+> Setze ins Passato remoto # Dante è nato a Firenze nel 1265. # Dante ^ nacque a Firenze nel 1265. # nascere → nacque.
+> Setze ins Passato remoto # Sono uscito di casa e ho chiuso la porta. # Uscii di casa ^ e chiusi la porta. # uscire regelmäßig: uscii; chiudere unregelmäßig: chiusi.
+! Quando il re *sentiva* la notizia, scoppiò a piangere. # sentì # Einmaliges Ereignis im Vordergrund → Passato remoto.
+! Da bambino mio nonno *andò* a scuola a piedi tutti i giorni. # andava # tutti i giorni = Gewohnheit → Imperfetto.
+! Nel 1860 Garibaldi *partiò* da Quarto con i Mille. # partì # Verben auf -ire: 3. Person auf -ì.
+= Stavamo per uscire, ma cominciò a piovere. # stavamo per + Infinitiv = wollten gerade; dann das Ereignis im Passato remoto.
 @ b1-congiuntivo-presente
-> Beginne mit „Quiero que“ # Vienes a mi casa. # Quiero que ^ vengas a mi casa. # querer que + Subjuntivo: venir → venga.
-> Beginne mit „Espero que“ # Mañana hace buen tiempo. # Espero que ^ [mañana haga buen tiempo/haga buen tiempo mañana]. # esperar que + Subjuntivo: hacer → haga.
-> Beginne mit „Ojalá“ # Encontramos entradas. # Ojalá ^ (que) encontremos entradas. # ojalá + Subjuntivo; bei nosotros kein Stammwechsel.
-> Beginne mit „No creo que“ # Luis sabe la respuesta. # No creo que ^ Luis sepa la respuesta. # Zweifel → Subjuntivo: saber → sepa.
-! Quiero que me *dices* la verdad. # digas # querer que + Subjuntivo.
-! Ojalá mi equipo *gana* el partido. # gane | ganara # ojalá + Subjuntivo.
-! Es posible que ellos *conozcen* el camino. # conozcan # -er-Verben bekommen im Subjuntivo -a-: conozcan.
-= Sé que vive en Málaga. # Wissen ist eine Tatsache → Indikativ.
+> Beginne mit „Voglio che“ # Vieni a casa mia. # Voglio che ^ (tu) venga a casa mia. # volere che + Congiuntivo: venire → venga.
+> Beginne mit „Spero che“ # Domani fa bel tempo. # Spero che ^ [domani faccia bel tempo/faccia bel tempo domani]. # sperare che + Congiuntivo: fare → faccia.
+> Beginne mit „Bisogna che“ # Finite i compiti. # Bisogna che ^ (voi) finiate i compiti. # bisogna che + Congiuntivo: voi → -iate.
+> Beginne mit „Non credo che“ # Luca sa la risposta. # Non credo che ^ Luca sappia la risposta. # Zweifel → Congiuntivo: sapere → sappia.
+! Voglio che mi *dici* la verità. # dica | diciate # volere che + Congiuntivo.
+! Spero che la mia squadra *vince* la partita. # vinca # sperare che + Congiuntivo.
+! È possibile che loro *capiscono* il problema. # capiscano # Verben auf -ere und -ire bekommen im Congiuntivo -a-: capiscano.
+= So che vive a Palermo. # Wissen ist eine Tatsache → Indikativ.
 @ b1-imperativo
-> Verneine den Satz # ¡Abre la ventana! # ¡No abras ^ la ventana! # Verneinter Imperativ = Subjuntivo: no abras.
-> Verneine den Satz # ¡Dímelo! # ¡No me lo digas! # Verneint stehen die Pronomen vor dem Verb.
-> Setze in den bejahten Imperativ # ¡No te sientes ahí! # ¡Siéntate ahí! # Bejaht hängen die Pronomen am Verb – mit Tilde.
-> Setze in den Imperativ (usted) # Tiene que venir mañana. # Venga ^ mañana. # venir → venga.
-> Ersetze das Objekt durch ein Pronomen # ¡Compra el pan! # ¡Cómpralo! # Angehängtes Pronomen: Tilde auf der betonten Silbe.
-! ¡No *come* tan rápido, hijo! # comas # Verneint mit Subjuntivo: no comas.
-! ¡*Salís* de aquí ahora mismo, chicos! # Salid | Salgan # vosotros-Imperativ: -r → -d.
-! No *preocúpate*, todo irá bien. # te preocupes # Verneint: Pronomen davor und Subjuntivo.
-= Ponte el abrigo, que hace frío. # poner + te → ponte. Richtig.
+> Verneine den Satz # Apri la finestra! # Non aprire ^ la finestra! # Verneinter Imperativ bei tu = non + Infinitiv.
+> Verneine den Satz # Dimmelo! # Non dirmelo! | Non me lo dire! # Verneint hängen die Pronomen am Infinitiv oder stehen davor.
+> Setze in den bejahten Imperativ # Non sederti lì! # Siediti lì! # Bejaht hängt das Pronomen am Verb: siedi + ti.
+> Setze in den Imperativ (Lei) # Deve venire domani. # Venga ^ domani. # venire → venga.
+> Ersetze das Objekt durch ein Pronomen # Compra il pane! # Compralo! # Bejaht hängt das Pronomen am Verb. Betont bleibt die erste Silbe, ohne Akzentzeichen.
+! Non *mangia* così in fretta, Luca! # mangiare # Verneint bei tu: non + Infinitiv.
+! Ragazzi, *uscire* subito di qui! # uscite # voi-Imperativ = Präsensform: uscite.
+! Non *preoccupati*, andrà tutto bene. # preoccuparti | ti preoccupare # Verneint: Infinitiv mit Pronomen.
+= Mettiti il cappotto, che fa freddo. # metti + ti → mettiti. Richtig.
 @ b1-pronomi-combinati
-> Ersetze beide Objekte durch Pronomen # Tengo que devolver el dinero a Juan. # Se lo tengo que devolver. | Tengo que devolvérselo. # Vor dem konjugierten Verb oder – mit Tilde – am Infinitiv.
-> Ersetze beide Objekte durch Pronomen # Han contado la noticia a nosotros. # Nos la han contado. # Person vor Sache: nos la.
-> Ersetze beide Objekte durch Pronomen # Estoy explicando el problema a mi jefe. # Se lo estoy explicando. | Estoy explicándoselo. # Beide Stellungen gehen; angehängt mit Tilde.
-> Ersetze beide Objekte durch Pronomen # Manda las fotos a tu prima. (tú) # Mándaselas. # Bejahter Imperativ: beide Pronomen hinten dran, Tilde.
-! ¿Me prestas tu coche? – Claro, *le* lo presto. # te # an dich → te lo presto.
-! El vestido es precioso, ¿quién *le* lo ha hecho a tu hija? # se # le + lo → se lo.
-! *Traemelo* cuando puedas. # Tráemelo # Zwei Pronomen angehängt → Tilde: tráemelo.
-= A mis padres ya se lo he dicho. # les + lo → se lo, auch im Plural.
+> Ersetze beide Objekte durch Pronomen # Devo restituire i soldi a Gianni. # Glieli devo restituire. | Devo restituirglieli. # gli + li → glieli; vor dem konjugierten Verb oder am Infinitiv.
+> Ersetze beide Objekte durch Pronomen # Hanno raccontato la storia a noi. # Ce l'hanno raccontata. # ci + la → ce la, vor Vokal ce l'; das Partizip passt sich an.
+> Ersetze beide Objekte durch Pronomen # Sto spiegando il problema al mio capo. # Glielo sto spiegando. | Sto spiegandoglielo. # Beide Stellungen gehen: vor stare oder am Gerundio.
+> Ersetze beide Objekte durch Pronomen # Manda le foto a tua cugina! # Mandagliele! # Bejahter Imperativ: beide Pronomen hinten dran.
+! Mi presti la macchina? – Certo, *ti* la presto. # te # Vor lo/la/li/le wird ti zu te.
+! Il libro di Anna? *Lelo* riporto domani. # Glielo # le + lo → glielo, in einem Wort.
+! Se hai un problema, *dimelo* subito! # dimmelo # Nach di' verdoppelt sich das m: dimmelo.
+= I miei genitori lo sanno già: gliel'ho detto ieri. # gli + lo + ho → gliel'ho, auch für „ihnen“.
 @ b1-indicativo-vs-congiuntivo
-> Beginne mit „No creo que“ # Creo que tienes razón. # No creo que ^ tengas razón. # Verneintes creer → Subjuntivo.
-> Beginne mit „Creo que“ # No creo que sea tarde. # Creo que ^ es tarde. # Bejahtes creer → Indikativ.
-> Beginne mit „Es verdad que“ # Dudo que trabaje mucho. # Es verdad que ^ trabaja mucho. # Gewissheit → Indikativ.
-> Beginne mit „Es probable que“ # Seguramente llegan tarde. # Es probable que ^ lleguen tarde. # Wahrscheinlichkeit → Subjuntivo.
-! Creo que *sea* una buena idea. # es | =No creo que sea una buena idea. # creo que + Indikativ.
-! No pienso que *es* justo. # sea # no pienso que + Subjuntivo.
-! A lo mejor *venga* mi prima. # viene # a lo mejor steht immer mit Indikativ.
-= Quizá tengamos suerte. # quizá + Subjuntivo drückt Unsicherheit aus.
+> Beginne mit „Non credo che“ # Hai ragione. # Non credo che ^ (tu) abbia ragione. # Zweifel → Congiuntivo.
+> Beginne mit „Credo che“ # È tardi. # Credo che ^ sia tardi. # Auch bejahtes credere verlangt den Congiuntivo.
+> Beginne mit „È vero che“ # Dubito che lui lavori molto. # È vero che ^ (lui) lavora molto. # Gewissheit → Indikativ.
+> Beginne mit „È probabile che“ # Forse arrivano tardi. # È probabile che ^ (loro) arrivino tardi. # Wahrscheinlichkeit → Congiuntivo.
+! Credo che *è* una buona idea. # sia # credere che + Congiuntivo.
+! So che Marta *abbia* ragione. # ha # Sicheres Wissen → Indikativ.
+! Secondo me *sia* troppo tardi. # è # Nach secondo me steht der Indikativ.
+= Forse abbiamo fortuna. # forse steht mit Indikativ, obwohl es unsicher ist.
 @ b1-congiuntivo-desideri-emozioni
-> Beginne mit „Me alegra que“ # Estás mejor. # Me alegra que ^ estés mejor. # Gefühl + que + Subjuntivo.
-> Beginne mit „Te pido que“ # Hablas más bajo. # Te pido que ^ hables más bajo. # Bitte → Subjuntivo.
-> Beginne mit „Es importante que“ # Dormimos ocho horas. # Es importante que ^ durmamos ocho horas. # dormir: nosotros → durmamos.
-> Verwende „prefiero que“ # Prefiero cocinar yo. (tú) # Prefiero que ^ cocines tú. # Zwei verschiedene Personen → que + Subjuntivo.
-! Mi madre quiere que *estudio* Derecho. # estudie | estudies # Wunsch an andere → Subjuntivo.
-! Me da pena que no *puedes* venir. # puedas | pueda # Gefühl → Subjuntivo.
-! Quiero *que* ir al cine contigo. # - # Gleiche Person → Infinitiv ohne que.
-= Quiero aprender a bailar. # Gleiche Person → Infinitiv, kein que.
+> Beginne mit „Sono contento che“ # Stai meglio. # Sono contento che ^ (tu) stia meglio. # Gefühl + che + Congiuntivo.
+> Beginne mit „Desidero che“ # Parlate più piano. # Desidero che ^ (voi) parliate più piano. # Wunsch → Congiuntivo.
+> Beginne mit „È importante che“ # Dormono otto ore. # È importante che ^ (loro) dormano otto ore. # dormire: loro → dormano.
+> Verwende „preferisco che“ # Preferisco cucinare io. (tu) # Preferisco che ^ [cucini tu/tu cucini]. # Zwei verschiedene Personen → che + Congiuntivo.
+! Mia madre vuole che *studio* legge. # studi | io studi # Wunsch an andere → Congiuntivo.
+! Mi dispiace che non *puoi* venire. # possa # Gefühl → Congiuntivo.
+! Voglio *che* venire al cinema con te. # - # Gleiche Person → Infinitiv ohne che.
+= Voglio imparare a ballare. # Gleiche Person → Infinitiv, kein che.
 @ b1-congiuntivo-congiunzioni
-> Verbinde die Sätze mit „para que“ # Te lo explico. Lo entiendes. # Te lo explico ^ para que lo entiendas. # para que immer mit Subjuntivo.
-> Verbinde die Sätze mit „antes de que“ # Vámonos. Empieza a llover. # Vámonos ^ antes de que empiece a llover. # antes de que immer mit Subjuntivo.
-> Beginne mit „Cuando“ # Llegaré a casa y te llamaré. # Cuando ^ llegue a casa, te llamaré. # Zukunft → cuando + Subjuntivo.
-> Verbinde die Sätze mit „sin que“ # Sale de casa. Nadie la ve. # Sale de casa ^ sin que nadie la vea. # sin que immer mit Subjuntivo.
-! Cuando *tendrás* tiempo, avísame. # tengas # Nach cuando nie Futur, sondern Subjuntivo.
-! Te dejo mi número por si me *necesites*. # necesitas # por si + Indikativ.
-! Puedes salir con tal de que *vuelves* pronto. # vuelvas # con tal de que + Subjuntivo.
-= Cuando llego a casa, siempre me quito los zapatos. # Gewohnheit → Indikativ.
+> Verbinde die Sätze mit „perché“ # Te lo spiego. Lo capisci. # Te lo spiego ^ perché (tu) lo capisca. # perché = damit → Congiuntivo.
+> Verbinde die Sätze mit „prima che“ # Andiamo via. Comincia a piovere. # Andiamo via ^ prima che cominci a piovere. # prima che immer mit Congiuntivo.
+> Beginne mit „Benché“ # Piove, ma esco. # Benché ^ piova, esco. | Benché piova, esco lo stesso. # benché immer mit Congiuntivo.
+> Verbinde die Sätze mit „senza che“ # Esce di casa. Nessuno la vede. # Esce di casa ^ senza che nessuno la veda. # senza che immer mit Congiuntivo.
+! Quando *abbia* tempo, chiamami. # hai | avrai # quando steht mit Indikativ, auch für die Zukunft.
+! Anche se *sia* tardi, resto ancora un po'. # è # anche se + Indikativ. Mit Congiuntivo: benché sia tardi.
+! Puoi uscire, purché mi *dici* a che ora torni. # dica # purché + Congiuntivo.
+= Quando arrivo a casa, mi tolgo sempre le scarpe. # Gewohnheit → Indikativ.
 @ b1-futuro-semplice
-> Setze ins Futur # Mañana tengo una reunión. # Mañana ^ tendré una reunión. # tener → tendr-.
-> Setze ins Futur # Os decimos la verdad. # Os diremos la verdad. # decir → dir-.
-> Setze ins Futur # No hay problemas. # No habrá problemas. # haber → habrá, immer Singular.
-> Drücke eine Vermutung aus # Probablemente está en casa. # Estará ^ en casa. # Vermutung über die Gegenwart: Futur.
-! El lunes *poneré* una lavadora. # pondré # poner → pondr-.
-! Vosotros *hareis* la cena. # haréis # vosotros → -éis mit Tilde.
-! ¿Qué hora es? – No sé, *serán* la una. # será # la una ist Singular → será.
-= Mis padres vendrán en agosto. # venir → vendr-. Richtig.
+> Setze ins Futuro # Domani ho una riunione. # Domani ^ avrò una riunione. # avere → avr-.
+> Setze ins Futuro # Vi diciamo la verità. # Vi diremo la verità. # dire → dir-.
+> Setze ins Futuro # Non ci sono problemi. # Non ci saranno problemi. # essere → sar-: ci saranno.
+> Drücke eine Vermutung aus # Probabilmente è a casa. # Sarà ^ a casa. # Vermutung über die Gegenwart: Futuro.
+! Lunedì *venirò* da te. # verrò # venire → verr-.
+! Domani voi *farerete* i compiti. # farete # fare → far-: farete.
+! Che ore sono? – Non lo so, *saranno* l'una. # sarà # l'una ist Singular → sarà.
+= I miei genitori verranno ad agosto. # venire → verr-. Richtig.
 @ b1-condizionale
-> Sag es höflicher mit „poder“ # ¿Puedes ayudarme? # ¿Podrías ^ ayudarme? # Konditional = höflicher.
-> Beginne mit „Yo que tú“ # Habla con ella. # Yo que tú, ^ hablaría con ella. # Rat: yo que tú + Konditional.
-> Setze in den Konditional # Me gusta vivir junto al mar. # Me gustaría vivir junto al mar. # Wunsch: me gustaría.
-> Setze in den Konditional # No hacemos nada. # No haríamos nada. # hacer → haríamos.
-! Yo en tu lugar no *diré* nada. # diría # Rat → Konditional.
-! ¿Qué *hacerías* tú con un millón? # harías # hacer → har-.
-! Ayer me dijo que hoy *traerá* el vino, pero no lo ha traído. # traería # Zukunft aus Sicht der Vergangenheit → Konditional.
-= Serían las tres cuando llegó. # Vermutung über die Vergangenheit: Konditional.
+> Sag es höflicher mit „potere“ # Puoi aiutarmi? # Potresti ^ aiutarmi? # Condizionale = höflicher.
+> Beginne mit „Al posto tuo“ # Parla con lei. # Al posto tuo ^ parlerei con lei. | Al posto tuo le parlerei. | Al posto tuo io parlerei con lei. # Rat: al posto tuo + Condizionale.
+> Setze ins Condizionale # Mi piace vivere vicino al mare. # Mi piacerebbe vivere vicino al mare. # Wunsch: mi piacerebbe.
+> Setze ins Condizionale # Non facciamo niente. # Non faremmo niente. # fare → faremmo mit Doppel-m; faremo ist Futuro.
+! Io al posto tuo non *dirò* niente. # direi # Rat → Condizionale.
+! Che cosa *faceresti* con un milione? # faresti # fare → far-.
+! Noi *verremo* volentieri, ma purtroppo non abbiamo tempo. # verremmo # Nicht wirklich möglich → Condizionale mit mm.
+= Dovresti riposarti un po'. # Rat mit dovere im Condizionale. Richtig.
 @ b1-trapassato-prossimo
-> Verwende „ya“ + Pluscuamperfecto # Salió el tren. Después llegamos. # Cuando llegamos, ^ el tren ya había salido. | Cuando llegamos, ya había salido el tren. # Früher abgeschlossen → había + Partizip.
-> Setze ins Pluscuamperfecto # Nunca he visto el mar. (hasta entonces) # Hasta entonces nunca ^ había visto el mar. # había + Partizip.
-> Setze ins Pluscuamperfecto # Hemos hecho las maletas. # Habíamos hecho las maletas. # nosotros → habíamos.
-! Cuando llegué, mis amigos ya *han* cenado. # habían # Vor einem Punkt in der Vergangenheit → habían cenado.
-! Me dijo que había *escribido* la carta. # escrito # escribir → escrito.
-! No tenía hambre porque ya *hube* comido. # había # Üblich ist nur había comido.
-= Estaba nerviosa porque nunca había volado. # Vorzeitigkeit, richtig.
+> Verwende „già“ + Trapassato prossimo # Il treno è partito. Poi siamo arrivati. # Quando siamo arrivati, ^ il treno era già partito. # Früher abgeschlossen → era/aveva + Partizip.
+> Setze ins Trapassato prossimo # Non ho mai visto il mare. (fino ad allora) # Fino ad allora non ^ avevo mai visto il mare. # avevo + Partizip.
+> Setze ins Trapassato prossimo # Abbiamo fatto le valigie. # Avevamo fatto le valigie. # noi → avevamo.
+! Quando sono arrivato, i miei amici *hanno* già cenato. # avevano # Vor einem Punkt in der Vergangenheit → avevano cenato.
+! Mi ha detto che aveva *scrivuto* la lettera. # scritto # scrivere → scritto.
+! Non avevo fame perché *ero* già mangiato. # avevo # mangiare mit avere: avevo mangiato.
+= Era nervosa perché non aveva mai preso l'aereo. # Vorzeitigkeit, richtig.
 @ b1-accentazione
-! Los *examenes* son en junio. # exámenes # Betonung auf der drittletzten Silbe → immer Tilde.
-! *Tu* siempre llegas tarde. # Tú # tú = du, tu = dein.
-! Dime *que* te pasa. # qué # Auch in der indirekten Frage mit Tilde.
-! No quiero café, prefiero *te*. # té # té = Tee, te = dich/dir.
-! Mi hermano es muy *jóven*. # joven # Endet auf -n, vorletzte Silbe betont → keine Tilde.
-! Quiero *mas* pan, por favor. # más # más = mehr.
-= Las canciones de este disco son geniales. # canción verliert im Plural die Tilde: canciones.
+! *E'* tardi, andiamo a casa. # È # Auch groß geschrieben mit Akzent, nicht mit Apostroph: È.
+! Non viene *ne* Marta né Luca. # né # né … né = weder … noch, mit Akzent; ne = davon.
+! Preferisco il *te* al caffè. # tè # tè = Tee, te = dich/dir.
+! Mio *nono* ha ottant'anni. # nonno # nonno = Großvater mit Doppel-n; nono = der neunte.
+! Ci vediamo *lunedi* mattina. # lunedì # Letzte Silbe betont → Akzent: lunedì.
+! Mio fratello ha *ventitrè* anni. # ventitré | 23 # Zusammensetzungen mit tre haben é: ventitré.
+= Le università italiane sono molto antiche. # Der Akzent bleibt im Plural: le università.
 @ b1-perifrasi
-> Verwende „acabar de“ # He llegado hace un minuto. # Acabo de ^ llegar. # acabar de + Infinitiv = gerade eben.
-> Verwende „volver a“ # Llamó otra vez. # Volvió a ^ llamar. # volver a + Infinitiv = noch einmal.
-> Verwende „soler“ # Normalmente ceno a las nueve. # Suelo ^ cenar a las nueve. # soler + Infinitiv, ohne Präposition.
-> Verwende „dejar de“ # Ya no fumo. (desde enero) # En enero ^ dejé de fumar. # dejar de + Infinitiv = aufhören.
-! Acabo *a* comer, gracias. # de # acabar de + Infinitiv.
-! Empezó *de* llover a las cinco. # a # empezar a + Infinitiv.
-! Llevo dos horas *esperar*. # esperando # llevar + Zeit + Gerundio.
-= Mi abuela suele levantarse temprano. # soler + Infinitiv. Richtig.
+> Verwende „appena“ # Sono arrivato un minuto fa. # Sono ^ appena arrivato. # essere/avere + appena + Partizip = gerade eben.
+> Verwende „tornare a“ # Marta vive di nuovo a Bari. # Marta ^ è tornata a vivere a Bari. # tornare a + Infinitiv = wieder etwas tun.
+> Verwende „stare per“ # Esco tra un attimo. # Sto ^ per uscire. # stare per + Infinitiv = gleich etwas tun.
+> Verwende „smettere di“ # Non fumo più. (da gennaio) # A gennaio ^ ho smesso di fumare. # smettere di + Infinitiv = aufhören.
+! Ho finito *a* mangiare, grazie. # di # finire di + Infinitiv.
+! Ha cominciato *di* piovere alle cinque. # a # cominciare a + Infinitiv.
+! La situazione sta *migliorare*. # migliorando | per migliorare # stare + Gerundio = gerade dabei sein.
+= Mia nonna continua ad alzarsi presto. # continuare a + Infinitiv, vor a- meist ad. Richtig.
 @ b1-connettivi
-> Beginne mit „Como“ # No salimos porque llovía. # Como ^ llovía, no salimos. # Grund am Satzanfang → como.
-> Verbinde die Sätze mit „aunque“ # Estaba enfermo. Fue a trabajar. # Fue a trabajar ^ aunque estaba enfermo. # Bekannte Tatsache → Indikativ.
-> Verbinde die Sätze mit „así que“ # No había autobuses. Fuimos andando. # No había autobuses, ^ así que fuimos andando. # Folge: así que.
-> Verwende „a pesar de“ # Fuimos a la playa aunque llovía. # Fuimos a la playa ^ a pesar de la lluvia. # a pesar de + Nomen.
-! *Porque* no tenía dinero, no fui. # Como # Am Satzanfang steht como.
-! Vivo aquí desde *cuando* nací. # que # desde que + Satz.
-! Me gusta el campo, *sino* prefiero la ciudad. # pero # sino nur nach Verneinung (nicht … sondern).
-= No es italiano, sino francés. # Nach Verneinung: sino.
+> Beginne mit „Siccome“ # Non siamo usciti perché pioveva. # Siccome ^ pioveva, non siamo usciti. # Grund am Satzanfang → siccome.
+> Verbinde die Sätze mit „anche se“ # Era malato. È andato a lavorare. # È andato a lavorare ^ anche se era malato. # Bekannte Tatsache → Indikativ.
+> Verbinde die Sätze mit „quindi“ # Non c'erano autobus. Siamo andati a piedi. # Non c'erano autobus, ^ quindi siamo andati a piedi. # Folge: quindi.
+> Verwende „nonostante“ # Siamo andati al mare anche se pioveva. # Siamo andati al mare ^ nonostante la pioggia. | Siamo andati al mare nonostante piovesse. # nonostante + Nomen (oder + Congiuntivo).
+! *Perché* non avevo soldi, non ci sono andato. # Siccome | Poiché | Dato che | Visto che # Am Satzanfang steht siccome.
+! Vivo qui *da* sono nato. # da quando # seit + Satz = da quando.
+! Siamo rimasti a casa *perché* del maltempo. # a causa | per via # wegen + Nomen = a causa di; perché leitet einen Satz ein.
+= Non è italiano, ma francese. # nicht … sondern = non … ma.
 @ b1-se-condizioni
-> Beginne mit „Si“ # Quizá tengo tiempo. Entonces te llamaré. # Si ^ tengo tiempo, te llamaré. # si + Präsens, Hauptsatz Futur.
-> Verwende „cuando“ statt „si“ # Si llegas a casa, llámame. # Cuando ^ llegues a casa, llámame. # cuando + Zukunft → Subjuntivo.
-> Beginne mit „Si“ # Estudia o no aprobarás. # Si ^ no estudias, no aprobarás. # Reale Bedingung: si + Präsens.
-! Si *lloverá*, nos quedaremos en casa. # llueve # Nach si nie Futur.
-! Si *tengas* frío, cierra la ventana. # tienes | =Cuando tengas frío, cierra la ventana. # Nach si nie Presente de Subjuntivo.
-! Depende de si *haga* sol. # hace # depende de si + Indikativ.
-= Si quieres, te acompaño. # si + Präsens, Hauptsatz Präsens. Richtig.
+> Beginne mit „Se“ # Forse avrò tempo. Allora ti chiamerò. # Se ^ [avrò/ho] tempo, ti [chiamerò/chiamo]. # se + Futuro oder Präsens, Hauptsatz Futuro.
+> Verwende „quando“ statt „se“ # Se arrivi a casa, chiamami. # Quando ^ [arrivi/arriverai/sei arrivato/sei arrivata/sarai arrivato/sarai arrivata] a casa, chiamami. # se = falls, quando = sobald es so weit ist (Indikativ).
+> Beginne mit „Se“ # Studia o non passerai l'esame. # Se ^ non studi, non [passerai/passi] l'esame. | Se non studierai, non passerai l'esame. # Reale Bedingung: se + Präsens (oder Futuro).
+! Se *pioverebbe* domani, resteremo a casa. # piove | pioverà # Nach se nie Condizionale.
+! Se *abbia* freddo, chiudi la finestra. # hai # Nach se nie Congiuntivo presente.
+! *Quando* per caso domani non piove, andiamo al mare. # Se # „wenn“ im Sinn von „falls“ = se.
+= Se vuoi, ti accompagno. # se + Präsens, Hauptsatz Präsens. Richtig.
 @ b1-si-impersonale
-> Verwende „se“ # La gente come mucho pescado en Galicia. # En Galicia ^ se come mucho pescado. # se + 3. Person Singular.
-> Verwende „se“ # Alquilan habitaciones. # Se alquilan ^ habitaciones. # habitaciones ist Plural → alquilan.
-> Verwende „la gente“ # Todos dicen que es muy caro. # La gente ^ dice que es muy caro. # la gente ist Singular.
-! La gente *son* muy amable aquí. # es # la gente → Singular.
-! Se *necesita* camareros con experiencia. # necesitan # Plural: se necesitan camareros.
-! Todo el mundo *saben* que es verdad. # sabe # todo el mundo → Singular.
-= La mayoría de mis amigos viven lejos. # Bei la mayoría de + Plural ist der Plural üblich.
+> Verwende „si“ # La gente mangia molto pesce in Liguria. # In Liguria ^ si mangia molto pesce. # si + 3. Person Singular.
+> Verwende „si“ # Affittano camere. # Si affittano ^ camere. # camere ist Plural → affittano.
+> Verwende „la gente“ # Tutti dicono che è molto caro. # La gente ^ dice che è molto caro. # la gente ist Singular.
+! Qui la gente *sono* molto gentile. # è # la gente → Singular.
+! Si *cerca* camerieri con esperienza. # cercano # Plural: si cercano camerieri.
+! Quando si è *stanco*, si lavora male. # stanchi # Nach si è steht das Adjektiv im Plural: stanchi.
+= In montagna ci si alza presto. # Reflexiv + unpersönlich: si + si → ci si.
 @ b1-discorso-indiretto
-> Setze in die indirekte Rede # Ana: «Estoy cansada». # Ana dijo que ^ estaba cansada. # Präsens → Imperfecto.
-> Setze in die indirekte Rede # Luis: «Llegaré tarde». # Luis dijo que ^ llegaría tarde. # Futur → Konditional.
-> Setze in die indirekte Rede # Mi jefa: «¿Tienes tiempo?» # Mi jefa me preguntó si ^ tenía tiempo. # Ja/Nein-Frage → si.
-> Setze in die indirekte Rede # Eva: «¡Llámame!» # Eva me pidió que ^ [la/le] [llamara/llamase]. # Aufforderung → que + Subjuntivo.
-! Me preguntó *que* vivía solo. # si # Ja/Nein-Frage: preguntar si.
-! Dijo que ya *ha* comido. # había # dijo → había comido.
-! Me preguntó dónde *vivo* en aquella época. # vivía # Vergangenheit → vivía.
-= Dice que no tiene hambre. # Einleitung im Präsens → keine Zeitverschiebung.
+> Setze in die indirekte Rede # Anna: «Sono stanca». # Anna ha detto che ^ era stanca. # Präsens → Imperfetto.
+> Setze in die indirekte Rede # Luca: «Arriverò tardi». # Luca ha detto che ^ sarebbe arrivato tardi. # Futuro → Condizionale passato.
+> Setze in die indirekte Rede # Il mio capo: «Hai tempo?» # Il mio capo mi ha chiesto se ^ [avevo/avessi] tempo. # Ja/Nein-Frage → se.
+> Setze in die indirekte Rede # Eva: «Chiamami!» # Eva mi ha chiesto di ^ chiamarla. # Aufforderung → di + Infinitiv.
+! Mi ha chiesto *che* vivevo da solo. # se # Ja/Nein-Frage: chiedere se.
+! Quando l'ho chiamato, mi ha detto che *ha* già mangiato. # aveva # Einleitung in der Vergangenheit → aveva mangiato.
+! Ha promesso che il giorno dopo *verrebbe*. # [sarebbe venuto/sarebbe venuta] # Zukunft aus Sicht der Vergangenheit → Condizionale passato.
+= Dice che non ha fame. # Einleitung im Präsens → keine Zeitverschiebung.
 @ b1-verbi-sentimento
-> Verwende „me molesta que“ # Fumas en casa. # Me molesta que ^ fumes en casa. # Gefühl + que + Subjuntivo.
-> Verwende „me hace ilusión“ # Tengo muchas ganas de viajar contigo. # Me hace ilusión ^ viajar contigo. # Gleiche Person → Infinitiv.
-> Setze in den Plural # Me preocupa la noticia. # Me preocupan ^ las noticias. # las noticias → preocupan.
-! Me molesta que la gente *grita* en el tren. # grite # Gefühl → Subjuntivo.
-! Me *pone* nervioso los exámenes. # ponen # los exámenes → ponen.
-! A mi hermana *la* da miedo la oscuridad. # le # dar miedo a alguien → le.
-= Nos encanta que vengas a vernos. # encantar que + Subjuntivo. Richtig.
+> Verwende „mi dà fastidio che“ # Lui fuma in casa. # Mi dà fastidio che ^ (lui) fumi in casa. # Gefühl + che + Congiuntivo.
+> Verwende „mi fa piacere“ # Sono felice di viaggiare con te. # Mi fa piacere ^ viaggiare con te. # Gleiche Person → Infinitiv.
+> Setze in den Plural # Mi preoccupa la notizia. # Mi preoccupano ^ le notizie. # le notizie → preoccupano.
+! Mi dà fastidio che la gente *grida* in treno. # gridi | urli # Gefühl → Congiuntivo.
+! Mi *rende* nervoso gli esami. # rendono # gli esami → rendono.
+! Mia sorella odia il buio: *la* fa paura. # le # fare paura a qualcuno → le.
+= Siamo contenti che tu venga a trovarci. # essere contento che + Congiuntivo. Richtig.
 @ b1-relativi
-> Verbinde die Sätze mit „que“ # Tengo un amigo. Vive en Chile. # Tengo un amigo ^ que vive en Chile. # Bekannte Person → Indikativ.
-> Verbinde die Sätze mit „donde“ # Este es el bar. Nos conocimos en él. # Este es el bar ^ donde nos conocimos. # Ort → donde.
-> Verbinde die Sätze mit „con la que“ # Esa es la chica. Trabajo con ella. # Esa es la chica ^ con la que trabajo. # Präposition + Artikel + que.
-> Verwende „busco“ # Tengo un piso que tiene balcón. # Busco un piso ^ que tenga balcón. # Noch unbekannt → Subjuntivo.
-! Necesito a alguien que *habla* chino, ¿conoces a alguna persona así? # hable # Unbekannte Person → Subjuntivo.
-! *Que* me dijiste ayer es verdad. # Lo que # das, was = lo que.
-! La casa en *cual* vivo es antigua. # la que | la cual | que # Präposition + la que.
-= No hay nadie que lo sepa. # Verneinter Bezug → Subjuntivo.
+> Verbinde die Sätze mit „che“ # Ho un amico. Vive in Cile. # Ho un amico ^ che vive in Cile. # Bekannte Person → Indikativ.
+> Verbinde die Sätze mit „dove“ # Questo è il bar. Ci siamo conosciuti lì. # Questo è il bar ^ dove ci siamo conosciuti. # Ort → dove.
+> Verbinde die Sätze mit „con cui“ # Quella è la ragazza. Lavoro con lei. # Quella è la ragazza ^ con cui lavoro. # Nach einer Präposition: cui.
+> Verwende „cerco“ # Ho un appartamento che ha il balcone. # Cerco un appartamento ^ che abbia il balcone. # Noch unbekannt → Congiuntivo.
+! La signora con *che* parlo è mia zia. # cui | la quale # Nach einer Präposition steht cui (oder la quale).
+! *Che* mi hai detto ieri è vero. # Quello che | Ciò che | Quel che # das, was = quello che.
+! Il film *quale* ti ho consigliato è bellissimo. # che # Als Subjekt oder Objekt: che, unveränderlich.
+= Non c'è nessuno che lo sappia. # Verneinter Bezug → Congiuntivo.
 @ b1-valutazioni
-> Beginne mit „Es normal que“ # Estás nervioso. # Es normal que ^ estés nervioso. # Bewertung → Subjuntivo.
-> Beginne mit „Está claro que“ # Quizá hay un error. # Está claro que ^ hay un error. # Tatsache → Indikativ.
-> Beginne mit „Me parece mal que“ # Tiran comida. # Me parece mal que ^ tiren comida. # Bewertung → Subjuntivo.
-! Es lógico que *tienes* miedo. # tengas # Bewertung → Subjuntivo.
-! Es evidente que no *haya* solución. # hay # evidente = Tatsache → Indikativ.
-! *Es* mal que no digas nada. # Está # Mit bien/mal immer estar.
-= Es una pena que no puedas quedarte. # es una pena que + Subjuntivo. Richtig.
+> Beginne mit „È normale che“ # Sei nervoso. # È normale che ^ (tu) sia nervoso. # Bewertung → Congiuntivo.
+> Beginne mit „È chiaro che“ # Forse c'è un errore. # È chiaro che ^ c'è un errore. # Tatsache → Indikativ.
+> Beginne mit „Trovo assurdo che“ # Buttano via il cibo. # Trovo assurdo che ^ (loro) buttino via il cibo. # Bewertung → Congiuntivo.
+! È logico che *hai* paura. # tu abbia | abbia # Bewertung → Congiuntivo.
+! È evidente che Paolo *abbia* torto. # ha # evidente = Tatsache → Indikativ.
+! Il fatto che lui *è* sempre in ritardo mi preoccupa. # sia # Nach il fatto che steht meist der Congiuntivo.
+= È un peccato che tu non possa restare. # è un peccato che + Congiuntivo. Richtig.
 @ b1-verbi-preposizione-ci-ne
-> Verwende „pensar en“ # Tengo a mi abuela en la cabeza. # Pienso ^ en mi abuela. # denken an = pensar en.
-> Verwende „depender de“ # El tiempo decide el plan. # El plan ^ depende del tiempo. # de + el = del.
-> Verwende „olvidarse de“ # Olvidé tu cumpleaños. # Me olvidé ^ de tu cumpleaños. # olvidar algo, aber olvidarse de algo.
-! Sueño *de* una casa en la playa. # con # träumen von = soñar con.
-! Mi hermana se casó *a* un actor. # con # casarse con.
-! Me enamoré *en* su sonrisa. # de # enamorarse de.
-= Confío en ti. # vertrauen auf = confiar en.
+> Verwende „pensare a“ # Ho in mente mia nonna. # Penso ^ a mia nonna. # denken an = pensare a.
+> Verwende „dipendere da“ # Il tempo decide il programma. # Il programma ^ dipende dal tempo. # abhängen von = dipendere da; da + il = dal.
+> Verwende „ne“ # Parliamo spesso di politica. # Ne parliamo ^ spesso. # di + Sache → ne.
+! Mia sorella partecipa *in* un concorso. # a | ad # teilnehmen an = partecipare a.
+! Quante mele vuoi? – *Le* voglio tre. # Ne # Mit einer Zahl steht ne: ne voglio tre.
+! Mi sono innamorato *in* Giulia. # di # sich verlieben in = innamorarsi di.
+= Conto su di te. # zählen auf = contare su, vor Pronomen su di.
 `;

@@ -119,7 +119,7 @@ function single(w: string, prev = ''): LookItem[] {
   const bf = base(lw);
   if (bf.length) return bf;
   for (const { stem, pron } of splitClitics(lw)) {
-    const hs = [...(verbs!.get(stem) ?? []), ...(verbs!.get(`${stem}'`) ?? [])].filter((h) => (!h.tense || h.mood === 'Imperativo' || /Gerundio|Participio/.test(h.tense) || h.tense === 'Presente') && !/[^aeiou]{2}$/.test(stem));
+    const hs = [...(verbs!.get(stem) ?? []), ...(verbs!.get(`${stem}'`) ?? []), ...(/re$/.test(stem) ? verbs!.get(stem.replace(/re$/, 'rsi')) ?? [] : [])].filter((h) => (!h.tense || h.mood === 'Imperativo' || /Gerundio|Participio/.test(h.tense) || h.tense === 'Presente') && !/[^aeiou]{2}$/.test(stem));
     if (hs.length) return verbItems(hs, /^(mi|ti|si|ci|vi)$/.test(pron)).map((x) => ({ ...x, info: [x.info, `+ ${pron.replace(/^(me|te|se|ce|ve|glie)(?=l|n)/, '$1 + ')}`].filter(Boolean).join(' ') }));
   }
   return verbItems(verbs!.get(k) ?? [], refl);
