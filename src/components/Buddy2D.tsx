@@ -1,13 +1,14 @@
+import { L } from '@lang/config';
 import type { ReactNode } from 'react';
 import type { Mood } from './Buddy';
 
-export type BuddyKind = 'gina' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
+export type BuddyKind = '@buddy@' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
 export const BUDDY_KINDS: { id: BuddyKind; name: string; blurb: string }[] = [
-  { id: 'gina', name: 'Gina', blurb: 'Alpenluchs (3D)' },
+  { id: '@buddy@', name: '@Buddy@', blurb: L.buddy2d.blurb },
   { id: 'ajo', name: 'Ajo', blurb: 'Kleiner Axolotl' },
   { id: 'pipo', name: 'Pipo', blurb: 'Flauschiges Küken' },
   { id: 'mochi', name: 'Mochi', blurb: 'Weiches Reiskuchen-Wesen' },
-  { id: 'bambu', name: 'Bambù', blurb: 'Pandababy' },
+  { id: 'bambu', name: L.buddy2d.panda, blurb: 'Pandababy' },
 ];
 
 const INK = '#3a2b2b';
@@ -108,8 +109,8 @@ function Bambu({ mood }: { mood: Mood }) {
   );
 }
 
-/** Süße 2D-Figuren als Alternative zu Gina (alle selbst gezeichnet) */
-export default function Buddy2D({ kind, mood, size }: { kind: Exclude<BuddyKind, 'gina'>; mood: Mood; size: number }) {
+/** Süße 2D-Figuren als Alternative zu @Buddy@ (alle selbst gezeichnet) */
+export default function Buddy2D({ kind, mood, size }: { kind: Exclude<BuddyKind, '@buddy@'>; mood: Mood; size: number }) {
   const Body = { ajo: Ajo, pipo: Pipo, mochi: Mochi, bambu: Bambu }[kind];
   return (
     <svg className={`b2d m-${mood}`} width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={kind}>

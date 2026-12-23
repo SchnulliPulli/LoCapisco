@@ -1,3 +1,4 @@
+import { jointToday } from '../lib/courses';
 import { Link } from 'react-router-dom';
 import { locale, tr } from '../lib/i18n';
 import { todayKey } from '../lib/xp';
@@ -8,7 +9,7 @@ import { useChest } from './Chest';
 export function questList(p: ProgressState) {
   const t = todayKey(), c = p.dayCount[t] ?? { cards: 0, verbs: 0 };
   return [
-    { id: 'xp', icon: '🎯', label: tr('{n} XP sammeln', { n: p.settings.dailyGoalXp }), now: p.dayXp[t] ?? 0, goal: p.settings.dailyGoalXp, to: '/lernpfad' },
+    { id: 'xp', icon: '🎯', label: tr('{n} XP sammeln', { n: p.settings.dailyGoalXp }), now: (p.dayXp[t] ?? 0) + jointToday(), goal: p.settings.dailyGoalXp, to: '/lernpfad' },
     { id: 'cards', icon: '🃏', label: tr('12 Vokabeln wiederholen'), now: c.cards, goal: 12, to: '/vokabeltrainer' },
     { id: 'verbs', icon: '🔁', label: tr('8 Verbformen üben'), now: c.verbs, goal: 8, to: '/verbentrainer' },
   ];

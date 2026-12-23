@@ -1,6 +1,6 @@
 /** Roter Faden: alle Grammatikthemen in Lernplan-Reihenfolge (Niveau → Einheit → Thema). */
-import { COURSE } from '../content/course';
-import { grammarById } from '../content/grammar';
+import { COURSE } from '@lang/content/course';
+import { grammarById } from '@lang/content/grammar';
 import { LEVELS, type GrammarTopic, type Level } from '../types';
 
 export interface PathStep { id: string; level: Level; unit: number; unitTitle: string; k: number; of: number; topic: GrammarTopic }

@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fixStations } from '../lib/weg';
@@ -12,10 +13,7 @@ type Item =
   | { kind: 'review'; level: Level; upto: number; y: number; x: number }
   | { kind: 'fix'; key: string; title: string; to: string; y: number; x: number };
 
-const DECOR: Record<Level, string[]> = {
-  A1: ['⛲', '🛵', '🐺', '🌳'], A2: ['🍝', '🧀', '🚲', '🏰'], B1: ['🍕', '⛵', '🌊', '🎆'],
-  B2: ['🐟', '🌞', '🏖️', '🌵'], C1: ['👗', '☕', '🚋', '🎻'], C2: ['🖋️', '🌻', '🍷', '📜'],
-};
+const DECOR: Record<Level, string[]> = L.roadDeco;
 
 /** Glatte Kurve durch alle Punkte (Catmull-Rom → Bézier) */
 function smooth(pts: [number, number][]) {
@@ -98,8 +96,8 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
       const top = el.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ left: 0, top: Math.max(0, top + curY - window.innerHeight / 2), behavior: 'smooth' });
     };
-    window.addEventListener('locapisco:jump-current', jump);
-    return () => window.removeEventListener('locapisco:jump-current', jump);
+    window.addEventListener('@app@:jump-current', jump);
+    return () => window.removeEventListener('@app@:jump-current', jump);
   }, [curY]);
   useEffect(() => {
     const go = () => {

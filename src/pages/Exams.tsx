@@ -1,34 +1,21 @@
+import { ExamInfo } from '@lang/ExamInfo';
+import { L } from '@lang/config';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExamRun, mmss } from '../components/ExamRun';
 import { LevelTabs } from '../components/LevelTabs';
-import { FORMAT, itemsOf, loadExam, setsOf, versionOf, type Exam, type ProvaKey, type Compito } from '../content/exams/parse';
+import { itemsOf, loadExam, setsOf, versionOf, type Exam, type SectionKey, type Task } from '@lang/content/exams/parse';
 import { advice, grade, loadAttempt, newAttempt, nextSet, outdated, storeAttempt, verdict, type Attempt } from '../lib/exam';
-import { grammarById } from '../content/grammar';
+import { grammarById } from '@lang/content/grammar';
 import { settled } from '../lib/examTopics';
-import { checkText } from '../lib/textcheck';
+import { checkText } from '@lang/lib/textcheck';
 import { countWords } from '../lib/normalize';
 import { markup } from './Writing';
 import { actions, useLevel, useProgress } from '../store';
-import { LEVELS, type ExamPart, type ExamResult, type Level } from '../types';
+import { type ExamPart, type ExamResult, type Level } from '../types';
 import { locale, tr } from '../lib/i18n';
 
-const ICON: Record<string, string> = { leggere: '📰', ascoltare: '🎧', scrivere: '✍️', parlare: '🎤' };
-/** Prüfungsnamen je GER-Niveau */
-const EXAMS = [
-  { level: 'A1', cils: 'CILS A1', celi: 'CELI Impatto', plida: 'PLIDA A1' },
-  { level: 'A2', cils: 'CILS A2', celi: 'CELI 1', plida: 'PLIDA A2' },
-  { level: 'B1', cils: 'CILS UNO – B1', celi: 'CELI 2', plida: 'PLIDA B1' },
-  { level: 'B2', cils: 'CILS DUE – B2', celi: 'CELI 3', plida: 'PLIDA B2' },
-  { level: 'C1', cils: 'CILS TRE – C1', celi: 'CELI 4', plida: 'PLIDA C1' },
-  { level: 'C2', cils: 'CILS QUATTRO – C2', celi: 'CELI 5', plida: 'PLIDA C2' },
-];
-/** Prüfungsteile je Anbieter */
-const PARTS: [string, string[]][] = [
-  ['CILS', ['Ascolto', 'Comprensione della lettura', 'Analisi delle strutture di comunicazione', 'Produzione scritta', 'Produzione orale']],
-  ['CELI (B2–C2)', ['Comprensione della lettura', 'Produzione di testi scritti', 'Competenza linguistica', "Comprensione dell'ascolto", 'Produzione orale']],
-  ['PLIDA', ['Ascoltare', 'Leggere', 'Scrivere', 'Parlare']],
-];
+const ICON: Record<string, string> = { read: '📰', listen: '🎧', write: '✍️', speak: '🎤' };
 const num = (n: number) => n.toLocaleString(locale(), { maximumFractionDigits: 1 });
 
 export default function Exams() {
@@ -56,9 +43,9 @@ export default function Exams() {
     const parts = grade(x, e);
     save(x);
     actions.saveExam({ id: x.id, level: x.level, set: x.set, at: x.at, parts });
-    e.prove.filter((q) => x.keys.includes(q.key)).forEach((q) => q.write.forEach((w, i) => { const text = (x.texts[w.id] ?? '').trim(); if (text) actions.saveWriting({ taskId: `exam-${x.level}.${x.set ?? 1}-w${i + 1}`, text, words: countWords(text) }); }));
-    const skill = { leggere: 'reading', ascoltare: 'listening', scrivere: 'writing', parlare: 'speaking' } as const;
-    parts.forEach((r) => { const xp = r.self ? (r.pts ? 20 : 0) : r.got * 2; if (xp) actions.addXp(xp, skill[r.key as ProvaKey]); });
+    e.sections.filter((q) => x.keys.includes(q.key)).forEach((q) => q.write.forEach((w, i) => { const text = (x.texts[w.id] ?? '').trim(); if (text) actions.saveWriting({ taskId: `exam-${x.level}.${x.set ?? 1}-w${i + 1}`, text, words: countWords(text) }); }));
+    const skill = { read: 'reading', listen: 'listening', write: 'writing', speak: 'speaking' } as const;
+    parts.forEach((r) => { const xp = r.self ? (r.pts ? 20 : 0) : r.got * 2; if (xp) actions.addXp(xp, skill[r.key as SectionKey]); });
     setReview(true); window.scrollTo(0, 0);
   }, [e, save, setReview]);
 
@@ -67,47 +54,35 @@ export default function Exams() {
   if (a && a.phase !== 'done') return <ExamRun key={a.id} e={e} a={a} save={save} onDone={finish} onCancel={() => { if (confirm(tr('Prüfung abbrechen? Deine Antworten gehen verloren.'))) save(null); }} />;
   if (a && review) return <Outcome e={e} a={a} parts={grade(a, e)} back={() => { setReview(false); setLvl(a.level); setSet(nextSet(p.exams, a.level, setsOf(a.level))); window.scrollTo(0, 0); }} />;
 
-  const start = (keys: ProvaKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now(), versionOf(e), set)); window.scrollTo(0, 0); };
+  const start = (keys: SectionKey[]) => { setReview(false); save(newAttempt(lvl, keys, Date.now(), versionOf(e), set)); window.scrollTo(0, 0); };
   const show = a && a.level === lvl;
   const pickLevel = (l: Level | 'all') => { if (l === 'all') return; setLvl(l); setSet(nextSet(p.exams, l, setsOf(l))); };
-  const total = e.prove.reduce((s, x) => s + x.min + (x.prep ?? 0), 0);
+  const total = e.sections.reduce((s, x) => s + x.min + (x.prep ?? 0), 0);
   const past = (p.exams ?? []).filter((r) => r.level === lvl).slice(0, 8);
   return (
     <>
-      <h1>{tr('Probeprüfung nach PLIDA-Art')}</h1>
+      <h1>{tr(L.exam.title)}</h1>
       <p className="lead">{tr('Teste dich unter Prüfungsbedingungen: feste Zeit, keine Hilfen, Auswertung am Ende.')}</p>
       {replaced && <div className="notice">{tr('Die Prüfung wurde erweitert. Dein angefangener Versuch passt nicht mehr dazu – bitte starte neu.')}</div>}
       <LevelTabs value={lvl} onChange={pickLevel} />
       {setsOf(lvl) > 1 && <div className="tabs small xm-sets">{Array.from({ length: setsOf(lvl) }, (_, i) => <button key={i} className={set === i + 1 ? 'on' : ''} aria-pressed={set === i + 1} onClick={() => setSet(i + 1)}>{tr('Fassung {n}', { n: i + 1 })}{(p.exams ?? []).some((r) => r.level === lvl && (r.set ?? 1) === i + 1) ? ' ✓' : ''}</button>)}</div>}
-      <button className="btn primary xm-big" onClick={() => start(e.prove.map((x) => x.key))}>{tr('Ganze Prüfung starten')} · {tr('ca. {n} min', { n: total })}</button>
+      <button className="btn primary xm-big" onClick={() => start(e.sections.map((x) => x.key))}>{tr('Ganze Prüfung starten')} · {tr('ca. {n} min', { n: total })}</button>
       <h2>{tr('Oder nur ein Teil')}</h2>
-      <div className="list">{e.prove.map((x) => (
+      <div className="list">{e.sections.map((x) => (
         <button key={x.key} className="card row-item" onClick={() => start([x.key])}>
           <span className="emoji">{ICON[x.key]}</span>
-          <div><b lang="it">{x.name}</b><div className="muted">{x.prep ? `${x.prep} + ${x.min}` : x.min} min · {itemsOf(x).length ? tr('{n} Fragen', { n: itemsOf(x).length }) : `${x.write.length || x.speak.length} ${tr('Aufgaben')}`}</div></div><span>›</span></button>
+          <div><b lang="@l2@">{x.name}</b><div className="muted">{x.prep ? `${x.prep} + ${x.min}` : x.min} min · {itemsOf(x).length ? tr('{n} Fragen', { n: itemsOf(x).length }) : `${x.write.length || x.speak.length} ${tr('Aufgaben')}`}</div></div><span>›</span></button>
       ))}</div>
       {past.length > 0 && <><h2>{tr('Deine Ergebnisse')}</h2>
         {show && <button className="btn" onClick={() => { setReview(true); window.scrollTo(0, 0); }}>{tr('Letzte Auswertung ansehen')}</button>}
         <div className="list">{past.map((r) => <Past key={r.id} r={r} e={e} />)}</div></>}
-      <details className="card"><summary><b>{tr('So sind die Prüfungen aufgebaut')}</b></summary>
-        <p className="small">{tr('PLIDA prüft vier Teile: Ascoltare, Leggere, Scrivere, Parlare. Jeder Teil zählt 30 Punkte, bestanden ist die Prüfung ab 18 Punkten in jedem der vier Teile.')}</p>
-        <div className="tablewrap"><table><thead><tr><th>{tr('Niveau')}</th><th>Leggere</th><th>Ascoltare</th><th>Scrivere</th><th>Parlare</th></tr></thead>
-          <tbody>{LEVELS.map((l) => { const f = FORMAT[l]; return <tr key={l}><td><b>{l}</b></td><td>{f.leggere} min</td><td>{f.ascoltare} min</td><td>{f.scrivere} min</td><td>{f.parlare[0]} + {f.parlare[1]} min</td></tr>; })}</tbody></table></div>
-        <p className="muted small">{tr('Parlare: Vorbereitung + Gespräch. Die Zeiten sind Richtwerte dieser App; die amtlichen Zeiten stehen beim Anbieter.')}</p>
-      </details>
-      <details className="card"><summary><b>{tr('Offizielle Prüfungen im Vergleich')}</b></summary>
-        <p className="small"><b>CILS</b> {tr('(Università per Stranieri di Siena),')} <b>CELI</b> {tr('(Università per Stranieri di Perugia),')} <b>PLIDA</b> {tr('(Società Dante Alighieri). Alle drei prüfen A1 bis C2 und sind international anerkannt.')}</p>
-        <div className="tablewrap"><table><thead><tr><th>{tr('Niveau')}</th><th>CILS</th><th>CELI</th><th>PLIDA</th></tr></thead>
-          <tbody>{EXAMS.map((d) => <tr key={d.level}><td><b>{d.level}</b></td><td>{d.cils}</td><td>{d.celi}</td><td>{d.plida}</td></tr>)}</tbody></table></div>
-        <ul className="small">{PARTS.map(([n, ps]) => <li key={n}><b>{n}:</b> {ps.join(' · ')}</li>)}</ul>
-      </details>
-      <p className="muted small">{tr('Inoffizielle Übungsprüfung mit eigenen Texten und Aufgaben, nicht von der Società Dante Alighieri. Das Ergebnis ist eine Orientierung, keine Vorhersage.')}</p>
+      <ExamInfo />
     </>
   );
 }
 
 const clip = (s: string) => (s.length > 60 ? `${s.slice(0, 55).replace(/\s+\S*$/, '')} …` : s);
-const badge = (v: boolean | null) => v === true ? 'SUPERATO' : v === false ? 'NON SUPERATO' : '–';
+const badge = (v: boolean | null) => v === true ? L.exam.passed[0] : v === false ? L.exam.passed[1] : '–';
 function Past({ r, e }: { r: ExamResult; e: Exam }) {
   const v = verdict(r, e);
   return <div className="card row-item"><span className={`badge ${v.pass === true ? 'good' : 'alt'}`}>{v.pass === null ? tr('Teil') : badge(v.pass)}</span>
@@ -116,28 +91,28 @@ function Past({ r, e }: { r: ExamResult; e: Exam }) {
 
 function Outcome({ e, a, parts, back }: { e: Exam; a: Attempt; parts: ExamPart[]; back: () => void }) {
   const v = verdict({ parts }, e);
-  const full = a.keys.length === e.prove.length;
+  const full = a.keys.length === e.sections.length;
   const self = parts.some((x) => x.self && x.pts !== null);
   return (
     <>
       <h1>{tr('Auswertung')} <span className="badge">{e.level}</span></h1>
       {full && <div className={`card center xm-verdict ${v.pass === true ? 'yes' : v.pass === false ? 'no' : ''}`}>
         <b className="big">{v.pass === null ? tr('Keine Gesamtwertung') : badge(v.pass)}</b>
-        <p>{v.pass === null ? tr('Mindestens ein Teil wurde nicht gewertet.') : v.pass ? tr('Bestanden: {n} von 120 Punkten.', { n: num(v.total!) }) : tr('Noch nicht bestanden – in mindestens einem Teil fehlen Punkte.')}</p>
+        <p>{v.pass === null ? tr('Mindestens ein Teil wurde nicht gewertet.') : v.pass ? tr(L.exam.passedText, { n: num(v.total!) }) : tr(L.exam.failedText)}</p>
         {self && <p className="muted small">{tr('Enthält deine Selbsteinschätzung bei Schreiben und Sprechen.')}</p>}
       </div>}
       <div className="card xm-block">
         {parts.map((x) => <div key={x.key} className="xm-part">
-          <div><span>{ICON[x.key]} <span lang="it">{e.prove.find((q) => q.key === x.key)!.name}</span></span><b>{x.pts === null ? '–' : num(x.pts)} / {num(x.max)}</b></div>
+          <div><span>{ICON[x.key]} <span lang="@l2@">{e.sections.find((q) => q.key === x.key)!.name}</span></span><b>{x.pts === null ? '–' : num(x.pts)} / {num(x.max)}</b></div>
           <div className="meter"><span style={{ width: `${x.pts === null ? 0 : (x.pts / x.max) * 100}%` }} /></div>
           <small className="muted">{x.self ? (x.pts === null ? tr('nicht eingeschätzt') : tr('Selbsteinschätzung')) : tr('{a} von {b} richtig', { a: x.got, b: x.total })}{x.nv ? ` · ${tr('ohne Ton, nicht gewertet')}` : ''} · {tr('Zeit')} {mmss(x.sec)}</small>
         </div>)}
         {full && v.groups.map((g) => g.pts !== null && <p key={g.name} className={g.ok ? 'ok-text' : 'bad-text'}>{g.ok ? '✓' : '✗'} {tr(g.name)}: {num(g.pts)} / {num(g.max)} ({tr('nötig {n}', { n: g.pass })})</p>)}
       </div>
       <Suggest e={e} a={a} parts={parts} />
-      {e.prove.filter((q) => a.keys.includes(q.key)).map((q) => <div key={q.key}>
-        {(q.compiti.length > 0 || q.write.length > 0) && <h2 lang="it">{q.name}</h2>}
-        {q.compiti.map((t, i) => <CompitoReview key={t.id} t={t} n={i + 1} a={a} />)}
+      {e.sections.filter((q) => a.keys.includes(q.key)).map((q) => <div key={q.key}>
+        {(q.tasks.length > 0 || q.write.length > 0) && <h2 lang="@l2@">{q.name}</h2>}
+        {q.tasks.map((t, i) => <TaskReview key={t.id} t={t} n={i + 1} a={a} />)}
         {q.write.map((w, i) => <WriteReview key={w.id} n={i + 1} text={a.texts[w.id] ?? ''} min={w.min} max={w.max} />)}
       </div>)}
       <button className="btn primary xm-big" onClick={back}>{tr('Zurück zur Übersicht')}</button>
@@ -152,21 +127,21 @@ const errors = (n: number) => n === 1 ? tr('1 Fehler') : tr('{n} Fehler', { n })
 function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
   const { mastery, examTopics } = useProgress();
   const adv = advice(a, e);
-  const accents = e.prove.flatMap((q) => a.keys.includes(q.key) ? q.write : []).flatMap((w) => checkText(a.texts[w.id] ?? '')).filter((x) => x.sure && x.kind === 'akzent').length;
+  const accents = e.sections.flatMap((q) => a.keys.includes(q.key) ? q.write : []).flatMap((w) => checkText(a.texts[w.id] ?? '')).filter((x) => x.sure && x.kind === 'akzent').length;
   const topics = adv.topics.map((x) => ({ id: x.id, sub: `${errors(x.n)} · ${x.where.join(', ')}`, n: x.n }));
   if (accents) {
-    const id = e.level === 'A1' ? 'a1-aussprache' : 'b1-accentazione';
+    const id = e.level === 'A1' ? 'a1-aussprache' : L.accentTopic;
     topics.push({ id, sub: `${errors(accents)} · ✍️ ${tr('Akzente in deinen Texten')}`, n: accents });
     topics.sort((x, y) => y.n - x.n);
   }
   // auch für Prüfungen, die vor dieser Funktion abgegeben wurden
   useEffect(() => actions.noteExamTopics(a.at, topics.map(({ id, n }) => ({ id, n }))), [a.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const weak = (k: ProvaKey) => { const x = parts.find((q) => q.key === k); return !!x && x.pts !== null && x.pts / x.max < 0.7; };
+  const weak = (k: SectionKey) => { const x = parts.find((q) => q.key === k); return !!x && x.pts !== null && x.pts / x.max < 0.7; };
   const skills = [
-    adv.leggere > 1 && { to: `/lesen?niveau=${e.level}&${FROM}`, icon: ICON.leggere, title: tr('Lesetexte'), sub: `${errors(adv.leggere)} · ${tr('Textverständnis')}` },
-    adv.ascoltare > 1 && { to: `/hoeren?niveau=${e.level}&${FROM}`, icon: ICON.ascoltare, title: tr('Hörtexte'), sub: `${errors(adv.ascoltare)} · ${tr('Hörverständnis')}` },
-    weak('scrivere') && { to: `/schreiben?${FROM}`, icon: ICON.scrivere, title: tr('Schreiben'), sub: tr('nach deiner Selbsteinschätzung') },
-    weak('parlare') && { to: `/sprechen?${FROM}`, icon: ICON.parlare, title: tr('Sprechen'), sub: tr('nach deiner Selbsteinschätzung') },
+    adv.read > 1 && { to: `/lesen?niveau=${e.level}&${FROM}`, icon: ICON.read, title: tr('Lesetexte'), sub: `${errors(adv.read)} · ${tr('Textverständnis')}` },
+    adv.listen > 1 && { to: `/hoeren?niveau=${e.level}&${FROM}`, icon: ICON.listen, title: tr('Hörtexte'), sub: `${errors(adv.listen)} · ${tr('Hörverständnis')}` },
+    weak('write') && { to: `/schreiben?${FROM}`, icon: ICON.write, title: tr('Schreiben'), sub: tr('nach deiner Selbsteinschätzung') },
+    weak('speak') && { to: `/sprechen?${FROM}`, icon: ICON.speak, title: tr('Sprechen'), sub: tr('nach deiner Selbsteinschätzung') },
   ].filter((x) => !!x);
   if (!topics.length && !skills.length) return null;
   const row = (x: typeof topics[number]) => { const g = grammarById(x.id)!, st = examTopics?.[x.id], done = !!st && settled(st);
@@ -186,20 +161,20 @@ function Suggest({ e, a, parts }: { e: Exam; a: Attempt; parts: ExamPart[] }) {
   );
 }
 
-function CompitoReview({ t, n, a }: { t: Compito; n: number; a: Attempt }) {
+function TaskReview({ t, n, a }: { t: Task; n: number; a: Attempt }) {
   const items = t.blocks.flatMap((b) => b.items);
   if (t.audio && a.mute) return null;
   const right = items.filter((i) => a.ans[i.id] === i.answer).length;
   const name = (i: typeof items[number], k: number) => k < 0 ? tr('keine Antwort') : i.o ? i.o[k] : `${String.fromCharCode(65 + k)}. ${t.opts[k]}`;
   return (
-    <details className="card xm-block"><summary><b>Compito {n}</b> · {right}/{items.length}</summary>
+    <details className="card xm-block"><summary><b>{L.exam.task} {n}</b> · {right}/{items.length}</summary>
       {t.blocks.map((b) => <div key={b.id}>
-        <details className="xm-text"><summary>{t.audio ? tr('Hörtext') : tr('Text')}{b.title ? `: ${b.title}` : ''}</summary>{(b.lines.length ? b.lines : t.opts).map((l, i) => <p key={i} lang="it">{l.replace(/^N: /, '').replace(/^([MH]): /, '– ')}</p>)}</details>
+        <details className="xm-text"><summary>{t.audio ? tr('Hörtext') : tr('Text')}{b.title ? `: ${b.title}` : ''}</summary>{(b.lines.length ? b.lines : t.opts).map((l, i) => <p key={i} lang="@l2@">{l.replace(/^N: /, '').replace(/^([MH]): /, '– ')}</p>)}</details>
         {b.items.map((it) => { const v = a.ans[it.id] ?? -1, ok = v === it.answer; return (
-          <div key={it.id} className="xm-rev"><p lang="it"><b className={ok ? 'ok-text' : 'bad-text'}>{ok ? '✓' : '✗'}</b> {it.q}</p>
-            {!ok && <p className="small">{tr('Deine Antwort:')} <s lang="it">{clip(name(it, v))}</s></p>}
-            <p className="small">{tr('Lösung:')} <b lang="it">{name(it, it.answer)}</b></p>
-            {it.proof && <p className="muted small" lang="it">«{it.proof}»</p>}{it.why && <p className="muted small">{it.why}</p>}
+          <div key={it.id} className="xm-rev"><p lang="@l2@"><b className={ok ? 'ok-text' : 'bad-text'}>{ok ? '✓' : '✗'}</b> {it.q}</p>
+            {!ok && <p className="small">{tr('Deine Antwort:')} <s lang="@l2@">{clip(name(it, v))}</s></p>}
+            <p className="small">{tr('Lösung:')} <b lang="@l2@">{name(it, it.answer)}</b></p>
+            {it.proof && <p className="muted small" lang="@l2@">«{it.proof}»</p>}{it.why && <p className="muted small">{it.why}</p>}
             {!ok && it.topic && <Link className="small xm-topic" to={practise(it.topic)}>📖 {grammarById(it.topic)!.title} ›</Link>}</div>); })}
       </div>)}
     </details>
@@ -210,8 +185,8 @@ function WriteReview({ n, text, min, max }: { n: number; text: string; min: numb
   if (!text.trim()) return null;
   const issues = checkText(text), w = countWords(text);
   return (
-    <details className="card xm-block"><summary><b>Compito {n}</b> · {w} {tr('Wörter')} ({min}–{max})</summary>
-      <p className="tc-preview" lang="it">{markup(text, issues)}</p>
+    <details className="card xm-block"><summary><b>{L.exam.task} {n}</b> · {w} {tr('Wörter')} ({min}–{max})</summary>
+      <p className="tc-preview" lang="@l2@">{markup(text, issues)}</p>
       {issues.length === 0 ? <p className="ok-text">{tr('Der Textprüfer hat nichts gefunden. Er erkennt Akzente, Zeichensetzung und typische Fehler, aber nicht jede Grammatik.')}</p>
         : <ul className="tc-list">{issues.map((is, k) => <li key={k} className={is.sure ? '' : 'hint'}><s>{is.found}</s>{is.fix !== undefined && <> → <b>{is.fix || tr('(löschen)')}</b></>}<br /><small className="muted">{is.why}</small></li>)}</ul>}
     </details>

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "LoCapisco – Italienisch von A1 bis C2",
-  "short_name": "LoCapisco",
-  "description": "Italienisch lernen von A1 bis C2",
+  "name": "LoLanguage – Spanisch und Italienisch von A1 bis C2",
+  "short_name": "LoLanguage",
+  "description": "Spanisch (LoEntiendo) und Italienisch (LoCapisco) lernen von A1 bis C2",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -11,10 +11,13 @@
   "background_color": "#121011",
   "theme_color": "#121011",
   "categories": ["education"],
+  "shortcuts": [
+    { "name": "Spanisch", "url": "es/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Italienisch", "url": "it/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

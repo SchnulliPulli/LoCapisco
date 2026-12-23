@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fsSupported, isFullscreen, toggleFullscreen, type ImmTheme } from '../lib/immersive';
@@ -5,13 +6,13 @@ import { useT } from '../store';
 
 const EMOJI: Record<ImmTheme, string[]> = {
   grammar: ['✏️', '📖', '🧩', '💡', '✨', '🔤'],
-  vocab: ['🃏', '🍋', '🍕', '🧠', '⭐', '🎈'],
+  vocab: L.emoji.vocab,
   verbs: ['🔁', '⚡', '🔥', '🎯', '🧩', '✨'],
   game: ['🎮', '🕹️', '🏆', '⭐', '🎲', '🎉'],
   listen: ['🎧', '🎵', '🔊', '🎶', '👂', '✨'],
   read: ['📰', '📚', '🔖', '☕', '🗺️', '✨'],
   speak: ['🎤', '💬', '🗣️', '🎶', '⭐', '✨'],
-  general: ['⭐', '🌟', '🐾', '🍝', '🎈', '✨'],
+  general: L.emoji.general,
 };
 
 /** Weich schwebende Emojis hinter den Aufgaben (nur im „verspielten“ Stil) */

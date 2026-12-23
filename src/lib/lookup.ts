@@ -1,12 +1,12 @@
-import { GRAMMAR } from '../content/grammar';
-import { SHEETS } from '../content/reference';
-import { VERBS } from '../content/verbs';
+import { GRAMMAR } from '@lang/content/grammar';
+import { SHEETS } from '@lang/content/reference';
+import { VERBS } from '@lang/content/verbs';
 import type { GrammarSection, Level } from '../types';
 import { stripAccents } from './normalize';
 
 export interface Hit { kind: 'topic' | 'sheet' | 'verb'; id: string; title: string; level?: Level; sub: string; score: number }
 const n = (s: string) => stripAccents(s.toLowerCase());
-const text = (ss: GrammarSection[]) => ss.map((s) => `${s.heading} ${s.body} ${s.table ? [...s.table.head, ...s.table.rows.flat()].join(' ') : ''} ${(s.examples ?? []).map((e) => e.it).join(' ')}`).join(' ');
+const text = (ss: GrammarSection[]) => ss.map((s) => `${s.heading} ${s.body} ${s.table ? [...s.table.head, ...s.table.rows.flat()].join(' ') : ''} ${(s.examples ?? []).map((e) => e.l2).join(' ')}`).join(' ');
 
 /** Volltextsuche über Grammatikthemen, Spickzettel und Verben */
 export function lookup(q: string, max = 30): Hit[] {

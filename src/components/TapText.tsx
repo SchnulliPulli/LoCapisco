@@ -1,14 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { tr } from '../lib/i18n';
-import type { Look } from '../lib/wordlook';
+import type { Look } from '@lang/lib/wordlook';
 import { SpeakButton } from './SpeakButton';
 
 const WORD = /([A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*)/;
 
 /**
- * Italienischer Text, dessen Wörter man antippen kann: zeigt sofort Übersetzung, Grundform und Zeit.
- * Nur für Texte außerhalb von Aufgaben (Gina, Lesen, Beispielsätze). `*wort*` wird fett gesetzt, `gloss` = eigenes Glossar.
+ * @Sprache@er Text, dessen Wörter man antippen kann: zeigt sofort Übersetzung, Grundform und Zeit.
+ * Nur für Texte außerhalb von Aufgaben (@Buddy@, Lesen, Beispielsätze). `*wort*` wird fett gesetzt, `gloss` = eigenes Glossar.
  */
 export function TapText({ text, gloss, onOpenChange }: { text: string; gloss?: Record<string, string>; onOpenChange?: (open: boolean) => void }) {
   const [at, setAt] = useState<{ el: HTMLElement; i: number } | null>(null);
@@ -47,7 +47,7 @@ export function TapText({ text, gloss, onOpenChange }: { text: string; gloss?: R
   };
   return (
     <>
-      <span ref={ref} className="taptext" lang="it" onClick={onClick} onKeyDown={onKeyDown}>{parts}</span>
+      <span ref={ref} className="taptext" lang="@l2@" onClick={onClick} onKeyDown={onKeyDown}>{parts}</span>
       {at && <WordPop key={at.i} el={at.el} words={words} i={at.i} gloss={gloss} onClose={() => change(null)} />}
     </>
   );
@@ -60,7 +60,7 @@ function WordPop({ el, words, i, gloss, onClose }: { el: HTMLElement; words: str
 
   useEffect(() => {
     let live = true;
-    import('../lib/wordlook').then((m) => { const l = m.lookWord(words, i, gloss); if (live) setLook(l); }).catch(() => { if (live) setLook('error'); });
+    import('@lang/lib/wordlook').then((m) => { const l = m.lookWord(words, i, gloss); if (live) setLook(l); }).catch(() => { if (live) setLook('error'); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i]);
@@ -92,12 +92,12 @@ function WordPop({ el, words, i, gloss, onClose }: { el: HTMLElement; words: str
   const l = look && look !== 'error' ? look : null;
   return createPortal(
     <div ref={box} className="tw-pop" role="status" onClick={(e) => e.stopPropagation()}>
-      <div className="tw-head"><b lang="it">{w}</b><SpeakButton text={w} /><button type="button" className="icon-btn" onClick={onClose} aria-label={tr('Schließen')}>✕</button></div>
+      <div className="tw-head"><b lang="@l2@">{w}</b><SpeakButton text={w} /><button type="button" className="icon-btn" onClick={onClose} aria-label={tr('Schließen')}>✕</button></div>
       {!look && <p className="muted">…</p>}
       {look === 'error' && <p className="muted">{tr('Gerade nicht verfügbar – bitte einmal mit Internet öffnen.')}</p>}
-      {l?.phrase && <p className="tw-phrase"><b>{l.phrase.de}</b><small><i lang="it">{l.phrase.it}</i> · {tr('feste Wendung')}</small></p>}
+      {l?.phrase && <p className="tw-phrase"><b>{l.phrase.de}</b><small><i lang="@l2@">{l.phrase.l2}</i> · {tr('feste Wendung')}</small></p>}
       {l?.items.map((x) => (
-        <p key={x.it + x.de}>{x.de && <b>{x.de}</b>}<small>{x.de ? <><i lang="it">{x.it}</i>{x.info && ` · ${x.info}`}</> : tr('Eigenname')}</small></p>
+        <p key={x.l2 + x.de}>{x.de && <b>{x.de}</b>}<small>{x.de ? <><i lang="@l2@">{x.l2}</i>{x.info && ` · ${x.info}`}</> : tr('Eigenname')}</small></p>
       ))}
       {l && !l.items.length && !l.phrase && <p className="muted">{tr('Dazu habe ich leider keine Übersetzung.')}</p>}
     </div>, document.body);

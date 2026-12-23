@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { grammarById } from '../content/grammar';
+import { grammarById } from '@lang/content/grammar';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { LEVELS, type Level } from '../types';
-import { GRAMMAR } from '../content/grammar';
+import { GRAMMAR } from '@lang/content/grammar';
 import { Hud, useStopwatch, type GameProps } from './kit';
-import { grammarChoices, withArt, words, type W } from './pool';
+import { LETTERS, withArt, type W } from '@lang/games/words';
+import { stemWord } from '@lang/lib/forms';
+import { grammarChoices, words } from './pool';
 import { tr } from '../lib/i18n';
 import { fx } from '../lib/fx';
 
@@ -30,7 +32,7 @@ export function Lluvia({ level, onEnd }: GameProps) {
       let out = dropsRef.current.map((d) => ({ ...d, y: d.y + d.v * speed }));
       const fallen = out.filter((d) => d.y >= 92);
       if (fallen.length) {
-        lost.current.push(...fallen.map((d) => `${d.w.it} = ${d.w.de}`));
+        lost.current.push(...fallen.map((d) => `${d.w.l2} = ${d.w.de}`));
         setLives((l) => l - fallen.length);
         out = out.filter((d) => d.y < 92);
       }
@@ -48,14 +50,14 @@ export function Lluvia({ level, onEnd }: GameProps) {
     }
   }, [lives, score, onEnd]);
   const drops = dropsRef.current;
-  const noArt = (x: string) => x.replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l|un)['’])/i, '');
-  const find = (v: string) => drops.find((d) => checkText(v, [d.w.it, withArt(d.w)], false) !== 'wrong' || (noArt(v).length > 2 && checkText(noArt(v), [noArt(d.w.it)], false) !== 'wrong'));
+  const noArt = (x: string) => stemWord(x.trim().toLowerCase().replace(/’/g, "'")).trim();
+  const find = (v: string) => drops.find((d) => checkText(v, [d.w.l2, withArt(d.w)], false) !== 'wrong' || (noArt(v).length > 2 && checkText(noArt(v), [noArt(d.w.l2)], false) !== 'wrong'));
   const [bad, setBad] = useState(false);
   const hit = (d: Drop) => { dropsRef.current = dropsRef.current.filter((x) => x.id !== d.id); setScore(score + 1); setVal(''); setBad(false); };
   // Auto-Treffer beim Tippen (nur exakt), Absenden mit Enter/✓ akzeptiert auch Artikel & Tippfehler-Toleranz
   const type = (v: string) => {
     setVal(v); setBad(false);
-    const d = drops.find((x) => checkText(v, [x.w.it, withArt(x.w)], false) === 'correct');
+    const d = drops.find((x) => checkText(v, [x.w.l2, withArt(x.w)], false) === 'correct');
     if (d) hit(d);
   };
   const submit = () => {
@@ -71,7 +73,7 @@ export function Lluvia({ level, onEnd }: GameProps) {
         <div className="ground" />
       </div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <input className={`input ${bad ? 'shake' : ''}`} autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Italienisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+        <input className={`input ${bad ? 'shake' : ''}`} autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="@Sprache@ eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
         <button type="submit" className="ok-btn" aria-label="Absenden" disabled={!val.trim()}>✓</button>
       </form>
       <p className="muted small">{tr('Akzente sind egal. Das Tempo steigt mit jedem Treffer.')}</p>
@@ -81,7 +83,6 @@ export function Lluvia({ level, onEnd }: GameProps) {
 
 // ---------- Buchstabensuppe ----------
 const DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1]];
-const LETTERS = 'AABCDEEFGHIILMNOOPQRSTUVZ';
 export function Sopa({ level, onEnd }: GameProps) {
   const size = LEVELS.indexOf(level) < 2 ? 9 : 11;
   const { grid, placed } = useMemo(() => {
@@ -89,7 +90,7 @@ export function Sopa({ level, onEnd }: GameProps) {
     const placed: { w: W; up: string; cells: [number, number][] }[] = [];
     for (const w of words(level, { single: true, minLen: 4, maxLen: size - 1 })) {
       if (placed.length >= 7) break;
-      const up = stripAccents(w.it).toUpperCase();
+      const up = stripAccents(w.l2).toUpperCase();
       if (placed.some((p) => p.up === up)) continue;
       for (let tries = 0; tries < 60; tries++) {
         const [dr, dc] = DIRS[Math.floor(Math.random() * DIRS.length)];
@@ -129,14 +130,14 @@ export function Sopa({ level, onEnd }: GameProps) {
         )))}
       </div>
       <div className="sopa-list">
-        {placed.map((p, i) => <span key={i} className={`chip ${found.includes(i) ? 'done' : ''}`}>{found.includes(i) ? <><b>{p.w.it}</b> · {p.w.de}</> : <>{p.w.de} <small>({p.up.length})</small></>}</span>)}
+        {placed.map((p, i) => <span key={i} className={`chip ${found.includes(i) ? 'done' : ''}`}>{found.includes(i) ? <><b>{p.w.l2}</b> · {p.w.de}</> : <>{p.w.de} <small>({p.up.length})</small></>}</span>)}
       </div>
       <button className="btn ghost" onClick={() => finish(found)}>Aufgeben & auswerten</button>
     </>
   );
 }
 
-// ---------- La Scala ----------
+// ---------- La Escalera ----------
 interface Q { prompt: string; options: string[]; answer: number; topic?: string; tip?: string }
 const STEPS = 12;
 function buildQuestions(level: Level): Q[] {

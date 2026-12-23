@@ -2,15 +2,15 @@
  * Übungsgenerator: macht aus Wortschatz und Verben beliebig viele neue Aufgaben
  * und mischt sie mit den handgeschriebenen Übungen zu zufälligen Trainingsrunden.
  */
-import { GRAMMAR } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
-import { TENSES, IMP_PERSONS, type TenseDef } from '../content/tenses';
-import { PERSONS, VERBS, type Verb } from '../content/verbs';
+import { GRAMMAR } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
+import { TENSES, IMP_PERSONS, type TenseDef } from '@lang/content/tenses';
+import { PERSONS, VERBS, type Verb } from '@lang/content/verbs';
 import { LEVELS, type Exercise, type Level, type VocabItem } from '../types';
-import { italianAnswers } from './quiz';
+import { articleTask, l2Answers, show as showForm, spokenAnswer } from '@lang/lib/forms';
 import { shuffle } from './normalize';
-import { POOL_BY_LEVEL } from '../content/pool';
+import { POOL_BY_LEVEL } from '@lang/content/pool';
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 /** „der/die Dieb/-in“ → Dieb, der Dieb, die Diebin, Diebin; „der/die Angestellte“ → beide Artikel */
@@ -24,27 +24,24 @@ export const germanAnswers = (de: string) => [...new Set(clean(de).replace(/,\s*
 const rnd = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const upTo = (l: Level) => LEVELS.slice(0, LEVELS.indexOf(l) + 1);
 
-const show = clean;
-const SING = ['il', 'lo', 'la', "l'"], PLUR = ['i', 'gli', 'le'];
-/** „l'acqua“ → [l', acqua]; null bei Doppelformen und Nicht-Nomen */
-const articleOf = (it: string) => { const m = /^(il|lo|la|i|gli|le) ([^/]+)$|^(l')([^/]+)$/.exec(it); return m ? { art: m[1] ?? m[3], word: m[2] ?? m[4] } : null; };
+const show = (s: string) => showForm(clean(s));
 
-type VKind = 'choice-de' | 'choice-it' | 'type-it' | 'type-de' | 'gender' | 'listen';
+type VKind = 'choice-de' | 'choice-l2' | 'type-l2' | 'type-de' | 'gender' | 'listen';
 
 /** Eine Vokabelaufgabe; id = „vocab:<id>“, damit Fehler eindeutig wiedererkannt werden */
 export function vocabExercise(v: VocabItem, pool: VocabItem[] = VOCAB, kind?: VKind): Exercise {
-  const ita = show(v.it), de = clean(v.de);
-  const gender = articleOf(ita);
-  const kinds: VKind[] = ['choice-de', 'choice-it', 'type-it', 'type-de', 'listen', ...(gender ? ['gender' as VKind] : [])];
+  const l2 = show(v.l2), de = clean(v.de);
+  const gender = articleTask(clean(v.l2));
+  const kinds: VKind[] = ['choice-de', 'choice-l2', 'type-l2', 'type-de', 'listen', ...(gender ? ['gender' as VKind] : [])];
   const k = kind ?? rnd(kinds);
   const id = `vocab:${v.id}`;
-  const others = (key: 'it' | 'de') => [...new Set(shuffle(pool.filter((x) => x.id !== v.id && x.level === v.level)).map((x) => show(x[key])))].filter((x) => x !== show(v[key])).slice(0, 3);
-  if (k === 'choice-de') { const o = shuffle([de, ...others('de')]); if (o.length >= 3) return { id, type: 'choice', prompt: `„${ita}“ bedeutet …`, options: o, answer: o.indexOf(de) }; }
-  if (k === 'choice-it') { const o = shuffle([ita, ...others('it')]); if (o.length >= 3) return { id, type: 'choice', prompt: `Wie sagst du „${de}“?`, options: o, answer: o.indexOf(ita) }; }
-  if (k === 'gender' && gender) { const o = PLUR.includes(gender.art) ? PLUR : SING; return { id, type: 'choice', prompt: `___ ${gender.word} (${de})`, options: o, answer: o.indexOf(gender.art) }; }
-  if (k === 'type-de') return { id, type: 'translate', direction: 'it-de', prompt: ita, answers: germanAnswers(v.de) };
-  if (k === 'listen') { const a = italianAnswers(v.it); return { id, type: 'listen', mode: 'dictation', speak: a[0], answers: a }; }
-  return { id, type: 'translate', direction: 'de-it', prompt: v.de, answers: italianAnswers(v.it), explanation: v.example };
+  const others = (key: 'l2' | 'de') => [...new Set(shuffle(pool.filter((x) => x.id !== v.id && x.level === v.level)).map((x) => show(x[key])))].filter((x) => x !== show(v[key])).slice(0, 3);
+  if (k === 'choice-de') { const o = shuffle([de, ...others('de')]); if (o.length >= 3) return { id, type: 'choice', prompt: `„${l2}“ bedeutet …`, options: o, answer: o.indexOf(de) }; }
+  if (k === 'choice-l2') { const o = shuffle([l2, ...others('l2')]); if (o.length >= 3) return { id, type: 'choice', prompt: `Wie sagst du „${de}“?`, options: o, answer: o.indexOf(l2) }; }
+  if (k === 'gender' && gender) { const o = gender.options; return { id, type: 'choice', prompt: `___ ${gender.word} (${de})`, options: o, answer: o.indexOf(gender.art) }; }
+  if (k === 'type-de') return { id, type: 'translate', direction: 'l2-de', prompt: l2, answers: germanAnswers(v.de) };
+  if (k === 'listen') { const a = l2Answers(v.l2); return { id, type: 'listen', mode: 'dictation', speak: spokenAnswer(a), answers: a }; }
+  return { id, type: 'translate', direction: 'de-l2', prompt: v.de, answers: l2Answers(v.l2), explanation: v.example };
 }
 
 /** Eine Verbaufgabe; id = „verb:<inf>|<tense>|<person>“ */
@@ -72,7 +69,7 @@ function crafted(level: Level, review: boolean): Exercise[] {
   return [...GRAMMAR.filter((g) => lv.includes(g.level)).flatMap((g) => g.exercises), ...LESSONS.filter((l) => lv.includes(l.level)).flatMap((l) => l.exercises), ...lv.flatMap((l) => Object.values(POOL_BY_LEVEL[l]).flat())].filter((e) => e.type !== 'speak');
 }
 
-const RECENT = 'locapisco:recent';
+const RECENT = '@app@:recent';
 const recent = (): Set<string> => { try { return new Set(JSON.parse(localStorage.getItem(RECENT) ?? '[]')); } catch { return new Set(); } };
 /** Zuletzt gesehene Aufgaben merken (300), damit sich Runden nicht wiederholen */
 export function remember(ids: string[]) {

@@ -1,8 +1,9 @@
 /** Lernplan: Einheiten je Niveau mit Fortschritt, aktuelle Position („Du bist hier“). */
-import { COURSE, type CourseUnit } from '../content/course';
-import { grammarById } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { L } from '@lang/config';
+import { COURSE, type CourseUnit } from '@lang/content/course';
+import { grammarById } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
 import { levelOf } from '../store';
 import { LEVELS, type GrammarTopic, type Lesson, type Level, type ProgressState } from '../types';
 
@@ -16,14 +17,7 @@ export interface UnitPlan {
 }
 
 /** Regionen der Reise – jedes Niveau ist eine Etappe */
-export const REGIONS: Record<Level, { place: string; icon: string; color: string }> = {
-  A1: { place: 'Roma', icon: '🏛️', color: '#e8a33d' },
-  A2: { place: 'Bologna', icon: '🍝', color: '#e2603f' },
-  B1: { place: 'Napoli', icon: '🌋', color: '#d9415a' },
-  B2: { place: 'Palermo', icon: '🍋', color: '#8b4fd6' },
-  C1: { place: 'Milano', icon: '🎭', color: '#3d7be0' },
-  C2: { place: 'Firenze', icon: '🎨', color: '#1f9d74' },
-};
+export const REGIONS = L.regions;
 
 export function unitsOf(p: ProgressState, level: Level): UnitPlan[] {
   return (COURSE[level] ?? []).map((u) => {

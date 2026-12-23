@@ -1,0 +1,35 @@
+/** Minimalpaare (Hören) und Zungenbrecher (Sprechen) */
+export const PAIRS: { a: string[]; de: string[]; topic: string }[] = [
+  { a: ['pala', 'palla'], de: ['Schaufel', 'Ball'], topic: 'Doppelkonsonanten' }, { a: ['note', 'notte'], de: ['Noten', 'Nacht'], topic: 'Doppelkonsonanten' },
+  { a: ['nono', 'nonno'], de: ['neunter', 'Großvater'], topic: 'Doppelkonsonanten' }, { a: ['casa', 'cassa'], de: ['Haus', 'Kasse'], topic: 'Doppelkonsonanten' },
+  { a: ['capello', 'cappello'], de: ['Haar', 'Hut'], topic: 'Doppelkonsonanten' }, { a: ['caro', 'carro'], de: ['teuer / lieb', 'Karren'], topic: 'Doppelkonsonanten' },
+  { a: ['sete', 'sette'], de: ['Durst', 'sieben'], topic: 'Doppelkonsonanten' }, { a: ['copia', 'coppia'], de: ['Kopie', 'Paar'], topic: 'Doppelkonsonanten' },
+  { a: ['sera', 'serra'], de: ['Abend', 'Gewächshaus'], topic: 'Doppelkonsonanten' }, { a: ['fato', 'fatto'], de: ['Schicksal', 'gemacht / Tatsache'], topic: 'Doppelkonsonanten' },
+  { a: ['eco', 'ecco'], de: ['Echo', 'hier ist / bitte sehr'], topic: 'Doppelkonsonanten' }, { a: ['camino', 'cammino'], de: ['Kamin', 'Weg'], topic: 'Doppelkonsonanten' },
+  { a: ['pena', 'penna'], de: ['Kummer / Strafe', 'Stift'], topic: 'Doppelkonsonanten' }, { a: ['rosa', 'rossa'], de: ['Rose / rosa', 'rot (f.)'], topic: 'Doppelkonsonanten' },
+  { a: ['parlo', 'parlò'], de: ['ich spreche', 'er sprach'], topic: 'Betonung' }, { a: ['canto', 'cantò'], de: ['ich singe / Gesang', 'sie sang'], topic: 'Betonung' },
+  { a: ['lavoro', 'lavorò'], de: ['Arbeit / ich arbeite', 'er arbeitete'], topic: 'Betonung' }, { a: ['cambio', 'cambiò'], de: ['Wechsel', 'er wechselte'], topic: 'Betonung' },
+  { a: ['papa', 'papà'], de: ['Papst', 'Papa'], topic: 'Betonung' }, { a: ['pero', 'però'], de: ['Birnbaum', 'aber'], topic: 'Betonung' },
+  { a: ['meta', 'metà'], de: ['Ziel', 'Hälfte'], topic: 'Betonung' }, { a: ['faro', 'farò'], de: ['Leuchtturm / Scheinwerfer', 'ich werde machen'], topic: 'Betonung' },
+  { a: ['porto', 'portò'], de: ['Hafen / ich bringe', 'er brachte'], topic: 'Betonung' }, { a: ['casino', 'casinò'], de: ['Durcheinander (ugs.)', 'Spielcasino'], topic: 'Betonung' },
+  { a: ['leggero', 'leggerò'], de: ['leicht', 'ich werde lesen'], topic: 'Betonung' }, { a: ['passo', 'passò'], de: ['Schritt', 'er ging vorbei'], topic: 'Betonung' },
+  { a: ['sono', 'sogno'], de: ['ich bin', 'Traum'], topic: 'n / gn' }, { a: ['campana', 'campagna'], de: ['Glocke', 'Land / Kampagne'], topic: 'n / gn' },
+  { a: ['anello', 'agnello'], de: ['Ring', 'Lamm'], topic: 'n / gn' }, { a: ['spanna', 'Spagna'], de: ['Handspanne', 'Spanien'], topic: 'n / gn' },
+  { a: ['pala', 'paglia'], de: ['Schaufel', 'Stroh'], topic: 'l / gl' }, { a: ['fili', 'figli'], de: ['Fäden', 'Söhne / Kinder'], topic: 'l / gl' },
+  { a: ['vela', 'veglia'], de: ['Segel', 'Nachtwache'], topic: 'l / gl' }, { a: ['tela', 'teglia'], de: ['Leinwand', 'Backblech'], topic: 'l / gl' },
+];
+
+export const TONGUE: { l2: string; de: string; focus: string }[] = [
+  { l2: 'Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando.', de: 'Dreiunddreißig Trientiner kamen nach Trient, alle dreiunddreißig im Trippelschritt.', focus: 'tr' },
+  { l2: 'Sopra la panca la capra campa, sotto la panca la capra crepa.', de: 'Auf der Bank lebt die Ziege, unter der Bank krepiert die Ziege.', focus: 'p / c' },
+  { l2: 'Tre tigri contro tre tigri.', de: 'Drei Tiger gegen drei Tiger.', focus: 'tr / gr' },
+  { l2: 'Apelle, figlio di Apollo, fece una palla di pelle di pollo. Tutti i pesci vennero a galla per vedere la palla di pelle di pollo fatta da Apelle, figlio di Apollo.', de: 'Apelles, der Sohn Apollos, machte einen Ball aus Hühnerhaut …', focus: 'pp / ll' },
+  { l2: 'Sul tagliere l\'aglio taglia, non tagliare la tovaglia: la tovaglia non è aglio, se la tagli fai uno sbaglio.', de: 'Schneide den Knoblauch auf dem Brett, nicht das Tischtuch …', focus: 'gli' },
+  { l2: 'Chi ama chiama chi ama, chiamami tu che chi ami chiami.', de: 'Wer liebt, ruft den, den er liebt – ruf du mich, der du rufst, wen du liebst.', focus: 'chi / k' },
+  { l2: 'Pisa pesa e pesta il pepe al papa, il papa pesa e pesta il pepe a Pisa.', de: 'Pisa wiegt und zerstößt dem Papst den Pfeffer …', focus: 'p / s' },
+  { l2: 'Li vuoi quei kiwi? E se non vuoi quei kiwi, che kiwi vuoi?', de: 'Willst du diese Kiwis? Und wenn nicht, welche Kiwis willst du dann?', focus: 'quei / vuoi' },
+  { l2: 'Un limone, mezzo limone; due limoni, mezzo limone; tre limoni, mezzo limone.', de: 'Eine Zitrone, eine halbe Zitrone; zwei Zitronen, eine halbe Zitrone …', focus: 'mezzo (zz)' },
+  { l2: 'In un pozzo poco cupo si specchiò una volta un lupo, che nel poco cupo pozzo andò a sbattere di cozzo.', de: 'In einem wenig finsteren Brunnen spiegelte sich einst ein Wolf …', focus: 'zz / Endbetonung' },
+  { l2: 'Stiamo bocconi cogliendo cotoni, stiamo sedendo cotoni cogliendo.', de: 'Wir pflücken Baumwolle auf dem Bauch liegend, wir pflücken Baumwolle im Sitzen.', focus: 'cc / gli' },
+  { l2: 'Se l\'arcivescovo di Costantinopoli si disarcivescoviscostantinopolizzasse, vi disarcivescoviscostantinopolizzereste voi?', de: 'Wenn der Erzbischof von Konstantinopel sein Amt niederlegte, würdet ihr es auch tun?', focus: 'lange Wörter' },
+];

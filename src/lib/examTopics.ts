@@ -1,5 +1,5 @@
 /** Schwache Grammatikthemen aus der Probeprüfung: bleiben in der Tagesrunde, bis sie sitzen */
-import { grammarById } from '../content/grammar';
+import { grammarById } from '@lang/content/grammar';
 import { LEVELS, type ExamTopic, type Level } from '../types';
 
 type Topics = Record<string, ExamTopic>;

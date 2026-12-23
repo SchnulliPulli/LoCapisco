@@ -17,7 +17,7 @@ export interface Backend {
 // ---------- IndexedDB (Ordner-Handle) ----------
 const idb = <T,>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> =>
   new Promise((res, rej) => {
-    const o = indexedDB.open('locapisco', 1);
+    const o = indexedDB.open('@app@', 1);
     o.onupgradeneeded = () => o.result.createObjectStore('kv');
     o.onerror = () => rej(o.error);
     o.onsuccess = () => { const r = fn(o.result.transaction('kv', mode).objectStore('kv')); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); };
@@ -36,7 +36,7 @@ const folder: Backend = {
   async connect() {
     let h = await dirHandle();
     if (!h) {
-      h = await (window as unknown as { showDirectoryPicker(o: object): Promise<Dir> }).showDirectoryPicker({ id: 'locapisco', mode: 'readwrite' });
+      h = await (window as unknown as { showDirectoryPicker(o: object): Promise<Dir> }).showDirectoryPicker({ id: '@app@', mode: 'readwrite' });
       await idb('readwrite', (s) => s.put(h, 'dir'));
     }
     if ((await h.queryPermission(OPT)) !== 'granted' && (await h.requestPermission(OPT)) !== 'granted') throw new Error('Zugriff auf den Ordner verweigert');
@@ -53,7 +53,7 @@ const folder: Backend = {
     // Tägliche Sicherungskopie im Unterordner „backups“
     try {
       const b = await h.getDirectoryHandle('backups', { create: true });
-      const name = `locapisco-${new Date().toISOString().slice(0, 10)}.json`;
+      const name = `@app@-${new Date().toISOString().slice(0, 10)}.json`;
       try { await b.getFileHandle(name); } catch { await put(b, name); }
     } catch { /* optional */ }
   },
@@ -90,7 +90,7 @@ const webdav: Backend = {
 // ---------- Google Drive (App-Datenordner, nur diese App sieht die Datei) ----------
 interface TokenClient { requestAccessToken(o?: { prompt?: string }): void }
 declare global { interface Window { google?: { accounts: { oauth2: { initTokenClient(o: { client_id: string; scope: string; callback: (r: { access_token?: string; expires_in?: number; error?: string }) => void; error_callback?: (e: unknown) => void }): TokenClient; revoke(t: string, cb?: () => void): void } } } } }
-let token: { v: string; exp: number } | null = (() => { try { const t = JSON.parse(sessionStorage.getItem('locapisco:gtoken') ?? 'null'); return t && t.exp > Date.now() ? t : null; } catch { return null; } })();
+let token: { v: string; exp: number } | null = (() => { try { const t = JSON.parse(sessionStorage.getItem('@app@:gtoken') ?? 'null'); return t && t.exp > Date.now() ? t : null; } catch { return null; } })();
 const loadGis = () => new Promise<void>((res, rej) => {
   if (window.google?.accounts) return res();
   const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = () => res(); s.onerror = () => rej(new Error('Google-Anmeldung konnte nicht geladen werden'));
@@ -122,13 +122,13 @@ const gdrive: Backend = {
         callback: (r) => {
           if (r.error || !r.access_token) return rej(new Error(r.error ?? 'Anmeldung abgebrochen'));
           token = { v: r.access_token, exp: Date.now() + (r.expires_in ?? 3600) * 1000 };
-          sessionStorage.setItem('locapisco:gtoken', JSON.stringify(token)); res();
+          sessionStorage.setItem('@app@:gtoken', JSON.stringify(token)); res();
         },
         error_callback: () => rej(new Error('Anmeldung abgebrochen')),
       }).requestAccessToken({ prompt: token ? '' : 'consent' });
     });
   },
-  async disconnect() { if (token) window.google?.accounts.oauth2.revoke(token.v); token = null; sessionStorage.removeItem('locapisco:gtoken'); },
+  async disconnect() { if (token) window.google?.accounts.oauth2.revoke(token.v); token = null; sessionStorage.removeItem('@app@:gtoken'); },
   async read() {
     const id = await findId(); if (!id) return null;
     return (await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).text();
@@ -136,7 +136,7 @@ const gdrive: Backend = {
   async write(text) {
     const id = await findId();
     if (id) { await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: text }); return; }
-    const b = 'locapisco-boundary';
+    const b = '@app@-boundary';
     const body = `--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: FILE_NAME, parents: ['appDataFolder'] })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${b}--`;
     await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body });
   },

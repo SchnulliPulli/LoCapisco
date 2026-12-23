@@ -1,4 +1,4 @@
-import '../content/vocab/examples';
+import '@lang/content/vocab/examples';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';

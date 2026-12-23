@@ -1,7 +1,9 @@
 # Datenspeicherung & Sync
 
-**Format** (`locapisco-progress.json`): `{ app: "locapisco", format: 2, exportedAt, deviceId, data: ProgressState }`.
+**Format** (je Kurs eine Datei, `loentiendo-progress.json` bzw. `locapisco-progress.json`): `{ app: "loentiendo" | "locapisco", format: 2, exportedAt, deviceId, data: ProgressState }`.
 Alte v1-Exporte werden beim Import automatisch migriert (`migrate()` in `src/store`).
+
+Das Format ist dasselbe wie in den früheren Einzel-Apps LoEntiendo und LoCapisco (`src/store/codec.ts` übersetzt beim Laden und Speichern). Deren Sicherungen lassen sich also direkt importieren, auch in Gegenrichtung.
 
 **Speicherorte** (`src/lib/sync/backends.ts`), alle mit demselben Format:
 - Lokal: `localStorage` (immer, offline).

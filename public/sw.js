@@ -1,7 +1,8 @@
 // Offline-Cache. HTML immer zuerst aus dem Netz (damit nach einem Update nie eine alte/kaputte Seite hängen bleibt),
 // gehashte Dateien (assets/…) aus dem Cache, Rest stale-while-revalidate.
-const CACHE = 'locapisco-v1';
-const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+// Gilt für die Startseite und beide Kurse (es/, it/); ein Kurs wird erst beim ersten Öffnen gespeichert.
+const CACHE = 'lolanguage-v1';
+const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './img/lola.webp', './img/gina.webp'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 
@@ -12,6 +13,9 @@ async function goodHtml(res) {
   return !t.includes('/src/main.tsx');
 }
 
+/** Eine Kopie je Seite: Startseite, es/ und it/ (ohne index.html, Parameter und Anker) */
+const pageKey = (url) => url.origin + url.pathname.replace(/index\.html$/, '').replace(/\/(es|it)$/, '/$1/');
+
 self.addEventListener('fetch', (e) => {
   const r = e.request;
   const url = new URL(r.url);
@@ -19,14 +23,15 @@ self.addEventListener('fetch', (e) => {
 
   // Seitenaufrufe: Netzwerk zuerst (max. 4 s), sonst Cache
   if (r.mode === 'navigate' || r.destination === 'document') {
+    const key = pageKey(url);
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
         const res = await Promise.race([fetch(r, { cache: 'no-store' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))]);
-        if (await goodHtml(res)) { c.put('./', res.clone()); return res; }
-        return (await c.match('./')) || res;
+        if (await goodHtml(res)) { c.put(key, res.clone()); return res; }
+        return (await c.match(key)) || res;
       } catch {
-        return (await c.match('./')) || fetch(r);
+        return (await c.match(key)) || (await c.match('./')) || fetch(r);
       }
     })());
     return;

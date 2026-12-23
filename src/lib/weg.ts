@@ -1,8 +1,8 @@
 /** „Mein Weg“: ein täglicher Lernplan, der aus dem Kompetenzmodell, den Fälligkeiten und dem Kursfortschritt entsteht */
 import { dueIds } from './twins';
-import { COURSE } from '../content/course';
-import { grammarById } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
+import { COURSE } from '@lang/content/course';
+import { grammarById } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
 import { LEVELS, type Level, type ProgressState, type Skill, type SrsCard } from '../types';
 import { levelOf } from '../store';
 import { strengths, topicTitle } from './mastery';

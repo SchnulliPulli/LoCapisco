@@ -1,8 +1,9 @@
+import { L } from '@lang/config';
 import { keepFocus } from '../lib/keepFocus';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TENSES } from '../content/tenses';
-import { PERSONS, VERBS } from '../content/verbs';
-import { accentSlips } from '../lib/accent';
+import { TENSES } from '@lang/content/tenses';
+import { PERSONS, VERBS } from '@lang/content/verbs';
+import { accentSlips } from '@lang/lib/accent';
 import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictnessFor, useProgress } from '../store';
@@ -10,8 +11,9 @@ import { LEVELS } from '../types';
 import { OrderBoard } from '../components/OrderBoard';
 import { missChoice, missForm, missGender, missWord } from './miss';
 import { Hud, useCorrection, useCountdown, useFlash, useStopwatch, type GameProps } from './kit';
-import { ARTS, grammarChoices, numAll, numEs, numMax, sentences, withArt, words, type Art, type W } from './pool';
-import { tenseGrammar } from '../lib/grammarFor';
+import { ABC, ARTS, numAll, numL2, SPRINT, withArt, type Art, type W } from '@lang/games/words';
+import { grammarChoices, numMax, sentences, words } from './pool';
+import { tenseGrammar } from '@lang/lib/grammarFor';
 import { locale, tr } from '../lib/i18n';
 
 const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">{tr('Zum Wiederholen')}</p>{items.slice(0, 12).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
@@ -20,7 +22,7 @@ const Missed = ({ items }: { items: string[] }) => items.length ? <div className
 export function Memoria({ level, onEnd }: GameProps) {
   const pairs = LEVELS.indexOf(level) < 2 ? 6 : 8;
   const cards = useMemo(() => shuffle(words(level, { maxLen: 18 }).filter((w) => w.de.length <= 22).slice(0, pairs)
-    .flatMap((w) => [{ k: `${w.id}-it`, pair: w.id, t: w.it, it: true }, { k: `${w.id}-de`, pair: w.id, t: w.de, it: false }])), [level, pairs]);
+    .flatMap((w) => [{ k: `${w.id}-l2`, pair: w.id, t: w.l2, l2: true }, { k: `${w.id}-de`, pair: w.id, t: w.de, l2: false }])), [level, pairs]);
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<string[]>([]);
   const [moves, setMoves] = useState(0);
@@ -28,7 +30,7 @@ export function Memoria({ level, onEnd }: GameProps) {
   const { settings } = useProgress();
   const flip = (i: number) => {
     if (open.length === 2 || open.includes(i) || found.includes(cards[i].pair)) return;
-    if (cards[i].it && ttsSupported()) speak(cards[i].t, settings);
+    if (cards[i].l2 && ttsSupported()) speak(cards[i].t, settings);
     const o = [...open, i];
     setOpen(o);
     if (o.length === 2) {
@@ -46,7 +48,7 @@ export function Memoria({ level, onEnd }: GameProps) {
       <div className={`memory m${pairs}`}>
         {cards.map((c, i) => {
           const up = open.includes(i) || found.includes(c.pair);
-          return <button key={c.k} className={`mcard ${up ? 'up' : ''} ${found.includes(c.pair) ? 'found' : ''} ${c.it ? 'it' : 'de'}`} onClick={() => flip(i)} aria-label={up ? c.t : 'verdeckte Karte'}><span className="mc-in"><span className="mc-back">?</span><span className="mc-front">{up ? c.t : ''}</span></span></button>;
+          return <button key={c.k} className={`mcard ${up ? 'up' : ''} ${found.includes(c.pair) ? 'found' : ''} ${c.l2 ? 'l2' : 'de'}`} onClick={() => flip(i)} aria-label={up ? c.t : 'verdeckte Karte'}><span className="mc-in"><span className="mc-back">?</span><span className="mc-front">{up ? c.t : ''}</span></span></button>;
         })}
       </div>
     </>
@@ -70,21 +72,20 @@ export function Blitz({ level, onEnd }: GameProps) {
   const answer = (o: W) => {
     if (left === 0 || cor.paused) return;
     if (o.id === w.id) { const st = streak + 1; setStreak(st); setScore(score + (st >= 5 ? 2 : 1)); show('ok'); }
-    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.it} = ${w.de}`); missWord(w); cor.show(<><b>{w.it}</b> = {w.de}</>); }
+    else { setStreak(0); add(-3); show('bad'); missed.current.push(`${w.l2} = ${w.de}`); missWord(w); cor.show(<><b>{w.l2}</b> = {w.de}</>); }
     setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
       {cor.node}<Hud time={left} score={score} extra={streak >= 5 ? <span className="hud-pill hot">🔥 x2</span> : null} />
-      <div className="card big-q"><small>{toDe ? tr('Was bedeutet …') : tr('Auf Italienisch:')}</small><b>{toDe ? w.it : w.de}</b></div>
-      <div className="options two">{opts.map((o) => <button key={o.id} className="opt" onClick={() => answer(o)}>{toDe ? o.de : o.it}</button>)}</div>
+      <div className="card big-q"><small>{toDe ? tr('Was bedeutet …') : tr('Auf @Sprache@:')}</small><b>{toDe ? w.l2 : w.de}</b></div>
+      <div className="options two">{opts.map((o) => <button key={o.id} className="opt" onClick={() => answer(o)}>{toDe ? o.de : o.l2}</button>)}</div>
       <p className="muted small">{tr('Falsch kostet 3 Sekunden · ab 5 in Folge doppelte Punkte')}</p>
     </div>
   );
 }
 
-// ---------- L'impiccato ----------
-const ABC = 'abcdefghijklmnopqrstuvwxyz'.split('');
+// ---------- Ahorcado ----------
 export function Ahorcado({ level, onEnd }: GameProps) {
   const pool = useMemo(() => words(level, { single: true, minLen: 4, maxLen: 12 }).slice(0, 5), [level]);
   const [i, setI] = useState(0);
@@ -94,13 +95,13 @@ export function Ahorcado({ level, onEnd }: GameProps) {
   const [over, setOver] = useState<'' | 'won' | 'lost'>('');
   const missed = useRef<string[]>([]);
   const w = pool[i];
-  const plain = stripAccents(w.it);
+  const plain = stripAccents(w.l2);
   const solved = [...plain].every((c) => guess.includes(c));
   const press = (c: string) => {
     if (over || guess.includes(c)) return;
     const g = [...guess, c];
     setGuess(g);
-    if (!plain.includes(c)) { const l = lives - 1; setLives(l); if (l === 0) { setOver('lost'); missed.current.push(`${w.it} = ${w.de}`); missWord(w); } }
+    if (!plain.includes(c)) { const l = lives - 1; setLives(l); if (l === 0) { setOver('lost'); missed.current.push(`${w.l2} = ${w.de}`); missWord(w); } }
     else if ([...plain].every((x) => g.includes(x))) { setOver('won'); setScore(score + 10 + lives * 2); }
   };
   const next = () => {
@@ -110,14 +111,14 @@ export function Ahorcado({ level, onEnd }: GameProps) {
   return (
     <>
       <Hud score={score} lives={lives} extra={<span className="hud-pill">Wort {i + 1}/{pool.length}</span>} />
-      <div className="card big-q"><small>{tr('Gesucht: das italienische Wort für')}</small><b>{w.de}</b></div>
-      <div className="hang-word">{[...w.it].map((c, k) => <span key={k} className="hl">{guess.includes(stripAccents(c)) || over ? c : ''}</span>)}</div>
+      <div className="card big-q"><small>{tr('Gesucht: das @sprache@e Wort für')}</small><b>{w.de}</b></div>
+      <div className="hang-word">{[...w.l2].map((c, k) => <span key={k} className="hl">{guess.includes(stripAccents(c)) || over ? c : ''}</span>)}</div>
       {over ? (
-        <div className={`feedback ${over === 'won' ? 'correct' : 'wrong'}`}><strong>{over === 'won' ? 'Benissimo!' : `Schade – ${w.it}`}</strong><button className="btn primary" onClick={next}>{i + 1 >= pool.length ? tr('Fertig') : tr('Nächstes Wort')}</button></div>
+        <div className={`feedback ${over === 'won' ? 'correct' : 'wrong'}`}><strong>{over === 'won' ? L.say.good : `Schade – ${w.l2}`}</strong><button className="btn primary" onClick={next}>{i + 1 >= pool.length ? tr('Fertig') : tr('Nächstes Wort')}</button></div>
       ) : (
         <div className="keyboard">{ABC.map((c) => <button key={c} className={`key ${guess.includes(c) ? (plain.includes(c) ? 'hit' : 'miss') : ''}`} disabled={guess.includes(c)} onClick={() => press(c)}>{c}</button>)}</div>
       )}
-      {!over && !solved && <p className="muted small">{tr('Akzente werden automatisch ergänzt (a = à).')}</p>}
+      {!over && !solved && <p className="muted small">{tr(L.ui.accentHint)}</p>}
     </>
   );
 }
@@ -130,17 +131,17 @@ export function Revoltillo({ level, onEnd }: GameProps) {
   const [tips, setTips] = useState(0);
   const [res, setRes] = useState<'' | 'ok' | 'bad'>('');
   const w = pool[i];
-  const letters = useMemo(() => { let s = shuffle([...w.it].map((c, k) => ({ c, k }))); if (s.map((x) => x.c).join('') === w.it) s = s.reverse(); return s; }, [w]);
+  const letters = useMemo(() => { let s = shuffle([...w.l2].map((c, k) => ({ c, k }))); if (s.map((x) => x.c).join('') === w.l2) s = s.reverse(); return s; }, [w]);
   const [picked, setPicked] = useState<number[]>([]);
   const word = picked.map((k) => letters.find((l) => l.k === k)!.c).join('');
   const missed = useRef<string[]>([]);
-  const prefixKeys = (n: number) => { const used: number[] = []; for (let k = 0; k < n; k++) used.push(letters.find((x) => x.c === w.it[k] && !used.includes(x.k))!.k); return used; };
-  const tip = () => { if (tips >= w.it.length - 1 || res) return; setTips(tips + 1); setPicked(prefixKeys(tips + 1)); };
+  const prefixKeys = (n: number) => { const used: number[] = []; for (let k = 0; k < n; k++) used.push(letters.find((x) => x.c === w.l2[k] && !used.includes(x.k))!.k); return used; };
+  const tip = () => { if (tips >= w.l2.length - 1 || res) return; setTips(tips + 1); setPicked(prefixKeys(tips + 1)); };
   const check = (ws = word) => {
-    if (ws === w.it) { setRes('ok'); setScore(score + Math.max(2, 10 - tips * 3)); }
-    else if (ws.length === w.it.length) { setRes('bad'); missed.current.push(`${w.it} = ${w.de}`); missWord(w); }
+    if (ws === w.l2) { setRes('ok'); setScore(score + Math.max(2, 10 - tips * 3)); }
+    else if (ws.length === w.l2.length) { setRes('bad'); missed.current.push(`${w.l2} = ${w.de}`); missWord(w); }
   };
-  const tap = (k: number) => { if (res) return; const p = [...picked, k]; setPicked(p); const ws = p.map((x) => letters.find((l) => l.k === x)!.c).join(''); if (ws.length === w.it.length) check(ws); };
+  const tap = (k: number) => { if (res) return; const p = [...picked, k]; setPicked(p); const ws = p.map((x) => letters.find((l) => l.k === x)!.c).join(''); if (ws.length === w.l2.length) check(ws); };
   const next = () => { if (i + 1 >= pool.length) return onEnd(score, <Missed items={missed.current} />); setI(i + 1); setPicked([]); setTips(0); setRes(''); };
   return (
     <>
@@ -149,18 +150,18 @@ export function Revoltillo({ level, onEnd }: GameProps) {
       <div className="tray word-tray">{picked.map((k, j) => <button key={j} className="tile-l" disabled={!!res} onClick={() => setPicked(picked.filter((x) => x !== k))}>{letters.find((l) => l.k === k)!.c}</button>)}</div>
       <div className="tray bank">{letters.filter((l) => !picked.includes(l.k)).map((l) => <button key={l.k} className="tile-l" disabled={!!res} onClick={() => tap(l.k)}>{l.c}</button>)}</div>
       {res ? (
-        <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? 'Esatto!' : `Lösung: ${w.it}`}</strong><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
+        <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? L.say.right : `Lösung: ${w.l2}`}</strong><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
       ) : (
-        <div className="row"><button className="btn" onClick={tip}>{tr('💡 Tipp (−3)')}</button><button className="btn ghost" onClick={() => setPicked([])}>{tr('Zurücksetzen')}</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.it} = ${w.de}`); missWord(w); }}>{tr('Auflösen')}</button></div>
+        <div className="row"><button className="btn" onClick={tip}>{tr('💡 Tipp (−3)')}</button><button className="btn ghost" onClick={() => setPicked([])}>{tr('Zurücksetzen')}</button><button className="btn ghost" onClick={() => { setRes('bad'); missed.current.push(`${w.l2} = ${w.de}`); missWord(w); }}>{tr('Auflösen')}</button></div>
       )}
     </>
   );
 }
 
-// ---------- il, lo, l' oder la ----------
+// ---------- el oder la ----------
 export function Genero({ level, onEnd }: GameProps) {
-  // lo und l' sind selten: je Artikel höchstens gleich viele Wörter, damit alle vier drankommen
-  const pool = useMemo(() => { const ws = words(level, { art: true, maxLen: 24 }); return shuffle(ARTS.flatMap((a) => ws.filter((w) => w.art === a).slice(0, 40))); }, [level]);
+  // seltene Artikel (lo, l'): je Artikel höchstens gleich viele Wörter, damit alle drankommen
+  const pool = useMemo(() => { const ws = words(level, { art: true, maxLen: 24 }); return (ARTS.length as number) === 2 ? ws : shuffle(ARTS.flatMap((a) => ws.filter((w) => w.art === a).slice(0, 40))); }, [level]);
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [last, setLast] = useState<{ w: W; ok: boolean } | null>(null);
@@ -173,30 +174,29 @@ export function Genero({ level, onEnd }: GameProps) {
   const pick = (a: Art) => {
     if (left === 0 || cor.paused) return;
     const ok = a === w.art;
-    if (ok) setScore(score + 1); else { missed.current.push(withArt(w)); if (w.art) missGender(w.art, w.it, w.de); cor.show(<><b>{withArt(w)}</b> ({w.de})</>, { ids: ['a1-articoli'] }); }
+    if (ok) setScore(score + 1); else { missed.current.push(withArt(w)); if (w.art) missGender(w.art, w.l2, w.de); cor.show(<><b>{withArt(w)}</b> ({w.de})</>, { ids: [L.articleTopic] }); }
     show(ok ? 'ok' : 'bad'); setLast({ w, ok }); setI(i + 1);
   };
   return (
     <div className={`flashwrap ${flash}`}>
       {cor.node}<Hud time={left} score={score} />
-      <div className="card big-q"><small>{w.de}</small><b>… {w.it}</b></div>
-      <div className="row duo">{ARTS.map((a) => <button key={a} className={`btn big ${a === 'la' ? 'la' : a === "l'" ? '' : 'el'}`} onClick={() => pick(a)}>{a}</button>)}</div>
+      <div className="card big-q"><small>{w.de}</small><b>… {w.l2}</b></div>
+      <div className="row duo">{ARTS.map((a) => <button key={a} className={`btn big ${a === 'la' ? 'la' : a.endsWith("'") ? '' : 'el'}`} onClick={() => pick(a)}>{a}</button>)}</div>
       {last && <p className={`center ${last.ok ? 'ok-text' : 'bad-text'}`}>{last.ok ? '✓' : '✗'} {withArt(last.w)}</p>}
-      <p className="muted small center"><b>lo</b> vor s + Konsonant, z, gn, ps, y (<i>lo zaino</i>) · <b>l'</b> vor Vokal (<i>l'acqua</i>).</p>
+      <p className="muted small center">{L.ui.articleHint}</p>
     </div>
   );
 }
 
 // ---------- Konjugations-Sprint ----------
-const TENSES_BY_LEVEL = [['pres', 'perf'], ['impf', 'fut'], ['cond', 'spres', 'plus'], ['simpf', 'indef'], ['futperf', 'condperf', 'sperf'], ['splus']];
 export function Conjugar({ level, onEnd }: GameProps) {
-  const tenses = useMemo(() => { const ids = TENSES_BY_LEVEL.slice(0, LEVELS.indexOf(level) + 1).flat(); return TENSES.filter((t) => ids.includes(t.id)); }, [level]);
+  const tenses = useMemo(() => { const ids = SPRINT.slice(0, LEVELS.indexOf(level) + 1).flat(); return TENSES.filter((t) => ids.includes(t.id)); }, [level]);
   const make = () => {
     const v = VERBS[Math.floor(Math.random() * VERBS.length)];
     const t = tenses[Math.floor(Math.random() * tenses.length)];
     const p = Math.floor(Math.random() * 6);
-    const all = t.forms(v)[p]; // z. B. è andato / è andata
-    return { v, tense: t.label, p, all, ans: all[0] };
+    const all = t.forms(v)[p]; // z. B. tuviera / tuviese, è andato / è andata
+    return { v, tense: t.label.replace(/ \(.*\)$/, ''), p, all, ans: all[0] };
   };
   const [q, setQ] = useState(make);
   const [val, setVal] = useState('');
@@ -224,13 +224,13 @@ export function Conjugar({ level, onEnd }: GameProps) {
         <input ref={inp} className="input" autoFocus value={val} onChange={(e) => setVal(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Form eingeben …" />
         <button type="button" className="btn primary" {...keepFocus(submit)}>OK</button>
       </form>
-      <div className="accents">{['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => <button key={c} type="button" className="chip" {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
+      <div className="accents">{L.chars.map((c) => <button key={c} type="button" className="chip" {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
       {fb && <p className={`center ${fb.startsWith('✗') ? 'bad-text' : 'ok-text'}`}>{fb}</p>}
     </>
   );
 }
 
-// ---------- Giusto o no? ----------
+// ---------- ¿Correcto o no? ----------
 export function Correcto({ level, onEnd }: GameProps) {
   const pool = useMemo(() => grammarChoices(level, true).filter((e) => e.prompt.split('___').length === 2).map((e) => {
     const right = Math.random() < 0.5;
@@ -274,14 +274,14 @@ export function Frase({ level, onEnd }: GameProps) {
   const [tries, setTries] = useState(0);
   const [res, setRes] = useState<'' | 'ok' | 'bad'>('');
   const q = pool[i];
-  const toks = useMemo(() => shuffle(q.it.split(' ').map((t, k) => ({ t, k }))), [q]);
+  const toks = useMemo(() => shuffle(q.l2.split(' ').map((t, k) => ({ t, k }))), [q]);
   const [picked, setPicked] = useState<number[]>([]);
   const missed = useRef<string[]>([]);
   const check = () => {
     const out = picked.map((k) => toks.find((x) => x.k === k)!.t).join(' ');
-    if (out === q.it) { setRes('ok'); setScore(score + (tries === 0 ? 10 : 5)); }
+    if (out === q.l2) { setRes('ok'); setScore(score + (tries === 0 ? 10 : 5)); }
     else if (tries === 0) { setTries(1); setPicked([]); }
-    else { setRes('bad'); missed.current.push(q.it); }
+    else { setRes('bad'); missed.current.push(q.l2); }
   };
   const next = () => { if (i + 1 >= pool.length) return onEnd(score, <Missed items={missed.current} />); setI(i + 1); setPicked([]); setTries(0); setRes(''); };
   if (!q) return <p>{tr('Keine Sätze für dieses Niveau.')}</p>;
@@ -291,7 +291,7 @@ export function Frase({ level, onEnd }: GameProps) {
       <div className="card big-q"><small>{tr('Baue den Satz:')}</small><b className="de">{q.de}</b></div>
       <OrderBoard toks={toks} picked={picked} setPicked={setPicked} disabled={!!res} />
       {tries === 1 && !res && <p className="warn-text">{tr('Noch nicht – zweiter Versuch (halbe Punkte).')}</p>}
-      {res ? <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? 'Perfetto!' : tr('Lösung:')}</strong><p>{q.it}</p><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
+      {res ? <div className={`feedback ${res === 'ok' ? 'correct' : 'wrong'}`}><strong>{res === 'ok' ? L.say.perfect : tr('Lösung:')}</strong><p>{q.l2}</p><button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>
         : <button className="btn primary" disabled={picked.length !== toks.length} onClick={check}>{tr('Prüfen')}</button>}
     </>
   );
@@ -309,11 +309,11 @@ export function Numeros({ level, onEnd }: GameProps) {
   const [fb, setFb] = useState<{ ok: boolean; sol: string } | null>(null);
   const missed = useRef<string[]>([]);
   const r = rounds[i];
-  const word = numEs(r.n);
+  const word = numL2(r.n);
   const play = () => speak(word, settings);
   const submit = () => {
     if (fb || !val.trim()) return;
-    const ok = r.mode === 'read' ? val.replace(/\D/g, '') === String(r.n) : checkText(val.replace(/\s+/g, ''), numAll(r.n), false) !== 'wrong';
+    const ok = r.mode === 'read' ? val.replace(/\D/g, '') === String(r.n) : (checkText(val, numAll(r.n), false) !== 'wrong' || checkText(val.replace(/\s+/g, ''), numAll(r.n), false) !== 'wrong');
     if (ok) setScore(score + 10); else missed.current.push(`${r.n} = ${word}`);
     setFb({ ok, sol: r.mode === 'read' ? String(r.n) : word });
   };
@@ -323,12 +323,12 @@ export function Numeros({ level, onEnd }: GameProps) {
       <Hud score={score} extra={<span className="hud-pill">{i + 1}/10</span>} />
       {r.mode === 'read' ? (
         <div className="card big-q"><small>{tts ? tr('Hör zu und tippe die Zahl') : tr('Schreibe als Ziffern')}</small>{tts ? <button className="btn" onClick={play}>{tr('🔊 Abspielen')}</button> : <b>{word}</b>}</div>
-      ) : <div className="card big-q"><small>{tr('Schreibe auf Italienisch')}</small><b>{r.n.toLocaleString(locale())}</b></div>}
+      ) : <div className="card big-q"><small>{tr('Schreibe auf @Sprache@')}</small><b>{r.n.toLocaleString(locale())}</b></div>}
       <form className="row" onSubmit={(e) => { e.preventDefault(); fb ? next() : submit(); }}>
         <input className="input" autoFocus inputMode={r.mode === 'read' ? 'numeric' : 'text'} value={val} onChange={(e) => { if (!fb) setVal(e.target.value); }} aria-readonly={!!fb} autoCapitalize="off" spellCheck={false} />
         {!fb ? <button className="ok-btn" aria-label="OK" onMouseDown={(e) => e.preventDefault()}>✓</button> : <button type="button" className="ok-btn" aria-label={tr('Weiter')} {...keepFocus(next)}>→</button>}
       </form>
-      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? 'Esatto!' : tr('Lösung:')}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" {...keepFocus(next)}>{tr('Weiter')}</button></div>}
+      {fb && <div className={`feedback ${fb.ok ? 'correct' : 'wrong'}`}><strong>{fb.ok ? L.say.right : tr('Lösung:')}</strong> {!fb.ok && fb.sol}{r.mode === 'read' && <p className="muted">{word}</p>}<button className="btn primary" {...keepFocus(next)}>{tr('Weiter')}</button></div>}
     </>
   );
 }

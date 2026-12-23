@@ -1,7 +1,8 @@
+import { L } from '@lang/config';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Buddy, JokeBubble, type Mood } from '../components/Buddy';
-import { DIALOGUES, dialogueById, type Dialogue, type Reply } from '../content/dialogues';
+import { DIALOGUES, dialogueById, type Dialogue, type Reply } from '@lang/content/dialogues';
 import { similarity } from '../lib/normalize';
 import { requestMic } from '../lib/consent';
 import { sfx } from '../lib/sfx';
@@ -14,7 +15,7 @@ import { tr } from '../lib/i18n';
 
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
-interface Msg { who: 'gina' | 'me'; it: string; de?: string; q?: 0 | 1 | 2; why?: string }
+interface Msg { who: '@buddy@' | 'me'; l2: string; de?: string; q?: 0 | 1 | 2; why?: string }
 
 export default function Partner() {
   const [sp, setSp] = useSearchParams();
@@ -35,11 +36,11 @@ function Hub({ open }: { open: (id: string) => void }) {
       <div className="partner-hero">
         {!academic && !joking && <Buddy mood="happy" size={typeof window !== 'undefined' && window.matchMedia('(max-width:760px)').matches ? 84 : 130} />}
         <div>
-          <h1>{academic ? tr('Gesprächssimulationen') : <>Parliamo! <span className="h1-ico" aria-hidden>💬</span></>}</h1>
+          <h1>{academic ? tr('Gesprächssimulationen') : <>{L.say.letsTalk} <span className="h1-ico" aria-hidden>💬</span></>}</h1>
           <p className="muted">{academic
             ? tr('Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.')
-            : tr('Übe echte Gespräche mit Gina, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.')}</p>
-          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>{tr('😂 Gina, raccontami una barzelletta')}</button>}
+            : tr('Übe echte Gespräche mit @Buddy@, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.')}</p>
+          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>{tr(L.say.tellJoke)}</button>}
         </div>
       </div>
       <div className="dlg-grid">
@@ -61,7 +62,7 @@ function Hub({ open }: { open: (id: string) => void }) {
 function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain: () => void }) {
   const { settings } = useProgress();
   const [step, setStep] = useState(0);
-  const [msgs, setMsgs] = useState<Msg[]>([{ who: 'gina', it: d.turns[0].it, de: d.turns[0].de }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ who: '@buddy@', l2: d.turns[0].l2, de: d.turns[0].de }]);
   const [pts, setPts] = useState(0);
   const [mood, setMood] = useState<Mood>('idle');
   const [showDe, setShowDe] = useState(false);
@@ -74,7 +75,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
   const saved = useRef(false);
   const say = (t: string) => { if (settings.sounds) buddySay(t, settings); };
 
-  useEffect(() => { say(d.turns[0].it); return () => buddyStop(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  useEffect(() => { say(d.turns[0].l2); return () => buddyStop(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
   // nach jeder neuen Nachricht bis zu den Antwort-Möglichkeiten (bzw. zum Ergebnis) scrollen
   useEffect(() => {
     const t = window.setTimeout(() => endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 60);
@@ -90,7 +91,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
     const best = turn.replies.find((x) => x.q === 2)!;
     sfx(r.q === 2 ? 'correct' : r.q === 1 ? 'almost' : 'wrong');
     setMood(r.q === 2 ? 'happy' : r.q === 1 ? 'think' : 'sad');
-    const mine: Msg = { who: 'me', it: spoken ? `🎤 ${spoken}` : r.it, q: r.q, why: r.q === 2 ? r.why : `${r.why ?? ''}${r.q === 0 ? ` Besser: „${best.it}“` : ''}`.trim() };
+    const mine: Msg = { who: 'me', l2: spoken ? `🎤 ${spoken}` : r.l2, q: r.q, why: r.q === 2 ? r.why : `${r.why ?? ''}${r.q === 0 ? ` Besser: „${best.l2}“` : ''}`.trim() };
     setMsgs((m) => [...m, mine]);
     setPts((p) => p + r.q);
     setWaiting(true);
@@ -100,13 +101,13 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
       setStep(next);
       if (next < d.turns.length) {
         setMood('idle');
-        setMsgs((m) => [...m, { who: 'gina', it: d.turns[next].it, de: d.turns[next].de }]);
-        say(d.turns[next].it);
+        setMsgs((m) => [...m, { who: '@buddy@', l2: d.turns[next].l2, de: d.turns[next].de }]);
+        say(d.turns[next].l2);
       } else {
         const final = Math.round(((pts + r.q) / max) * 100);
         setMood(final >= 80 ? 'cheer' : final >= 50 ? 'happy' : 'think');
-        setMsgs((m) => [...m, { who: 'gina', it: d.end.it, de: d.end.de }]);
-        say(d.end.it);
+        setMsgs((m) => [...m, { who: '@buddy@', l2: d.end.l2, de: d.end.de }]);
+        say(d.end.l2);
         if (!saved.current) { saved.current = true; actions.finishDialogue(d.id, final); actions.addXp(10 + Math.round(final / 10), 'speaking'); sfx('finish'); }
       }
     }, r.q === 2 ? 900 : 1800);
@@ -118,7 +119,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
     listen(settings.dialect, {
       onResult: (text) => {
         setHeard(text);
-        const ranked = [...opts].map((o) => ({ o, s: similarity(text, o.it) })).sort((a, b) => b.s - a.s);
+        const ranked = [...opts].map((o) => ({ o, s: similarity(text, o.l2) })).sort((a, b) => b.s - a.s);
         if (ranked[0] && ranked[0].s >= 0.45) choose(ranked[0].o, text);
         else setHeard(`„${text}“ – nicht eindeutig. Versuch es nochmal oder tippe eine Antwort an.`);
       },
@@ -141,23 +142,23 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
         <div className="chat-log" aria-live="polite">
           {msgs.map((m, i) => (
             <div key={i} className={`msg ${m.who} ${m.q !== undefined ? `q${m.q}` : ''}`}>
-              <p><TapText text={m.it} />{m.who === 'gina' && <button className="b-btn" onClick={() => buddySay(m.it, settings)} aria-label={tr('Vorlesen')}>🔊</button>}</p>
-              {m.who === 'gina' && showDe && m.de && <p className="b-de">{m.de}</p>}
+              <p><TapText text={m.l2} />{m.who === '@buddy@' && <button className="b-btn" onClick={() => buddySay(m.l2, settings)} aria-label={tr('Vorlesen')}>🔊</button>}</p>
+              {m.who === '@buddy@' && showDe && m.de && <p className="b-de">{m.de}</p>}
               {m.q !== undefined && <small className="why">{m.q === 2 ? tr('✓ Passt perfekt.') : m.q === 1 ? tr('◐ Verständlich, aber:') : tr('✗ Passt nicht.')} {m.why}</small>}
             </div>
           ))}
-          {waiting && <div className="msg gina typing"><span /><span /><span /></div>}
+          {waiting && <div className="msg lola typing"><span /><span /><span /></div>}
         </div>
       </div>
       {!done ? (
         <div className="chat-answers">
-          {opts.map((o) => <button key={o.it} className="btn opt" disabled={waiting} onClick={() => choose(o)}>{o.it}</button>)}
+          {opts.map((o) => <button key={o.l2} className="btn opt" disabled={waiting} onClick={() => choose(o)}>{o.l2}</button>)}
           {sttSupported() && <button className={`btn mic ${rec ? 'rec' : ''}`} disabled={waiting} onClick={mic}>{rec ? tr('● Ich höre zu …') : tr('🎤 Antwort sprechen')}</button>}
           {heard && <p className="muted small">{heard}</p>}
         </div>
       ) : (
         <div className="card chat-end">
-          <h2>{score >= 80 ? 'Fantastico! 🎉' : score >= 50 ? 'Ben fatto! 👍' : 'Continua a esercitarti! 💪'}</h2>
+          <h2>{score >= 80 ? `${L.say.great} 🎉` : score >= 50 ? `${L.say.wellDone} 👍` : `${L.say.keepGoing} 💪`}</h2>
           <p><b>{score} %</b> {tr('passende Antworten · +')}{10 + Math.round(score / 10)} {tr('XP (Sprechen)')}</p>
           <div className="row">
             <button className="btn" onClick={onAgain}>{tr('Nochmal')}</button>

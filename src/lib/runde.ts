@@ -1,13 +1,13 @@
 /** Tagesrunde: wählt aus Fälligem, Schwachem und Neuem die Schritte, die in die gewählte Zeit passen */
-import { grammarById } from '../content/grammar';
-import { VOCAB } from '../content/vocab';
+import { grammarById } from '@lang/content/grammar';
+import { VOCAB } from '@lang/content/vocab';
 import { levelOf } from '../store';
 import type { ProgressState, VocabItem } from '../types';
 import { dueTopics } from './examTopics';
 import { tr } from './i18n';
 import { strengths, topicTitle } from './mastery';
 import { isDue } from './srs';
-import { dueIds, itKey, twinsOf, uniqBy, uniqWords } from './twins';
+import { dueIds, l2Key, twinsOf, uniqBy, uniqWords } from './twins';
 import { isLeech, isWeak, openGrammar } from './weg';
 import { todayKey } from './xp';
 
@@ -29,8 +29,8 @@ export function roundCards(p: ProgressState, n: number, maxFresh: number, now = 
   const lvl = levelOf(p), cu = p.settings.courseUnit ?? 1;
   const far = (v: VocabItem) => Math.min(99, ...(v.units ?? []).map((u) => (u >= cu ? u - cu : 50 + cu - u)));
   const fresh = uniqWords(VOCAB.filter((v) => v.level === lvl && !p.cards[v.id] && !twinsOf(v.id).some((x) => p.cards[x])), p.cards).sort((a, b) => far(a) - far(b));
-  const old = uniqBy(due, itKey).slice(0, n);
-  return uniqBy([...old, ...fresh.slice(0, maxFresh * 2)], itKey).slice(0, Math.min(n, old.length + maxFresh));
+  const old = uniqBy(due, l2Key).slice(0, n);
+  return uniqBy([...old, ...fresh.slice(0, maxFresh * 2)], l2Key).slice(0, Math.min(n, old.length + maxFresh));
 }
 export const maxFreshFor = (mins: RoundMin) => CARDS[mins].fresh;
 export const leechCards = (p: ProgressState, n: number): VocabItem[] =>
@@ -102,7 +102,7 @@ export const roundMinutes = (segs: Seg[]) => segs.reduce((a, s) => a + s.min, 0)
 export const roundMinOf = (p: ProgressState): RoundMin => p.settings.roundMin ?? 20;
 
 // Laufende Runde: nur auf diesem Gerät, damit Unterbrechen und Neuladen nichts kostet
-const KEY = 'locapisco:runde';
+const KEY = '@app@:runde';
 export function loadRound(): Round | null {
   try {
     const r = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Round | null;

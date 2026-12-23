@@ -1,30 +1,19 @@
+import { loosen, PRON, PUNCT, punctOk, stripAccents, tidy } from '@lang/lib/norm';
 import type { AnswerResult } from '../types';
 
-/** Entfernt alle Akzente (à → a, é/è → e) */
-export function stripAccents(s: string): string {
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
+export { stripAccents };
 
 export function norm(s: string, keepAccents = true): string {
-  let t = s
-    .toLowerCase()
-    .replace(/[.,;:!?"“”«»()…]/g, ' ')
-    .replace(/[’‘`´]/g, "'")
-    .replace(/([a-z])'\s+(?=[aeiouhàèéìòù])/g, "$1'") // „l' acqua“ = „l'acqua“
-    .replace(/\s+/g, ' ')
-    .trim();
-  // ohne Akzentprüfung zählt auch der Apostroph als Ersatz: perche' = perché, e' = è, po = po'
-  if (!keepAccents) t = stripAccents(t).replace(/'(?=\s|$)/g, '');
-  return t;
+  const t = tidy(s.toLowerCase().replace(PUNCT, ' ').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim());
+  return keepAccents ? t : loosen(stripAccents(t));
 }
 
 /** Wie genau bewertet wird. boolean = nur Akzente (alt). */
 export type Strict = boolean | { accents: boolean; caps?: boolean; punct?: boolean };
 const asStrict = (s: Strict) => (typeof s === 'boolean' ? { accents: s, caps: false, punct: false } : { accents: s.accents, caps: !!s.caps, punct: !!s.punct });
 
-const PRON = ['io', 'tu', 'lui', 'lei', 'noi', 'voi', 'loro'];
-/** Mehrere zulässige Lösungen aus einer Angabe: „(facoltativo)“ ist wahlfrei, „a | b“ sind Alternativen;
- *  ein führendes Subjektpronomen („io parlo“) ist immer wahlfrei. */
+/** Mehrere zulässige Lösungen aus einer Angabe: „(opcional)“ ist wahlfrei, „a | b“ sind Alternativen;
+ *  ein führendes Subjektpronomen („yo hablo“) ist immer wahlfrei. */
 export function expandAnswers(answers: string[]): string[] {
   const out = new Set<string>();
   const add = (x: string) => { const t = x.replace(/\s+/g, ' ').trim(); if (t) out.add(t); };
@@ -45,16 +34,12 @@ export function expandAnswers(answers: string[]): string[] {
 /** Lösung für die Anzeige (erste Variante, ohne Klammern) */
 export const shownAnswer = (answers: string[]) => expandAnswers(answers)[0] ?? answers[0] ?? '';
 
-const strip = (s: string) => s.replace(/[.,;:!?"“”«»()…]/g, ' ').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
-/** Groß-/Kleinschreibung: Satzanfang darf frei sein, Namen (Roma) müssen groß, sonst klein */
+const strip = (s: string) => s.replace(PUNCT, ' ').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
+/** Groß-/Kleinschreibung: Satzanfang darf frei sein, Namen (Madrid) müssen groß, sonst klein */
 function capsOk(input: string, cand: string): boolean {
   const a = stripAccents(strip(input)).split(' '), b = stripAccents(strip(cand)).split(' ');
   if (a.length !== b.length) return true;
   return a.every((w, i) => (i === 0 && b[i][0] === b[i][0]?.toLowerCase() ? w.toLowerCase() === b[i].toLowerCase() : w === b[i]));
-}
-function punctOk(input: string, cand: string): boolean {
-  const c = (x: string, r: RegExp) => (x.match(r) ?? []).length;
-  return c(cand, /[?!]/g) <= c(input, /[?!]/g);
 }
 
 /** Welche Schreibweise-Hinweise gibt es (unabhängig von der Strenge)? */

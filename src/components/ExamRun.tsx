@@ -1,6 +1,7 @@
+import { L as LG } from '@lang/config';
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { itemsOf, RATE, type Block, type Exam, type Item, type Prova, type Compito } from '../content/exams/parse';
-import { begin, needsAudio, remaining, submit, compitoItems, type Attempt } from '../lib/exam';
+import { itemsOf, RATE, type Block, type Exam, type Item, type Section, type Task } from '@lang/content/exams/parse';
+import { begin, needsAudio, remaining, submit, taskItems, type Attempt } from '../lib/exam';
 import { useImmersive } from '../lib/immersive';
 import { countWords } from '../lib/normalize';
 import { speak, spokenLines, ttsSupported } from '../lib/speech';
@@ -56,7 +57,7 @@ const Marked = ({ text, items, ans, opts }: { text: string; items: Item[]; ans: 
   })}</>
 );
 
-function Options({ t, it, value, pick }: { t: Compito; it: Item; value?: number; pick: (n: number) => void }) {
+function Options({ t, it, value, pick }: { t: Task; it: Item; value?: number; pick: (n: number) => void }) {
   const list = it.o ?? t.opts;
   const letters = !it.o;
   return (
@@ -66,16 +67,16 @@ function Options({ t, it, value, pick }: { t: Compito; it: Item; value?: number;
   );
 }
 
-function BlockView({ t, b, a, clips, pick }: { t: Compito; b: Block; a: Attempt; clips: Clips; pick: (id: string, n: number) => void }) {
-  const items = compitoItems(t);
+function BlockView({ t, b, a, clips, pick }: { t: Task; b: Block; a: Attempt; clips: Clips; pick: (id: string, n: number) => void }) {
+  const items = taskItems(t);
   return (
     <div className="card xm-block">
       {b.title && <h3>{b.title}</h3>}
       {t.audio ? <PlayButton id={b.id} lines={b.lines} clips={clips} plays={a.plays[b.id] ?? 0} />
-        : b.lines.map((l, i) => <p key={i} lang="it"><Marked text={l} items={items} ans={a.ans} opts={t.opts} /></p>)}
+        : b.lines.map((l, i) => <p key={i} lang="@l2@"><Marked text={l} items={items} ans={a.ans} opts={t.opts} /></p>)}
       {b.items.map((it) => (
         <div key={it.id} className={`xm-item ${it.o && t.mode === 'gap' ? 'line' : ''}`}>
-          <p className="xm-q" lang="it">{it.q}</p>
+          <p className="xm-q" lang="@l2@">{it.q}</p>
           <Options t={t} it={it} value={a.ans[it.id]} pick={(n) => pick(it.id, n)} />
         </div>
       ))}
@@ -106,7 +107,7 @@ function Recorder({ id }: { id: string }) {
   </div>;
 }
 
-function Write({ p, tab, a, clips, set }: { p: Prova; tab: number; a: Attempt; clips: Clips; set: (id: string, t: string) => void }) {
+function Write({ p, tab, a, clips, set }: { p: Section; tab: number; a: Attempt; clips: Clips; set: (id: string, t: string) => void }) {
   const w = p.write[tab], text = a.texts[w.id] ?? '', n = countWords(text);
   const ta = useRef<HTMLTextAreaElement>(null);
   const put = (c: string) => {
@@ -116,40 +117,41 @@ function Write({ p, tab, a, clips, set }: { p: Prova; tab: number; a: Attempt; c
   };
   return <>
     <div className="card xm-block">
-      <p lang="it"><b>{w.instr}</b></p>
-      {w.audio.length > 0 && (a.mute ? w.audio.map((l, i) => <p key={i} lang="it">{l.replace(/^[MHN]: /, '')}</p>) : <PlayButton id={w.id} lines={w.audio} clips={clips} plays={a.plays[w.id] ?? 0} />)}
-      {w.lines.map((l, i) => <p key={i} lang="it" className="xm-src">{l}</p>)}
-      <ul lang="it">{w.points.map((x) => <li key={x}>{x}</li>)}</ul>
+      <p lang="@l2@"><b>{w.instr}</b></p>
+      {w.audio.length > 0 && (a.mute ? w.audio.map((l, i) => <p key={i} lang="@l2@">{l.replace(/^[MHN]: /, '')}</p>) : <PlayButton id={w.id} lines={w.audio} clips={clips} plays={a.plays[w.id] ?? 0} />)}
+      {w.lines.map((l, i) => <p key={i} lang="@l2@" className="xm-src">{l}</p>)}
+      <ul lang="@l2@">{w.points.map((x) => <li key={x}>{x}</li>)}</ul>
     </div>
-    <textarea ref={ta} className="input editor" rows={10} lang="it" spellCheck={false} value={text} onChange={(e) => set(w.id, e.target.value)} aria-label={`Compito ${tab + 1}`} placeholder="Scriva qui…" />
-    <div className="char-bar">{'àèéìòùÈ'.split('').map((c) => <button key={c} type="button" className="chip" onMouseDown={keep} onClick={() => put(c)}>{c}</button>)}</div>
+    <textarea ref={ta} className="input editor" rows={10} lang="@l2@" spellCheck={false} value={text} onChange={(e) => set(w.id, e.target.value)} aria-label={`${LG.exam.task} ${tab + 1}`} placeholder={LG.exam.write} />
+    <div className="char-bar">{LG.sentenceChars.map((c) => <button key={c} type="button" className="chip" onMouseDown={keep} onClick={() => put(c)}>{c}</button>)}</div>
     <p className={n >= w.min && n <= w.max ? 'ok-text' : 'muted'}>{n} {tr('Wörter')} ({tr('Ziel {a}–{b}', { a: w.min, b: w.max })})</p>
   </>;
 }
 
-function Intro({ e, p, a, start, mute, cancel }: { e: Exam; p: Prova; a: Attempt; start: () => void; mute: (m: boolean) => void; cancel: () => void }) {
+function Intro({ e, p, a, start, mute, cancel }: { e: Exam; p: Section; a: Attempt; start: () => void; mute: (m: boolean) => void; cancel: () => void }) {
   const audio = needsAudio(p);
   const [heard, setHeard] = useState<'no' | 'yes' | 'dead'>(ttsSupported() ? 'no' : 'dead');
   const clips = useClips(RATE[e.level], () => { setHeard('yes'); mute(false); });
   const state = clips.dead ? 'dead' : heard;
   const items = itemsOf(p).length;
   return <>
-    <p className="muted">PLIDA {e.level} · {tr('Probeprüfung')} · {tr('Teil {a} von {b}', { a: a.i + 1, b: a.keys.length })}</p>
-    <h1 lang="it">{p.name}</h1>
+    <p className="muted">{LG.exam.name} {e.level} · {tr('Probeprüfung')} · {tr('Teil {a} von {b}', { a: a.i + 1, b: a.keys.length })}</p>
+    <h1 lang="@l2@">{p.name}</h1>
     <div className="card">
-      <p className="xm-facts">⏱ <b>{p.prep ? `${p.prep} + ${p.min}` : p.min} min</b> · {items ? tr('{n} Fragen', { n: items }) : `${p.write.length || p.speak.length} ${tr('Aufgaben')}`} · {p.max} {tr('Punkte')}</p>
+      <p className="xm-facts">⏱ <b>{p.prep ? `${p.prep} + ${p.min}` : p.min} min</b> · {items ? tr('{n} Fragen', { n: items }) : `${p.write.length || p.speak.length} ${tr('Aufgaben')}`} · {p.max.toFixed(p.max % 1 ? 1 : 0)} {tr('Punkte')}</p>
       <ul>
+        {p.short && <li>{tr('Kurzfassung: {a} von {b} Fragen, Zeit im gleichen Verhältnis gekürzt (Original {m} Minuten).', { a: p.short.items, b: p.short.officialItems, m: p.short.officialMin })}</li>}
         {items > 0 && <li>{tr('Lösungen siehst du erst am Ende. Falsche Antworten geben keinen Abzug – lass nichts leer.')}</li>}
-        {p.compiti.some((t) => t.audio) && <li>{tr('Jede Aufnahme kannst du zweimal hören, das Tempo ist fest.')}</li>}
+        {p.tasks.some((t) => t.audio) && <li>{tr('Jede Aufnahme kannst du zweimal hören, das Tempo ist fest.')}</li>}
         {p.write.length > 0 && <li>{tr('Keine Hilfen und keine Korrektur, bis du abgibst.')}</li>}
         {p.prep && <li>{tr('Erst Vorbereitung mit Notizen, dann sprichst du laut. Nimm dich auf, damit du dich danach einschätzen kannst.')}</li>}
         <li>{tr('Die Uhr läuft weiter, auch wenn du die App verlässt. Pause ist nur zwischen den Teilen möglich.')}</li>
       </ul>
       {audio && <div className="xm-sound">
-        <button type="button" className="btn" disabled={clips.now !== null} onClick={() => clips.play('test', ['M: Buongiorno. Questa è una prova audio.'])}>{tr('🔊 Tonprobe')}</button>
+        <button type="button" className="btn" disabled={clips.now !== null} onClick={() => clips.play('test', [LG.exam.sound])}>{tr('🔊 Tonprobe')}</button>
         {state === 'yes' && <p className="ok-text">{tr('Ton läuft. Wenn du nichts hörst, stelle das Handy lauter.')}</p>}
         {state === 'no' && <p className="muted small">{tr('Mach zuerst die Tonprobe.')}</p>}
-        {state === 'dead' && <p className="warn-text">{tr('Keine italienische Stimme gefunden. Du kannst ohne Ton weitermachen, aber der Hörteil wird nicht gewertet.')}</p>}
+        {state === 'dead' && <p className="warn-text">{tr('Keine @sprache@e Stimme gefunden. Du kannst ohne Ton weitermachen, aber der Hörteil wird nicht gewertet.')}</p>}
       </div>}
     </div>
     {audio && state === 'dead'
@@ -168,7 +170,7 @@ const CRIT = [
 export const CRIT_KEYS = CRIT.flatMap((c) => [c.k, ...c.w]);
 
 function Rate({ e, a, patch, finish }: { e: Exam; a: Attempt; patch: (x: Partial<Attempt>) => void; finish: () => void }) {
-  const ps = e.prove.filter((p) => a.keys.includes(p.key) && (p.write.length || p.speak.length));
+  const ps = e.sections.filter((p) => a.keys.includes(p.key) && (p.write.length || p.speak.length));
   const need = ps.filter((p) => p.speak.length || p.write.some((w) => (a.texts[w.id] ?? '').trim()));
   const missing = need.some((p) => [0, 1, 2, 3].some((i) => (a.rate[p.key]?.[i] ?? -1) < 0));
   return <>
@@ -176,8 +178,8 @@ function Rate({ e, a, patch, finish }: { e: Exam; a: Attempt; patch: (x: Partial
     <p className="lead">{tr('Schreiben und Sprechen kann die App nicht zuverlässig benoten. Lies deine Texte noch einmal, höre deine Aufnahmen an und sei ehrlich – oder bitte eine Lehrkraft.')}</p>
     {ps.map((p) => (
       <div key={p.key} className="card xm-block">
-        <h3 lang="it">{p.name}</h3>
-        {p.write.map((w, i) => <details key={w.id}><summary>Compito {i + 1} · {countWords(a.texts[w.id] ?? '')} {tr('Wörter')} ({w.min}–{w.max})</summary><p className="xm-mine" lang="it">{a.texts[w.id] || tr('(leer)')}</p></details>)}
+        <h3 lang="@l2@">{p.name}</h3>
+        {p.write.map((w, i) => <details key={w.id}><summary>{LG.exam.task} {i + 1} · {countWords(a.texts[w.id] ?? '')} {tr('Wörter')} ({w.min}–{w.max})</summary><p className="xm-mine" lang="@l2@">{a.texts[w.id] || tr('(leer)')}</p></details>)}
         {p.speak.map((s) => recordings.get(s.id) && <div key={s.id}><p className="small">{s.title}</p><audio controls src={recordings.get(s.id)} /></div>)}
         {!need.includes(p) ? <p className="muted">{tr('Nichts geschrieben: 0 Punkte.')}</p> : CRIT.map((c, ci) => {
           const v = a.rate[p.key]?.[ci] ?? -1;
@@ -191,13 +193,13 @@ function Rate({ e, a, patch, finish }: { e: Exam; a: Attempt; patch: (x: Partial
 }
 
 export function ExamRun({ e, a, save: store, onDone, onCancel }: { e: Exam; a: Attempt; save: (a: Attempt) => void; onDone: (a: Attempt) => void; onCancel: () => void }) {
-  const p = e.prove.find((x) => x.key === a.keys[a.i])!;
+  const p = e.sections.find((x) => x.key === a.keys[a.i])!;
   const cur = useRef(a); cur.current = a;
   // sofort merken: zwei Änderungen in einem Tipp (z. B. „Ohne Ton“ + Start) dürfen sich nicht überschreiben
   const save = useCallback((x: Attempt) => { cur.current = x; store(x); }, [store]);
   const patch = (x: Partial<Attempt>) => save({ ...cur.current, ...x });
   const live = a.phase === 'run' || a.phase === 'prep';
-  useImmersive(p.key === 'ascoltare' ? 'listen' : p.key === 'parlare' ? 'speak' : 'read', live);
+  useImmersive(p.key === 'listen' ? 'listen' : p.key === 'speak' ? 'speak' : 'read', live);
   useEffect(() => { document.documentElement.classList.toggle('exam', live); return () => document.documentElement.classList.remove('exam'); }, [live]);
   const clips = useClips(RATE[e.level], (id) => patch({ plays: { ...cur.current.plays, [id]: (cur.current.plays[id] ?? 0) + 1 } }));
   const [tab, setTab] = useState(0);
@@ -208,7 +210,7 @@ export function ExamRun({ e, a, save: store, onDone, onCancel }: { e: Exam; a: A
   const hand = useCallback((byTime: boolean) => {
     const x = cur.current, now = Date.now();
     clips.halt(); setAsk(false); setTab(0); window.scrollTo(0, 0);
-    if (x.phase === 'prep') { const pr = e.prove.find((q) => q.key === x.keys[x.i])!; save(begin(x, pr, now)); return; }
+    if (x.phase === 'prep') { const pr = e.sections.find((q) => q.key === x.keys[x.i])!; save(begin(x, pr, now)); return; }
     setTimeUp(byTime);
     const n = submit(x, now);
     if (n.phase === 'done') onDone(n); else save(n);
@@ -223,42 +225,42 @@ export function ExamRun({ e, a, save: store, onDone, onCancel }: { e: Exam; a: A
     return () => { window.clearInterval(t); document.removeEventListener('visibilitychange', tick); };
   }, [live, a.deadline, hand]);
 
-  const n = p.compiti.length || p.write.length || p.speak.length;
-  const done = useMemo(() => p.compiti.length ? p.compiti.map((t) => compitoItems(t).every((i) => (a.ans[i.id] ?? -1) >= 0)) : p.write.length ? p.write.map((w) => countWords(a.texts[w.id] ?? '') >= w.min) : p.speak.map((s) => recordings.has(s.id)), [p, a.ans, a.texts, tab, left]);
+  const n = p.tasks.length || p.write.length || p.speak.length;
+  const done = useMemo(() => p.tasks.length ? p.tasks.map((t) => taskItems(t).every((i) => (a.ans[i.id] ?? -1) >= 0)) : p.write.length ? p.write.map((w) => countWords(a.texts[w.id] ?? '') >= w.min) : p.speak.map((s) => recordings.has(s.id)), [p, a.ans, a.texts, tab, left]);
   const open = itemsOf(p).filter((i) => (a.ans[i.id] ?? -1) < 0).length;
 
   if (a.phase === 'rate') return <>{timeUp && <TimeUp />}<Rate e={e} a={a} patch={patch} finish={() => onDone({ ...cur.current, phase: 'done' })} /></>;
   if (a.phase === 'intro') return <>{timeUp && <TimeUp />}<Intro key={p.key} e={e} p={p} a={a} mute={(m) => patch({ mute: m })} cancel={onCancel}
     start={() => { setTimeUp(false); setTab(0); window.scrollTo(0, 0); const x = begin(cur.current, p, Date.now()); setLeft(remaining(x, Date.now())); save(x); }} /></>;
 
-  const i = Math.min(tab, n - 1), t = p.compiti[i];
+  const i = Math.min(tab, n - 1), t = p.tasks[i];
   const go = (k: number) => { setTab(k); window.scrollTo(0, 0); };
   return (
     <div className="xm">
       <div className="xm-head">
         <span className={`hud-pill ${left < 120 ? 'warn' : ''}`} role="timer">⏱ {mmss(left)}</span>
-        <div className={`xm-tabs ${n > 3 ? 'many' : ''}`}>{Array.from({ length: n }, (_, k) => <button key={k} type="button" className={`${k === i ? 'on' : ''} ${done[k] ? 'done' : ''}`} aria-label={`Compito ${k + 1}`} onMouseDown={keep} onClick={() => go(k)}>{done[k] ? '✓' : ''}{k + 1}</button>)}</div>
+        <div className={`xm-tabs ${n > 3 ? 'many' : ''}`}>{Array.from({ length: n }, (_, k) => <button key={k} type="button" className={`${k === i ? 'on' : ''} ${done[k] ? 'done' : ''}`} aria-label={`${LG.exam.task} ${k + 1}`} onMouseDown={keep} onClick={() => go(k)}>{done[k] ? '✓' : ''}{k + 1}</button>)}</div>
       </div>
       {a.phase === 'prep' && <div className="notice">{tr('Vorbereitungszeit: Mach dir Stichpunkte zu allen Aufgaben. Noch nicht sprechen.')}</div>}
       {clips.dead && <div className="notice">{tr('Es kam kein Ton. Der Versuch wurde nicht gezählt – tippe noch einmal.')}</div>}
       {t && <>
-        <p className="xm-instr" lang="it"><b>Compito {i + 1}.</b> {t.instr}</p>
-        {t.opts.length > 0 && <div className="card xm-list" lang="it">{t.opts.map((o, k) => <p key={k}><b>{L(k)}</b> <span>{o}</span></p>)}</div>}
+        <p className="xm-instr" lang="@l2@"><b>{LG.exam.task} {i + 1}.</b> {t.instr}</p>
+        {t.opts.length > 0 && <div className="card xm-list" lang="@l2@">{t.opts.map((o, k) => <p key={k}><b>{L(k)}</b> <span>{o}</span></p>)}</div>}
         {t.audio && a.mute ? <div className="notice">{tr('Ohne Ton nicht lösbar – diese Aufgabe zählt nicht.')}</div>
           : t.blocks.map((b) => <BlockView key={b.id} t={t} b={b} a={a} clips={clips} pick={(id, v) => patch({ ans: { ...cur.current.ans, [id]: v } })} />)}
       </>}
       {p.write.length > 0 && <Write key={p.write[i].id} p={p} tab={i} a={a} clips={clips} set={(id, x) => patch({ texts: { ...cur.current.texts, [id]: x } })} />}
       {p.speak.length > 0 && <div className="card xm-block" key={p.speak[i].id}>
-        <p lang="it"><b>{p.speak[i].title}</b></p><ul lang="it">{p.speak[i].points.map((x) => <li key={x}>{x}</li>)}</ul>
-        <textarea className="input" rows={3} lang="it" value={a.texts[p.speak[i].id] ?? ''} readOnly={a.phase === 'run'} placeholder={tr('Notizen')} aria-label={tr('Notizen')} onChange={(x) => patch({ texts: { ...cur.current.texts, [p.speak[i].id]: x.target.value } })} />
+        <p lang="@l2@"><b>{p.speak[i].title}</b></p><ul lang="@l2@">{p.speak[i].points.map((x) => <li key={x}>{x}</li>)}</ul>
+        <textarea className="input" rows={3} lang="@l2@" value={a.texts[p.speak[i].id] ?? ''} readOnly={a.phase === 'run'} placeholder={tr('Notizen')} aria-label={tr('Notizen')} onChange={(x) => patch({ texts: { ...cur.current.texts, [p.speak[i].id]: x.target.value } })} />
         {a.phase === 'run' && <Recorder id={p.speak[i].id} />}
       </div>}
       {ask ? <div className="card center">
         <p><b>{open > 0 ? tr('{n} Fragen sind noch offen. Trotzdem abgeben?', { n: open }) : tr('Teil abgeben? Danach kannst du nichts mehr ändern.')}</b></p>
         <div className="row center"><button className="btn primary" onClick={() => hand(false)}>{tr('Abgeben')}</button><button className="btn" onClick={() => setAsk(false)}>{tr('Weiterarbeiten')}</button></div>
       </div> : <div className="row xm-foot">
-        {i > 0 && <button className="btn" onClick={() => go(i - 1)}>← Compito {i}</button>}
-        {i + 1 < n ? <button className="btn primary" onClick={() => go(i + 1)}>Compito {i + 2} →</button>
+        {i > 0 && <button className="btn" onClick={() => go(i - 1)}>← {LG.exam.task} {i}</button>}
+        {i + 1 < n ? <button className="btn primary" onClick={() => go(i + 1)}>{LG.exam.task} {i + 2} →</button>
           : a.phase === 'prep' ? <button className="btn primary" onClick={() => hand(false)}>{tr('Jetzt sprechen')}</button>
           : <button className="btn primary" onClick={() => setAsk(true)}>{tr('Teil abgeben')}</button>}
       </div>}

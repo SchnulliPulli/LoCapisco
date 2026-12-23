@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { actions, useProgress, useT } from '../store';
@@ -48,7 +49,7 @@ export function Tour({ onDone }: { onDone: () => void }) {
   if (step.extra === 'lang') extra = (
     <div className="seg tour-seg">
       <button type="button" className={p.settings.uiLang === 'de' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'de' })}>🇩🇪 Deutsch</button>
-      <button type="button" className={p.settings.uiLang === 'it' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'it' })}>🇮🇹 Italiano</button>
+      <button type="button" className={p.settings.uiLang === '@l2@' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: '@l2@' })}>{L.flag} {L.selfName}</button>
     </div>
   );
   if (step.extra === 'level') extra = (
@@ -80,7 +81,7 @@ export function Tour({ onDone }: { onDone: () => void }) {
     <div className="tour" role="dialog" aria-modal="true" aria-label={t('App-Tour')}>
       {rect ? <div className="tour-hole" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} /> : <div className="tour-dim" />}
       <div className={`tour-card ${rect ? '' : 'center'}`} style={style} key={i}>
-        {!rect && <div className="tour-gina"><Buddy mood={step.mood ?? 'happy'} size={86} /></div>}
+        {!rect && <div className="tour-lola"><Buddy mood={step.mood ?? 'happy'} size={86} /></div>}
         <p className="tour-count">{i + 1} / {STEPS.length}</p>
         <h3>{t(step.title)}</h3>
         <p>{t(step.body)}</p>

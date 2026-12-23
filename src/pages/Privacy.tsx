@@ -1,24 +1,25 @@
+import { L } from '@lang/config';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { OPERATOR, PRIVACY_UPDATED } from '../content/legal';
+import { OPERATOR, PRIVACY_UPDATED } from '@lang/content/legal';
 import { sttProvider } from '../lib/consent';
-import { italianVoices, sttSupported, ttsSupported } from '../lib/speech';
+import { l2Voices, sttSupported, ttsSupported } from '../lib/speech';
 import { wipeAll } from '../lib/wipe';
 import { actions, useProgress } from '../store';
 
 const Todo = ({ v, label }: { v: string; label: string }) => (v ? <>{v}</> : <span className="todo">[{label} – bitte ergänzen]</span>);
 
-/** Zeigt, welche italienischen Stimmen dieser Browser hat und ob sie lokal laufen */
+/** Zeigt, welche @sprache@en Stimmen dieser Browser hat und ob sie lokal laufen */
 function VoiceList() {
-  const [voices, setVoices] = useState(italianVoices());
+  const [voices, setVoices] = useState(l2Voices());
   useEffect(() => {
     if (!ttsSupported()) return;
-    const f = () => setVoices(italianVoices());
+    const f = () => setVoices(l2Voices());
     window.speechSynthesis.addEventListener('voiceschanged', f);
     return () => window.speechSynthesis.removeEventListener('voiceschanged', f);
   }, []);
   if (!ttsSupported()) return <p className="muted small">Dein Browser bietet keine Sprachausgabe an.</p>;
-  if (!voices.length) return <p className="muted small">Dein Browser meldet (noch) keine italienische Stimme.</p>;
+  if (!voices.length) return <p className="muted small">Dein Browser meldet (noch) keine @sprache@e Stimme.</p>;
   return (
     <ul className="small">{voices.map((v) => <li key={v.voiceURI}>{v.name} ({v.lang}) – {v.localService ? '✓ läuft auf deinem Gerät' : '☁︎ Online-Stimme: Text wird an den Anbieter übertragen'}</li>)}</ul>
   );
@@ -34,7 +35,7 @@ export default function Privacy() {
   return (
     <article className="legal">
       <h1>Datenschutzhinweise</h1>
-      <p className="lead"><b>Kurz gesagt:</b> LoCapisco hat keinen eigenen Server, kein Konto, keine Cookies, kein Tracking und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du Funktionen nutzt, die dein <b>Browser</b> oder ein von <b>dir</b> gewählter Speicherdienst bereitstellt – vor allem die <b>Spracherkennung</b> und ggf. <b>Online-Stimmen</b>.</p>
+      <p className="lead"><b>Kurz gesagt:</b> @App@ hat keinen eigenen Server, kein Konto, keine Cookies, kein Tracking und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du Funktionen nutzt, die dein <b>Browser</b> oder ein von <b>dir</b> gewählter Speicherdienst bereitstellt – vor allem die <b>Spracherkennung</b> und ggf. <b>Online-Stimmen</b>.</p>
 
       <div className="card">
         <h3>Auf einen Blick</h3>
@@ -42,7 +43,7 @@ export default function Privacy() {
           <tr><td>Lernstand, Einstellungen, Texte</td><td>Speicherung im Browser (localStorage/IndexedDB)</td><td>nur dein Gerät</td></tr>
           <tr><td>Aufruf der Website</td><td>technische Server-Logs (z. B. IP-Adresse)</td><td>GitHub (Hosting)</td></tr>
           <tr><td>🎤 Spracherkennung</td><td>Audioaufnahme → Text</td><td>je nach Browser: Google, Microsoft, Apple</td></tr>
-          <tr><td>🔊 Sprachausgabe / Gina</td><td>Text → Stimme</td><td>Gerät oder – bei Online-Stimmen – Browser-Anbieter</td></tr>
+          <tr><td>🔊 Sprachausgabe / @Buddy@</td><td>Text → Stimme</td><td>Gerät oder – bei Online-Stimmen – Browser-Anbieter</td></tr>
           <tr><td>Sync: lokaler Ordner</td><td>Sicherungsdatei schreiben</td><td>nur dein Gerät</td></tr>
           <tr><td>Sync: NAS / WebDAV</td><td>Sicherungsdatei übertragen</td><td>dein eigener Server</td></tr>
           <tr><td>Sync: Google Drive</td><td>Sicherungsdatei übertragen</td><td>dein Google-Konto</td></tr>
@@ -69,22 +70,22 @@ export default function Privacy() {
 
       </details>
       <details className="fold"><summary><h2>4. Spracherkennung (Mikrofon) 🎤</h2></summary>
-      <p>Für Sprechübungen und Gespräche mit Gina nutzt die App die Spracherkennung deines Browsers (Web Speech API). <b>LoCapisco selbst erhält und speichert keine Audiodaten und keine erkannten Texte</b> – ausgewertet wird nur im Browser, ob deine Antwort passt.</p>
+      <p>Für Sprechübungen und Gespräche mit @Buddy@ nutzt die App die Spracherkennung deines Browsers (Web Speech API). <b>@App@ selbst erhält und speichert keine Audiodaten und keine erkannten Texte</b> – ausgewertet wird nur im Browser, ob deine Antwort passt.</p>
       <ul>
         <li><b>Was übertragen wird:</b> Die meisten Browser senden die Aufnahme zur Umwandlung in Text an Server des Browser-Herstellers: Chrome an Google, Edge an Microsoft, Safari an Apple (teilweise auch Verarbeitung auf dem Gerät). Firefox unterstützt die Funktion derzeit meist nicht. Bei dir ist das voraussichtlich: <b>{sttSupported() ? sttProvider() : 'keine Spracherkennung verfügbar'}</b>.</li>
         <li><b>Wann:</b> Nur nachdem du auf die Mikrofon-Taste tippst – und nur bis du aufhörst zu sprechen bzw. stoppst. Der Browser fragt außerdem selbst nach der Mikrofon-Berechtigung.</li>
-        <li><b>Was mit den Daten beim Anbieter passiert</b>, regeln dessen Datenschutzbestimmungen; darauf hat LoCapisco keinen Einfluss. Sprich deshalb nur Übungssätze ein, keine vertraulichen Inhalte.</li>
+        <li><b>Was mit den Daten beim Anbieter passiert</b>, regeln dessen Datenschutzbestimmungen; darauf hat @App@ keinen Einfluss. Sprich deshalb nur Übungssätze ein, keine vertraulichen Inhalte.</li>
         <li><b>Rechtsgrundlage:</b> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die die App vor der ersten Nutzung einholt. Du kannst sie jederzeit widerrufen (siehe unten); bereits erfolgte Verarbeitungen bleiben davon unberührt.</li>
         <li><b>Ohne Mikrofon geht alles:</b> Jede Sprechübung und jedes Gespräch lässt sich auch per Antippen/Tippen lösen.</li>
       </ul>
       <p>Status: Einwilligung {settings.micConsent ? <b>erteilt</b> : <b>nicht erteilt</b>}.</p>
 
       </details>
-      <details className="fold"><summary><h2>5. Sprachausgabe & Lernpartnerin Gina 🔊</h2></summary>
-      <p>Vorlesen und Ginas Stimme nutzen die Sprachausgabe deines Browsers bzw. Betriebssystems. Viele Stimmen laufen vollständig auf deinem Gerät. Manche Browser bieten zusätzlich <b>Online-Stimmen</b> an (z. B. „Google italiano“ in Chrome oder „Online (Natural)“-Stimmen in Edge); dabei wird der vorzulesende Text an den Anbieter übertragen. Das sind in der Regel nur Lerninhalte – falls du deinen Namen eingetragen hast, kann aber auch Ginas Begrüßung mit deinem Namen dabei sein.</p>
-      <p>Mit der Einstellung <b>„Nur Stimmen auf dem Gerät“</b> verwendet die App ausschließlich lokale Stimmen; gibt es keine, bleibt sie stumm. Diese italienischen Stimmen meldet dein Browser:</p>
+      <details className="fold"><summary><h2>5. Sprachausgabe & Lernpartnerin @Buddy@ 🔊</h2></summary>
+      <p>Vorlesen und @Buddy@s Stimme nutzen die Sprachausgabe deines Browsers bzw. Betriebssystems. Viele Stimmen laufen vollständig auf deinem Gerät. Manche Browser bieten zusätzlich <b>Online-Stimmen</b> an (z. B. „{L.onlineVoice}“ in Chrome oder „Online (Natural)“-Stimmen in Edge); dabei wird der vorzulesende Text an den Anbieter übertragen. Das sind in der Regel nur Lerninhalte – falls du deinen Namen eingetragen hast, kann aber auch @Buddy@s Begrüßung mit deinem Namen dabei sein.</p>
+      <p>Mit der Einstellung <b>„Nur Stimmen auf dem Gerät“</b> verwendet die App ausschließlich lokale Stimmen; gibt es keine, bleibt sie stumm. Diese @sprache@en Stimmen meldet dein Browser:</p>
       <VoiceList />
-      <p>Ginas 3D-Figur, Töne und Animationen werden komplett in deinem Browser berechnet.</p>
+      <p>@Buddy@s 3D-Figur, Töne und Animationen werden komplett in deinem Browser berechnet.</p>
 
       </details>
       <details className="fold"><summary><h2>6. Synchronisierung & Backup (optional)</h2></summary>
@@ -116,12 +117,12 @@ export default function Privacy() {
           <button className={`btn ${settings.localVoices ? 'primary' : ''}`} onClick={() => actions.setSettings({ localVoices: !settings.localVoices })}>{settings.localVoices ? '✓ Nur Stimmen auf dem Gerät' : '🔒 Nur Stimmen auf dem Gerät'}</button>
           <button className="btn danger" disabled={wiping} onClick={wipe}>🗑️ Alle Daten auf diesem Gerät löschen</button>
         </div>
-        <p className="muted small">Bei Google Drive oder WebDAV gespeicherte Sicherungen löschst du dort (Google: Drive → Einstellungen → Apps verwalten → LoCapisco → „Ausgeblendete App-Daten löschen“). Daten, die Browser-Anbieter bei Spracherkennung oder Online-Stimmen verarbeiten, verwaltest du in deinem Google-, Microsoft- oder Apple-Konto.</p>
+        <p className="muted small">Bei Google Drive oder WebDAV gespeicherte Sicherungen löschst du dort (Google: Drive → Einstellungen → Apps verwalten → @App@ → „Ausgeblendete App-Daten löschen“). Daten, die Browser-Anbieter bei Spracherkennung oder Online-Stimmen verarbeiten, verwaltest du in deinem Google-, Microsoft- oder Apple-Konto.</p>
       </div>
 
       </details>
-      <details className="fold"><summary><h2>8. Inhalte von Gina</h2></summary>
-      <p>Ginas Witze können – je nach Einstellung – schwarzen Humor und zweideutige Anspielungen enthalten („Frech (ab 18)“). Unter Einstellungen → Darstellung lässt sich das auf „Harmlos“ oder „Keine“ umstellen.</p>
+      <details className="fold"><summary><h2>8. Inhalte von @Buddy@</h2></summary>
+      <p>@Buddy@s Witze können – je nach Einstellung – schwarzen Humor und zweideutige Anspielungen enthalten („Frech (ab 18)“). Unter Einstellungen → Darstellung lässt sich das auf „Harmlos“ oder „Keine“ umstellen.</p>
 
       </details>
       <p className="muted small">Stand: {PRIVACY_UPDATED}</p>

@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SpeakButton } from '../components/SpeakButton';
@@ -6,7 +7,7 @@ import { AI_MODELS, AiError, aiTranslate, claudeLink, clearAi, detectLang, devic
 import { useLevel, useProgress, useT } from '../store';
 
 interface HistItem { at: number; text: string; from: Lang; out: string }
-const HIST = 'locapisco:tr-history';
+const HIST = '@app@:tr-history';
 const loadHist = (): HistItem[] => { try { return JSON.parse(localStorage.getItem(HIST) ?? '[]'); } catch { return []; } };
 
 /** Übersetzer: KI mit Erklärungen (eigener Schlüssel), Gerät-Übersetzung und Offline-Wortanalyse */
@@ -15,7 +16,7 @@ export default function Translator() {
   const t = useT();
   const level = useLevel();
   const [text, setText] = useState('');
-  const [dir, setDir] = useState<'auto' | 'it-de' | 'de-it'>('auto');
+  const [dir, setDir] = useState<'auto' | 'l2-de' | 'de-l2'>('auto');
   const [tone, setTone] = useState<Tone>('neutral');
   const [region, setRegion] = useState<Region>(p.settings.dialect);
   const [ctx, setCtx] = useState('');
@@ -34,8 +35,8 @@ export default function Translator() {
   const [askFree, setAskFree] = useState(false);
   const ta = useRef<HTMLTextAreaElement>(null);
 
-  const from: Lang = dir === 'auto' ? detectLang(text) : dir === 'it-de' ? 'it' : 'de';
-  const to: Lang = from === 'it' ? 'de' : 'it';
+  const from: Lang = dir === 'auto' ? detectLang(text) : dir === 'l2-de' ? '@l2@' : 'de';
+  const to: Lang = from === '@l2@' ? 'de' : '@l2@';
   const device = useMemo(deviceTranslatorAvailable, []);
 
   useEffect(() => { setRes(null); setQuick(null); setErr(''); }, [text, dir]);
@@ -79,9 +80,9 @@ export default function Translator() {
   const copy = async (s: string) => { try { await navigator.clipboard.writeText(s); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* */ } };
   const saveKey = () => { const c = { ...ai, key: keyDraft.trim() }; saveAi(c); setAi(c); setKeyDraft(''); setShowKey(false); };
   const setModel = (m: AiModel) => { const c = { ...ai, model: m }; saveAi(c); setAi(c); };
-  const swap = () => { const out = res?.translation ?? quick; if (out) { setText(out); setDir(to === 'it' ? 'it-de' : 'de-it'); } else setDir(from === 'it' ? 'de-it' : 'it-de'); };
+  const swap = () => { const out = res?.translation ?? quick; if (out) { setText(out); setDir(to === '@l2@' ? 'l2-de' : 'de-l2'); } else setDir(from === '@l2@' ? 'de-l2' : 'l2-de'); };
   const main = res?.translation ?? quick;
-  const flag = (l: Lang) => (l === 'it' ? '🇮🇹 Italiano' : '🇩🇪 Deutsch');
+  const flag = (l: Lang) => (l === '@l2@' ? `${L.flag} ${L.selfName}` : '🇩🇪 Deutsch');
 
   return (
     <>
@@ -89,7 +90,7 @@ export default function Translator() {
       <p className="muted">{t('Übersetzt sinngemäß statt Wort für Wort – mit Alternativen, Register, Regionalvarianten und Erklärungen, damit du dabei lernst.')}</p>
 
       <div className="tr-dir">
-        <button className="chip" onClick={() => setDir(dir === 'auto' ? 'it-de' : dir === 'it-de' ? 'de-it' : 'auto')}>
+        <button className="chip" onClick={() => setDir(dir === 'auto' ? 'l2-de' : dir === 'l2-de' ? 'de-l2' : 'auto')}>
           {dir === 'auto' ? `🔎 ${t('Automatisch')}: ${flag(from)}` : flag(from)}
         </button>
         <button className="chip tr-swap" onClick={swap} aria-label={t('Richtung tauschen')}>⇄</button>
@@ -97,15 +98,15 @@ export default function Translator() {
       </div>
 
       <div className="card tr-box">
-        <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === 'it' ? 'Scrivi qui…' : t('Text eingeben …')}
+        <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === '@l2@' ? L.say.writeHere : t('Text eingeben …')}
           lang={from} spellCheck autoCapitalize="sentences"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void go(); }} />
-        {from === 'it' && <div className="accents row">{['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
+        {from === '@l2@' && <div className="accents row">{L.sentenceChars.map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
         <details className="tr-opts">
           <summary>{t('Ton, Region & Situation')}</summary>
-          <div className="tabs">{([['neutral', t('Neutral')], ['formal', t('Formell (Lei)')], ['casual', t('Locker (tu)')]] as [Tone, string][]).map(([k, l]) => <button key={k} className={tone === k ? 'on' : ''} onClick={() => setTone(k)}>{l}</button>)}</div>
-          <div className="tabs">{([['it-IT', '🇮🇹 Italia'], ['it-CH', '🇨🇭 Svizzera']] as [Region, string][]).map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}</div>
+          <div className="tabs">{([['neutral', t('Neutral')], ['formal', t(L.ui.formal)], ['casual', t(L.ui.casual)]] as [Tone, string][]).map(([k, l]) => <button key={k} className={tone === k ? 'on' : ''} onClick={() => setTone(k)}>{l}</button>)}</div>
+          <div className="tabs">{L.dialects.map((d): [Region, string] => [d.id, d.short]).map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}</div>
           <input className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} placeholder={t('Situation, z. B. „E-Mail an die Vermieterin“ oder „Chat mit Freunden“')} />
         </details>
         <div className="row">
@@ -134,7 +135,7 @@ export default function Translator() {
           <p className="eyebrow">{flag(to)}</p>
           <p className="tr-main" lang={to}>{main}</p>
           <div className="row">
-            {to === 'it' && <SpeakButton text={main} />}
+            {to === '@l2@' && <SpeakButton text={main} />}
             <button className="chip" onClick={() => copy(main)}>{copied ? `✓ ${t('Kopiert')}` : `📋 ${t('Kopieren')}`}</button>
           </div>
           {quick && !res && <p className="muted small">{engine} · {t('ohne Erklärungen. Für Alternativen und Erklärungen: „Mit Claude erklären lassen“ (kostenlos) oder KI-Übersetzung einrichten.')}</p>}
@@ -150,7 +151,7 @@ export default function Translator() {
             {words.filter((w) => w.vocab.length || w.verbs.length).map((w) => (
               <li key={w.word}>
                 <b lang={from}>{w.word}</b>
-                {w.vocab.slice(0, 2).map((v) => <span key={v.id}> {from === 'it' ? v.de : v.it} <small className="badge">{v.level}</small></span>)}
+                {w.vocab.slice(0, 2).map((v) => <span key={v.id}> {from === '@l2@' ? v.de : v.l2} <small className="badge">{v.level}</small></span>)}
                 {w.verbs.slice(0, 2).map((h, i) => <small key={i} className="tr-verb">🔁 <Link to={`/verbentrainer`}>{h.inf}</Link>{h.de && !h.de.startsWith('(in:') ? ` (${h.de})` : ''} · {h.tense}{h.person ? ` · ${h.person}` : ''}{h.irregular ? ' · ⚠️ ' + t('unregelmäßig') : ''}</small>)}
               </li>
             ))}
@@ -174,7 +175,7 @@ export default function Translator() {
       {hist.length > 0 && (
         <details className="card">
           <summary><b>🕘 {t('Verlauf')}</b> <small className="muted">({hist.length})</small></summary>
-          <ul className="tr-hist">{hist.map((h) => <li key={h.at}><button className="linklike" onClick={() => { setText(h.text); setDir(h.from === 'it' ? 'it-de' : 'de-it'); }}><span>{h.text}</span><small className="muted">→ {h.out}</small></button></li>)}</ul>
+          <ul className="tr-hist">{hist.map((h) => <li key={h.at}><button className="linklike" onClick={() => { setText(h.text); setDir(h.from === '@l2@' ? 'l2-de' : 'de-l2'); }}><span>{h.text}</span><small className="muted">→ {h.out}</small></button></li>)}</ul>
           <button className="chip" onClick={() => { setHist([]); localStorage.removeItem(HIST); }}>{t('Verlauf löschen')}</button>
         </details>
       )}
@@ -189,14 +190,14 @@ function AiDetails({ r, to }: { r: AiResult; to: Lang }) {
     <>
       {r.correction.corrected && (
         <div className="card tr-fix">
-          <p className="eyebrow">✍️ {t('Dein Italienisch – korrigiert')}</p>
-          <p className="tr-main" lang="it">{r.correction.corrected}</p>
+          <p className="eyebrow">✍️ {t('Dein @Sprache@ – korrigiert')}</p>
+          <p className="tr-main" lang="@l2@">{r.correction.corrected}</p>
           <ul>{r.correction.explanations.map((x, i) => <li key={i}>{x}</li>)}</ul>
         </div>
       )}
       {(r.alternatives.length > 0 || r.variants.length > 0) && (
         <div className="card">
-          {r.alternatives.length > 0 && <><p className="eyebrow">{t('Alternativen')}</p><ul className="tr-alt">{r.alternatives.map((a, i) => <li key={i}><b lang={to}>{a.text}</b>{to === 'it' && <SpeakButton text={a.text} />}<br /><small className="muted">{a.note}</small></li>)}</ul></>}
+          {r.alternatives.length > 0 && <><p className="eyebrow">{t('Alternativen')}</p><ul className="tr-alt">{r.alternatives.map((a, i) => <li key={i}><b lang={to}>{a.text}</b>{to === '@l2@' && <SpeakButton text={a.text} />}<br /><small className="muted">{a.note}</small></li>)}</ul></>}
           {r.variants.length > 0 && <><p className="eyebrow mt">{t('Register & Regionen')}</p><ul className="tr-alt">{r.variants.map((v, i) => <li key={i}><small className="badge">{v.label}</small> <span lang={to}>{v.text}</span></li>)}</ul></>}
         </div>
       )}

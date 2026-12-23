@@ -1,6 +1,7 @@
+import { L } from '@lang/config';
 /** Gültige Wortfolgen für Ordnen-Aufgaben: hinterlegte `alts` + freie Stellung von Zeitangaben am Satzrand. */
-const FREE_ADV = new Set(['oggi', 'domani', 'ieri', 'adesso', 'ora', 'stasera', 'stamattina', 'stanotte', 'dopo', 'poi', 'allora', 'normalmente', 'di solito', 'spesso', 'a volte', 'ogni giorno', 'tutti i giorni', 'ieri sera', 'domani sera', 'questa sera', 'questa mattina', 'la mattina', 'il pomeriggio', 'la sera', 'di mattina', 'di sera']);
-const clean = (w: string) => w.toLowerCase().replace(/[?!.,;:]/g, '').trim();
+const FREE_ADV = new Set(L.freeAdverbs);
+const clean = (w: string) => w.toLowerCase().replace(/[¿¡?!.,;:]/g, '').trim();
 const key = (ws: string[]) => ws.map(clean).join(' ').replace(/\s+/g, ' ').trim();
 
 export function validOrders(words: string[], alts?: string[][]): Set<string> {

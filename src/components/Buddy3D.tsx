@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { useEffect, useRef } from 'react';
 import {
   AmbientLight, BackSide, CapsuleGeometry, ConeGeometry, DataTexture, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshToonMaterial,
@@ -7,12 +8,12 @@ import { isTalking, lastWordAt } from '../lib/voice';
 import type { Mood } from './Buddy';
 
 /**
- * „Gina“ – eigene Comic-Figur (Luchs aus den italienischen Alpen / lince) im Chibi-Stil, prozedural aus Grundkörpern gebaut.
+ * „Lola“ bzw. „Gina“ – eigene Comic-Figur (Luchs; Schleife je Kurs in anderen Farben) im Chibi-Stil, prozedural aus Grundkörpern gebaut.
  * Toon-Shading + schwarze Konturen. Spricht (Mundanimation), lacht, zwinkert und macht zwischendurch Quatsch.
  */
 const C = {
   fur: 0xf0a95c, cream: 0xfff0d6, dark: 0x2b1d17, spot: 0xa4643a, pink: 0xff8fa8, blush: 0xff7f9a, nose: 0xe8607a,
-  scarf: 0x0b8f4d, scarfMid: 0xffffff, scarfEnd: 0xd8203a, white: 0xffffff, iris: 0x8a5a1c, petal: 0xffc2d6, center: 0xffd34d,
+  scarf: L.scarf[0], scarfMid: L.scarf[1], scarfEnd: L.scarf[2], white: 0xffffff, iris: 0x8a5a1c, petal: 0xffc2d6, center: 0xffd34d,
 };
 type Trick = 'spin' | 'hop' | 'wiggle' | 'wink' | 'wag' | 'peek' | 'shake';
 const TRICKS: Trick[] = ['spin', 'hop', 'wiggle', 'wink', 'wag', 'peek', 'shake'];
@@ -74,7 +75,6 @@ export default function Buddy3D({ mood, size, onLost }: { mood: Mood; size: numb
     part(sph(0.5), C.cream, body, [0, -0.08, 0.42], [1, 1.05, 0.62], 0);
     const scarf = part(new TorusGeometry(0.5, 0.15, 12, 32), C.scarf, body, [0, 0.6, 0.02], [1, 1, 1], 0.03); scarf.rotation.x = Math.PI / 2.15;
     // Schleife am Schal
-    // … grün-weiß-rot wie die Trikolore
     for (const s of [-1, 1]) { const b = part(new ConeGeometry(0.16, 0.32, 12), s < 0 ? C.scarf : C.scarfEnd, body, [s * 0.17, 0.52, 0.62], [1, 1, 0.55], 0.03); b.rotation.z = s * Math.PI / 2; }
     part(sph(0.08), C.scarfMid, body, [0, 0.52, 0.66], [1, 1, 0.8], 0.03);
     const armL = new Group(); armL.position.set(-0.6, 0.3, 0.15); body.add(armL);

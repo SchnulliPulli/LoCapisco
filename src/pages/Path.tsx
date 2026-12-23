@@ -8,7 +8,7 @@ import { fixStations } from '../lib/weg';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { LEVEL_INFO, type Level } from '../types';
 
-const VKEY = 'locapisco:pathview';
+const VKEY = '@app@:pathview';
 
 export default function Path() {
   const p = useProgress();
@@ -30,7 +30,7 @@ export default function Path() {
 
       {curU && (
         <div className={`card here-card${view === 'map' ? ' jumpable' : ''}`} style={{ ['--rc' as string]: REGIONS[cur.level].color }}
-          {...(view === 'map' ? { role: 'button', tabIndex: 0, 'aria-label': t('Zur aktuellen Stelle springen'), onClick: (e: React.MouseEvent) => { if (!(e.target as HTMLElement).closest('a')) window.dispatchEvent(new Event('locapisco:jump-current')); }, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.dispatchEvent(new Event('locapisco:jump-current')); } } } : {})}>
+          {...(view === 'map' ? { role: 'button', tabIndex: 0, 'aria-label': t('Zur aktuellen Stelle springen'), onClick: (e: React.MouseEvent) => { if (!(e.target as HTMLElement).closest('a')) window.dispatchEvent(new Event('@app@:jump-current')); }, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.dispatchEvent(new Event('@app@:jump-current')); } } } : {})}>
           <span className="hc-pin">📍</span>
           <span className="hc-body"><small>{t('Du bist hier')} · {cur.level} · {t('Einheit')} {cur.unit}</small><b>{t(curU.unit.title)}</b>
             <span className="meter"><span style={{ width: `${Math.round(levelPct(p, cur.level) * 100)}%` }} /></span>

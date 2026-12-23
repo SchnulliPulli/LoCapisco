@@ -1,9 +1,10 @@
+import { L } from '@lang/config';
 import { dueIds } from '../lib/twins';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { BuddyBubble, JokeBubble } from '../components/Buddy';
-import { buddyLine, greetLine } from '../lib/buddy';
+import { buddyLine, greetLine } from '@lang/lib/buddy';
 import { Quests, WeekStrip } from '../components/Quests';
 import { Ring } from '../components/Ring';
 import { levelPct } from '../lib/plan';
@@ -11,22 +12,22 @@ import { StorageNote } from '../components/StorageNote';
 import { tr } from '../lib/i18n';
 import { gameOfDay } from '../games';
 import { nextUp } from '../lib/nextUp';
-import { todayKey } from '../lib/xp';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { NAV_GROUPS } from '../components/nav';
 import { LEVELS } from '../types';
 import { MasteryPanel } from '../components/MasteryPanel';
 import { dailyPlan } from '../lib/weg';
+import { useDay } from '../lib/courses';
 import { ROUND_MINS, loadRound, planRound, roundDone, roundMinOf, roundMinutes, segInfo } from '../lib/runde';
 
 function greeting() {
   const h = new Date().getHours();
-  return h < 6 ? tr('Noch wach?') : h < 12 ? 'Buongiorno!' : h < 18 ? 'Buon pomeriggio!' : 'Buonasera!';
+  return h < 6 ? tr('Noch wach?') : L.greeting(h);
 }
 
-const DEFAULT_LAYOUT = ['gina', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 'plan', 'mastery', 't:/mix', 't:/fehler', 't:/aufwaermen', 't:/lernpartner', 'road', 'quests'];
+const DEFAULT_LAYOUT = ['@buddy@', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 'plan', 'mastery', 't:/mix', 't:/fehler', 't:/aufwaermen', 't:/lernpartner', 'road', 'quests'];
 /** Breite auf dem PC (12-Spalten-Raster): halb = 6 Spalten; „desk“ = nur auf großen Bildschirmen (Handy bleibt ohne Scrollen) */
-const HALF = new Set(['gina', 'next', 'plan', 'mastery']);
+const HALF = new Set(['@buddy@', 'next', 'plan', 'mastery']);
 const DESK = new Set(['plan', 'mastery', 'road', 't:/aufwaermen', 't:/lernpartner']);
 
 export default function Dashboard() {
@@ -35,7 +36,7 @@ export default function Dashboard() {
   const level = useLevel();
   const hasLevel = !!p.settings.courseLevel;
   const due = dueIds(p).length;
-  const today = p.dayXp[todayKey()] ?? 0;
+  const { today, streak } = useDay(p);
   const goalPct = today / p.settings.dailyGoalXp;
   const nx = nextUp(p);
   const mins = roundMinOf(p);
@@ -43,7 +44,7 @@ export default function Dashboard() {
   const doneRound = roundDone(round);
   const running = !!round && !doneRound;
   const segs = useMemo(() => round?.segs ?? planRound(p, mins), [round, p, mins]);
-  const atRisk = p.streak > 0 && today === 0;
+  const atRisk = streak > 0 && today === 0;
   const game = gameOfDay();
   const playful = p.settings.style === 'playful';
   const [n, setN] = useState(0);
@@ -60,10 +61,10 @@ export default function Dashboard() {
   );
   const registry = useMemo(() => {
     const w: Widget[] = [
-      { id: 'gina', icon: '🐱', label: t('Gina'), wide: true, render: () => playful ? (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>) : null },
+      { id: '@buddy@', icon: '🐱', label: t('@Buddy@'), wide: true, render: () => playful ? (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>) : null },
       { id: 'next', icon: '▶️', label: t('Tagesrunde'), wide: true, render: () => !hasLevel ? (
         <div className="card hero">
-          <h2>{t('In welchem Italienischkurs bist du?')}</h2>
+          <h2>{t('In welchem @Sprache@kurs bist du?')}</h2>
           <p>{t('Wähle dein Kurs-Niveau – die App zeigt dir dann passende Inhalte.')}</p>
           <div className="tabs lvlpick">{LEVELS.map((l) => <button key={l} onClick={() => actions.setSettings({ courseLevel: l })}>{l}</button>)}</div>
           <p><Link className="hero-link" to="/einstufung">{t('Unsicher? Einstufungstest →')}</Link></p>
@@ -72,7 +73,7 @@ export default function Dashboard() {
         <div className="card hero round">
           <Link to={doneRound ? '/runde' : running ? '/runde' : `/runde?start=${mins}`} className="rd-main" draggable={false}>
             <span className="cta-body">
-              <small>{atRisk ? t('🔥 Rette deine {n}-Tage-Serie', { n: p.streak }) : t('Deine Tagesrunde')}</small>
+              <small>{atRisk ? t('🔥 Rette deine {n}-Tage-Serie', { n: streak }) : t('Deine Tagesrunde')}</small>
               <b>{doneRound ? t('Geschafft für heute ✓') : running ? t('Weiter mit Schritt {a} von {b}', { a: round!.i + 1, b: round!.segs.length }) : t('{n} Schritte · ≈ {m} Min.', { n: segs.length, m: roundMinutes(segs) })}</b>
               <span className="rd-icons" aria-hidden>{segs.map((s, k) => <i key={k} className={round && k < round.i ? 'ok' : running && k === round!.i ? 'now' : ''}>{segInfo(s).icon}</i>)}</span>
             </span>
@@ -87,7 +88,7 @@ export default function Dashboard() {
       { id: 'stats', icon: '📈', label: t('Heute & Serie'), wide: true, render: () => (
         <div className="card statstrip">
           <div className="ss goal"><Ring pct={goalPct} size={54}><b>{Math.min(100, Math.round(goalPct * 100))}%</b></Ring><span><b>{today}/{p.settings.dailyGoalXp}</b><small>{t('XP heute')}</small></span></div>
-          <div className="ss"><span className="ss-big">🔥 {p.streak}</span><small>{t('Serie')}{p.freezes > 0 ? ` · 🧊${p.freezes}` : ''}</small></div>
+          <div className="ss"><span className="ss-big">🔥 {streak}</span><small>{t('Serie')}{p.freezes > 0 ? ` · 🧊${p.freezes}` : ''}</small></div>
           <div className="ss"><span className="ss-big">🃏 {due}</span><small>{t('fällig')}</small></div>
         </div>
       ) },
@@ -125,7 +126,7 @@ export default function Dashboard() {
     }
     return w;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, p.streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp, p, segs, mins]);
+  }, [t, playful, joking, line, atRisk, n, hasLevel, nx.to, nx.title, nx.sub, nx.icon, goalPct, today, due, openMistakes, level, game.id, streak, p.freezes, p.settings.jokes, p.settings.dailyGoalXp, p.xp, p, segs, mins]);
 
   const byId = (id: string) => registry.find((x) => x.id === id);
   const layout = (p.settings.dashLayout ?? DEFAULT_LAYOUT).filter((id) => !!byId(id));

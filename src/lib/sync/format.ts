@@ -1,19 +1,20 @@
 import { mergeTopic } from '../examTopics';
 import { migrate } from '../../store';
+import { toStored } from '../../store/codec';
 import type { ProgressState, SrsCard } from '../../types';
 
 /** Standardisiertes Austauschformat – identisch für Datei, Ordner, WebDAV und Google Drive. */
-export const FILE_NAME = 'locapisco-progress.json';
-export interface Envelope { app: 'locapisco'; format: 2; exportedAt: string; deviceId: string; data: ProgressState }
+export const FILE_NAME = '@app@-progress.json';
+export interface Envelope { app: '@app@'; format: 2; exportedAt: string; deviceId: string; data: ProgressState }
 
 export const toEnvelope = (data: ProgressState, deviceId: string): Envelope =>
-  ({ app: 'locapisco', format: 2, exportedAt: new Date().toISOString(), deviceId, data });
+  ({ app: '@app@', format: 2, exportedAt: new Date().toISOString(), deviceId, data: toStored(data) });
 
 /** Akzeptiert Envelope (v2) und alte Roh-Exporte (v1). */
 export function parseEnvelope(text: string): ProgressState {
   const j = JSON.parse(text);
-  const data = j?.app === 'locapisco' ? j.data : j;
-  if (!data || typeof data !== 'object' || typeof data.xp !== 'number' || typeof data.cards !== 'object') throw new Error('Keine LoCapisco-Datei');
+  const data = j?.app === '@app@' ? j.data : j;
+  if (!data || typeof data !== 'object' || typeof data.xp !== 'number' || typeof data.cards !== 'object') throw new Error('Keine @App@-Datei');
   return migrate(data);
 }
 

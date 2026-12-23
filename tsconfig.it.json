@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "paths": { "@/*": ["./src/*"], "@lang/*": ["./src/lang/it/*"] } },
+  "include": ["src", "scripts"],
+  "exclude": ["src/lang/es"]
+}

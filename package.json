@@ -1,16 +1,23 @@
 {
-  "name": "locapisco",
+  "name": "lolanguage",
   "private": true,
-  "version": "0.1.0",
-  "description": "LoCapisco – Italienisch lernen von A1 bis C2",
+  "version": "1.0.0",
+  "description": "LoLanguage – Spanisch (LoEntiendo) und Italienisch (LoCapisco) von A1 bis C2",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "vite --mode es",
+    "dev:es": "vite --mode es",
+    "dev:it": "vite --mode it",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.it.json",
+    "build": "npm run typecheck && npm run build:es && npm run build:it && npm run build:start",
+    "build:es": "vite build --mode es",
+    "build:it": "vite build --mode it",
+    "build:start": "node scripts/build-start.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "test": "npm run test:es && npm run test:it",
+    "test:es": "vitest run --mode es",
+    "test:it": "vitest run --mode it",
+    "validate:content": "vite-node --mode es scripts/validate-content.ts && vite-node --mode it scripts/validate-content.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
@@ -25,9 +32,9 @@
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
+    "vite-node": "^2.1.9",
     "vitest": "^2.1.8"
   }
 }

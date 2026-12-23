@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import type { Mood } from './Buddy';
 
 export interface Step {
@@ -10,11 +11,11 @@ export interface Step {
 }
 
 export const STEPS: Step[] = [
-  { mood: 'cheer', title: 'Ciao! Ich bin Gina 🐾', body: 'Ich begleite dich durch deinen Italienischkurs – von A1 bis C2. In einer Minute zeige ich dir, wie die App funktioniert.', extra: 'lang' },
+  { mood: 'cheer', title: L.tour.hello, body: 'Ich begleite dich durch deinen @Sprache@kurs – von A1 bis C2. In einer Minute zeige ich dir, wie die App funktioniert.', extra: 'lang' },
   { mood: 'think', title: 'In welchem Kurs bist du?', body: 'Alles richtet sich nach deinem Kursniveau: Lernpfad, Übungen, Spiele und Wortschatz. Du kannst es jederzeit oben rechts ändern.', extra: 'level' },
   { sel: ['.tabbar a[href="#/lernpfad"]', '.side a[href="#/lernpfad"]'], title: '🗺️ Dein Lernplan', body: 'Die Karte zeigt jede Einheit deines Kurses als Halt auf einer Straße. „📍 Du bist hier“ markiert, wo du gerade stehst – fertige Einheiten öffnen eine Truhe.' },
   { sel: ['.tabbar a[href="#/ueben"]', '.side a[href="#/grammatik"]'], title: '🎯 Üben', body: 'Grammatik, Vokabel- und Verbentrainer, Gespräche mit mir und die vier Fertigkeiten Hören, Lesen, Sprechen und Schreiben.' },
-  { sel: ['.tabbar a[href="#/spiele"]', '.side a[href="#/spiele"]'], title: '🎮 Spiele', body: '18 Lernspiele – vom 60-Sekunden-Wortblitz bis zum großen Treppenspiel. Perfekt für zwischendurch.' },
+  { sel: ['.tabbar a[href="#/spiele"]', '.side a[href="#/spiele"]'], title: '🎮 Spiele', body: L.tour.games },
   { sel: ['.spill.fire'], title: '🔥 Serie & Tagesziel', body: 'Lerne jeden Tag ein bisschen: Der Balken unter der Kopfzeile zeigt dein Tagesziel, die Flamme deine Serie. Drei Tagesmissionen öffnen die Tagestruhe.' },
   { sel: ['.search-pill'], title: '🔍 Nachschlagen', body: 'Grammatik und Konjugationen findest du hier jederzeit. In jeder Übung gibt es außerdem 💡 Tipps und 📖 die passende Grammatik.' },
   { sel: ['.tabbar button[aria-expanded]', '.side a[href="#/einstellungen"]'], title: '⚙️ Mehr & Einstellungen', body: 'Fortschritt, Lernnachweis, Sync & Backup, Datenschutz und Einstellungen – dort kannst du auch die App-Sprache wechseln oder diese Tour neu starten.' },

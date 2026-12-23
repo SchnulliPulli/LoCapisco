@@ -1,7 +1,7 @@
 import { dueIds } from './twins';
-import { COURSE } from '../content/course';
-import { grammarById } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
+import { COURSE } from '@lang/content/course';
+import { grammarById } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
 import type { ProgressState } from '../types';
 import { levelOf } from '../store';
 import { dailyPlan } from './weg';

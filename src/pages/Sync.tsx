@@ -1,6 +1,6 @@
-import '../content/vocab/examples';
+import '@lang/content/vocab/examples';
 import { useRef, useState } from 'react';
-import { VOCAB } from '../content/vocab';
+import { VOCAB } from '@lang/content/vocab';
 import { BACKENDS, folderName } from '../lib/sync/backends';
 import { getConfig, setConfig, useSyncConfig, useSyncStatus, type BackendId } from '../lib/sync/config';
 import { syncAll } from '../lib/sync/engine';
@@ -18,7 +18,7 @@ const fmt = (t?: number) => (t ? new Date(t).toLocaleString(locale()) : tr('noch
 
 const HELP = (): Record<BackendId, string> => ({
   folder: tr('Speichert die Fortschrittsdatei und tägliche Sicherungen in einem Ordner deiner Wahl – auch ein Ordner, der von Google Drive, OneDrive, Dropbox, Nextcloud oder einer NAS-Freigabe synchronisiert wird. Funktioniert in Chrome/Edge am Computer.'),
-  webdav: tr('Für Nextcloud, ownCloud, Synology, QNAP & Co. Adresse z. B. https://nas.example.de/remote.php/dav/files/NAME/LoCapisco/. Der Server muss Zugriffe von dieser Seite erlauben (CORS) und HTTPS verwenden.'),
+  webdav: tr('Für Nextcloud, ownCloud, Synology, QNAP & Co. Adresse z. B. https://nas.example.de/remote.php/dav/files/NAME/@App@/. Der Server muss Zugriffe von dieser Seite erlauben (CORS) und HTTPS verwenden.'),
   gdrive: tr('Legt eine versteckte Datei im privaten App-Datenordner deines Google Drive an (keine anderen Dateien sichtbar). Erfordert eine eigene OAuth-Client-ID (Web-Anwendung, Redirect/Origin = die Adresse dieser App).'),
 });
 
@@ -56,12 +56,12 @@ export default function Sync() {
   const mode = useRef<'merge' | 'replace'>('merge');
 
   const csv = () => {
-    const rows = VOCAB.filter((v) => p.cards[v.id]).map((v) => { const c = p.cards[v.id]; return [v.id, v.it, v.de, v.topic, c.interval, c.reps, c.lapses, new Date(c.due).toISOString().slice(0, 10)]; });
-    download(`locapisco-vokabelstatistik-${stamp()}.csv`, ['id;it;de;thema;intervall_tage;wiederholungen;fehler;faellig', ...rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv');
+    const rows = VOCAB.filter((v) => p.cards[v.id]).map((v) => { const c = p.cards[v.id]; return [v.id, v.l2, v.de, v.topic, c.interval, c.reps, c.lapses, new Date(c.due).toISOString().slice(0, 10)]; });
+    download(`@app@-vokabelstatistik-${stamp()}.csv`, ['id;es;de;thema;intervall_tage;wiederholungen;fehler;faellig', ...rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv');
   };
   const anki = () => {
-    const rows = VOCAB.map((v) => [v.it, v.de, `${v.level} ${v.topic}`.replace(/\t/g, ' '), v.example ?? ''].join('\t'));
-    download(`locapisco-anki-${stamp()}.tsv`, rows.join('\n'), 'text/tab-separated-values');
+    const rows = VOCAB.map((v) => [v.l2, v.de, `${v.level} ${v.topic}`.replace(/\t/g, ' '), v.example ?? ''].join('\t'));
+    download(`@app@-anki-${stamp()}.tsv`, rows.join('\n'), 'text/tab-separated-values');
   };
 
   return (
@@ -86,7 +86,7 @@ export default function Sync() {
             {b.id === 'folder' && fname && <p>{tr('Ordner:')} <b>{fname}</b></p>}
             {b.id === 'webdav' && (
               <>
-                <input className="input" placeholder="https://…/remote.php/dav/files/name/LoCapisco/" value={cfg.webdav.url} onChange={(e) => setConfig({ webdav: { ...cfg.webdav, url: e.target.value } })} />
+                <input className="input" placeholder="https://…/remote.php/dav/files/name/@App@/" value={cfg.webdav.url} onChange={(e) => setConfig({ webdav: { ...cfg.webdav, url: e.target.value } })} />
                 <div className="row">
                   <input className="input" placeholder={tr('Benutzer')} autoComplete="username" value={cfg.webdav.user} onChange={(e) => setConfig({ webdav: { ...cfg.webdav, user: e.target.value } })} />
                   <input className="input" placeholder={tr('App-Passwort')} type="password" autoComplete="current-password" value={cfg.webdav.pass} onChange={(e) => setConfig({ webdav: { ...cfg.webdav, pass: e.target.value } })} />
@@ -111,7 +111,7 @@ export default function Sync() {
 
       <h2>{tr('Manuelle Sicherung')}</h2>
       <div className="card row">
-        <button className="btn" onClick={() => download(`locapisco-${stamp()}.json`, JSON.stringify(toEnvelope(getState(), cfg.deviceId), null, 1))}>{tr('Export (JSON)')}</button>
+        <button className="btn" onClick={() => download(`@app@-${stamp()}.json`, JSON.stringify(toEnvelope(getState(), cfg.deviceId), null, 1))}>{tr('Export (JSON)')}</button>
         <button className="btn" onClick={() => { mode.current = 'merge'; file.current?.click(); }}>{tr('Import & zusammenführen')}</button>
         <button className="btn ghost" onClick={() => { mode.current = 'replace'; file.current?.click(); }}>{tr('Import & ersetzen')}</button>
         <input ref={file} hidden type="file" accept="application/json" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importFile(f, mode.current); }} />
@@ -121,7 +121,7 @@ export default function Sync() {
         <button className="btn" onClick={csv}>{tr('Vokabelstatistik (CSV)')}</button>
         <button className="btn" onClick={anki}>{tr('Kursvokabeln für Anki (TSV)')}</button>
       </div>
-      <p className="muted">{tr('Format: eine JSON-Datei')} <code>locapisco-progress.json</code> {tr('mit')} <code>{'{app, format, exportedAt, deviceId, data}'}</code> {tr('– identisch in allen Zielen, dadurch austauschbar und lesbar. Gerät-ID:')} {cfg.deviceId.slice(0, 8)}.</p>
+      <p className="muted">{tr('Format: eine JSON-Datei')} <code>@app@-progress.json</code> {tr('mit')} <code>{'{app, format, exportedAt, deviceId, data}'}</code> {tr('– identisch in allen Zielen, dadurch austauschbar und lesbar. Gerät-ID:')} {cfg.deviceId.slice(0, 8)}.</p>
     </>
   );
 }

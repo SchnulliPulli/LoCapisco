@@ -4,20 +4,20 @@ export type Level = (typeof LEVELS)[number];
 export const LEVEL_INFO: Record<Level, { name: string; desc: string }> = {
   A1: { name: 'Einsteiger', desc: 'Vertraute Alltagsausdrücke und einfache Sätze' },
   A2: { name: 'Grundlagen', desc: 'Routineaufgaben, einfache Beschreibungen, Vergangenheit' },
-  B1: { name: 'Mittelstufe', desc: 'Meinungen, Erfahrungen, Pläne – Congiuntivo beginnt' },
+  B1: { name: 'Mittelstufe', desc: 'Meinungen, Erfahrungen, Pläne – @Konj@ beginnt' },
   B2: { name: 'Gehobene Mittelstufe', desc: 'Komplexe Texte, Argumentation, spontane Gespräche' },
   C1: { name: 'Fortgeschritten', desc: 'Anspruchsvolle Texte, Register, Nuancen, Implizites' },
   C2: { name: 'Exzellenz', desc: 'Mühelose Beherrschung, Idiomatik, Stilistik, Varietäten' },
 };
 
-/** Fertigkeiten – entsprechen dem GER und den CILS/CELI/PLIDA-Prüfungsteilen */
+/** Fertigkeiten – entsprechen dem GER und den DELE- bzw. PLIDA-Prüfungsteilen */
 export type Skill = 'grammar' | 'vocab' | 'listening' | 'reading' | 'speaking' | 'writing';
 
 // ---------- Übungen ----------
 interface ExBase {
   id: string;
   explanation?: string; // wird nach der Antwort angezeigt (Deutsch)
-  tags?: string[]; // z. B. ['congiuntivo','dubbio']
+  tags?: string[]; // z. B. ['subjuntivo','dudas']
 }
 export interface ChoiceEx extends ExBase {
   type: 'choice';
@@ -34,7 +34,7 @@ export interface GapEx extends ExBase {
 }
 export interface TranslateEx extends ExBase {
   type: 'translate';
-  direction: 'de-it' | 'it-de';
+  direction: 'de-l2' | 'l2-de';
   prompt: string;
   answers: string[];
 }
@@ -102,7 +102,7 @@ export interface GrammarSection {
   heading: string;
   body: string; // einfaches Markdown: **fett**, *kursiv*, Zeilen mit "- " als Liste
   table?: { head: string[]; rows: string[][] };
-  examples?: { it: string; de: string }[];
+  examples?: { l2: string; de: string }[];
 }
 export interface GrammarTopic {
   id: string;
@@ -123,7 +123,7 @@ export interface CurriculumEntry {
 
 export interface VocabItem {
   id: string;
-  it: string;
+  l2: string;
   de: string;
   level: Level;
   topic: string;
@@ -135,7 +135,7 @@ export interface VocabItem {
   marked?: string;
   /** Kurs-Einheiten, in denen das Wort vorkommt (z. B. [1, 5]) */
   units?: number[];
-  region?: string; // z. B. 'CH', 'Toscana', 'Sud'
+  region?: string; // z. B. 'MX', 'AR', '@L2@'
   register?: 'neutral' | 'coloquial' | 'formal' | 'vulgar';
 }
 
@@ -155,7 +155,7 @@ export interface WritingTask {
   level: Level;
   title: string;
   prompt: string;
-  type: 'email' | 'saggio' | 'lettera formale' | 'recensione' | 'relazione' | 'narrazione' | 'opinione';
+  type: string; // Textsorte in der Zielsprache
   minWords: number;
   maxWords: number;
   checklist: string[];
@@ -191,7 +191,7 @@ export interface WritingEntry {
 export interface ExamPart { key: string; got: number; total: number; pts: number | null; max: number; group: number; self?: boolean; nv?: boolean; sec: number; weak?: string[] }
 export interface ExamResult { id: string; level: Level; set?: number; at: number; parts: ExamPart[] }
 export interface Settings {
-  dialect: 'it-IT' | 'it-CH';
+  dialect: string; // siehe LangConfig.dialects
   lastReviewAt?: number; // letzte Wiederholungsrunde
   skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
@@ -208,7 +208,7 @@ export interface Settings {
   strictAccents: boolean;
   showDe: boolean;
   theme: 'auto' | 'light' | 'dark';
-  /** Niveau des laufenden Italienischkurses – vom Nutzer gewählt */
+  /** Niveau des laufenden @Sprache@kurses – vom Nutzer gewählt */
   courseLevel: Level | null;
   /** Freitext, z. B. „VHS B1.2, Dienstag“ */
   courseName: string;
@@ -218,22 +218,22 @@ export interface Settings {
   style: 'playful' | 'academic';
   /** Optik: „aurora“ = modernes Glas-Design, „classic“ = bisheriges Layout */
   look?: 'aurora' | 'classic';
-  /** Maskottchen: Gina (3D) oder eine der süßen 2D-Figuren */
-  buddyKind?: 'gina' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
+  /** Maskottchen: @Buddy@ (3D) oder eine der süßen 2D-Figuren */
+  buddyKind?: '@buddy@' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
   sounds: boolean;
   /** Lernpartnerin in Übungen anzeigen */
   buddy: boolean;
   /** Name für den Lernnachweis */
   learnerName: string;
-  jokes: 'off' | 'clean' | 'adult'; // Ginas Witze
+  jokes: 'off' | 'clean' | 'adult'; // @Buddy@s Witze
   micConsent: boolean; // Einwilligung Spracherkennung
   localVoices: boolean; // nur auf dem Gerät erzeugte Stimmen verwenden
   /** Sprache der Oberfläche und der Aufgabenstellungen */
-  uiLang: 'de' | 'it';
+  uiLang: 'de' | '@l2@';
   /** App-Tour beim ersten Öffnen gesehen */
   tourDone: boolean;
-  /** Gina lugt ab und zu vom Bildschirmrand herein */
-  ginaPeek: boolean;
+  /** @Buddy@ lugt ab und zu vom Bildschirmrand herein */
+  buddyPeek: boolean;
   /** Echtes Vollbild bei Spielen & Training (Touch-Geräte) */
   fullscreen?: boolean;
 }

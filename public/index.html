@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8" />
+<meta name="google" content="notranslate" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#121011" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="LoLanguage" />
+<meta name="description" content="Spanisch und Italienisch lernen von A1 bis C2" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<title>LoLanguage – Spanisch und Italienisch von A1 bis C2</title>
+<script>
+  /* Direkt weiter in den Kurs: alte Links der LoCapisco-App (…/#/seite) oder der zuletzt benutzte Kurs. „?wahl“ zeigt immer die Auswahl. */
+  (function () {
+    var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var last = get('lolanguage:course');
+    if (location.search.indexOf('wahl') < 0) {
+      if (last === 'es' || last === 'it') return location.replace('./' + last + '/' + location.hash);
+      if (/^#\//.test(location.hash)) return location.replace('./it/' + location.hash);
+    }
+    var read = function (k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { return null; } };
+    window.LO = { es: read('loentiendo:v1'), it: read('locapisco:v1') };
+    var any = window.LO.it || window.LO.es, s = (any && any.settings) || {};
+    document.documentElement.dataset.theme = s.theme || 'auto';
+  })();
+</script>
+<style>
+  :root{--bg:#f4f2ff;--card:#fff;--ink:#181432;--muted:#5f5b84;--line:#dcd7f7;--lo:#6c4dff}
+  :root[data-theme=dark]{--bg:#0d0b18;--card:#17142a;--ink:#f1efff;--muted:#a9a6cf;--line:#2f2a52;--lo:#a896ff}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0b18;--card:#17142a;--ink:#f1efff;--muted:#a9a6cf;--line:#2f2a52;--lo:#a896ff}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:500 1rem/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:max(1.2rem,env(safe-area-inset-top)) 1.1rem max(1.2rem,env(safe-area-inset-bottom))}
+  main{width:100%;max-width:44rem}
+  header{text-align:center}
+  header img{height:9.5rem;width:auto;display:block;margin:0 auto .4rem}
+  h1{font:800 clamp(2.3rem,9vw,3.2rem)/1.1 "Fraunces",Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0}
+  h1 b{color:var(--lo)}
+  header p{color:var(--muted);margin:.5rem 0 1.6rem;font-size:1.05rem}
+  .courses{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+  a.course{display:grid;grid-template-columns:auto 1fr;gap:0 1rem;align-items:center;padding:1.1rem 1.2rem;border-radius:22px;background:var(--card);border:2px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+  a.course:hover{border-color:var(--c);transform:translateY(-2px)}
+  a.course:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+  a.course img{height:6rem;width:auto}
+  .course h2{font-size:1.35rem;line-height:1.2;margin:0}
+  .course small{display:block;color:var(--muted);font-size:.92rem;margin-top:.15rem}
+  .course .go{display:inline-block;margin-top:.6rem;padding:.4rem .95rem;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:.95rem}
+  .es{--c:#6c4dff}.it{--c:#0b7a43}
+  @media(prefers-reduced-motion:reduce){a.course{transition:none}a.course:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="./img/lola.webp" alt="Lola, die Luchs-Dame" width="118" height="152" />
+    <h1><b>Lo</b>Language</h1>
+    <p>Welche Sprache lernst du heute?</p>
+  </header>
+  <div class="courses">
+    <a class="course es" href="./es/" data-c="es"><img src="./img/lola.webp" alt="" /><span><h2>🇪🇸 Spanisch</h2><small>LoEntiendo mit Lola</small><small data-info></small><span class="go">Starten</span></span></a>
+    <a class="course it" href="./it/" data-c="it"><img src="./img/gina.webp" alt="" /><span><h2>🇮🇹 Italienisch</h2><small>LoCapisco mit Gina</small><small data-info></small><span class="go">Starten</span></span></a>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('[data-c]').forEach(function (a) {
+    var s = (window.LO || {})[a.dataset.c];
+    if (!s || !s.xp) return;
+    a.querySelector('[data-info]').textContent = s.xp + ' XP' + (s.settings && s.settings.courseLevel ? ' · Niveau ' + s.settings.courseLevel : '');
+    a.querySelector('.go').textContent = 'Weiterlernen';
+  });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+</script>
+</body>
+</html>

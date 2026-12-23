@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
-import { PLACEMENT } from '../content/placement';
+import { PLACEMENT } from '@lang/content/placement';
 import { LEVELS, LEVEL_INFO, type Exercise, type Level } from '../types';
 import { actions } from '../store';
 import { tr } from '../lib/i18n';

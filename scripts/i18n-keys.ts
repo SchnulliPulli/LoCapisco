@@ -1,21 +1,24 @@
-/** Sammelt alle zu übersetzenden Oberflächentexte (für i18n-it.ts und den Test). */
+/** Sammelt alle zu übersetzenden Oberflächentexte (für i18n-l2.ts und den Test). */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { NAV_GROUPS, TABBAR } from '../src/components/nav';
-import { COURSE } from '../src/content/course';
-import { ACHIEVEMENTS } from '../src/lib/achievements';
-import { LEVEL_INFO } from '../src/types';
-import { CURRICULUM } from '../src/content/curriculum';
-import { GAMES } from '../src/games';
-import { STEPS } from '../src/components/tourSteps';
+import { courseOf, fillTokens } from './tokens';
+import { NAV_GROUPS, TABBAR } from '@/components/nav';
+import { COURSE } from '@lang/content/course';
+import { ACHIEVEMENTS } from '@/lib/achievements';
+import { LEVEL_INFO } from '@/types';
+import { CURRICULUM } from '@lang/content/curriculum';
+import { GAMES } from '@/games';
+import { STEPS } from '@/components/tourSteps';
 
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.tsx?$/.test(f) && !/\.test\./.test(f) ? [p] : []; });
+const COURSE_ID = courseOf(import.meta.env.MODE);
+const OTHER = COURSE_ID === 'es' ? '/lang/it/' : '/lang/es/';
 export function sourceKeys(root = 'src'): Set<string> {
   const keys = new Set<string>();
   for (const f of walk(root)) {
-    if (f.includes('i18n') || f.includes('/content/')) continue;
-    const s = readFileSync(f, 'utf8');
-    for (const m of s.matchAll(/\b(?:t|tr)\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\'));
+    if (f.includes(OTHER) || f.includes('i18n') || f.includes('/content/')) continue;
+    const s = fillTokens(readFileSync(f, 'utf8'), COURSE_ID);
+    for (const m of s.matchAll(/\b(?:t|tr|mark)\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\'));
   }
   return keys;
 }
@@ -32,7 +35,7 @@ export function dataKeys(): Set<string> {
   return k;
 }
 if (process.argv[2] === 'missing') {
-  const { IT } = await import('../src/lib/i18n-it');
-  const all = [...sourceKeys(), ...dataKeys()].filter((x) => !(x in IT));
+  const { L2 } = await import('@lang/lib/i18n-l2');
+  const all = [...sourceKeys(), ...dataKeys()].filter((x) => !(x in L2));
   console.log(JSON.stringify([...new Set(all)], null, 0));
 }

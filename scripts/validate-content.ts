@@ -1,22 +1,25 @@
 /* Prüft Inhalte auf Konsistenz: eindeutige IDs, gültige Referenzen, sinnvolle Übungen. */
-import { loadExam, RATE, setsOf } from '../src/content/exams/parse';
-import { COURSE } from '../src/content/course';
-import { CURRICULUM } from '../src/content/curriculum';
-import { GRAMMAR } from '../src/content/grammar';
-import { LESSONS } from '../src/content/lessons';
-import { POOL } from '../src/content/pool';
-import { BROKEN as SATZ_BROKEN } from '../src/content/pool/satz';
-import { checkError, checkTransform, closest } from '../src/lib/satz';
-import { norm } from '../src/lib/normalize';
-import { taskKey } from '../src/lib/i18n';
-import { IT } from '../src/lib/i18n-it';
-import { EX_TOPIC } from '../src/content/exTopics';
-import { PLACEMENT } from '../src/content/placement';
-import { READINGS } from '../src/content/reading';
-import { VOCAB } from '../src/content/vocab';
-import { BROKEN, EXAMPLES } from '../src/content/vocab/examples';
-import { WRITING_TASKS } from '../src/content/writing';
-import { LEVELS, type Exercise } from '../src/types';
+import { loadExam, RATE, setsOf } from '@lang/content/exams/parse';
+import { COURSE } from '@lang/content/course';
+import { CURRICULUM } from '@lang/content/curriculum';
+import { GRAMMAR } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
+import { POOL } from '@lang/content/pool';
+import { BROKEN as SATZ_BROKEN } from '@lang/content/pool/satz';
+import { checkError, checkTransform, closest } from '@/lib/satz';
+import { norm } from '@/lib/normalize';
+import { taskKey } from '@/lib/i18n';
+import { L2 } from '@lang/lib/i18n-l2';
+import { EX_TOPIC } from '@lang/content/exTopics';
+import { PLACEMENT } from '@lang/content/placement';
+import { READINGS } from '@lang/content/reading';
+import { VOCAB } from '@lang/content/vocab';
+import { BROKEN, EXAMPLES } from '@lang/content/vocab/examples';
+import { WRITING_TASKS } from '@lang/content/writing';
+import { LEVELS, type Exercise } from '@/types';
+
+/** DELE und PLIDA/CILS sind verschieden aufgebaut */
+const ES = '@l2@' === ('es' as string);
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -31,7 +34,7 @@ function checkEx(where: string, e: Exercise) {
   if (e.type === 'gap' && (e.text.split('___').length - 1 !== e.answers.length)) err(`${at}: Anzahl ___ ≠ answers`);
   if (e.type === 'translate' && !e.answers.length) err(`${at}: keine Lösungen`);
   if (e.type === 'transform') {
-    if (!(taskKey(e.prompt)[0] in IT)) err(`${at}: Aufgabe „${taskKey(e.prompt)[0]}“ fehlt in i18n-it.ts`);
+    if (!(taskKey(e.prompt)[0] in L2)) err(`${at}: Aufgabe „${taskKey(e.prompt)[0]}“ fehlt in i18n-l2.ts`);
     if (/[[\]()|^]/.test(e.start ?? '') || e.answers.some((a) => /[[\]^|]/.test(a))) err(`${at}: Kurzschrift nicht aufgelöst`);
     e.answers.forEach((a) => { if (e.start && !norm(a, false).startsWith(norm(e.start, false))) err(`${at}: Lösung beginnt nicht mit „${e.start}“`); if (checkTransform(e, a.replace(/[()]/g, ''), { accents: true, caps: true, punct: true }) !== 'correct') err(`${at}: Lösung wird nicht angenommen: ${a}`); });
     if (e.answers.some((a) => norm(a, false) === norm(e.source, false))) err(`${at}: Ausgangssatz ist schon die Lösung`);
@@ -50,7 +53,7 @@ function checkEx(where: string, e: Exercise) {
 const allEx: [string, Exercise][] = [
   ...LESSONS.flatMap((l) => l.exercises.map((e) => [l.id, e] as [string, Exercise])),
   ...GRAMMAR.flatMap((g) => g.exercises.map((e) => [g.id, e] as [string, Exercise])),
-  ...Object.entries(POOL).flatMap(([id, ita]) => ita.map((e) => [id, e] as [string, Exercise])),
+  ...Object.entries(POOL).flatMap(([id, l2]) => l2.map((e) => [id, e] as [string, Exercise])),
   ...READINGS.flatMap((r) => r.questions.map((e) => [r.id, e] as [string, Exercise])),
 ];
 uniq('Übungen', allEx.map(([, e]) => e.id));
@@ -91,7 +94,7 @@ PLACEMENT.forEach((q) => { if (q.answer >= q.options.length) err(`Einstufung ${q
 
 SATZ_BROKEN.forEach((l) => err(`Satzwerkstatt: Zeile falsch aufgebaut: ${l}`));
 BROKEN.forEach((l) => err(`Beispielsatz passt zu keiner Vokabel oder ist falsch aufgebaut: ${l}`));
-EXAMPLES.forEach((e) => { if (!/[.?!”“»]$/.test(e.it.replace(/\*/g, '')) || !/[.?!“]$/.test(e.de) || /  /.test(e.it + e.de)) err(`Beispielsatz ${e.id}: Satzzeichen/Leerzeichen`); });
+EXAMPLES.forEach((e) => { if (!/[.?!”“»]$/.test(e.l2.replace(/\*/g, '')) || !/[.?!“]$/.test(e.de) || /  /.test(e.l2 + e.de)) err(`Beispielsatz ${e.id}: Satzzeichen/Leerzeichen`); });
 
 // ---------- Probeprüfungen ----------
 let examItems = 0;
@@ -101,13 +104,14 @@ for (const lvl of LEVELS) for (let set = 1; set <= setsOf(lvl); set++) {
   try { e = await loadExam(lvl, set); } catch (x) { err(String(x)); continue; }
   const bare = (l: string) => l.replace(/^[MHN]: /, '');
   const words = (l: string) => bare(l).split(/\s+/).length;
-  if (e.prove.length !== 4) err(`Prüfung ${lvl}/${set}: falsche Zahl von Teilen`);
-  const own = e.prove.flatMap((p) => p.compiti.flatMap((t) => t.blocks.flatMap((b) => b.items))).filter((i) => i.o);
+  if (e.sections.length !== (ES && lvl === 'C2' ? 3 : 4)) err(`Prüfung ${lvl}/${set}: falsche Zahl von Teilen`);
+  const own = e.sections.flatMap((p) => p.tasks.flatMap((t) => t.blocks.flatMap((b) => b.items))).filter((i) => i.o);
   const long = own.filter((i) => i.o!.every((x, k) => k === i.answer || x.length < i.o![i.answer].length)).length;
   if (long > own.length * 0.45) err(`Prüfung ${lvl}/${set}: richtige Antwort ist zu oft die längste (${long}/${own.length})`);
-  for (const p of e.prove) {
+  if (ES) e.sections.forEach((p) => { if (p.short) err(`Prüfung ${lvl}/${set} ${p.key}: nur ${p.short.items} von ${p.short.officialItems} Fragen`); });
+  for (const p of e.sections) {
     let heard = 0;
-    for (const t of p.compiti) {
+    for (const t of p.tasks) {
       const items = t.blocks.flatMap((b) => b.items);
       if (!items.length) err(`Prüfung ${t.id}: keine Fragen`);
       const text = t.blocks.map((b) => b.lines.map(bare).join(' ')).join(' ');
@@ -129,7 +133,7 @@ for (const lvl of LEVELS) for (let set = 1; set <= setsOf(lvl); set++) {
       const gaps = text.match(/\[\d+\]/g) ?? [];
       if (gaps.length !== (t.mode === 'gap' ? items.length : 0)) err(`Prüfung ${t.id}: Zahl der Lücken passt nicht`);
     }
-    if (heard > p.min * 0.8) err(`Prüfung ${lvl}/${set} ${p.key}: ${heard.toFixed(1)} min Ton passen nicht in ${p.min} min`);
+    if (heard > p.min * (ES && lvl === 'C2' ? 0.4 : 0.8)) err(`Prüfung ${lvl}/${set} ${p.key}: ${heard.toFixed(1)} min Ton passen nicht in ${p.min} min`);
     p.write.forEach((w) => { if (!(w.min < w.max) || !w.points.length) err(`Prüfung ${w.id}: Schreibaufgabe unvollständig`); });
   }
 }

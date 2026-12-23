@@ -1,13 +1,13 @@
 /** „Zwillinge“: dasselbe Wort steht in mehreren Stufen mit eigener ID (z. B. cena in A1 und A2). Für den Lernenden ist es eine Karte. */
-import { VOCAB } from '../content/vocab';
+import { VOCAB } from '@lang/content/vocab';
 import type { ProgressState, SrsCard, VocabItem } from '../types';
 import { isDue } from './srs';
 
-const norm = (t: string) => t.toLowerCase().normalize('NFC').replace(/[!?.]/g, '').replace(/\s+/g, ' ').trim();
-/** gleiche italienische Form – darf in einer Runde nur einmal vorkommen */
-export const itKey = (v: VocabItem) => norm(v.it);
+const norm = (t: string) => t.toLowerCase().normalize('NFC').replace(/[¡!¿?.]/g, '').replace(/\s+/g, ' ').trim();
+/** gleiche @sprache@e Form – darf in einer Runde nur einmal vorkommen */
+export const l2Key = (v: VocabItem) => norm(v.l2);
 /** gleiches Wort mit gleicher Übersetzung – teilt sich den Lernstand */
-export const wordKey = (v: VocabItem) => `${norm(v.it)}|${norm(v.de)}`;
+export const wordKey = (v: VocabItem) => `${norm(v.l2)}|${norm(v.de)}`;
 
 export function uniqBy<T>(xs: T[], key: (x: T) => string): T[] {
   const seen = new Set<string>();
@@ -43,6 +43,6 @@ export function dueIds(p: ProgressState, now = Date.now()): string[] {
 
 /** Auswahl einer Runde „Fällige + neue“: Fälliges, dann Neues; schon Gekonntes nur, wenn sonst gar nichts da ist */
 export function smartPool(due: VocabItem[], fresh: VocabItem[], known: VocabItem[], size: number): VocabItem[] {
-  const main = uniqBy([...due, ...fresh], itKey).slice(0, size);
-  return main.length ? main : uniqBy(known, itKey).slice(0, size);
+  const main = uniqBy([...due, ...fresh], l2Key).slice(0, size);
+  return main.length ? main : uniqBy(known, l2Key).slice(0, size);
 }

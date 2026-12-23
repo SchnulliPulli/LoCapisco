@@ -1,28 +1,28 @@
 import type { Settings } from '../types';
-import { genderForms } from './quiz';
+import { genderForms, spokenPair, stripNotes } from '@lang/lib/forms';
 
-/** „il/la collega“ → „il collega. la collega“, „rosso/-a“ → „rosso. rossa“ */
-export const spokenForms = (s: string) => { const f = genderForms(s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); return f ? f.slice(0, 2).join('. ') : s; };
+/** Doppelformen beide vorlesen: „el/la casero/-a“ → „el casero. la casera“, „rosso/-a“ → „rosso. rossa“ */
+export const spokenForms = (s: string) => { const f = genderForms(s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); return f ? spokenPair(f).join('. ') : s; };
 
-/** Fließtext (Satzende oder viele Wörter) wird unverändert gelesen, Vokabeleinträge ohne Lernhinweise („(-isco)“, „(f.)“) */
+/** Fließtext (Satzende oder viele Wörter) wird unverändert gelesen („Al final, la gente …“), Vokabeleinträge ohne Lernhinweise („(e>ie)“, „(f.)“, „, -a“) */
 const running = (s: string) => /[.!?…:;][»”"')]*\s*$/.test(s.replace(/\([^)]*\)\s*$/, '')) || s.trim().split(/\s+/).length > 7;
 export const ttsText = (s: string) =>
   running(s) ? s.replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim() :
-  spokenForms(s).replace(/\([^)]*\)/g, ' ').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
+  stripNotes(spokenForms(s).replace(/\([^)]*\)/g, ' ')).replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
 
 /** Stimme wählen; mit `localOnly` nur Stimmen, die auf dem Gerät erzeugt werden (keine Übertragung). null = keine erlaubte Stimme. */
 let preferred = '';
 export const setPreferredVoice = (n?: string) => { preferred = n ?? ''; };
 export function pickVoice(lang: string, localOnly: boolean): SpeechSynthesisVoice | null | undefined {
-  const all = window.speechSynthesis.getVoices().filter((x) => x.lang.replace('_', '-').startsWith('it'));
+  const all = window.speechSynthesis.getVoices().filter((x) => x.lang.replace('_', '-').startsWith('@l2@'));
   const voices = localOnly ? all.filter((x) => x.localService) : all;
   if (localOnly && all.length && !voices.length) return null;
   const pv = preferred && voices.find((x) => x.name === preferred);
   if (pv) return pv;
   return voices.find((x) => x.lang.replace('_', '-') === lang && x.localService) ?? voices.find((x) => x.lang.replace('_', '-') === lang) ?? voices.find((x) => x.localService) ?? voices[0];
 }
-/** Italienische Stimmen mit Angabe, ob sie lokal laufen */
-export const italianVoices = () => (ttsSupported() ? window.speechSynthesis.getVoices().filter((x) => x.lang.startsWith('it')) : []);
+/** @Sprache@e Stimmen mit Angabe, ob sie lokal laufen */
+export const l2Voices = () => (ttsSupported() ? window.speechSynthesis.getVoices().filter((x) => x.lang.startsWith('@l2@')) : []);
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
 export function speak(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'> & { localVoices?: boolean }, onEnd?: () => void, opt: { pitch?: number; onStart?: () => void; onWord?: () => void } = {}) {

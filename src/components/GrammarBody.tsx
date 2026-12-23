@@ -15,7 +15,7 @@ export function GrammarBody({ sections, compact }: { sections: GrammarSection[];
             <div className="tablewrap"><table><thead><tr>{s.table.head.map((h, k) => <th key={k}>{h}</th>)}</tr></thead>
               <tbody>{s.table.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}><Md text={c} /></td>)}</tr>)}</tbody></table></div>
           )}
-          {s.examples?.map((e, k) => <p key={k} className="example"><SpeakButton text={e.it} /> <b><TapText text={e.it} /></b><br /><span className="muted">{e.de}</span></p>)}
+          {s.examples?.map((e, k) => <p key={k} className="example"><SpeakButton text={e.l2} /> <b><TapText text={e.l2} /></b><br /><span className="muted">{e.de}</span></p>)}
         </section>
       ))}
     </div>

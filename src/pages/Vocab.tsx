@@ -1,4 +1,4 @@
-import '../content/vocab/examples';
+import '@lang/content/vocab/examples';
 import { ExampleLine } from '../components/ExampleLine';
 import { dueIds as dueCardIds, twinsOf } from '../lib/twins';
 import { useMemo, useState } from 'react';
@@ -8,7 +8,7 @@ import { Result } from '../components/Result';
 import { buildVocabQuiz } from '../lib/quiz';
 import { LevelTabs } from '../components/LevelTabs';
 import { SpeakButton } from '../components/SpeakButton';
-import { VOCAB, unitsOf, vocabById } from '../content/vocab';
+import { VOCAB, unitsOf, vocabById } from '@lang/content/vocab';
 import { previewInterval, type Grade } from '../lib/srs';
 import { actions, useLevel, useProgress } from '../store';
 import { newCard } from '../lib/srs';
@@ -27,17 +27,17 @@ export default function Vocab() {
   const [quiz, setQuiz] = useState<Exercise[] | null>(null);
   const [quizRes, setQuizRes] = useState<{ correct: number; total: number; xp: number } | null>(null);
   const [topic, setTopic] = useState('all');
-  const [view, setViewS] = useState<'list' | 'cards'>(() => (localStorage.getItem('locapisco:vview') === 'cards' ? 'cards' : 'list'));
-  const setView = (v: 'list' | 'cards') => { localStorage.setItem('locapisco:vview', v); setViewS(v); };
-  const [showEx, setShowExS] = useState(() => localStorage.getItem('locapisco:vex') === '1');
-  const setShowEx = (on: boolean) => { localStorage.setItem('locapisco:vex', on ? '1' : '0'); setShowExS(on); };
+  const [view, setViewS] = useState<'list' | 'cards'>(() => (localStorage.getItem('@app@:vview') === 'cards' ? 'cards' : 'list'));
+  const setView = (v: 'list' | 'cards') => { localStorage.setItem('@app@:vview', v); setViewS(v); };
+  const [showEx, setShowExS] = useState(() => localStorage.getItem('@app@:vex') === '1');
+  const setShowEx = (on: boolean) => { localStorage.setItem('@app@:vex', on ? '1' : '0'); setShowExS(on); };
   const [flipped, setFlipped] = useState<Set<string>>(new Set());
   const [limit, setLimit] = useState(60);
   const [session, setSession] = useState<string[] | null>(null);
   const units = lvl === 'all' ? [] : unitsOf(lvl);
   const base = useMemo(() => VOCAB.filter((v) => (lvl === 'all' || v.level === lvl) && (unit === 'all' || v.units?.includes(unit))), [lvl, unit]);
   const topics = useMemo(() => [...new Set(base.map((v) => v.topic))].sort(), [base]);
-  const list = useMemo(() => base.filter((v) => (topic === 'all' || v.topic === topic) && (!q || (v.it + ' ' + v.de).toLowerCase().includes(q.toLowerCase()))), [base, topic, q]);
+  const list = useMemo(() => base.filter((v) => (topic === 'all' || v.topic === topic) && (!q || (v.l2 + ' ' + v.de).toLowerCase().includes(q.toLowerCase()))), [base, topic, q]);
   const dueIds = dueCardIds(p);
   const unseen = list.filter((v) => !p.cards[v.id]);
 
@@ -60,7 +60,7 @@ export default function Vocab() {
         </div>
       )}
       <div className="row">
-        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder={tr('Suchen (Italienisch oder Deutsch)…')} value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
+        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder={tr('Suchen (@Sprache@ oder Deutsch)…')} value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
         <select className="input" style={{ flex: 1, minWidth: 140 }} aria-label={tr('Thema')} value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60); }}>
           <option value="all">{tr('Alle Themen (')}{base.length})</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -82,7 +82,7 @@ export default function Vocab() {
               <button key={v.id} type="button" className={`fcard ${f ? 'flip' : ''}`} aria-pressed={f}
                 onClick={() => setFlipped((o) => { const n = new Set(o); if (n.has(v.id)) n.delete(v.id); else n.add(v.id); return n; })}>
                 <span className="fc-in">
-                  <span className="fc-face fc-front"><small>{v.level}</small><b>{v.it}</b><i>{tr('Tippen zum Umdrehen')}</i></span>
+                  <span className="fc-face fc-front"><small>{v.level}</small><b>{v.l2}</b><i>{tr('Tippen zum Umdrehen')}</i></span>
                   <span className="fc-face fc-back"><b>{v.de}</b>{v.example && <em>{v.example}</em>}{v.exampleDe && <small>{v.exampleDe}</small>}</span>
                 </span>
               </button>
@@ -94,7 +94,7 @@ export default function Vocab() {
         {list.slice(0, limit).map((v) => (
           <div key={v.id} className="card row-item">
             <span className="badge">{v.level}</span>
-            <div><b>{v.it}</b> <SpeakButton text={v.it} />
+            <div><b>{v.l2}</b> <SpeakButton text={v.l2} />
               <div className="muted">{p.settings.showDe && v.de}{v.region ? ` · ${v.region}` : ''}{v.register && v.register !== 'neutral' ? ` · ${v.register}` : ''}</div>
               {showEx && <ExampleLine v={v} />}
             </div>
@@ -112,7 +112,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   const p = useProgress();
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
-  const [rev, setRev] = useState(false); // Richtung DE → IT
+  const [rev, setRev] = useState(false); // Richtung DE → @L2@
   const id = ids[i];
   if (!id) { return <div className="card center"><h2>{tr('Fertig! 🎉')}</h2><button className="btn primary" onClick={onDone}>{tr('Zurück')}</button></div>; }
   const v = vocabById(id)!;
@@ -123,11 +123,11 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   };
   return (
     <>
-      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → IT' : 'IT → DE'}</button> <button className="chip" onClick={onDone}>{tr('Abbrechen')}</button></p>
+      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → @L2@' : '@L2@ → DE'}</button> <button className="chip" onClick={onDone}>{tr('Abbrechen')}</button></p>
       <div className="card flash" onClick={() => setFlip(true)}>
-        <p className="big">{rev ? v.de : v.it}</p>
-        {!rev && <SpeakButton text={v.it} />}
-        {flip && <><hr /><p className="big">{rev ? v.it : v.de}</p>{rev && <SpeakButton text={v.it} />}<ExampleLine v={v} /></>}
+        <p className="big">{rev ? v.de : v.l2}</p>
+        {!rev && <SpeakButton text={v.l2} />}
+        {flip && <><hr /><p className="big">{rev ? v.l2 : v.de}</p>{rev && <SpeakButton text={v.l2} />}<ExampleLine v={v} /></>}
         {!flip && <p className="muted">{tr('Tippen zum Aufdecken')}</p>}
       </div>
       {flip && (

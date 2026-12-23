@@ -3,9 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { canPretest, PreTest } from '../components/PreTest';
 import { Result } from '../components/Result';
-import { grammarById } from '../content/grammar';
-import { lessonById } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { grammarById } from '@lang/content/grammar';
+import { lessonById } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
 import { drawSet, fullPool, lessonVocab, SET_SIZE } from '../lib/pool';
 import { warmups } from '../lib/review';
 import { actions, getState, useT } from '../store';
@@ -39,7 +39,7 @@ export default function LessonPage() {
             <div className="lesson-intro">
               {lesson.grammarIds?.map((g) => grammarById(g) && <Link key={g} className="chip" to={`/grammatik/${g}`}>📖 {grammarById(g)!.title}</Link>)}
               {vocab.length > 0 && (
-                <details className="chip-details"><summary className="chip">🧠 {t('{n} neue Wörter', { n: vocab.length })}</summary><p className="muted small">{vocab.map((v) => v.it).join(' · ')}</p></details>
+                <details className="chip-details"><summary className="chip">🧠 {t('{n} neue Wörter', { n: vocab.length })}</summary><p className="muted small">{vocab.map((v) => v.l2).join(' · ')}</p></details>
               )}
             </div>
           ) : null}

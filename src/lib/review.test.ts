@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LESSONS } from '../content/lessons';
+import { LESSONS } from '@lang/content/lessons';
 import { learnedTopics, reviewSet, warmups } from './review';
 import { getState } from '../store';
 import type { ProgressState } from '../types';

@@ -1,12 +1,14 @@
+import { bareWord, stemWord } from '@lang/lib/forms';
+import { L } from '@lang/config';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
 import { SpeakButton } from '../components/SpeakButton';
 import { TapText } from '../components/TapText';
-import { READ_TEXTS } from '../content/reading';
-import { VOCAB } from '../content/vocab';
-import { plain } from '../lib/accent';
+import { READ_TEXTS } from '@lang/content/reading';
+import { VOCAB } from '@lang/content/vocab';
+import { plain } from '@lang/lib/accent';
 import { shuffle } from '../lib/normalize';
 import { playText } from '../lib/speech';
 import { actions, useProgress, useStartLevel } from '../store';
@@ -14,16 +16,16 @@ import type { Exercise, Level, ReadingText } from '../types';
 import { tr } from '../lib/i18n';
 
 const WPM_GOAL: Record<Level, number> = { A1: 60, A2: 80, B1: 110, B2: 140, C1: 170, C2: 200 };
-const STOP = new Set('il lo la i gli le un uno una di del dello della dei degli delle a al allo alla ai agli alle da dal dallo dalla dai dagli dalle in nel nello nella nei negli nelle su sul sullo sulla sui sugli sulle e ed o che per con si ci ne lo li mi ti vi non è sono era erano fu ha hanno c più molto ma come questo questa quello quella queste questi quelle anche già sì perché quando dove suo sua suoi sue loro mio mia tuo tua'.split(' '));
+const STOP = new Set(L.clozeStop.split(' '));
 
-/** Lückentext aus einem Absatz: jedes ~6. Inhaltswort wird zur Lücke (Akzente zählen; ein elidierter Artikel wie „l'“ bleibt stehen). */
+/** Lückentext aus einem Absatz: jedes ~6. Inhaltswort wird zur Lücke (Akzente zählen). */
 function clozeFrom(r: ReadingText): Exercise[] {
   return r.paragraphs.map((p, pi) => {
     const toks = p.split(/(\s+)/);
     const answers: string[][] = [];
     let n = 0;
     const text = toks.map((t) => {
-      const m = /^([("«„]*(?:[A-Za-zÀ-ÿ]+['’])?)([A-Za-zÀ-ÿ]+)([.,;:!?)"»“…]*)$/.exec(t);
+      const m = /^([¿¡("«„]*(?:[A-Za-zÀ-ÿ]+['’])?)([A-Za-zÀ-ÿ]+)([.,;:!?)"»“…]*)$/.exec(t);
       if (!m || m[2].length < 4 || STOP.has(m[2].toLowerCase()) || /^[A-ZÀ-Þ]/.test(m[2]) || ++n % 6 !== 3 || answers.length >= 5) return t;
       answers.push([m[2]]);
       return `${m[1]}___${m[3]}`;
@@ -45,7 +47,7 @@ export default function Reading() {
       <div className="list">
         {READ_TEXTS.filter((r) => lvl === 'all' || r.level === lvl).map((r) => (
           <button key={r.id} className="card row-item" onClick={() => setCur(r)}>
-            <span className="badge">{r.level}</span><div><b>{r.title}</b><div className="muted">{r.paragraphs.join(' ').split(/\s+/).length} {tr('Wörter')}{p.reading[r.id] ? ` · ${Math.round(p.reading[r.id].best * 100)} %` : ''}{localStorage.getItem(`locapisco:wpm:${r.id}`) ? ` · ${localStorage.getItem(`locapisco:wpm:${r.id}`)} WPM` : ''}</div></div><span>›</span>
+            <span className="badge">{r.level}</span><div><b>{r.title}</b><div className="muted">{r.paragraphs.join(' ').split(/\s+/).length} {tr('Wörter')}{p.reading[r.id] ? ` · ${Math.round(p.reading[r.id].best * 100)} %` : ''}{localStorage.getItem(`@app@:wpm:${r.id}`) ? ` · ${localStorage.getItem(`@app@:wpm:${r.id}`)} WPM` : ''}</div></div><span>›</span>
           </button>
         ))}
       </div>
@@ -66,9 +68,9 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
   const words = useMemo(() => r.paragraphs.join(' ').split(/\s+/).length, [r]);
   const cloze = useMemo(() => clozeFrom(r), [r]);
   const vocabIds = useMemo(() => {
-    const bare = (x: string) => plain(x.toLowerCase().replace(/’/g, "'").replace(/^(?:(?:il\/la|il|lo|la|i|gli|le|un|uno|una) |(?:l|un)')|,.*$|\s*\/.*$|\(.*?\)/g, '').trim());
+  const bare = (x: string) => plain(stemWord(bareWord(x.toLowerCase().replace(/’/g, "'").replace(/\(.*?\)/g, '').trim())).replace(/,.*$|\s*\/.*$/g, '').trim());
     const keys = new Set(Object.keys(r.glossary ?? {}).map(bare));
-    return VOCAB.filter((v) => keys.has(bare(v.it))).map((v) => v.id);
+    return VOCAB.filter((v) => keys.has(bare(v.l2))).map((v) => v.id);
   }, [r]);
 
   const readFrom = (i: number) => {
@@ -89,7 +91,7 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
       <div className="row read-tools">
         {reading < 0 ? <button className="chip" onClick={() => readFrom(0)}>{tr('🔊 Vorlesen')}</button> : <button className="chip on" onClick={halt}>{tr('⏹ Vorlesen stoppen')}</button>}
         {timer === null ? <button className="chip" onClick={() => { setTimer(Date.now()); setWpm(null); }}>{tr('⏱ Lesetempo messen')}</button>
-          : <button className="chip on" onClick={() => { const m = (Date.now() - timer) / 60000; const v = Math.round(words / Math.max(m, 0.1)); setWpm(v); setTimer(null); localStorage.setItem(`locapisco:wpm:${r.id}`, String(v)); }}>{tr('✓ Fertig gelesen')}</button>}
+          : <button className="chip on" onClick={() => { const m = (Date.now() - timer) / 60000; const v = Math.round(words / Math.max(m, 0.1)); setWpm(v); setTimer(null); localStorage.setItem(`@app@:wpm:${r.id}`, String(v)); }}>{tr('✓ Fertig gelesen')}</button>}
         {vocabIds.length > 0 && <button className="chip" disabled={added !== null} onClick={() => { actions.learnCards(vocabIds); setAdded(vocabIds.length); }}>{added !== null ? `✓ ${added} Wörter im Trainer` : `＋ ${vocabIds.length} Glossarwörter lernen`}</button>}
       </div>
       {timer !== null && <p className="muted small">{tr('Lies den Text in deinem normalen Tempo und tippe dann auf „Fertig gelesen“.')}</p>}

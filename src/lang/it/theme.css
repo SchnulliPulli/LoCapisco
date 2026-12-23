@@ -1,0 +1,31 @@
+/* Farben LoCapisco: Grün mit Rot als Zweitfarbe. Wird vor styles.css geladen; dort stehen nur gemeinsame Regeln. */
+:root{
+  --hero-ink:#0b5e35;--btn-edge:#075a30;--spark-top:color-mix(in srgb,var(--brand) 55%,#fff);--day-end:color-mix(in srgb,var(--brand) 65%,#fff);--bar-glow:var(--brand);--btn-shade:rgba(10,70,42,.35);
+  --brand:#0b7a43;--brand-2:#c8102e;--brand-fill:#0b7a43;--brand-ink:#fff;--brand-soft:#e0f3e8;
+  /* Verlauf nur in Grün (Grün→Rot ergäbe Braun); Rot (--brand-2) ist die Zweitfarbe für Akzente */
+  --grad:linear-gradient(135deg,#0b7a43 0%,#0c8558 100%);
+}
+:root[data-theme=dark]{--bg:#121011;--surface:#1c1a1b;--surface-2:#262324;--ink:#f3eee8;--muted:#a69d93;--line:#322e2f;--brand:#4fcf8e;--brand-2:#ff6b7d;--brand-soft:#16352a;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 40px -10px #000}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#121011;--surface:#1c1a1b;--surface-2:#262324;--ink:#f3eee8;--muted:#a69d93;--line:#322e2f;--brand:#4fcf8e;--brand-2:#ff6b7d;--brand-soft:#16352a;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 40px -10px #000}}
+:root[data-style=academic]{--brand:#1d5c3a;--brand-2:#8f1d2c;--brand-fill:#1d5c3a;--grad:linear-gradient(135deg,#1d5c3a,#1d5c3a);--brand-soft:#e6efe9;--radius:10px;--radius-s:8px;--gold:#b08d3c;--shadow:0 1px 2px rgba(0,0,0,.06)}
+:root[data-style=academic][data-theme=dark]{--brand:#83c9a3;--brand-2:#e08a95;--brand-soft:#1f3529}
+@media(prefers-color-scheme:dark){:root[data-style=academic][data-theme=auto]{--brand:#83c9a3;--brand-2:#e08a95;--brand-soft:#1f3529}}
+:root[data-look=aurora]{
+  --bg:#eff6f1;--surface:#fff;--surface-2:#e3f0e8;--ink:#12251b;--muted:#52695d;--line:#d3e4d9;
+  --brand:#0b7a43;--brand-2:#c8102e;--brand-fill:#0b7a43;--brand-soft:#dcf2e5;--gold:#ffb21e;--ok:#12a66a;--bad:#e5384f;--info:#3b82f6;
+}
+:root[data-look=aurora]{
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 32px -16px rgba(10,80,46,.28);
+  --shadow-lg:0 22px 50px -18px rgba(10,80,46,.45);
+}
+:root[data-look=aurora]{
+  --grad:linear-gradient(135deg,#0b7a43 0%,#0c8558 100%);
+}
+:root[data-look=aurora][data-theme=dark]{--bg:#07130d;--surface:#10211a;--surface-2:#1a3027;--ink:#edf7f1;--muted:#97b5a5;--line:#244034;--brand:#4fcf8e;--brand-2:#ff6b7d;--brand-soft:#163b2a;--shadow:0 1px 0 rgba(255,255,255,.05) inset,0 12px 32px -16px #000;--shadow-lg:0 22px 50px -18px #000}
+@media(prefers-color-scheme:dark){:root[data-look=aurora][data-theme=auto]{--bg:#07130d;--surface:#10211a;--surface-2:#1a3027;--ink:#edf7f1;--muted:#97b5a5;--line:#244034;--brand:#4fcf8e;--brand-2:#ff6b7d;--brand-soft:#163b2a;--shadow:0 1px 0 rgba(255,255,255,.05) inset,0 12px 32px -16px #000;--shadow-lg:0 22px 50px -18px #000}}
+:root[data-look=aurora][data-theme=dark] .brand{--grad:linear-gradient(135deg,#4fcf8e,#86e3b3)}
+@media(prefers-color-scheme:dark){:root[data-look=aurora][data-theme=auto] .brand{--grad:linear-gradient(135deg,#4fcf8e,#86e3b3)}}
+.orbs i:nth-child(1){--o1:#8fe0b4;--o2:#1fa463;--o3:#075a30}
+.orbs i:nth-child(2){--o1:#ff9aa6;--o2:#e0344b;--o3:#8c0d20}
+.orbs i:nth-child(3){--o1:#ffffff;--o2:#e6eee9;--o3:#a9bdb1}
+.orbs i:nth-child(5){--o1:#b9f0d0;--o2:#4fcf8e;--o3:#0f7a48}

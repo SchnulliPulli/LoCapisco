@@ -1,12 +1,12 @@
-import '../content/vocab/examples';
+import '@lang/content/vocab/examples';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { Ring } from '../components/Ring';
-import { GUIDE } from '../content/guide';
-import { grammarById } from '../content/grammar';
-import { lessonById } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { GUIDE } from '@lang/content/guide';
+import { grammarById } from '@lang/content/grammar';
+import { lessonById } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
 import { useImmersive } from '../lib/immersive';
 import { shuffle } from '../lib/normalize';
 import { drawSet, fullPool } from '../lib/pool';

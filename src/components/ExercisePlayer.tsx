@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { OrderBoard } from './OrderBoard';
 import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -8,20 +9,20 @@ import { useImmersive, type ImmTheme } from '../lib/immersive';
 import { checkError, checkTransform, closest, core, fullInput, tokens, wordDiff } from '../lib/satz';
 import { createPortal, flushSync } from 'react-dom';
 import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, styleIssues, wordHits } from '../lib/normalize';
-import { accentSlips, tildeReason } from '../lib/accent';
+import { accentSlips, tildeReason } from '@lang/lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
-import { grammarById } from '../content/grammar';
+import { grammarById } from '@lang/content/grammar';
 import { GrammarDrop } from '../games/kit';
-import { grammarOfExercise } from '../lib/grammarFor';
+import { grammarOfExercise } from '@lang/lib/grammarFor';
 import { actions, useProgress, useStrictness, useT } from '../store';
 import { taskText, tp, tr } from '../lib/i18n';
 import type { AnswerResult, Exercise } from '../types';
 import { LookupPanel } from './LookupPanel';
 import { BuddyBubble, type Line } from './Buddy';
-import { buddyLine, moodFor } from '../lib/buddy';
+import { buddyLine, moodFor } from '@lang/lib/buddy';
 import { requestMic } from '../lib/consent';
 import { sfx } from '../lib/sfx';
-import { ginaPeek } from '../content/peek';
+import { buddyPeek } from '@lang/content/peek';
 
 interface Props {
   exercises: Exercise[];
@@ -79,7 +80,7 @@ const slipsFor = (input: string, answers: string[], _st?: unknown): Slip[] => {
   const iss = styleIssues(input, answers);
   const cand = cands.find((x) => norm(x, false) === norm(input, false));
   if (cand && iss.includes('case')) out.push({ wrote: input.trim(), correct: cand, note: tr('Groß-/Kleinschreibung') });
-  if (cand && iss.includes('punct')) out.push({ wrote: input.trim(), correct: cand, note: tr('Satzzeichen (? ! .)') });
+  if (cand && iss.includes('punct')) out.push({ wrote: input.trim(), correct: cand, note: tr(L.ui.punct) });
   return out;
 };
 
@@ -151,8 +152,8 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     const c = res === 'correct' ? combo + 1 : 0;
     setCombo(c);
     wrongRun.current = res === 'wrong' ? wrongRun.current + 1 : 0;
-    if (c === 5 || c === 10) ginaPeek('combo');
-    if (wrongRun.current === 2) ginaPeek('struggle');
+    if (c === 5 || c === 10) buddyPeek('combo');
+    if (wrongRun.current === 2) buddyPeek('struggle');
     sfx(res);
     if (res === 'wrong') fx('bad'); else fx(c >= 3 && c % 3 === 0 ? 'combo' : 'ok', c >= 3 ? { text: `🔥 ${c}` } : {});
     setFb({ res, shown, slips, calib: cal, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
@@ -288,21 +289,21 @@ function Gap({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'gap' }>;
 
 function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'translate' }>; locked: boolean; onSubmit: Submit }) {
   const st = useStrictness();
-  const strict = ex.direction === 'de-it' ? st : { accents: false };
+  const strict = ex.direction === 'de-l2' ? st : { accents: false };
   const t = useT();
   const [v, setV] = useState('');
-  const check = () => onSubmit(checkText(v, ex.answers, strict), shownAnswer(ex.answers), ex.direction === 'de-it' ? slipsFor(v, ex.answers, st) : []);
+  const check = () => onSubmit(checkText(v, ex.answers, strict), shownAnswer(ex.answers), ex.direction === 'de-l2' ? slipsFor(v, ex.answers, st) : []);
   return (
     <>
-      <h3 className="prompt">{ex.direction === 'de-it' ? t('Übersetze ins Italienische') : t('Übersetze ins Deutsche')}</h3>
+      <h3 className="prompt">{ex.direction === 'de-l2' ? t('Übersetze ins @Sprache@e') : t('Übersetze ins Deutsche')}</h3>
       <p className="source">{ex.prompt}</p>
-      {ex.direction === 'it-de' && <SrcSpeak text={ex.prompt} />}
+      {ex.direction === 'l2-de' && <SrcSpeak text={ex.prompt} />}
       <div className="inrow">
         <textarea className="input" rows={2} value={v} aria-readonly={locked} spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); e.stopPropagation(); check(); } }} />
         {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(check)}>✓</button>}
       </div>
-      {ex.direction === 'de-it' && <AccentBar />}
+      {ex.direction === 'de-l2' && <AccentBar />}
     </>
   );
 }
@@ -320,10 +321,10 @@ function Transform({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'tr
   return (
     <>
       <h3 className="prompt">🔧 {taskText(ex.prompt)}</h3>
-      <p className="source" lang="it">{ex.source}</p>
-      {ex.start && <p className="tf-start" lang="it">{ex.start} …</p>}
+      <p className="source" lang="@l2@">{ex.source}</p>
+      {ex.start && <p className="tf-start" lang="@l2@">{ex.start} …</p>}
       <div className="inrow">
-        <textarea className="input" rows={2} value={v} aria-label={t('Deine Antwort')} aria-readonly={locked} lang="it" autoCapitalize={ex.start ? 'off' : 'sentences'} autoCorrect="off" spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }}
+        <textarea className="input" rows={2} value={v} aria-label={t('Deine Antwort')} aria-readonly={locked} lang="@l2@" autoCapitalize={ex.start ? 'off' : 'sentences'} autoCorrect="off" spellCheck={false} onChange={(e) => { if (!locked) setV(e.target.value); }}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !locked) { e.preventDefault(); e.stopPropagation(); if (v.trim()) check(); } }} />
         {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim()} {...keepFocus(check)}>✓</button>}
       </div>
@@ -360,7 +361,7 @@ function ErrorFind({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'er
   return (
     <>
       <h3 className="prompt">🔎 {t('Tippe das falsche Wort an und verbessere es')}</h3>
-      <p className="ef-line" lang="it">
+      <p className="ef-line" lang="@l2@">
         {words.map((w, k) => {
           const [a, b, c] = core(w);
           if (locked && k === ex.bad) return <span key={k} className="ef-fixed">{a}<s>{b}</s>{ex.fix !== '-' && <b> {ex.fix}</b>}{c}</span>;
@@ -369,7 +370,7 @@ function ErrorFind({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'er
       </p>
       {sel !== null && (
         <div className="inrow">
-          <input ref={inp} className="input" value={v} aria-label={t('Verbesserung')} aria-readonly={locked} lang="it" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+          <input ref={inp} className="input" value={v} aria-label={t('Verbesserung')} aria-readonly={locked} lang="@l2@" autoCapitalize="off" autoCorrect="off" spellCheck={false}
             onChange={(e) => { if (!locked) setV(e.target.value); }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !locked) { e.preventDefault(); e.stopPropagation(); ok(); } }} />
           {!locked && <button type="button" className="ok-btn" aria-label={t('Prüfen')} disabled={!v.trim() || same} {...keepFocus(ok)}>✓</button>}
@@ -407,7 +408,7 @@ function AccentBar() {
   };
   return (
     <div className="accents" aria-label={t('Sonderzeichen')}>
-      {['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => (
+      {L.sentenceChars.map((c) => (
         <button key={c} type="button" className="chip" {...keepFocus(() => insert(c))}>{c}</button>
       ))}
     </div>

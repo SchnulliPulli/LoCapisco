@@ -2,53 +2,55 @@
  * Offline-Wortanalyse für den Übersetzer: erkennt Wörter aus dem App-Wortschatz und
  * konjugierte Verbformen (Zeit, Person, Infinitiv) – ganz ohne Internet.
  */
-import { VOCAB } from '../content/vocab';
-import { TENSES, IMP_PERSONS } from '../content/tenses';
-import { PERSONS, VERBS, makeVerb, type Verb } from '../content/verbs';
+import { INFINITIVE, isIrregular, STOP_L2, TOKEN } from '@lang/lib/words';
+import { bareWord } from '@lang/lib/forms';
+import { VOCAB } from '@lang/content/vocab';
+import { TENSES, IMP_PERSONS } from '@lang/content/tenses';
+import { PERSONS, VERBS, makeVerb, type Verb } from '@lang/content/verbs';
 import type { VocabItem } from '../types';
 import { stripAccents } from './normalize';
 import type { Lang } from './translate';
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-const base = (s: string) => stripAccents(clean(s).toLowerCase()).split(/ \/ /)[0].replace(/^(il\/la|lo\/la|i\/le|gli\/le) |^(il |lo |la |l'|i |gli |le )/, '').replace(/\/-[a-z]+/g, '').trim();
+const base = (s: string) => bareWord(stripAccents(clean(s).toLowerCase()));
 const key = (s: string) => stripAccents(s.toLowerCase());
 
 export interface VerbHit { inf: string; de: string; tense: string; mood: string; person: string; irregular: boolean }
 export interface WordInfo { word: string; vocab: VocabItem[]; verbs: VerbHit[] }
 
-let itIndex: Map<string, VocabItem[]> | null = null;
+let l2Index: Map<string, VocabItem[]> | null = null;
 let verbIndex: Map<string, VerbHit[]> | null = null;
 
-function buildIt() {
-  itIndex = new Map();
+function buildL2() {
+  l2Index = new Map();
   for (const v of VOCAB) {
-    const k = base(v.it);
+    const k = base(v.l2);
     if (!k) continue;
-    (itIndex.get(k) ?? itIndex.set(k, []).get(k)!).push(v);
+    (l2Index.get(k) ?? l2Index.set(k, []).get(k)!).push(v);
   }
 }
 
-/** Alle Verbformen der Trainer-Verben + aller Verben aus dem Wortschatz (regelmäßig gebildet) */
+/** Alle Verbformen der 66 Trainer-Verben + aller Verben aus dem Wortschatz (regelmäßig gebildet) */
 function buildVerbs() {
   verbIndex = new Map();
   const seen = new Set<string>();
   const list: { v: Verb; de: string }[] = VERBS.map((v) => ({ v, de: v.de }));
   VERBS.forEach((v) => seen.add(v.inf));
   for (const it of VOCAB) {
-    const ita = clean(it.it).toLowerCase();
-    // Wendungen wie „fare finta“: das Verb am Anfang ebenfalls aufnehmen
-    const multi = ita.includes(' ') && /^[a-zàèéìòù]+([aei]re|rre|rsi|rsene|rsela|rcela) /.test(ita);
-    const inf = multi ? ita.split(' ')[0] : ita;
-    if (multi) { if (!seen.has(inf)) { const v = makeVerb(inf); if (v) { seen.add(inf); list.push({ v, de: `(in: ${ita})` }); } } continue; }
-    if (seen.has(inf) || !/^[a-zàèéìòù]+([aei]re|rre|rsi|rsene|rsela|rcela)$/.test(inf)) continue;
-    // nur echte Verben (deutsche Übersetzung endet auf -en/-ern/-eln), nicht Adjektive wie „militare“
+    const l2 = clean(it.l2).toLowerCase();
+    // Wendungen wie „echar de menos“ / „fare finta“: das Verb am Anfang ebenfalls aufnehmen
+    const multi = l2.includes(' ') && INFINITIVE.test(l2.split(' ')[0]);
+    const inf = multi ? l2.split(' ')[0] : l2;
+    if (multi) { if (!seen.has(inf)) { const v = makeVerb(inf); if (v) { seen.add(inf); list.push({ v, de: `(in: ${l2})` }); } } continue; }
+    if (seen.has(inf) || !INFINITIVE.test(inf)) continue;
+    // nur echte Verben (deutsche Übersetzung endet auf -en/-ern/-eln), nicht Adjektive wie „familiar“
     if (it.pos && it.pos !== 'v') continue;
     if (!/(en|ern|eln|n)$/.test(clean(it.de).split(/[;,/]/)[0].trim())) continue;
     const v = makeVerb(inf);
     if (v) { seen.add(inf); list.push({ v, de: clean(it.de) }); }
   }
   for (const { v, de } of list) {
-    const irregular = v.group === 'irregular';
+    const irregular = isIrregular(v);
     for (const t of TENSES) {
       let forms: string[][];
       try { forms = t.forms(v); } catch { continue; }
@@ -62,25 +64,23 @@ function buildVerbs() {
   }
 }
 
-const TOKEN = /[A-Za-zÀ-ÿ]+(?:-[A-Za-zÀ-ÿ]+)*/g;
-const STOP_IT = new Set('il lo la l i gli le un uno una e ed o di a da in con su per tra fra del dello della dell dei degli delle al allo alla all ai agli alle dal dallo dalla dall dai dagli dalle nel nello nella nell nei negli nelle sul sullo sulla sull sui sugli sulle che non mi ti si ci vi ne me te se ce ve li mio tuo suo c d gia molto piu ma'.split(' '));
 
-/** Italienischen Text Wort für Wort (und als 2–4-Wort-Wendungen) nachschlagen */
-export function analyzeIt(text: string): WordInfo[] {
-  if (!itIndex) buildIt();
+/** @Sprache@en Text Wort für Wort (und als 2–4-Wort-Wendungen) nachschlagen */
+export function analyzeL2(text: string): WordInfo[] {
+  if (!l2Index) buildL2();
   if (!verbIndex) buildVerbs();
   const words = text.match(TOKEN) ?? [];
   const out: WordInfo[] = [];
   const used = new Set<number>();
-  // Wendungen zuerst (z. B. „fare finta di“, „tenere conto di“)
+  // Wendungen zuerst (z. B. „echar de menos“, „tener en cuenta“)
   for (let n = 4; n >= 2; n--) {
     for (let i = 0; i + n <= words.length; i++) {
       if ([...Array(n).keys()].some((k) => used.has(i + k))) continue;
       const phrase = words.slice(i, i + n).join(' ');
-      let hits = itIndex!.get(key(phrase)) ?? [];
-      // konjugierte Wendung: „fai finta“ → „fare finta“
+      let hits = l2Index!.get(key(phrase)) ?? [];
+      // konjugierte Wendung: „echas de menos“ → „echar de menos“
       if (!hits.length) for (const h of verbIndex!.get(key(words[i])) ?? []) {
-        const alt = itIndex!.get(key([h.inf, ...words.slice(i + 1, i + n)].join(' ')));
+        const alt = l2Index!.get(key([h.inf, ...words.slice(i + 1, i + n)].join(' ')));
         if (alt?.length) { hits = alt; break; }
       }
       const vh = verbIndex!.get(key(phrase)) ?? (hits.length ? (verbIndex!.get(key(words[i])) ?? []) : []);
@@ -90,8 +90,8 @@ export function analyzeIt(text: string): WordInfo[] {
   words.forEach((w, i) => {
     if (used.has(i)) return;
     const k = key(w);
-    if (STOP_IT.has(k) || out.some((o) => key(o.word) === k)) return;
-    const vocab = itIndex!.get(k) ?? [];
+    if (STOP_L2.has(k) || out.some((o) => key(o.word) === k)) return;
+    const vocab = l2Index!.get(k) ?? [];
     const verbs = verbIndex!.get(k) ?? [];
     out.push({ word: w, vocab, verbs });
   });
@@ -100,9 +100,9 @@ export function analyzeIt(text: string): WordInfo[] {
   return out.sort((a, b) => pos(a.word) - pos(b.word));
 }
 
-/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → IT) */
+/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → @L2@) */
 const STOP_DE = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'und', 'oder', 'aber', 'nicht', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine', 'sein', 'seine', 'ihre', 'sehr', 'auch', 'noch', 'schon', 'mit', 'von', 'zu', 'auf', 'aus', 'bei', 'nach', 'für', 'fur', 'ist', 'bin', 'bist', 'sind', 'hat', 'habe', 'hast', 'war', 'wie', 'was', 'dass', 'wenn', 'man']);
-/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → IT); einfache Stammbildung für gebeugte Formen */
+/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → @L2@); einfache Stammbildung für gebeugte Formen */
 export function analyzeDe(text: string): WordInfo[] {
   const words = (text.match(TOKEN) ?? []).filter((w) => w.length > 2 && !STOP_DE.has(key(w)));
   const out: WordInfo[] = [];
@@ -118,4 +118,4 @@ export function analyzeDe(text: string): WordInfo[] {
   return out;
 }
 
-export const analyze = (text: string, from: Lang) => (from === 'it' ? analyzeIt(text) : analyzeDe(text));
+export const analyze = (text: string, from: Lang) => (from === '@l2@' ? analyzeL2(text) : analyzeDe(text));

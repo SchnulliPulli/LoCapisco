@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSyncConfig } from '../lib/sync/config';
 import { useT } from '../store';
 
-const KEY = 'locapisco:storenote';
+const KEY = '@app@:storenote';
 const SNOOZE = 14 * 864e5;
 
 /** Erinnert daran, dass der Fortschritt ohne Sync/Backup nur im Browser liegt. */

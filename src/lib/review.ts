@@ -1,8 +1,8 @@
 /** Wiederholungsmodus: alles bisher Gelernte (Lektionen, Grammatik, Wortschatz, Verben, Fehler) immer wieder warm halten. */
-import { COURSE } from '../content/course';
-import { grammarById } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { COURSE } from '@lang/content/course';
+import { grammarById } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
 import { LEVELS, type Exercise, type Level, type ProgressState } from '../types';
 import { randomVerbExercise, vocabExercise } from './generate';
 import { shuffle } from './normalize';

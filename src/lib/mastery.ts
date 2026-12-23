@@ -4,8 +4,8 @@
  *  - die Stabilität s (wie lange das Wissen hält, wächst bei Erfolg nach Abständen, schrumpft bei Fehlern)
  * aktualisiert. Aus s folgt die Abrufwahrscheinlichkeit R = 0,9^(Tage / s) – das Vergessen. Stärke = m · R.
  */
-import { GRAMMAR } from '../content/grammar';
-import { LESSONS } from '../content/lessons';
+import { GRAMMAR } from '@lang/content/grammar';
+import { LESSONS } from '@lang/content/lessons';
 import type { Exercise, Mastery, ProgressState } from '../types';
 
 const DAY = 86_400_000;

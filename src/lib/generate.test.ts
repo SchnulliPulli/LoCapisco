@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mixSet, randomVerbExercise, vocabExercise } from './generate';
-import { VOCAB } from '../content/vocab';
+import { VOCAB } from '@lang/content/vocab';
 import { LEVELS } from '../types';
 
 describe('Übungsgenerator', () => {

@@ -1,15 +1,17 @@
-import '../content/vocab/examples';
+import { TONGUE } from '@lang/content/sounds';
+import { L } from '@lang/config';
+import '@lang/content/vocab/examples';
 import { balanced } from './Listening';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
-import { LESSONS } from '../content/lessons';
-import { VOCAB } from '../content/vocab';
+import { LESSONS } from '@lang/content/lessons';
+import { VOCAB } from '@lang/content/vocab';
 import { requestMic } from '../lib/consent';
 import { wordHits } from '../lib/normalize';
 import { listen, speak, sttSupported } from '../lib/speech';
-import { textStats } from '../lib/textcheck';
+import { textStats } from '@lang/lib/textcheck';
 import { actions, useLevel, useProgress } from '../store';
 import type { Exercise, Level } from '../types';
 import { tr } from '../lib/i18n';
@@ -20,7 +22,7 @@ const MONOLOGS: Record<Level, string[]> = {
   B1: ['Erzähle von einer Reise und gib eine Empfehlung.', 'Sprich über deine Zukunftspläne.', 'Was würdest du ändern, wenn du Bürgermeister/in wärst?', 'Erzähle von einem Missverständnis, das du erlebt hast.'],
   B2: ['Diskutiere Vor- und Nachteile von Homeoffice.', 'Nimm Stellung zu: „Soziale Medien schaden Jugendlichen.“', 'Sollte der Tourismus in Städten begrenzt werden?', 'Beschreibe ein Problem in deiner Stadt und schlage Lösungen vor.'],
   C1: ['Analysiere die Rolle der Sprache für nationale Identität.', 'Halte ein Kurzreferat zu einem Thema deiner Wahl (3 Min.).', 'Wie verändert künstliche Intelligenz die Arbeitswelt?', 'Vergleiche zwei Bildungssysteme, die du kennst.'],
-  C2: ['Verteidige eine unpopuläre These mit rhetorischen Mitteln.', 'Fasse ein komplexes Thema für ein Fachpublikum zusammen und beantworte fiktive Einwände.', 'Halte eine Laudatio auf eine Person, die du bewunderst.', 'Improvisiere: Du musst eine Rede halten, deren Thema du erst jetzt erfährst – „il silenzio“.'],
+  C2: ['Verteidige eine unpopuläre These mit rhetorischen Mitteln.', 'Fasse ein komplexes Thema für ein Fachpublikum zusammen und beantworte fiktive Einwände.', 'Halte eine Laudatio auf eine Person, die du bewunderst.', 'Improvisiere: Du musst eine Rede halten, deren Thema du erst jetzt erfährst – „die Stille“.'],
 };
 
 export default function Speaking() {
@@ -96,35 +98,21 @@ function Monolog({ level }: { level: Level }) {
 }
 
 // Traditionelle Zungenbrecher (Volksgut)
-const TONGUE: { it: string; de: string; focus: string }[] = [
-  { it: 'Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando.', de: 'Dreiunddreißig Trientiner kamen nach Trient, alle dreiunddreißig im Trippelschritt.', focus: 'tr' },
-  { it: 'Sopra la panca la capra campa, sotto la panca la capra crepa.', de: 'Auf der Bank lebt die Ziege, unter der Bank krepiert die Ziege.', focus: 'p / c' },
-  { it: 'Tre tigri contro tre tigri.', de: 'Drei Tiger gegen drei Tiger.', focus: 'tr / gr' },
-  { it: 'Apelle, figlio di Apollo, fece una palla di pelle di pollo. Tutti i pesci vennero a galla per vedere la palla di pelle di pollo fatta da Apelle, figlio di Apollo.', de: 'Apelles, der Sohn Apollos, machte einen Ball aus Hühnerhaut …', focus: 'pp / ll' },
-  { it: 'Sul tagliere l\'aglio taglia, non tagliare la tovaglia: la tovaglia non è aglio, se la tagli fai uno sbaglio.', de: 'Schneide den Knoblauch auf dem Brett, nicht das Tischtuch …', focus: 'gli' },
-  { it: 'Chi ama chiama chi ama, chiamami tu che chi ami chiami.', de: 'Wer liebt, ruft den, den er liebt – ruf du mich, der du rufst, wen du liebst.', focus: 'chi / k' },
-  { it: 'Pisa pesa e pesta il pepe al papa, il papa pesa e pesta il pepe a Pisa.', de: 'Pisa wiegt und zerstößt dem Papst den Pfeffer …', focus: 'p / s' },
-  { it: 'Li vuoi quei kiwi? E se non vuoi quei kiwi, che kiwi vuoi?', de: 'Willst du diese Kiwis? Und wenn nicht, welche Kiwis willst du dann?', focus: 'quei / vuoi' },
-  { it: 'Un limone, mezzo limone; due limoni, mezzo limone; tre limoni, mezzo limone.', de: 'Eine Zitrone, eine halbe Zitrone; zwei Zitronen, eine halbe Zitrone …', focus: 'mezzo (zz)' },
-  { it: 'In un pozzo poco cupo si specchiò una volta un lupo, che nel poco cupo pozzo andò a sbattere di cozzo.', de: 'In einem wenig finsteren Brunnen spiegelte sich einst ein Wolf …', focus: 'zz / Endbetonung' },
-  { it: 'Stiamo bocconi cogliendo cotoni, stiamo sedendo cotoni cogliendo.', de: 'Wir pflücken Baumwolle auf dem Bauch liegend, wir pflücken Baumwolle im Sitzen.', focus: 'cc / gli' },
-  { it: 'Se l\'arcivescovo di Costantinopoli si disarcivescoviscostantinopolizzasse, vi disarcivescoviscostantinopolizzereste voi?', de: 'Wenn der Erzbischof von Konstantinopel sein Amt niederlegte, würdet ihr es auch tun?', focus: 'lange Wörter' },
-];
 function Tongue() {
   const { settings } = useProgress();
   const [i, setI] = useState(0);
   const [rec, setRec] = useState(false);
   const [hits, setHits] = useState<{ word: string; ok: boolean }[] | null>(null);
-  const [best, setBest] = useState<Record<number, number>>(() => JSON.parse(localStorage.getItem('locapisco:tongue') ?? '{}'));
+  const [best, setBest] = useState<Record<number, number>>(() => JSON.parse(localStorage.getItem('@app@:tongue') ?? '{}'));
   const t = TONGUE[i % TONGUE.length];
   const go = async () => {
     if (!(await requestMic())) return;
     setRec(true); setHits(null);
     listen(settings.dialect, {
       onResult: (txt) => {
-        const h = wordHits(t.it, txt); setHits(h);
+        const h = wordHits(t.l2, txt); setHits(h);
         const pct = Math.round((h.filter((x) => x.ok).length / h.length) * 100);
-        if (pct > (best[i] ?? 0)) { const b = { ...best, [i]: pct }; setBest(b); localStorage.setItem('locapisco:tongue', JSON.stringify(b)); }
+        if (pct > (best[i] ?? 0)) { const b = { ...best, [i]: pct }; setBest(b); localStorage.setItem('@app@:tongue', JSON.stringify(b)); }
         actions.addXp(pct >= 90 ? 5 : 2, 'speaking');
       },
       onError: () => setRec(false), onEnd: () => setRec(false),
@@ -132,12 +120,12 @@ function Tongue() {
   };
   return (
     <div className="card center">
-      <p className="muted">{tr('Scioglilingua')} {i % TONGUE.length + 1}/{TONGUE.length} {tr('· Fokus:')} {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
-      <p className="tongue">{hits ? hits.map((h, k) => <span key={k} className={h.ok ? 'ok-text' : 'bad-text'}>{h.word} </span>) : t.it}</p>
+      <p className="muted">{tr(L.ui.tongue)} {i % TONGUE.length + 1}/{TONGUE.length} {tr('· Fokus:')} {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
+      <p className="tongue">{hits ? hits.map((h, k) => <span key={k} className={h.ok ? 'ok-text' : 'bad-text'}>{h.word} </span>) : t.l2}</p>
       <p className="muted small">{tr(t.de)}</p>
       <div className="row center">
-        <button className="chip" onClick={() => speak(t.it, { ...settings, ttsRate: 0.7 })}>{tr('🐢 langsam hören')}</button>
-        <button className="chip" onClick={() => speak(t.it, { ...settings, ttsRate: 1.25 })}>{tr('🐇 schnell hören')}</button>
+        <button className="chip" onClick={() => speak(t.l2, { ...settings, ttsRate: 0.7 })}>{tr('🐢 langsam hören')}</button>
+        <button className="chip" onClick={() => speak(t.l2, { ...settings, ttsRate: 1.25 })}>{tr('🐇 schnell hören')}</button>
         {sttSupported() && <button className={`btn primary ${rec ? 'rec' : ''}`} disabled={rec} onClick={go}>{rec ? tr('… ich höre zu') : tr('🎤 Jetzt du!')}</button>}
         <button className="btn" onClick={() => { setI(i + 1); setHits(null); }}>{tr('Nächster ›')}</button>
       </div>

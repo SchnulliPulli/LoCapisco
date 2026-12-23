@@ -1,12 +1,15 @@
+import { L } from '@lang/config';
 import { MicConsent } from './MicConsent';
 import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { actions, useLevel, useProgress, useT } from '../store';
-import { levelFromXp, todayKey } from '../lib/xp';
+import { levelFromXp } from '../lib/xp';
 import { Celebrations } from './Celebrations';
 import { NAV_GROUPS, TABBAR } from './nav';
 import { Tour } from './Tour';
-import { GinaPeek } from './GinaPeek';
+import { CoursePill, CourseSwitch } from './CourseSwitch';
+import { useDay } from '../lib/courses';
+import { BuddyPeek } from './BuddyPeek';
 import { ImmersiveBar, ImmersiveBg } from './Immersive';
 import { FxLayer } from './FxLayer';
 import { useImmersiveState } from '../lib/immersive';
@@ -17,8 +20,8 @@ export function Layout() {
   const imm = useImmersiveState();
   const focus = imm.n > 0;
   const [more, setMore] = useState(false);
-  const [mini, setMini] = useState(() => localStorage.getItem('locapisco:side') === 'mini');
-  const toggleSide = () => setMini((m) => { localStorage.setItem('locapisco:side', m ? 'full' : 'mini'); return !m; });
+  const [mini, setMini] = useState(() => localStorage.getItem('@app@:side') === 'mini');
+  const toggleSide = () => setMini((m) => { localStorage.setItem('@app@:side', m ? 'full' : 'mini'); return !m; });
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
   // Eingabefeld bleibt über der Handy-Tastatur sichtbar
@@ -93,7 +96,7 @@ export function Layout() {
   }, []);
   const { lvl } = levelFromXp(p.xp);
   const level = useLevel();
-  const today = p.dayXp[todayKey()] ?? 0;
+  const { today, streak } = useDay(p);
   const inTab = (m: string[]) => m.some((x) => (x === '/' ? loc.pathname === '/' : loc.pathname.startsWith(x)));
   const tabActive = TABBAR.some((t) => inTab(t.match));
   return (
@@ -103,9 +106,10 @@ export function Layout() {
       {focus && <ImmersiveBar />}
       <aside className="side">
         <div className="side-head">
-          <NavLink to="/" className="brand" title="LoCapisco!">{mini ? <>L<b>C</b><i>!</i></> : <>Lo<b>Capisco</b><i>!</i></>}</NavLink>
+          <NavLink to="/" className="brand" title="@App@">{mini ? L.logoMini : L.logo}</NavLink>
           <button type="button" className="side-toggle" onClick={toggleSide} aria-expanded={!mini} aria-label={mini ? t('Navigation ausklappen') : t('Navigation einklappen')} title={mini ? t('Navigation ausklappen') : t('Navigation einklappen')}>{mini ? '»' : '«'}</button>
         </div>
+        <CourseSwitch names={!mini} />
         <nav aria-label={t('Hauptnavigation')} className="side-nav">
           {NAV_GROUPS.map((g, gi) => (
             <div key={gi} className="nav-group">
@@ -129,6 +133,7 @@ export function Layout() {
         <>
           <div className="scrim" onClick={() => setMore(false)} />
           <div className="sheet" role="menu">
+            <CourseSwitch />
             {NAV_GROUPS.filter((g) => g.title).map((g) => (
               <div key={g.title} className="sheet-group">
                 <p className="nav-title">{t(g.title!)}</p>
@@ -144,10 +149,11 @@ export function Layout() {
       )}
       <div className="main">
         <header className="top">
-          <NavLink to="/" className="brand mobile-brand">Lo<b>Capisco</b><i>!</i></NavLink>
+          <NavLink to="/" className="brand mobile-brand">{L.logo}</NavLink>
+          <CoursePill />
           <div className="stat-pills">
             <NavLink to="/nachschlagen" className="spill search-pill" title={t('Grammatik nachschlagen')} aria-label={t('Nachschlagen')}>🔍</NavLink>
-            <span className={`spill fire ${p.streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {p.streak}</span>
+            <span className={`spill fire ${streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {streak}</span>
             <span className="spill goal-pill" title={t('Heute / Tagesziel')}>🎯 {Math.min(today, p.settings.dailyGoalXp)}/{p.settings.dailyGoalXp}</span>
             <NavLink to="/fortschritt" className="spill" title={t('Gesamt-XP')}>⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
             <NavLink to="/einstellungen" className="spill lvl" title={t('Mein Kurs-Level')}>{level}</NavLink>
@@ -159,7 +165,7 @@ export function Layout() {
       </div>
       <Celebrations />
       <FxLayer />
-      <GinaPeek />
+      <BuddyPeek />
       {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Tour onDone={() => actions.setSettings({ tourDone: true })} />}
     </div>
   );

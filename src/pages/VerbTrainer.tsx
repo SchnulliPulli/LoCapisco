@@ -1,3 +1,4 @@
+import { L } from '@lang/config';
 import { fx } from '../lib/fx';
 import { useImmersive } from '../lib/immersive';
 import { keepFocus } from '../lib/keepFocus';
@@ -5,9 +6,9 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Conjugator } from '../components/Conjugator';
 import { SpeakButton } from '../components/SpeakButton';
-import { IMP_PERSONS, MOODS, TENSES, tenseById, type TenseDef } from '../content/tenses';
-import { GROUP_LABEL, PERSONS, VERBS, type Verb, type VerbGroup } from '../content/verbs';
-import { accentSlips, tildeReason } from '../lib/accent';
+import { IMP_PERSONS, MOODS, TENSES, tenseById, type TenseDef } from '@lang/content/tenses';
+import { GROUP_LABEL, PERSONS, VERBS, type Verb, type VerbGroup } from '@lang/content/verbs';
+import { accentSlips, tildeReason } from '@lang/lib/accent';
 import { checkText, shuffle } from '../lib/normalize';
 import { sfx } from '../lib/sfx';
 import { actions, levelOf, strictnessFor, useProgress } from '../store';
@@ -18,10 +19,10 @@ import { verbExercise } from '../lib/generate';
 type Mode = 'blitz' | 'table' | 'lookup';
 type Q = { v: Verb; t: TenseDef; person: number };
 
-const PAST = ['perf', 'impf', 'plus', 'indef', 'ant', 'sperf', 'simpf', 'splus'];
+const PAST = L.past;
 const personLabel = (t: TenseDef, i: number) => (t.single ? '' : t.mood === 'Imperativo' ? IMP_PERSONS[i] : PERSONS[i]);
 const personsOf = (t: TenseDef, v: Verb) => t.forms(v).map((f, i) => (f.length ? i : -1)).filter((i) => i >= 0);
-const LS = 'locapisco:verbtenses';
+const LS = '@app@:verbtenses';
 
 export default function VerbTrainer() {
   const p = useProgress();
@@ -48,7 +49,7 @@ export default function VerbTrainer() {
       <details className="vt-setup">
         <summary>⚙ <b>{tr('Einstellungen')}</b> <span className="muted">· {irrOnly ? '🔥 ' : ''}{mode === 'blitz' ? '⚡' : mode === 'table' ? '📋' : '🔎'} · {tenses.length} {tr('Zeiten')}</span></summary>
       <button type="button" className={`irr-toggle ${irrOnly ? 'on' : ''}`} onClick={() => setGroups(irrOnly ? ['regular', 'stem', 'irregular', 'reflexive'] : ['stem', 'irregular'])}>
-        🔥 <span><b>{tr('Fokus: unregelmäßige Verben')}</b><small>{irrOnly ? tr('An – nur -isc-Verben und unregelmäßige Verben') : tr('Aus – alle Verbgruppen')}</small></span><i>{irrOnly ? 'ON' : 'OFF'}</i>
+        🔥 <span><b>{tr('Fokus: unregelmäßige Verben')}</b><small>{irrOnly ? tr(L.ui.irregular) : tr('Aus – alle Verbgruppen')}</small></span><i>{irrOnly ? 'ON' : 'OFF'}</i>
       </button>
       <div className="tabs" role="tablist">
         {([['blitz', tr('⚡ Blitz')], ['table', tr('📋 Tabelle')], ['lookup', tr('🔎 Konjugator')]] as [Mode, string][]).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}
@@ -59,7 +60,7 @@ export default function VerbTrainer() {
           <div className="row chips">
             <button className="chip" onClick={() => save(upTo(lvl))}>{tr('🎯 Mein Niveau (')}{lvl})</button>
             <button className="chip" onClick={() => save(PAST)}>{tr('⏪ Alle Vergangenheiten')}</button>
-            <button className="chip" onClick={() => save(TENSES.filter((t) => t.mood === 'Congiuntivo').map((t) => t.id))}>{tr('Congiuntivo komplett')}</button>
+            <button className="chip" onClick={() => save(TENSES.filter((t) => t.mood === L.subjunctive).map((t) => t.id))}>{tr(L.ui.subjunctiveAll)}</button>
             <button className="chip" onClick={() => save(TENSES.map((t) => t.id))}>{tr('Alles')}</button>
           </div>
           {MOODS.map((m) => (
@@ -129,8 +130,8 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
       <p className="tense-tag"><span className="badge alt">{q.t.mood}</span> <b>{q.t.label}</b></p>
       <p className="big"><b>{q.v.inf}</b> <span className="muted">({q.v.de})</span></p>
       {!q.t.single && <p className="big">→ {personLabel(q.t, q.person)}</p>}
-      {refl && !q.t.single && <p className="muted small">{tr('inkl. Pronomen')}{q.t.mood === 'Imperativo' ? ` ${tr('(angehängt; bei Lei/Loro davor)')}` : ''}</p>}
-      {q.t.id === 'impn' && <p className="muted small">{tr('mit „non“')}</p>}
+      {refl && !q.t.single && <p className="muted small">{tr('inkl. Pronomen')}{q.t.mood === 'Imperativo' ? ` ${tr(L.ui.reflexiveNote)}` : ''}</p>}
+      {q.t.id === 'impn' && <p className="muted small">{tr(L.ui.negWith)}</p>}
       <div className="inrow">
         <input ref={inp} autoFocus className="input" value={val} aria-readonly={!!res} placeholder={tr('Form eintippen…')} autoCapitalize="off" autoCorrect="off" spellCheck={false}
           onChange={(e) => { if (!res) setVal(e.target.value); }} onKeyDown={(e) => { if (e.key === 'Enter') (res ? next() : val.trim() && check()); }} />
@@ -144,7 +145,7 @@ function Blitz({ pool, tenses, weak }: { pool: Verb[]; tenses: TenseDef[]; weak:
           {slips.map((s, k) => <p key={k} className="accent-fix"><s>{s.wrote}</s> → <b>{s.correct}</b> <small>{tildeReason(s.correct)}</small></p>)}
         </div>
       )}
-      <div className="accents row center">{['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
+      <div className="accents row center">{L.chars.map((c) => <button key={c} type="button" className="chip" disabled={!!res} {...keepFocus(() => { setVal(val + c); inp.current?.focus(); })}>{c}</button>)}</div>
     </div>
   );
 }
@@ -172,7 +173,7 @@ function Table({ pool, tenses }: { pool: Verb[]; tenses: TenseDef[] }) {
     <div className="card">
       <p className="tense-tag center"><span className="badge alt">{t.mood}</span> <b>{t.label}</b>{tenses.length > 1 && <button className="chip" onClick={() => setCur({ v, t: tenseById(tenses[(tenses.indexOf(t) + 1) % tenses.length].id)! })}>{tr('andere Zeit ↻')}</button>}</p>
       <p className="big center"><b>{v.inf}</b> <span className="muted">({v.de})</span> <SpeakButton text={v.inf} /></p>
-      <p className="muted center">{tr(GROUP_LABEL[v.group])} · {tr('Hilfsverb')} {v.aux}</p>
+      <p className="muted center">{tr(GROUP_LABEL[v.group])}{'aux' in v && <> · {tr('Hilfsverb')} {String(v.aux)}</>}</p>
       {persons.map((i) => (
         <div key={i} className="conj-row">
           <span className="conj-p">{personLabel(t, i) || t.label}</span>

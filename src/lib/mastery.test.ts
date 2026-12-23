@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isFading, retrievability, strength, targetHardness, topicOfExercise, updateMastery } from './mastery';
-import { LESSONS } from '../content/lessons';
+import { LESSONS } from '@lang/content/lessons';
 
 const DAY = 86_400_000;
 describe('Kompetenzmodell', () => {

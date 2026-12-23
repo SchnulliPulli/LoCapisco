@@ -1,6 +1,6 @@
 /** Aufgabenpool: Jede Lektion/jedes Thema hat mehr Aufgaben, als pro Durchgang gespielt werden – es wird zufällig gezogen. */
-import { poolOf } from '../content/pool';
-import { VOCAB } from '../content/vocab';
+import { poolOf } from '@lang/content/pool';
+import { VOCAB } from '@lang/content/vocab';
 import type { Exercise, Lesson } from '../types';
 import { freshFirst, remember, vocabExercise } from './generate';
 import { shuffle } from './normalize';

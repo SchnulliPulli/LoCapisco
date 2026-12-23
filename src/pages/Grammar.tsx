@@ -7,11 +7,11 @@ import { canPretest, PreTest } from '../components/PreTest';
 import { GrammarBody } from '../components/GrammarBody';
 import { LevelTabs } from '../components/LevelTabs';
 import { Result } from '../components/Result';
-import { CURRICULUM } from '../content/curriculum';
-import { grammarById } from '../content/grammar';
+import { CURRICULUM } from '@lang/content/curriculum';
+import { grammarById } from '@lang/content/grammar';
 import { actions, getState, useLevel, useProgress, useT } from '../store';
 import type { Level } from '../types';
-import { GUIDE } from '../content/guide';
+import { GUIDE } from '@lang/content/guide';
 import { GRAMMAR_PATH, pathInfo } from '../lib/sequence';
 
 export function GrammarList() {

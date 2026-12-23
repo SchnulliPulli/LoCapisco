@@ -1,11 +1,12 @@
 /**
- * Importiert Kurs-Glossare (pdftotext -layout) nach src/content/vocab/<out>.json
- * Aufruf: npx tsx scripts/import-glossary.ts <ausgabe-name> <level> <datei.txt>...
+ * Importiert Kurs-Glossare (pdftotext -layout) nach src/lang/<kurs>/content/vocab/<out>.json
+ * Aufruf: npx vite-node --mode es|it scripts/import-glossary.ts <ausgabe-name> <level> <datei.txt>...
  *
- * Format: Seitenkopf „KURS A2_U3_<Thema> <n>“, danach Blöcke „U<n> <italienisch>“ + deutsche Zeile(n),
+ * Format: Seitenkopf „KURS A2_U3_<Thema> <n>“, danach Blöcke „U<n> <@sprache@>“ + deutsche Zeile(n),
  * getrennt durch Leerzeilen.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { courseOf } from './tokens';
 
 const [, , outName, level, ...files] = process.argv;
 if (!outName || !level || !files.length) { console.error('Usage: import-glossary.ts <name> <level> <datei>...'); process.exit(1); }
@@ -14,7 +15,7 @@ const head = /^\s*[A-Z.]+\s*[A-Z0-9]+_U(\d+)_(.+?)\s*\d*\s*$/;
 const entry = /^U(\d+)\s+(.+)$/;
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
-interface Item { it: string; de: string; units: number[]; topic: string }
+interface Item { l2: string; de: string; units: number[]; topic: string }
 const map = new Map<string, Item>();
 let skipped = 0;
 
@@ -29,18 +30,18 @@ for (const f of files) {
     if (!m) continue;
     const block: string[] = [];
     for (let j = i + 1; j < lines.length && lines[j].trim() && !head.test(lines[j]) && !entry.test(lines[j].trim()); j++) block.push(lines[j].trim());
-    let ita = m[2].trim();
-    while (block.length > 1 && block[0].startsWith('(')) ita += ' ' + block.shift();
+    let l2 = m[2].trim();
+    while (block.length > 1 && block[0].startsWith('(')) l2 += ' ' + block.shift();
     const de = block.join(' / ').replace(/\s+/g, ' ').trim();
-    ita = ita.replace(/\s+/g, ' ');
-    if (!ita || !de) { skipped++; continue; }
-    const key = (ita + '|' + de).toLowerCase();
+    l2 = l2.replace(/\s+/g, ' ');
+    if (!l2 || !de) { skipped++; continue; }
+    const key = (l2 + '|' + de).toLowerCase();
     const hit = map.get(key), unit = +m[1];
-    if (hit) { if (!hit.units.includes(unit)) hit.units.push(unit); } else map.set(key, { it: ita, de, units: [unit], topic });
+    if (hit) { if (!hit.units.includes(unit)) hit.units.push(unit); } else map.set(key, { l2, de, units: [unit], topic });
   }
 }
-const out = [...map.values()].map((v, n) => ({ id: `${outName}-${String(n).padStart(4, '0')}-${slug(v.it)}`, it: v.it, de: v.de, level, topic: v.topic, units: v.units }));
-writeFileSync(new URL(`../src/content/vocab/${outName}.json`, import.meta.url), JSON.stringify(out).replace(/\},\{/g, '},\n{') + '\n');
+const out = [...map.values()].map((v, n) => ({ id: `${outName}-${String(n).padStart(4, '0')}-${slug(v.l2)}`, l2: v.l2, de: v.de, level, topic: v.topic, units: v.units }));
+writeFileSync(new URL(`../src/lang/${courseOf(import.meta.env.MODE)}/content/vocab/${outName}.json`, import.meta.url), JSON.stringify(out).replace(/\},\{/g, '},\n{') + '\n');
 const byUnit: Record<number, number> = {};
 out.forEach((o) => o.units.forEach((u) => (byUnit[u] = (byUnit[u] ?? 0) + 1)));
 console.log(`✓ ${out.length} Einträge (übersprungen: ${skipped}). Pro Einheit:`, byUnit);

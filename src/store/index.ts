@@ -1,3 +1,6 @@
+import { jointToday } from '../lib/courses';
+import { fromStored, toStored } from './codec';
+import { L } from '@lang/config';
 import { noteTopics, practisedTopic } from '../lib/examTopics';
 import { useSyncExternalStore } from 'react';
 import type { Grade } from '../lib/srs';
@@ -9,10 +12,13 @@ import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import { setUiLang, tr } from '../lib/i18n';
 import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise, type ExamResult } from '../types';
 
-const KEY = 'locapisco:v1';
+const KEY = '@app@:v1';
+
+/** Unbekannte Varietäten (alte oder fremde Stände) auf den Standard setzen */
+const cleanSettings = (s: Settings): Settings => (L.dialects.some((d) => d.id === s.dialect) ? s : { ...s, dialect: L.dialects[0].id });
 
 export const defaultSettings: Settings = {
-  dialect: 'it-IT', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', look: 'aurora', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false, uiLang: 'de', tourDone: false, ginaPeek: true, fullscreen: true,
+  dialect: '@locale@', ttsRate: 0.9, dailyGoalXp: 50, strictAccents: false, showDe: true, theme: 'auto', courseLevel: null, courseName: '', courseUnit: null, style: 'playful', look: 'aurora', sounds: true, buddy: true, learnerName: '', jokes: 'adult', micConsent: false, localVoices: false, uiLang: 'de', tourDone: false, buddyPeek: true, fullscreen: true,
 };
 
 const fresh = (): ProgressState => ({
@@ -22,11 +28,9 @@ const fresh = (): ProgressState => ({
   settings: defaultSettings,
 });
 
-/** Unbekannte Varietäten (alte oder fremde Stände) auf Standarditalienisch setzen */
-const cleanSettings = (s: Settings): Settings => (s.dialect === 'it-IT' || s.dialect === 'it-CH' ? s : { ...s, dialect: 'it-IT' });
-
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
-export function migrate(p: Partial<ProgressState>): ProgressState {
+export function migrate(old: Partial<ProgressState>): ProgressState {
+  const p = fromStored(old);
   const f = fresh();
   return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, mastery: p.mastery ?? {}, settings: cleanSettings({ ...f.settings, ...p.settings }), skillXp: { ...f.skillXp, ...p.skillXp } };
 }
@@ -46,8 +50,8 @@ function detect(prev: ProgressState, next: ProgressState): ProgressState {
   if (next.xp > prev.xp) {
     const a = levelFromXp(prev.xp).lvl, b = levelFromXp(next.xp).lvl;
     if (b > a) celebrate({ kind: 'level', title: tr('Stufe {n} erreicht!', { n: b }), text: tr('Du wirst immer besser.'), icon: '🚀' });
-    const t = todayKey(), goal = next.settings.dailyGoalXp;
-    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: tr('Tagesziel geschafft!'), text: tr('{n} XP heute – fantastico!', { n: goal }), icon: '🎯' });
+    const t = todayKey(), goal = next.settings.dailyGoalXp - jointToday();
+    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: tr('Tagesziel geschafft!'), text: tr(L.say.goal, { n: next.settings.dailyGoalXp }), icon: '🎯' });
   }
   if (next.streak > prev.streak && next.streak > 1) celebrate({ kind: 'streak', title: tr('{n} Tage in Folge', { n: next.streak }), text: next.streak % 7 === 0 ? tr('Bonus: Streak-Schutz erhalten.') : tr('Bleib dran – morgen geht’s weiter.'), icon: '🔥' });
   const ach = { ...next.achievements };
@@ -67,7 +71,7 @@ function set(next: ProgressState, remote = false) {
   if (!remote) next = detect(state, next);
   state = remote ? next : { ...next, updatedAt: Date.now() };
   setUiLang(state.settings.uiLang);
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
+  try { localStorage.setItem(KEY, JSON.stringify(toStored(state))); } catch { /* voll/privat */ }
   subs.forEach((f) => f());
   if (!remote) changeSubs.forEach((f) => f());
 }
@@ -90,7 +94,7 @@ export const useStartLevel = (): Level => { const own = useLevel(), m = /[?&]niv
 /** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
 export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
 export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());
-/** Genauigkeit je Niveau: Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen (? ! .) ab C1 – oder immer alles („Streng“) */
+/** Genauigkeit je Niveau: Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen ab C1 – oder immer alles („Streng“) */
 export const strictnessFor = (s: ProgressState): { accents: boolean; caps: boolean; punct: boolean } => {
   const i = LEVELS.indexOf(levelOf(s));
   if (s.settings.strictness === 'strict') return { accents: true, caps: true, punct: true };

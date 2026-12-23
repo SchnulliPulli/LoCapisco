@@ -1,7 +1,8 @@
+import { L } from '@lang/config';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { grammarById } from '../content/grammar';
-import { SHEETS } from '../content/reference';
+import { grammarById } from '@lang/content/grammar';
+import { SHEETS } from '@lang/content/reference';
 import { lookup, type Hit } from '../lib/lookup';
 import { VerbTables } from './Conjugator';
 import { GrammarBody } from './GrammarBody';
@@ -24,7 +25,7 @@ export function LookupPanel({ grammarIds = [], onClose }: { grammarIds?: string[
         <b>📖 {t('Grammatik')}</b>
         <button className="icon-btn" onClick={onClose} aria-label={t('Schließen')}>✕</button>
       </div>
-      <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Nachschlagen: z. B. congiuntivo, di da, andare …')} />
+      <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(L.ui.lookup)} />
       {q ? (
         <div className="lk-hits">
           {hits.length === 0 && <p className="muted">{t('Nichts gefunden.')}</p>}

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { VOCAB } from '../content/vocab';
+import { VOCAB } from '@lang/content/vocab';
 import { migrate } from '../store';
 import type { ProgressState } from '../types';
 import { ROUND_MINS, dueTomorrow, planRound, roundCards, roundMinutes } from './runde';
 import { newCard } from './srs';
-import { itKey } from './twins';
+import { l2Key } from './twins';
 import { openGrammar } from './weg';
 
 const base = migrate({});
@@ -29,7 +29,7 @@ describe('Tagesrunde', () => {
     expect(full).toHaveLength(15); expect(full.every((v) => p.cards[v.id])).toBe(true);
     const some = at({ cards: Object.fromEntries(Object.entries(cards).slice(0, 4)) }), mix = roundCards(some, 15, 5);
     expect(mix.filter((v) => !some.cards[v.id])).toHaveLength(5);
-    expect(new Set(mix.map(itKey)).size).toBe(mix.length);
+    expect(new Set(mix.map(l2Key)).size).toBe(mix.length);
   });
   it('zählt morgen Fälliges mit', () => { expect(dueTomorrow(busy())).toBeGreaterThan(60); });
 });

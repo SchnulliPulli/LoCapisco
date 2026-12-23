@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { LevelTabs } from '../components/LevelTabs';
-import { grammarById } from '../content/grammar';
-import { POOL_BY_LEVEL } from '../content/pool';
+import { grammarById } from '@lang/content/grammar';
+import { POOL_BY_LEVEL } from '@lang/content/pool';
 import { satzPool, satzSet, type SatzKind } from '../lib/generate';
 import { actions, useLevel, useT } from '../store';
 import type { Exercise, Level } from '../types';

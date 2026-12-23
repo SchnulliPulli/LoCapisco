@@ -9,7 +9,7 @@ export interface SyncConfig {
   gdriveClientId: string;
   lastSync: Partial<Record<BackendId, number>>;
 }
-const KEY = 'locapisco:sync';
+const KEY = '@app@:sync';
 const def = (): SyncConfig => ({ deviceId: crypto.randomUUID(), auto: true, active: { folder: false, webdav: false, gdrive: false }, webdav: { url: '', user: '', pass: '' }, gdriveClientId: '', lastSync: {} });
 let cfg: SyncConfig = (() => { try { return { ...def(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return def(); } })();
 const subs = new Set<() => void>();

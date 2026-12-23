@@ -1,10 +1,11 @@
+import { L } from '@lang/config';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Conjugator } from '../components/Conjugator';
 import { GrammarBody } from '../components/GrammarBody';
-import { CURRICULUM } from '../content/curriculum';
-import { grammarById } from '../content/grammar';
-import { SHEETS } from '../content/reference';
+import { CURRICULUM } from '@lang/content/curriculum';
+import { grammarById } from '@lang/content/grammar';
+import { SHEETS } from '@lang/content/reference';
 import { lookup } from '../lib/lookup';
 import { LEVELS, type CurriculumEntry, type Level } from '../types';
 import { tr } from '../lib/i18n';
@@ -15,7 +16,7 @@ type Tab = 'spick' | 'konj' | 'themen';
 export default function Reference() {
   const [sp, setSp] = useSearchParams();
   const tab = (sp.get('tab') as Tab) ?? 'spick';
-  const verb = sp.get('verb') ?? 'avere';
+  const verb = sp.get('verb') ?? L.sampleVerb;
   const [q, setQ] = useState(sp.get('q') ?? '');
   const [lvl, setLvl] = useState<Level | 'all'>('all');
   const [open, setOpen] = useState<string | null>(sp.get('open'));
@@ -36,7 +37,7 @@ export default function Reference() {
   return (
     <>
       <h1>{tr('Nachschlagen')}</h1>
-      <input className="input search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('🔍 Suche: z. B. congiuntivo, di da, Akzent, avere …')} />
+      <input className="input search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr(L.ui.search)} />
       {q ? (
         <div className="list compact-list">
           {hits.length === 0 && <p className="muted">{tr('Keine Treffer für „')}{q}“.</p>}
