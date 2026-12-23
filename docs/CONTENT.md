@@ -40,6 +40,8 @@ Größere Listen: Textexport mit `scripts/import-vocab.ts` oder `scripts/import-
 
 ## Lesetexte, Schreibaufgaben, Einstufungstest
 `reading/`, `writing/`, `placement/` – Beispiele in den jeweiligen `index.ts`.
+
+Neue Lese- und Hörtexte stehen als Kurzschrift in `reading/texte/<niveau>.ts` (Aufbau: Kopf von `reading/parse.ts`). `r-` = Lesetext (auch unter „Hören“), `h-` = Hörtext mit Frauen- und Männerstimme (nur unter „Hören“). Zu jeder Frage gehört mit `>` die Textstelle; `validate:content` prüft, dass sie wörtlich im Text steht. Ids nie ändern, Fragen nur anhängen.
 Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `audio: './audio/datei.mp3'` setzen.
 
 ## Qualitätsregeln
@@ -106,6 +108,7 @@ Eigene **Audiodateien**: in `public/audio/` ablegen und bei `listen`-Übungen `a
 - **Fehlertraining (`/fehler`)**: Jede falsch beantwortete Aufgabe (ExercisePlayer, Vokabel- und Verbtrainer) landet als Kopie in `progress.mistakes` (`logMistake`). Zweimal hintereinander richtig → `healed` (`healStep`). Einstufungstest: `track={false}`. Seiten geben über `source` die Herkunft an; `vocab:`/`verb:`-ids werden automatisch „Vokabeln“/„Verben“ zugeordnet. Höchstens 400 Einträge, Sync führt pro Eintrag den neueren Stand zusammen.
 - **Generator (`src/lib/generate.ts`)**: `vocabExercise` (6 Aufgabentypen pro Wort), `verbExercise`/`randomVerbExercise` (alle Zeiten bis zum Niveau), `mixSet` (gemischte Runde aus handgeschriebenen + generierten Aufgaben). Kürzlich gesehene ids (300, `locapisco:recent`) kommen nach hinten.
 - **Zufallstraining (`/mix`)**: Endlosrunden à 12 Aufgaben, Filter Niveau/Bereich, optional niedrigere Niveaus zur Wiederholung.
+- **Satzwerkstatt (`/satzwerkstatt`)**: Umformen (`transform`) und Fehler finden (`error`), Filter Niveau/Art/Thema. Inhalte in `src/content/pool/satz/<niveau>.ts` in Kurzschrift (Erklärung in `build.ts`): `@ thema`, `> Aufgabe # Satz # Anfang ^ Lösung # Erklärung`, `! Satz mit *Fehler* # Korrektur # Erklärung`, `= fehlerfreier Satz # Erklärung`. Die Aufgaben liegen im Themenpool und kommen deshalb auch in Grammatik, Tagesrunde, Wiederholen und Zufallstraining vor. ids entstehen aus der Reihenfolge → nur hinten anhängen. Neue Aufgabenstellungen brauchen einen Eintrag in `i18n-it.ts` (prüft `validate:content`). Prüflogik: `src/lib/satz.ts`.
 - Vokabeltrainer: Standard „alle Einheiten“, Aufgabentyp pro Wort zufällig, Wortauswahl mit „frisch zuerst“; Grammatikübungen werden pro Durchgang gemischt.
 
 ## Wortschatz-Erweiterung
@@ -212,3 +215,10 @@ Auf PC/Tablet (> 760 px) lässt sich die linke Navigation mit « / » zu einer S
 - Genau eine Markierung → Lückensatz im Vokabeltrainer. Zwei Markierungen (getrennte Ausdrücke) → nur Beispiel, kein Lückensatz.
 - Stand: A1 bis C2 vollständig. Zahlen haben keine Sätze.
 - Das Modul wird nur von Seiten importiert, die Sätze brauchen (nicht im Startpaket). Listen-Diktat und Shadowing nutzen die Sätze mit.
+
+## Probeprüfungen (`src/content/exams`)
+
+Eine Datei je Niveau und Fassung (`b1.ts`, `b1-2.ts`; in `FILES` in `parse.ts` eintragen), wird erst auf der Prüfungsseite geladen. Eigene Texte und Aufgaben, keine Übernahmen aus Prüfungen oder Lehrwerken. Kurzschrift (Parser: `parse.ts`):
+`# leggere|ascoltare|scrivere|parlare`, `## mc|match|gap ; Anweisung` (Schreiben: `## t ; Anweisung ; min-max`; Sprechen: `## Titel`), `o` Auswahltext A, B, C …, `=` Textblock oder Hörclip (`= ·` ohne Titel), `-` Absatz oder Hörzeile (`M:`/`H:`/`N:` für Frau, Mann, neutral), `? Frage # richtig # falsch # falsch` (Reihenfolge wird beim Laden fest gemischt) oder `? Frage @B`, `>` wörtlicher Beleg, `~` deutsche Erklärung, `*` Stichpunkt, `a` Hörtext zu einer Schreibaufgabe.
+`g <Grammatik-ID>` nach Beleg oder Erklärung ordnet einer Frage von Hand das Thema zu, das die Auswertung bei einem Fehler zum Üben vorschlägt. Nur setzen, wenn das Thema die Lösung wirklich entscheidet; ohne `g` zählt der Fehler als Text- oder Hörverständnis. Die Themen stehen danach in `examTopics` und kommen in die Tagesrunde (`lib/examTopics.ts`), bis an zwei Tagen 80 % geschafft sind.
+Aufbau wie PLIDA: vier Teile zu je 30 Punkten, bestanden ab 18 in jedem Teil. Die Zeiten in `FORMAT` sind eigene Richtwerte, keine amtlichen Angaben. Ändert sich die Fragenzahl, verfällt ein angefangener Versuch. `validate:content` prüft Belege, Lücken, Lösungen und ob die Hörtexte in die Zeit passen.

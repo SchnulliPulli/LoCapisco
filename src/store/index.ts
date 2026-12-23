@@ -1,3 +1,4 @@
+import { noteTopics, practisedTopic } from '../lib/examTopics';
 import { useSyncExternalStore } from 'react';
 import type { Grade } from '../lib/srs';
 import { newCard, review } from '../lib/srs';
@@ -6,7 +7,7 @@ import { celebrate } from '../lib/celebrate';
 import { topicOfExercise, updateMastery, type Res } from '../lib/mastery';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
 import { setUiLang, tr } from '../lib/i18n';
-import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise } from '../types';
+import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise, type ExamResult } from '../types';
 
 const KEY = 'locapisco:v1';
 
@@ -84,6 +85,8 @@ export function useT() {
 /** Aktuelles Lernniveau: Kurs-Level > Einstufungstest > A1 */
 export const levelOf = (s: ProgressState): Level => s.settings.courseLevel ?? s.placement?.level ?? 'A1';
 export const useLevel = (): Level => levelOf(useProgress());
+/** Kursniveau oder das in der Adresse verlangte (z. B. /lesen?niveau=B1 aus der Prüfungsauswertung) */
+export const useStartLevel = (): Level => { const own = useLevel(), m = /[?&]niveau=([ABC][12])/.exec(location.hash)?.[1]; return LEVELS.find((l) => l === m) ?? own; };
 /** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
 export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
 export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());
@@ -131,6 +134,7 @@ export const actions = {
   finishGrammar(id: string, score: number) {
     const prev = state.grammar[id]?.best ?? 0;
     set({ ...state, grammar: { ...state.grammar, [id]: { best: Math.max(prev, score) } } });
+    actions.practisedExamTopic(id, score);
   },
   finishReading(id: string, score: number) {
     const prev = state.reading[id]?.best ?? 0;
@@ -139,6 +143,10 @@ export const actions = {
   saveWriting(e: Omit<WritingEntry, 'id' | 'at'>) {
     set({ ...state, writing: [{ ...e, id: crypto.randomUUID(), at: Date.now() }, ...state.writing] });
   },
+  saveExam(r: ExamResult) { set({ ...state, exams: [r, ...(state.exams ?? []).filter((x) => x.id !== r.id)] }); },
+  /** Fehlerthemen der Prüfung für die Tagesrunde vormerken (mehrfacher Aufruf schadet nicht) */
+  noteExamTopics(at: number, topics: { id: string; n: number }[]) { const next = noteTopics(state.examTopics ?? {}, at, topics); if (topics.length && next !== state.examTopics) set({ ...state, examTopics: next }); },
+  practisedExamTopic(id: string, score: number) { if (state.examTopics?.[id]) set({ ...state, examTopics: practisedTopic(state.examTopics, id, score, todayKey()) }); },
   deleteWriting(id: string) { set({ ...state, writing: state.writing.filter((w) => w.id !== id) }); },
   setPlacement(level: Level, adopt = false) {
     set({ ...state, placement: { level, at: Date.now() }, settings: adopt ? { ...state.settings, courseLevel: level } : state.settings });

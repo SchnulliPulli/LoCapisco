@@ -1,20 +1,17 @@
-import type { ChoiceEx, Exercise, GapEx, MatchEx, OrderEx, TranslateEx } from '../../types';
+import type { Exercise } from '../../types';
 
-type NoId<T> = Omit<T, 'id'>;
-type Item = NoId<ChoiceEx> | NoId<GapEx> | NoId<TranslateEx> | NoId<OrderEx> | NoId<MatchEx>;
+/* Kurzschreibweisen: Jede Funktion liefert einen „Bauplan“, die ID (p-<thema>-<nn>) vergibt set(). */
+type Mk = (id: string) => Exercise;
+const ch = (prompt: string, options: string[], answer: number, explanation?: string): Mk => (id) => ({ id, type: 'choice', prompt, options, answer, explanation });
+const gp = (text: string, answers: string[][], explanation?: string, hint?: string): Mk => (id) => ({ id, type: 'gap', text, answers, explanation, hint });
+const tr = (prompt: string, answers: string[], explanation?: string, direction: 'de-it' | 'it-de' = 'de-it'): Mk => (id) => ({ id, type: 'translate', direction, prompt, answers, explanation });
+const od = (prompt: string, words: string[], explanation?: string): Mk => (id) => ({ id, type: 'order', prompt, words, explanation });
+const mt = (prompt: string, pairs: [string, string][], explanation?: string): Mk => (id) => ({ id, type: 'match', prompt, pairs, explanation });
+/** Alle Kombinationen der Teile (für viele gleichwertige Übersetzungen) */
+const combo = (...parts: string[][]): string[] => parts.reduce<string[]>((acc, p) => acc.flatMap((a) => p.map((b) => a + b)), ['']);
+const set = (key: string, list: Mk[]): Exercise[] => list.map((f, i) => f(`p-${key}-${String(i + 1).padStart(2, '0')}`));
 
-/** Kurzschreibweisen (ohne id – die id wird in P() automatisch vergeben) */
-const c = (prompt: string, options: string[], answer: number, explanation?: string): NoId<ChoiceEx> => ({ type: 'choice', prompt, options, answer, explanation });
-const g = (text: string, answers: string[][], explanation?: string, hint?: string): NoId<GapEx> => ({ type: 'gap', text, answers, explanation, hint });
-const t = (prompt: string, answers: string[], explanation?: string, direction: 'de-it' | 'it-de' = 'de-it'): NoId<TranslateEx> => ({ type: 'translate', direction, prompt, answers, explanation });
-const o = (prompt: string, words: string[], explanation?: string): NoId<OrderEx> => ({ type: 'order', prompt, words, explanation });
-const m = (prompt: string, pairs: [string, string][], explanation?: string): NoId<MatchEx> => ({ type: 'match', prompt, pairs, explanation });
-
-/** vergibt ids im Muster p-<themaid>-01 … */
-const P = (key: string, xs: Item[]): Exercise[] => xs.map((x, i) => ({ ...x, id: `p-${key}-${String(i + 1).padStart(2, '0')}` }) as Exercise);
-
-/** Zusatz-Aufgaben (A2) für den Aufgabenpool: Schlüssel = Lektions- oder Grammatik-ID. Pro Durchgang wird zufällig daraus gezogen. */
-export const POOL_A2: Record<string, Exercise[]> = {
+const RAW: Record<string, Mk[]> = {
   // ===================== Lektionen =====================
   'b2-k1-lavoro': [
     ch('La direttrice voleva che noi ___ il corso di formazione prima di giugno.', ['facciamo', 'faremo', 'facessimo', 'faremmo'], 2, 'voleva (Vergangenheit) → Congiuntivo imperfetto.'),

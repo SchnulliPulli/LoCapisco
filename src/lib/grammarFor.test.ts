@@ -12,15 +12,15 @@ describe('grammarFor', () => {
   it('jede Zeitform zeigt auf existierende Themen', () => {
     for (const t of TENSES) for (const id of tenseGrammar(t.id)) expect(grammarById(id), `${t.id} → ${id}`).toBeTruthy();
   });
-  it('Zeitformen werden exakt zugeordnet (kein Stichwort-Treffer auf „pretérito“)', () => {
-    expect(tenseGrammar('indef')).toEqual(['a2-passato-ausiliari']);
+  it('Zeitformen werden exakt zugeordnet (kein Stichwort-Treffer auf „passato“)', () => {
+    expect(tenseGrammar('indef')).toEqual(['b1-passato-remoto']);
     expect(tenseGrammar('impf')).toEqual(['a2-imperfetto']);
-    expect(tenseGrammar('Pretérito imperfecto')).toEqual(['a2-imperfetto']);
+    expect(tenseGrammar('Imperfetto')).toEqual(['a2-imperfetto']);
     expect(tenseGrammar('spres')).toEqual(['b1-congiuntivo-presente']);
     expect(tenseGrammar('simpf')).toEqual(['b2-congiuntivo-imperfetto']);
     expect(tenseGrammar('splus')).toEqual(['b2-congiuntivo-passato-trapassato']);
     expect(tenseGrammar('condperf')).toEqual(['b2-futuro-anteriore']);
-    expect(tenseGrammar('Subjuntivo pluscuamperfecto')).toEqual(['b2-congiuntivo-passato-trapassato']);
+    expect(tenseGrammar('Congiuntivo trapassato')).toEqual(['b2-congiuntivo-passato-trapassato']);
     expect(tenseGrammar('ger')).toEqual(['a2-gerundio']);
   });
   it('Aufgaben bekommen das Thema ihrer Herkunft', () => {
@@ -28,7 +28,7 @@ describe('grammarFor', () => {
     expect(grammarOfExercise(g.exercises[0])[0]).toBe('a2-passato-vs-imperfetto');
     const l = LESSONS.find((x) => x.id === 'a2-u1-passato')!;
     expect(grammarOfExercise(l.exercises[0])[0]).toBe('a2-passato-ausiliari');
-    expect(grammarOfExercise({ id: 'verb:hablar|indef|0', type: 'gap', text: '', answers: [['hablé']] })).toEqual(['a2-passato-ausiliari']);
+    expect(grammarOfExercise({ id: 'verb:parlare|indef|0', type: 'gap', text: '', answers: [['parlai']] })).toEqual(['b1-passato-remoto']);
     const ch = g.exercises.find((e) => e.type === 'choice') as Exercise & { prompt: string };
     expect(grammarOfExercise({ ...ch, id: `gram:${ch.prompt}` })).toEqual(['a2-passato-vs-imperfetto']);
     expect(grammarOfExercise({ id: 'vocab:x', type: 'translate', direction: 'de-it', prompt: 'x', answers: ['x'] })).toEqual([]);
@@ -44,9 +44,9 @@ describe('exTopics', () => {
 });
 import { PP, SE } from '../content/quick';
 describe('Schnellspiele im Fehlertraining', () => {
-  it('ser/estar und por/para werden zugeordnet', () => {
+  it('essere/avere und di/da werden zugeordnet', () => {
     const mk = (q: string) => ({ id: `gram:${q}`, type: 'choice', prompt: q, options: ['a', 'b'], answer: 0 }) as never;
-    expect(gox(mk(SE[0][0]))[0]).toBe('a2-essere-stare-avere');
+    expect(gox(mk(SE[0][0]))[0]).toBe('a2-passato-ausiliari');
     expect(gox(mk(PP[0][0]))).toEqual(['a2-di-da-per']);
   });
 });

@@ -5,7 +5,7 @@ import { newCard } from './srs';
 import { dueIds, itKey, smartPool, twinsOf, uniqWords } from './twins';
 
 describe('Vokabel-Zwillinge', () => {
-  const cena = VOCAB.filter((v) => v.it === 'cena');
+  const cena = VOCAB.filter((v) => v.it === 'la cena');
   it('dasselbe Wort zählt nur einmal als fällig', () => {
     expect(cena.length).toBe(2);
     expect(twinsOf(cena[0].id)).toEqual([cena[1].id]);

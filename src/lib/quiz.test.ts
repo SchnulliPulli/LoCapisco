@@ -26,6 +26,7 @@ describe('Antworten bei Doppelformen', () => {
     expect(ttsText('nervoso/-a')).toBe('nervoso. nervosa');
     expect(ttsText('il pane')).toBe('il pane');
     expect(ttsText('i pantaloni (pl.)')).toBe('i pantaloni');
+    expect(ttsText('Alla fine, la gente (tutta) è andata via.')).toBe('Alla fine, la gente (tutta) è andata via.');
   });
   it('Deutsch ebenso', () => {
     expect(germanAnswers('der/die Dieb/-in')).toEqual(expect.arrayContaining(['Dieb', 'der Dieb', 'die Diebin']));

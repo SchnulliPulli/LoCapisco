@@ -14,7 +14,7 @@ Struktur, alle Fertigkeiten, SRS, Einstufung, Gamification, lokale Speicherung.
 - [ ] KI-Feedback zu Schreib- und Sprechaufgaben (Fehlerkategorien, Korrekturvorschläge, Stil) via Claude API über eigenes Backend
 - [ ] KI-Gesprächspartner (Rollenspiele, Register wählbar)
 - [ ] Aussprache-Scoring auf Phonem-Ebene (Azure/Whisper)
-- [ ] Zeitgesteuerte CILS/CELI/PLIDA-Modelltests + Bewertungsraster
+- [x] Zeitgesteuerte Probeprüfung A1–C2 (Aufbau wie PLIDA) mit Selbsteinschätzung; zwei Fassungen je Niveau, Übungsvorschläge aus den Fehlern (auch in der Tagesrunde)
 - [x] Adaptive Wiederholung (Fehlertraining, Kompetenzmodell)
 - [x] Konjugationstrainer (alle Zeiten/Modi, Unregelmäßigkeiten) und Verbtabellen
 - [x] Wörter antippen und nachschlagen

@@ -25,57 +25,67 @@ import { MORE_VOCAB } from './more';
 export const KURS_VOCAB = [...(kursA1 as VocabItem[]), ...(kursA2 as VocabItem[])];
 
 const SAMPLE: VocabItem[] = [
-  ...mk('A1', 'saludos', [
-    ['hola', 'hallo', 'Hola, ¿qué tal?', 'Hallo, wie geht’s?'],
-    ['buenos días', 'guten Morgen', undefined, undefined, { pos: 'exp' }],
-    ['por favor', 'bitte', 'Un café, por favor.', 'Einen Kaffee, bitte.', { pos: 'exp' }],
-    ['gracias', 'danke', undefined, undefined, { pos: 'exp' }],
-    ['perdón', 'Entschuldigung', undefined, undefined, { pos: 'exp' }],
-    ['me llamo', 'ich heiße', 'Me llamo Ana.', 'Ich heiße Ana.', { pos: 'exp' }],
+  ...mk('A1', 'saluti', [
+    ['ciao', 'hallo', undefined, undefined, { pos: 'exp' }],
+    ['buongiorno', 'guten Morgen, guten Tag', undefined, undefined, { pos: 'exp' }],
+    ['per favore', 'bitte', undefined, undefined, { pos: 'exp' }],
+    ['grazie', 'danke', undefined, undefined, { pos: 'exp' }],
+    ['scusi', 'Entschuldigung, entschuldigen Sie', undefined, undefined, { pos: 'exp' }],
+    ['mi chiamo', 'ich heiße', undefined, undefined, { pos: 'exp' }],
   ]),
-  ...mk('A1', 'familia', [
+  ...mk('A1', 'famiglia', [
     ['la madre', 'die Mutter', undefined, undefined, { pos: 'n', gender: 'f' }],
-    ['el padre', 'der Vater', undefined, undefined, { pos: 'n', gender: 'm' }],
-    ['el hermano', 'der Bruder', undefined, undefined, { pos: 'n', gender: 'm' }],
-    ['la abuela', 'die Großmutter', undefined, undefined, { pos: 'n', gender: 'f' }],
+    ['il padre', 'der Vater', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['il fratello', 'der Bruder', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['la nonna', 'die Großmutter', undefined, undefined, { pos: 'n', gender: 'f' }],
   ]),
-  ...mk('A2', 'viajes', [
-    ['el billete', 'die Fahrkarte', 'Compré el billete ayer.', 'Ich habe die Fahrkarte gestern gekauft.', { pos: 'n', gender: 'm', region: 'ES' }],
-    ['el boleto', 'die Fahrkarte', undefined, undefined, { pos: 'n', gender: 'm', region: 'LA' }],
-    ['la maleta', 'der Koffer', undefined, undefined, { pos: 'n', gender: 'f' }],
-    ['retrasarse', 'sich verspäten', 'El tren se retrasó.', 'Der Zug hatte Verspätung.', { pos: 'v' }],
+  ...mk('A2', 'viaggi', [
+    ['il biglietto', 'die Fahrkarte', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['l\'abbonamento (m.)', 'die Zeitkarte, das Abo', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['la valigia', 'der Koffer', undefined, undefined, { pos: 'n', gender: 'f' }],
+    ['essere in ritardo', 'Verspätung haben, zu spät sein', undefined, undefined, { pos: 'exp' }],
   ]),
-  ...mk('B1', 'opinion', [
-    ['en mi opinión', 'meiner Meinung nach', undefined, undefined, { pos: 'exp' }],
-    ['estar de acuerdo', 'einverstanden sein', 'No estoy de acuerdo contigo.', 'Ich stimme dir nicht zu.', { pos: 'exp' }],
-    ['sin embargo', 'jedoch', undefined, undefined, { pos: 'conj' }],
-    ['darse cuenta de', 'bemerken', 'Me di cuenta del error.', 'Ich bemerkte den Fehler.', { pos: 'exp' }],
+  ...mk('B1', 'opinione', [
+    ['secondo me', 'meiner Meinung nach', undefined, undefined, { pos: 'exp' }],
+    ['essere d\'accordo', 'einverstanden sein', undefined, undefined, { pos: 'exp' }],
+    ['tuttavia', 'jedoch', undefined, undefined, { pos: 'exp' }],
+    ['accorgersi di', 'bemerken', undefined, undefined, { pos: 'exp' }],
   ]).map((v) => ({ ...v, units: [6] })),
-  ...mk('B2', 'trabajo', [
-    ['el currículum', 'der Lebenslauf', undefined, undefined, { pos: 'n', gender: 'm' }],
-    ['la plantilla', 'die Belegschaft', undefined, undefined, { pos: 'n', gender: 'f' }],
-    ['aplazar', 'verschieben', 'Aplazaron la reunión.', 'Sie verschoben das Treffen.', { pos: 'v' }],
-    ['desempeñar', 'ausüben (Funktion)', 'Desempeña un cargo importante.', 'Er übt ein wichtiges Amt aus.', { pos: 'v' }],
+  ...mk('B2', 'lavoro', [
+    ['il curriculum', 'der Lebenslauf', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['il personale', 'die Belegschaft', undefined, undefined, { pos: 'n', gender: 'm' }],
+    ['rimandare', 'verschieben', undefined, undefined, { pos: 'v' }],
+    ['svolgere', 'ausüben (Funktion)', undefined, undefined, { pos: 'v' }],
   ]).map((v) => ({ ...v, units: [1] })),
-  ...mk('C1', 'matices', [
-    ['a regañadientes', 'widerwillig', 'Aceptó a regañadientes.', 'Er stimmte widerwillig zu.', { pos: 'exp' }],
-    ['menoscabar', 'schmälern', undefined, undefined, { pos: 'v', register: 'formal' }],
-    ['desvelar', 'enthüllen', undefined, undefined, { pos: 'v' }],
-    ['a todas luces', 'offensichtlich', 'A todas luces, era un error.', 'Es war offensichtlich ein Fehler.', { pos: 'exp', register: 'formal' }],
+  ...mk('C1', 'sfumature', [
+    ['a malincuore', 'widerwillig, schweren Herzens', undefined, undefined, { pos: 'exp' }],
+    ['sminuire (-isco)', 'schmälern', undefined, undefined, { pos: 'v' }],
+    ['svelare', 'enthüllen', undefined, undefined, { pos: 'v' }],
+    ['palesemente', 'offensichtlich', undefined, undefined, { pos: 'exp' }],
   ]),
-  ...mk('C2', 'modismos', [
-    ['estar en las nubes', 'mit den Gedanken woanders sein', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
-    ['no tener pelos en la lengua', 'kein Blatt vor den Mund nehmen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
-    ['dar gato por liebre', 'jdn. übers Ohr hauen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
-    ['írsele a uno el santo al cielo', 'etwas völlig vergessen', undefined, undefined, { pos: 'exp', register: 'coloquial' }],
-  ]).map((v) => ({ ...v, topic: 'Redewendungen' })), // Name „modismos“ bleibt nur in der id
+  ...mk('C2', 'modi', [
+    ['avere la testa fra le nuvole', 'mit den Gedanken woanders sein', undefined, undefined, { pos: 'exp' }],
+    ['non avere peli sulla lingua', 'kein Blatt vor den Mund nehmen', undefined, undefined, { pos: 'exp' }],
+    ['prendere per il naso qualcuno', 'jdn. an der Nase herumführen', undefined, undefined, { pos: 'exp' }],
+    ['passare di mente a qualcuno', 'jdm. entfallen, etwas völlig vergessen', undefined, undefined, { pos: 'exp' }],
+  ]).map((v) => ({ ...v, topic: 'Redewendungen' })),
 ];
 
 const BASE_VOCAB: VocabItem[] = [...KURS_VOCAB, ...B1_VOCAB, ...ADVANCED_VOCAB, ...SAMPLE];
-const key = (ita: string) => ita.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').replace(/^(el|la|los|las|el\/la) /, '').trim();
+const key = (ita: string) => ita.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)|,.*$/g, '').trim().replace(/^(il\/la|lo\/la|i\/le|gli\/le) |^(il |lo |la |l'|i |gli |le )/, '').trim();
 const known = new Set(BASE_VOCAB.map((v) => key(v.it)));
 /** Erweiterung ohne Dubletten (Wörter, die es schon gibt, werden übersprungen) */
 export const VOCAB: VocabItem[] = [...BASE_VOCAB, ...MORE_VOCAB.filter((v) => !known.has(key(v.it))), ...B1_PLUS, ...B2_PLUS, ...C1_PLUS, ...C2_PLUS];
+
+// Wortart und Genus aus der Schreibweise: „la mela“ → n/f, „l'acqua (f.)“ → n/f, „rosso/-a“ → adj, „mangiare“ → v
+for (const v of VOCAB) {
+  if (v.pos) continue;
+  const g = /\((f|m)\.(?: pl\.)?\)/.exec(v.it)?.[1] as 'm' | 'f' | undefined;
+  if (/^(il\/la|lo\/la|i\/le|gli\/le) /.test(v.it) || /^l'.*\(m\.\/f\.\)/.test(v.it) || / \/ (la |lo |l'|le )/.test(v.it) && /^(il |lo |l'|i |gli )/.test(v.it)) v.pos = 'n';
+  else if (/^(il|lo|la|i|gli|le) |^l'/.test(v.it)) { v.pos = 'n'; v.gender = g ?? (/^(la|le) /.test(v.it) ? 'f' : /^l'/.test(v.it) ? undefined : 'm'); }
+  else if (/^\S+\/-[a-z]+$/.test(v.it)) v.pos = 'adj';
+  else if (/^\S+([aei]re|rre|rsi|rsene|rsela|rcela)( \(.*\))?$/.test(v.it) && /n$/.test(v.de.replace(/\(.*?\)/g, '').split(/[;,/]/)[0].trim())) v.pos = 'v';
+}
 
 // Einheiten nach Kursplan: spätere Einheiten nutzen Themen, deren Wörter noch mit alten Nummern gebaut sind (ids bleiben gleich).
 // A1/A2 behalten zusätzlich die Einheiten aus dem Kursglossar.

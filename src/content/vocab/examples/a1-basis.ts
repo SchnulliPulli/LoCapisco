@@ -1,11 +1,17 @@
 /** Beispielsätze für Grundwörter mit eigener id (nicht aus der Kursliste). Zeile: id-Anfang|Satz|Übersetzung */
 export default `
-a1-saludos-1|*Buenos días*, señora Gómez.|Guten Morgen, Frau Gómez.
-a1-saludos-4|*Perdón*, no hablo muy bien español.|Entschuldigung, ich spreche nicht sehr gut Spanisch.
-a1-familia-0|*La madre* de Juan es enfermera.|Die Mutter von Juan ist Krankenschwester.
-a1-familia-1|*El padre* de Sara cocina muy bien.|Saras Vater kocht sehr gut.
-a1-familia-2|*El hermano* de Marta vive en Quito.|Martas Bruder lebt in Quito.
-a1-familia-3|*La abuela* de Leo tiene noventa años.|Leos Großmutter ist neunzig Jahre alt.
-a2-viajes-1|He perdido *el boleto* del autobús.|Ich habe die Fahrkarte für den Bus verloren.
-a2-viajes-2|Nunca facturo *la maleta*.|Ich gebe den Koffer nie auf.
+a1-saluti-0|*Ciao*, Marco! Tutto bene?|Hallo, Marco! Alles gut?
+a1-saluti-1|*Buongiorno*, signora Rossi.|Guten Morgen, Frau Rossi.
+a1-saluti-2|Un caffè, *per favore*.|Einen Kaffee, bitte.
+a1-saluti-3|*Grazie*, sei molto gentile.|Danke, du bist sehr nett.
+a1-saluti-4|*Scusi*, non parlo molto bene l'italiano.|Entschuldigung, ich spreche nicht sehr gut Italienisch.
+a1-saluti-5|*Mi chiamo* Anna e sono di Vienna.|Ich heiße Anna und bin aus Wien.
+a1-famiglia-0|La *madre* di Luca è infermiera.|Lucas Mutter ist Krankenschwester.
+a1-famiglia-1|Il *padre* di Sara cucina molto bene.|Saras Vater kocht sehr gut.
+a1-famiglia-2|Il *fratello* di Marta vive a Torino.|Martas Bruder lebt in Turin.
+a1-famiglia-3|La *nonna* di Leo ha novant'anni.|Leos Großmutter ist neunzig Jahre alt.
+a2-viaggi-0|Ho comprato il *biglietto* per Firenze.|Ich habe die Fahrkarte nach Florenz gekauft.
+a2-viaggi-1|Ho perso l'*abbonamento* dell'autobus.|Ich habe meine Zeitkarte für den Bus verloren.
+a2-viaggi-2|Non imbarco mai la *valigia*.|Ich gebe den Koffer nie auf.
+a2-viaggi-3|Il treno per Milano *è in ritardo* di venti minuti.|Der Zug nach Mailand hat zwanzig Minuten Verspätung.
 `;

@@ -45,7 +45,7 @@ export function dict(): Map<string, Set<string>> {
     for (const a of italianAnswers(v.it)) {
       const base = noArticle(a).toLowerCase();
       if (!new RegExp(`^[${L}]+$`).test(base)) continue;
-      if (v.pos === 'n') { add(d, pluralize(base)); if (/^(il|lo|la|l'|un) ?/.test(a) || v.gender) { const g = /^la /.test(a) ? 'f' : /^(il|lo) /.test(a) ? 'm' : v.gender; if (g) GENDER.set(base, g); } }
+      if (v.pos === 'n') { add(d, pluralize(base)); if (/^(il|lo|la|l'|un) ?/.test(a) || v.gender) { const g = /^la /.test(a) ? 'f' : /^(il|lo) /.test(a) ? 'm' : v.gender ?? (/^l'/.test(a) && v.it.includes(' / ') ? (v.it.trim().endsWith(a) ? 'f' : 'm') : undefined); if (g) GENDER.set(base, g); } }
       if (v.pos === 'adj') { add(d, pluralize(base)); if (/[ae]$/.test(base)) add(d, base.replace(/([lr])e$/, '$1') + 'mente'); }
       if (v.pos === 'v') verbs.add(base);
     }

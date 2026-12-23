@@ -67,7 +67,23 @@ export interface SpeakEx extends ExBase {
   prompt: string; // Aufgabenstellung (de)
   target: string; // gesprochener Zielsatz
 }
-export type Exercise = ChoiceEx | GapEx | TranslateEx | OrderEx | MatchEx | ListenEx | SpeakEx;
+/** Satz nach Vorgabe umformen (Passiv, indirekte Rede, „sag es mit …“) */
+export interface TransformEx extends ExBase {
+  type: 'transform';
+  prompt: string; // Aufgabe (de)
+  source: string; // Ausgangssatz
+  start?: string; // vorgegebener Satzanfang (steht auch in answers)
+  answers: string[]; // ganze Sätze
+}
+/** Falsches Wort im Satz antippen und verbessern */
+export interface ErrorEx extends ExBase {
+  type: 'error';
+  text: string; // Satz mit Fehler
+  bad: number; // Nummer des falschen Wortes; -1 = Satz ist richtig
+  fix: string; // Korrektur für die Anzeige („-“ = streichen)
+  answers: string[]; // alle richtigen Fassungen des ganzen Satzes
+}
+export type Exercise = ChoiceEx | GapEx | TranslateEx | OrderEx | MatchEx | ListenEx | SpeakEx | TransformEx | ErrorEx;
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
 
 // ---------- Inhalte ----------
@@ -129,6 +145,7 @@ export interface ReadingText {
   title: string;
   source?: string;
   paragraphs: string[];
+  voices?: ('M' | 'H')[]; // Hörtext: Stimme je Absatz (Frau / Mann)
   glossary?: Record<string, string>;
   questions: Exercise[];
 }
@@ -170,6 +187,9 @@ export interface WritingEntry {
   words: number;
   at: number;
 }
+/** Ergebnis einer Probeprüfung; pts null = nicht gewertet */
+export interface ExamPart { key: string; got: number; total: number; pts: number | null; max: number; group: number; self?: boolean; nv?: boolean; sec: number; weak?: string[] }
+export interface ExamResult { id: string; level: Level; set?: number; at: number; parts: ExamPart[] }
 export interface Settings {
   dialect: 'it-IT' | 'it-CH';
   lastReviewAt?: number; // letzte Wiederholungsrunde
@@ -227,6 +247,8 @@ export interface Mistake {
   healed?: number; // Zeitpunkt der Heilung
 }
 /** Kompetenzmodell je Thema: Sicherheit m (0–1), Anzahl Antworten n, Stabilität s (Tage bis ~90 % Abrufwahrscheinlichkeit), letzter Zeitpunkt */
+/** Schwaches Thema aus einer Probeprüfung: since = Prüfung, n = Fehler, ok = Tage mit bestandener Übung, last = zuletzt geübt */
+export interface ExamTopic { since: number; n: number; ok: string[]; last?: string }
 export interface Mastery { m: number; n: number; s: number; at: number }
 
 export interface ProgressState {
@@ -255,5 +277,7 @@ export interface ProgressState {
   settings: Settings;
   notes?: Record<string, { t: string; at: number }>; // eigene Eselsbrücken je Vokabel-ID
   calib?: Record<'guess' | 'mid' | 'sure', [number, number]>; // Selbsteinschätzung: [richtig, gesamt]
+  examTopics?: Record<string, ExamTopic>; // Grammatik-ID → offen, bis es sitzt
+  exams?: ExamResult[]; // Probeprüfungen, neueste zuerst
   mastery?: Record<string, Mastery>; // Schlüssel wie bei Wiederholungs-Themen: lesson:<id> / grammar:<id>
 }

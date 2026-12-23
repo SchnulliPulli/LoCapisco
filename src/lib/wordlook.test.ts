@@ -21,23 +21,24 @@ describe('Wörter antippen', () => {
     expect([...missing]).toEqual([]);
   });
   it('erkennt Grundform, Zeit und angehängte Pronomen', () => {
-    expect(at('¿Cómo te llamas?', 'llamas').items[0]).toMatchObject({ it: 'llamarse', de: 'heißen' });
-    expect(at('Traduje el texto', 'Traduje').items[0]).toMatchObject({ it: 'traducir', info: expect.stringContaining('indefinido') });
-    expect(at('Dímelo ya', 'Dímelo').items[0]).toMatchObject({ it: 'decir', info: expect.stringContaining('me + lo') });
-    expect(at('No me atrevo', 'atrevo').items[0].it).toBe('atreverse');
-    expect(at('huele bien', 'huele').items[0].it).toBe('oler');
+    expect(at('Come ti chiami?', 'chiami').items[0]).toMatchObject({ it: 'chiamarsi', de: 'heißen' });
+    expect(at('Tradussi il testo', 'Tradussi').items[0]).toMatchObject({ it: 'tradurre', info: expect.stringContaining('remoto') });
+    expect(at('Dimmelo subito', 'Dimmelo').items[0]).toMatchObject({ it: 'dire', info: expect.stringContaining('me + lo') });
+    expect(at('Non mi vergogno', 'vergogno').items[0].it).toBe('vergognarsi');
+    expect(at('Ho preso il treno', 'preso').items[0].it).toBe('prendere');
   });
   it('bevorzugt das Hauptwort nach Artikel und das Verb nach Pronomen', () => {
-    expect(at('las tiendas cierran', 'tiendas').items[0].it).toMatch(/tienda/);
-    expect(at('el trabajo', 'trabajo').items[0].de).toBe('Arbeit');
-    expect(at('yo trabajo', 'trabajo').items[0].de).toBe('arbeiten');
+    expect(at('i negozi chiudono', 'negozi').items[0].it).toMatch(/negozio/);
+    expect(at('il lavoro', 'lavoro').items[0].de).toMatch(/Arbeit/);
+    expect(at('io lavoro', 'lavoro').items[0].de).toBe('arbeiten');
+    expect(at('Ora vivo a Bologna', 'vivo').items[0].it).toBe('vivere');
+    expect(at('le sette e mezza', 'mezza').items[0].de).toMatch(/halb/);
   });
   it('zeigt feste Wendungen, aber keine zufälligen', () => {
-    expect(at('Echas de menos a tus amigos', 'Echas').phrase?.de).toBe('vermissen');
-    expect(at('Me di cuenta del error', 'cuenta').phrase?.it).toBe('darse cuenta de');
-    expect(at('junto al río de la ciudad', 'río').phrase).toBeUndefined();
+    expect(at("Mi sono reso conto dell'errore", 'conto').phrase?.it).toBe('rendersi conto di');
+    expect(at('vicino al fiume della città', 'fiume').phrase).toBeUndefined();
   });
   it('gibt dem Glossar des Textes Vorrang', () => {
-    expect(lookWord(['la', 'cuenta'], 1, { cuenta: 'Konto' }).items).toEqual([{ it: 'cuenta', de: 'Konto' }]);
+    expect(lookWord(['il', 'conto'], 1, { conto: 'Konto' }).items).toEqual([{ it: 'conto', de: 'Konto' }]);
   });
 });

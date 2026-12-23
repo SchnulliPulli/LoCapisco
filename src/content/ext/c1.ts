@@ -21,10 +21,8 @@ function v(...templates: string[]): string[] {
 export const UNITS_C1: CourseUnit[] = [
   { n: 6, title: 'Beruf, Projekte & Verhandeln', topics: ['Verben (gehoben)', 'Wirtschaft & Globalisierung'], grammarIds: ['c1-registro-formale', 'c1-nominalizzazione', 'c1-condizioni-alternative'] },
   { n: 7, title: 'Gefühle, Konflikte & Zwischentöne', topics: ['Gefühle & Nuancen', 'Psychologie & Verhalten'], grammarIds: ['c1-congiuntivo-sfumature', 'c1-frase-scissa', 'c1-segnali-discorsivi'] },
-  { n: 8, title: 'Rezensieren, Abwägen & präziser Stil', topics: ['Adjektive & Adverbien', 'matices', 'Redewendungen C1'], grammarIds: ['c1-relativi-avanzati', 'c1-gerundio-participio', 'c1-concessive'] },
+  { n: 8, title: 'Rezensieren, Abwägen & präziser Stil', topics: ['Adjektive & Adverbien', 'sfumature', 'Redewendungen C1'], grammarIds: ['c1-relativi-avanzati', 'c1-gerundio-participio', 'c1-concessive'] },
 ];
-
-export const LESSONS_C1: Lesson[] = [
 
 export const LESSONS_C1: Lesson[] = [
   // ===== Einheit 6: Beruf, Projekte & Verhandeln =====
@@ -150,7 +148,7 @@ export const LESSONS_C1: Lesson[] = [
   {
     id: 'c1-u8b-sfumature', level: 'C1', unit: 8, title: 'Sfumare, ribattere e concludere',
     objective: 'Ich kann Aussagen abschwächen, Einwände formulieren und eine Diskussion strukturiert zusammenfassen.',
-    grammarIds: ['c1-segnali-discorsivi', 'c1-concessive'], vocabTopic: 'matices',
+    grammarIds: ['c1-segnali-discorsivi', 'c1-concessive'], vocabTopic: 'sfumature',
     exercises: [
       { id: 'l-c1u8b-1', type: 'choice', prompt: '„controvoglia“ bedeutet …', options: ['widerwillig', 'begeistert', 'heimlich', 'sofort'], answer: 0 },
       { id: 'l-c1u8b-2', type: 'match', prompt: 'Ordne zu.', pairs: [['palesemente', 'offensichtlich'], ['sminuire', 'schmälern'], ['svelare', 'enthüllen'], ['tuttavia', 'allerdings'], ['invece', 'hingegen']] },

@@ -16,27 +16,27 @@ describe('srs', () => {
 });
 
 describe('normalize', () => {
-  it('schützt ñ', () => expect(stripAccents('año está')).toBe('año esta'));
-  it('akzeptiert exakte Antwort', () => expect(checkText('¡Qué día!', ['qué día'], true)).toBe('correct'));
-  it('markiert Akzentfehler als almost (strict)', () => expect(checkText('que dia', ['qué día'], true)).toBe('almost'));
-  it('ignoriert Akzente (nicht strict)', () => expect(checkText('que dia', ['qué día'], false)).toBe('correct'));
+  it('entfernt Akzente', () => expect(stripAccents('città è così')).toBe('citta e cosi'));
+  it('akzeptiert exakte Antwort', () => expect(checkText('Che bella giornata!', ['che bella giornata'], true)).toBe('correct'));
+  it('markiert Akzentfehler als almost (strict)', () => expect(checkText('perche no', ['perché no'], true)).toBe('almost'));
+  it('ignoriert Akzente (nicht strict)', () => expect(checkText('perche no', ['perché no'], false)).toBe('correct'));
   it('optionale Teile und Alternativen', () => {
-    expect(checkText('hablo', ['yo hablo'], false)).toBe('correct');
-    expect(checkText('yo hablo', ['hablo'], false)).toBe('correct');
-    expect(checkText('un café', ['(un) café'], false)).toBe('correct');
-    expect(checkText('café', ['(un) café'], false)).toBe('correct');
-    expect(checkText('tal vez', ['quizás | tal vez'], false)).toBe('correct');
+    expect(checkText('parlo', ['io parlo'], false)).toBe('correct');
+    expect(checkText('io parlo', ['parlo'], false)).toBe('correct');
+    expect(checkText('un caffè', ['(un) caffè'], false)).toBe('correct');
+    expect(checkText('caffè', ['(un) caffè'], false)).toBe('correct');
+    expect(checkText('può darsi', ['forse | può darsi'], false)).toBe('correct');
   });
   it('Groß-/Kleinschreibung nur wenn streng', () => {
-    expect(checkText('madrid', ['Madrid'], { accents: true, caps: false })).toBe('correct');
-    expect(checkText('madrid', ['Madrid'], { accents: true, caps: true })).toBe('almost');
-    expect(checkText('Hola amigo', ['hola amigo'], { accents: true, caps: true })).toBe('correct');
-    expect(checkText('hola Amigo', ['hola amigo'], { accents: true, caps: true })).toBe('almost');
+    expect(checkText('roma', ['Roma'], { accents: true, caps: false })).toBe('correct');
+    expect(checkText('roma', ['Roma'], { accents: true, caps: true })).toBe('almost');
+    expect(checkText('Ciao amico', ['ciao amico'], { accents: true, caps: true })).toBe('correct');
+    expect(checkText('ciao Amico', ['ciao amico'], { accents: true, caps: true })).toBe('almost');
   });
-  it('Satzzeichen ¿ ¡ nur wenn streng', () => {
-    expect(checkText('qué tal', ['¿Qué tal?'], { accents: true, punct: false })).toBe('correct');
-    expect(checkText('qué tal', ['¿Qué tal?'], { accents: true, punct: true })).toBe('almost');
-    expect(checkText('¿Qué tal?', ['¿Qué tal?'], { accents: true, punct: true })).toBe('correct');
+  it('Satzzeichen nur wenn streng', () => {
+    expect(checkText('come stai', ['Come stai?'], { accents: true, punct: false })).toBe('correct');
+    expect(checkText('come stai', ['Come stai?'], { accents: true, punct: true })).toBe('almost');
+    expect(checkText('Come stai?', ['Come stai?'], { accents: true, punct: true })).toBe('correct');
   });
-  it('similarity', () => expect(similarity('hola mundo', 'Hola, mundo')).toBe(1));
+  it('similarity', () => expect(similarity('ciao mondo', 'Ciao, mondo')).toBe(1));
 });

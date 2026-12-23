@@ -1,315 +1,337 @@
-/** Eigene Beispielsätze zu den älteren B2-Wörtern (b2k, b2x, b2y, b2-trabajo). Zeile: Anfang der id|Satz mit *Zielwort*|Übersetzung */
+/** Eigene Beispielsätze zu den B2-Grundwörtern. Zeile: Anfang der id|Satz mit *Zielwort*|Übersetzung */
 export default `
-b2k-u1-0|Han creado cien *puestos de trabajo*.|Man hat hundert Arbeitsplätze geschaffen.
-b2k-u1-1|La *plantilla* se redujo a la mitad.|Die Belegschaft wurde halbiert.
-b2k-u1-2|Por fin tengo un *contrato indefinido*.|Endlich habe ich einen unbefristeten Vertrag.
-b2k-u1-3|Le ofrecieron un *contrato temporal* de seis meses.|Man bot ihr einen befristeten Vertrag für sechs Monate an.
-b2k-u1-4|El *despido* llegó sin previo aviso.|Die Kündigung kam ohne Vorwarnung.
-b2k-u1-5|Si me *despidieran*, montaría mi propio negocio.|Wenn man mich entlassen würde, würde ich mein eigenes Geschäft aufmachen.
-b2k-u1-7|Mi hermano *está en paro* desde enero.|Mein Bruder ist seit Januar arbeitslos.
-b2k-u1-8|El *sueldo bruto* parece alto, pero faltan los impuestos.|Das Bruttogehalt wirkt hoch, aber es fehlen noch die Steuern.
-b2k-u1-9|¿Cuánto te queda de *sueldo neto*?|Wie viel bleibt dir netto?
-b2k-u1-10|Me gustaría que redujeran la *jornada laboral*.|Ich fände es gut, wenn man die Arbeitszeit verkürzen würde.
-b2k-u1-11|Lleva años esperando un *ascenso*.|Sie wartet seit Jahren auf eine Beförderung.
-b2k-u1-12|La *ascendieron* a jefa de ventas.|Sie wurde zur Verkaufsleiterin befördert.
-b2k-u1-13|Se quedó en blanco en la *entrevista de trabajo*.|Im Vorstellungsgespräch hatte er ein Blackout.
-b2k-u1-14|La *empresaria* empezó vendiendo camisetas.|Die Unternehmerin fing mit dem Verkauf von T-Shirts an.
-b2k-u1-15|Dejó el banco para trabajar en una *empresa emergente*.|Er verließ die Bank, um in einem Start-up zu arbeiten.
-b2k-u1-16|La *competencia* vende lo mismo más barato.|Die Konkurrenz verkauft dasselbe billiger.
-b2k-u1-17|Los *beneficios* se duplicaron en un año.|Die Gewinne verdoppelten sich in einem Jahr.
-b2k-u1-18|La tienda cerró por las *pérdidas*.|Der Laden schloss wegen der Verluste.
-b2k-u1-19|Si tuviera dinero, lo *invertiría* en tu idea.|Wenn ich Geld hätte, würde ich es in deine Idee investieren.
-b2k-u1-20|La formación es la mejor *inversión*.|Bildung ist die beste Investition.
-b2k-u1-21|Se nos ha acabado el *presupuesto*.|Uns ist das Budget ausgegangen.
-b2k-u1-22|Los conductores están en *huelga*.|Die Fahrer streiken.
-b2k-u1-23|El *sindicato* negocia con la dirección.|Die Gewerkschaft verhandelt mit der Leitung.
-b2k-u1-24|Ojalá fuera más fácil *conciliar la vida laboral y familiar*.|Wäre es doch leichter, Beruf und Familie zu vereinbaren.
-b2k-u1-25|El *teletrabajo* me ahorra dos horas al día.|Das Homeoffice spart mir zwei Stunden am Tag.
-b2k-u1-26|Los *autónomos* no cobran cuando están enfermos.|Selbstständige verdienen nichts, wenn sie krank sind.
-b2k-u2-0|La *investigación* necesita tiempo y dinero.|Forschung braucht Zeit und Geld.
-b2k-u2-1|La *investigadora* publicó sus resultados en mayo.|Die Forscherin veröffentlichte ihre Ergebnisse im Mai.
-b2k-u2-2|El *hallazgo* sorprendió a todo el equipo.|Die Entdeckung überraschte das ganze Team.
-b2k-u2-3|Para junio habrán terminado el *ensayo clínico*.|Bis Juni werden sie die klinische Studie abgeschlossen haben.
-b2k-u2-4|La *vacuna* protege durante diez años.|Der Impfstoff schützt zehn Jahre lang.
-b2k-u2-5|Me alegro de que *te hayas vacunado*.|Ich freue mich, dass du dich hast impfen lassen.
-b2k-u2-6|El *tratamiento* dura tres semanas.|Die Behandlung dauert drei Wochen.
-b2k-u2-7|El sueño es un *efecto secundario* frecuente.|Müdigkeit ist eine häufige Nebenwirkung.
-b2k-u2-8|El asma es una *enfermedad crónica*.|Asthma ist eine chronische Krankheit.
-b2k-u2-9|Lavarse las manos reduce el *contagio*.|Händewaschen verringert die Ansteckung.
-b2k-u2-10|*Se habrá contagiado* en el colegio.|Er wird sich wohl in der Schule angesteckt haben.
-b2k-u2-11|Pidió una segunda opinión sobre el *diagnóstico*.|Sie holte eine zweite Meinung zur Diagnose ein.
-b2k-u2-12|La *prevención* es más barata que la cura.|Vorbeugung ist billiger als Heilung.
-b2k-u2-13|España tiene una alta *esperanza de vida*.|Spanien hat eine hohe Lebenserwartung.
-b2k-u2-15|Trabaja en un *laboratorio* de la universidad.|Er arbeitet in einem Labor der Universität.
-b2k-u2-16|El estudio *demuestra* que caminar es sano.|Die Studie beweist, dass Gehen gesund ist.
-b2k-u2-17|Espero que hayan confirmado la *hipótesis*.|Ich hoffe, dass sie die Hypothese bestätigt haben.
-b2k-u2-18|Los *avances* de la medicina son increíbles.|Die Fortschritte der Medizin sind unglaublich.
-b2k-u2-19|Enviaron la *muestra* de sangre al hospital.|Sie schickten die Blutprobe ins Krankenhaus.
-b2k-u2-20|El *sistema sanitario* está saturado.|Das Gesundheitssystem ist überlastet.
-b2k-u2-21|Este medicamento solo se vende con *receta médica*.|Dieses Medikament gibt es nur auf Rezept.
-b2k-u2-22|El médico me *recetó* antibióticos.|Der Arzt verschrieb mir Antibiotika.
-b2k-u2-23|El *ingreso* fue inmediato tras el accidente.|Die Aufnahme ins Krankenhaus erfolgte sofort nach dem Unfall.
-b2k-u2-24|Dentro de un mes ya *te habrás recuperado*.|In einem Monat wirst du dich schon erholt haben.
-b2k-u3-1|El *calentamiento global* derrite los glaciares.|Die Erderwärmung lässt die Gletscher schmelzen.
-b2k-u3-2|Si voláramos menos, bajarían las *emisiones*.|Wenn wir weniger fliegen würden, würden die Emissionen sinken.
-b2k-u3-3|¿Has calculado tu *huella de carbono*?|Hast du deinen CO₂-Fußabdruck berechnet?
-b2k-u3-4|Las *energías renovables* crean empleo.|Erneuerbare Energien schaffen Arbeitsplätze.
-b2k-u3-5|En Galicia hay mucha *energía eólica*.|In Galicien gibt es viel Windenergie.
-b2k-u3-6|Con tanto sol, la *energía solar* es una buena opción.|Bei so viel Sonne ist Solarenergie eine gute Wahl.
-b2k-u3-7|Seguimos dependiendo de los *combustibles fósiles*.|Wir hängen weiter von fossilen Brennstoffen ab.
-b2k-u3-10|El *incendio forestal* obligó a cerrar la carretera.|Wegen des Waldbrands musste die Straße gesperrt werden.
-b2k-u3-11|La *deforestación* de la Amazonia preocupa a los científicos.|Die Abholzung des Amazonas beunruhigt die Wissenschaftler.
-b2k-u3-12|Los monocultivos reducen la *biodiversidad*.|Monokulturen verringern die Artenvielfalt.
-b2k-u3-14|Cada hogar produce demasiados *residuos*.|Jeder Haushalt erzeugt zu viel Abfall.
-b2k-u3-16|*Reutilizamos* los botes de cristal para guardar especias.|Wir verwenden die Gläser wieder, um Gewürze aufzubewahren.
-b2k-u3-17|El *envase* pesa más que el producto.|Die Verpackung wiegt mehr als das Produkt.
-b2k-u3-18|Necesitamos un modelo más *sostenible*.|Wir brauchen ein nachhaltigeres Modell.
-b2k-u3-19|La *sostenibilidad* no debería ser un lujo.|Nachhaltigkeit sollte kein Luxus sein.
-b2k-u3-20|El *ahorro energético* empieza en casa.|Energiesparen beginnt zu Hause.
-b2k-u3-21|Si no *contamináramos* tanto, respiraríamos mejor.|Wenn wir nicht so viel verschmutzen würden, könnten wir besser atmen.
-b2k-u3-23|El *efecto invernadero* se explica en el colegio.|Der Treibhauseffekt wird in der Schule erklärt.
-b2k-u3-24|Estas *medidas* llegan demasiado tarde.|Diese Maßnahmen kommen zu spät.
-b2k-u4-0|El *gobierno* anunció nuevas ayudas.|Die Regierung kündigte neue Hilfen an.
-b2k-u4-1|La *oposición* votó en contra.|Die Opposition stimmte dagegen.
-b2k-u4-2|Las *elecciones* se celebran cada cuatro años.|Die Wahlen finden alle vier Jahre statt.
-b2k-u4-3|Es importante que todos *votemos*.|Es ist wichtig, dass wir alle wählen gehen.
-b2k-u4-4|El *voto* es secreto.|Die Stimmabgabe ist geheim.
-b2k-u4-5|La *diputada* fue elegida por tercera vez.|Die Abgeordnete wurde zum dritten Mal gewählt.
-b2k-u4-6|El *Congreso* debate hoy los presupuestos.|Das Parlament debattiert heute über den Haushalt.
-b2k-u4-8|*Aprobaron una ley* para proteger a los menores.|Man verabschiedete ein Gesetz zum Schutz von Minderjährigen.
-b2k-u4-9|La *ciudadanía* está cansada de promesas.|Die Bürger sind der Versprechen müde.
-b2k-u4-11|La *igualdad* debe enseñarse desde pequeños.|Gleichheit muss man von klein auf lehren.
-b2k-u4-13|La *manifestación* fue convocada por los estudiantes.|Die Demonstration wurde von den Studierenden organisiert.
-b2k-u4-14|Miles de médicos *se manifestaron* en Madrid.|Tausende Ärzte demonstrierten in Madrid.
-b2k-u4-15|Su principal *reivindicación* es un salario digno.|Ihre Hauptforderung ist ein anständiger Lohn.
-b2k-u4-16|La *inmigración* rejuvenece el país.|Die Einwanderung verjüngt das Land.
-b2k-u4-17|El idioma es clave para la *integración*.|Die Sprache ist der Schlüssel zur Integration.
-b2k-u4-19|Se necesita más *vivienda social* en las ciudades.|In den Städten braucht man mehr Sozialwohnungen.
-b2k-u4-20|El ministro dimitió por un caso de *corrupción*.|Der Minister trat wegen eines Korruptionsfalls zurück.
-b2k-u4-21|La *portavoz* no quiso contestar a las preguntas.|Die Sprecherin wollte die Fragen nicht beantworten.
-b2k-u4-23|Se llegó a un *acuerdo* de madrugada.|Im Morgengrauen kam man zu einer Einigung.
-b2k-u4-24|La *reforma* fue criticada por todos.|Die Reform wurde von allen kritisiert.
-b2k-u5-0|Esa silla rota es una *obra de arte*, según el museo.|Dieser kaputte Stuhl ist laut Museum ein Kunstwerk.
-b2k-u5-1|El *cuadro* está colgado al revés.|Das Gemälde hängt verkehrt herum.
-b2k-u5-2|La *escultura* es de bronce.|Die Skulptur ist aus Bronze.
-b2k-u5-3|La *exposición* estará abierta hasta marzo.|Die Ausstellung ist bis März geöffnet.
-b2k-u5-4|La *comisaria* eligió cincuenta fotografías.|Die Kuratorin wählte fünfzig Fotografien aus.
-b2k-u5-5|Escribió la *novela* en la cárcel.|Er schrieb den Roman im Gefängnis.
-b2k-u5-6|El *protagonista* se vuelve loco al final.|Die Hauptfigur wird am Ende verrückt.
-b2k-u5-7|El *argumento* es sencillo, pero emociona.|Die Handlung ist einfach, aber sie bewegt.
-b2k-u5-8|No me cuentes el *desenlace*.|Verrate mir nicht das Ende.
-b2k-u5-9|La *puesta en escena* es muy moderna.|Die Inszenierung ist sehr modern.
-b2k-u5-10|El actor se puso enfermo el día del *estreno*.|Der Schauspieler wurde am Tag der Premiere krank.
-b2k-u5-11|La obra se *estrenó* en Buenos Aires.|Das Stück wurde in Buenos Aires uraufgeführt.
-b2k-u5-12|La *crítica* fue unánime: un desastre.|Die Kritik war einhellig: ein Desaster.
-b2k-u5-13|El flamenco es *patrimonio cultural* de la humanidad.|Flamenco ist Kulturerbe der Menschheit.
-b2k-u5-14|Las *entradas* se agotaron en una hora.|Die Karten waren in einer Stunde ausverkauft.
-b2k-u5-15|La *banda sonora* es mejor que la película.|Der Soundtrack ist besser als der Film.
-b2k-u5-16|El *rodaje* se interrumpió por la lluvia.|Die Dreharbeiten wurden wegen Regens unterbrochen.
-b2k-u5-17|Llegó a ser *directora de cine* sin estudiar.|Sie wurde Regisseurin, ohne zu studieren.
-b2k-u5-18|La primera *tirada* fue de mil ejemplares.|Die erste Auflage umfasste tausend Exemplare.
-b2k-u5-19|Nadie esperaba que fuera un *éxito de taquilla*.|Niemand erwartete, dass es ein Kassenschlager würde.
-b2k-u5-20|Fue un homenaje *conmovedor*.|Es war eine bewegende Ehrung.
-b2k-u5-21|Las fotos de la guerra son *impactantes*.|Die Kriegsfotos sind erschütternd.
-b2k-u5-22|El final era totalmente *previsible*.|Das Ende war völlig vorhersehbar.
-b2k-u5-23|Picasso formó parte de la *vanguardia*.|Picasso gehörte zur Avantgarde.
-b2k-u5-24|El *mecenas* pagó la educación del pintor.|Der Mäzen bezahlte die Ausbildung des Malers.
-b2k-u6-2|Compartió una *noticia falsa* sin darse cuenta.|Sie teilte eine Falschmeldung, ohne es zu merken.
-b2k-u6-3|Ese *bulo* circula desde hace años.|Dieses Gerücht kursiert seit Jahren.
-b2k-u6-6|El *periodista* protegió a su informante.|Der Journalist schützte seinen Informanten.
-b2k-u6-7|El *reportaje* muestra la vida en la cárcel.|Die Reportage zeigt das Leben im Gefängnis.
-b2k-u6-9|Su *columna de opinión* sale los lunes.|Seine Meinungskolumne erscheint montags.
-b2k-u6-10|El programa fue cancelado por falta de *audiencia*.|Die Sendung wurde wegen schlechter Quoten abgesetzt.
-b2k-u6-11|La *emisora* pone música toda la noche.|Der Sender spielt die ganze Nacht Musik.
-b2k-u6-12|*Retransmitirán en directo* la final.|Das Finale wird live übertragen.
-b2k-u6-14|El *algoritmo* decide lo que vemos.|Der Algorithmus entscheidet, was wir sehen.
-b2k-u6-15|Regalamos nuestra *privacidad* sin pensarlo.|Wir verschenken unsere Privatsphäre, ohne nachzudenken.
-b2k-u6-16|Tiene un millón de *seguidores* y ningún amigo.|Er hat eine Million Follower und keinen Freund.
-b2k-u6-17|El vídeo del gato fue *viral*.|Das Katzenvideo ging viral.
-b2k-u6-18|La *publicidad* interrumpe el vídeo cada minuto.|Die Werbung unterbricht das Video jede Minute.
-b2k-u6-19|El *anuncio* es más divertido que la serie.|Der Werbespot ist lustiger als die Serie.
-b2k-u6-20|Sin *libertad de prensa* no hay democracia.|Ohne Pressefreiheit gibt es keine Demokratie.
-b2k-u6-21|La *censura* prohibió la canción.|Die Zensur verbot das Lied.
-b2k-u6-22|Los medios apenas *informaron sobre* el accidente.|Die Medien berichteten kaum über den Unfall.
-b2k-u6-23|El canal perdió miles de *suscriptores*.|Der Kanal verlor Tausende Abonnenten.
-b2k-u6-24|La *desinformación* se extiende más rápido que la verdad.|Desinformation verbreitet sich schneller als die Wahrheit.
-b2-trabajo-0|Actualiza tu *currículum* antes de enviarlo.|Aktualisiere deinen Lebenslauf, bevor du ihn abschickst.
-b2-trabajo-1|Toda la *plantilla* recibió una cesta de Navidad.|Die ganze Belegschaft bekam einen Weihnachtskorb.
-b2x-u1-2|Respondí a una *oferta de empleo* en internet.|Ich antwortete auf ein Stellenangebot im Internet.
-b2x-u1-3|No superó el *periodo de prueba*.|Er bestand die Probezeit nicht.
-b2x-u1-7|Mi *jefa* quiere que trabaje los sábados.|Meine Chefin will, dass ich samstags arbeite.
-b2x-u1-8|Mi *compañero de trabajo* habla todo el día por teléfono.|Mein Kollege telefoniert den ganzen Tag.
-b2x-u1-11|Es imposible *cumplir el plazo*.|Es ist unmöglich, die Frist einzuhalten.
-b2x-u1-12|El médico me dio la *baja* por una semana.|Der Arzt schrieb mich für eine Woche krank.
-b2x-u1-13|Lleva un mes *de baja* por la espalda.|Sie ist seit einem Monat wegen des Rückens krankgeschrieben.
-b2x-u1-14|Volvió al trabajo después de la *baja por maternidad*.|Nach dem Mutterschaftsurlaub kehrte sie zur Arbeit zurück.
-b2x-u1-15|Gracias al *horario flexible* recojo a los niños.|Dank der Gleitzeit kann ich die Kinder abholen.
-b2x-u1-16|Nadie nos paga las *horas extra*.|Niemand bezahlt uns die Überstunden.
-b2x-u1-17|*Renunció* porque no le subían el sueldo.|Er kündigte, weil man sein Gehalt nicht erhöhte.
-b2x-u1-18|La prensa pide la *dimisión* del ministro.|Die Presse fordert den Rücktritt des Ministers.
-b2x-u1-19|El *mercado laboral* exige idiomas.|Der Arbeitsmarkt verlangt Sprachkenntnisse.
-b2x-u1-20|La *tasa de desempleo* bajó al diez por ciento.|Die Arbeitslosenquote sank auf zehn Prozent.
-b2x-u1-21|La *crisis económica* dejó a muchos sin casa.|Die Wirtschaftskrise machte viele obdachlos.
-b2x-u1-22|Tardó años en pagar la *deuda*.|Er brauchte Jahre, um die Schulden abzuzahlen.
-b2x-u1-23|Los *impuestos* pagan las escuelas.|Steuern finanzieren die Schulen.
-b2x-u1-24|Nos quedan veinte años de *hipoteca*.|Wir haben noch zwanzig Jahre Hypothek.
-b2x-u2-0|La *epidemia* se extendió por toda la región.|Die Epidemie breitete sich in der ganzen Region aus.
-b2x-u2-1|Durante la *pandemia* aprendí a hacer pan.|Während der Pandemie lernte ich, Brot zu backen.
-b2x-u2-3|La *bacteria* se transmite por el agua.|Das Bakterium wird über das Wasser übertragen.
-b2x-u2-4|La fiebre es el primer *síntoma*.|Fieber ist das erste Symptom.
-b2x-u2-5|Mucha gente *padece* insomnio.|Viele Menschen leiden an Schlaflosigkeit.
-b2x-u2-7|Tengo que ir en ayunas al *análisis de sangre*.|Ich muss nüchtern zur Blutuntersuchung.
-b2x-u2-8|La *cirugía* moderna deja pocas marcas.|Die moderne Chirurgie hinterlässt kaum Spuren.
-b2x-u2-9|Mañana me *operan* de la rodilla.|Morgen werde ich am Knie operiert.
-b2x-u2-10|Se despertó de la *anestesia* cantando.|Er wachte singend aus der Narkose auf.
-b2x-u2-11|Lo llevaron a *urgencias* con mucha fiebre.|Man brachte ihn mit hohem Fieber in die Notaufnahme.
-b2x-u2-12|Lo llevaron en *camilla* a la ambulancia.|Man trug ihn auf der Trage zum Krankenwagen.
-b2x-u2-13|El *enfermero* me sacó sangre sin hacerme daño.|Der Krankenpfleger nahm mir Blut ab, ohne mir wehzutun.
-b2x-u2-14|La *consulta* cierra a mediodía.|Die Praxis schließt mittags.
-b2x-u2-15|La *genética* no lo explica todo.|Die Genetik erklärt nicht alles.
-b2x-u2-16|El *experimento* salió mal, pero aprendimos mucho.|Das Experiment ging schief, aber wir lernten viel.
-b2x-u2-18|Los *científicos* no se ponen de acuerdo.|Die Wissenschaftler sind sich nicht einig.
-b2x-u2-20|La *teoría* aún no se ha demostrado.|Die Theorie wurde noch nicht bewiesen.
-b2x-u2-21|*Comprueba* la fecha antes de tomar la pastilla.|Überprüf das Datum, bevor du die Tablette nimmst.
-b2x-u2-22|El deporte mejora el *bienestar* general.|Sport verbessert das allgemeine Wohlbefinden.
-b2x-u2-23|La *adicción* al móvil es un problema real.|Handysucht ist ein echtes Problem.
-b2x-u3-2|Los *productos ecológicos* suelen ser más caros.|Bioprodukte sind meist teurer.
-b2x-u3-3|Han prohibido el *plástico de un solo uso*.|Einwegplastik wurde verboten.
-b2x-u3-4|El olor del *vertedero* llega hasta el pueblo.|Der Geruch der Mülldeponie zieht bis ins Dorf.
-b2x-u3-5|La *capa de ozono* se está recuperando.|Die Ozonschicht erholt sich.
-b2x-u3-6|El *deshielo* abre nuevas rutas marítimas.|Das Abschmelzen des Eises öffnet neue Seewege.
-b2x-u3-7|Si sube el *nivel del mar*, desaparecerán islas enteras.|Wenn der Meeresspiegel steigt, verschwinden ganze Inseln.
-b2x-u3-8|El terremoto fue la peor *catástrofe natural* del siglo.|Das Erdbeben war die schlimmste Naturkatastrophe des Jahrhunderts.
-b2x-u3-9|El *huracán* dejó sin luz a medio país.|Durch den Hurrikan war das halbe Land ohne Strom.
-b2x-u3-10|Durante la *ola de calor* dormíamos en el balcón.|Während der Hitzewelle schliefen wir auf dem Balkon.
-b2x-u3-11|El *agotamiento de recursos* amenaza la economía.|Die Erschöpfung der Ressourcen bedroht die Wirtschaft.
-b2x-u3-12|Millones de personas no tienen *agua potable*.|Millionen Menschen haben kein Trinkwasser.
-b2x-u3-13|No *malgastes* agua lavando el coche.|Verschwende kein Wasser beim Autowaschen.
-b2x-u3-14|Esta aplicación combate el *desperdicio de alimentos*.|Diese App bekämpft Lebensmittelverschwendung.
-b2x-u3-15|La *movilidad sostenible* necesita buenos trenes.|Nachhaltige Mobilität braucht gute Züge.
-b2x-u3-16|Si bajaran de precio, me compraría un *coche eléctrico*.|Wenn die Preise sänken, würde ich mir ein Elektroauto kaufen.
-b2x-u3-17|Había una furgoneta aparcada en el *carril bici*.|Auf dem Radweg parkte ein Lieferwagen.
-b2x-u3-18|El *transporte público* debería ser gratuito.|Der öffentliche Verkehr sollte kostenlos sein.
-b2x-u3-19|La *concienciación* empieza en la escuela.|Die Sensibilisierung beginnt in der Schule.
-b2x-u3-20|La campaña quiere *concienciar* a los turistas.|Die Kampagne will die Touristen sensibilisieren.
-b2x-u3-22|Un solo pez puede alterar el *ecosistema*.|Ein einziger Fisch kann das Ökosystem verändern.
-b2x-u3-23|En la *reserva natural* viven linces.|Im Naturschutzgebiet leben Luchse.
-b2x-u4-0|Fundó su propio *partido político*.|Er gründete seine eigene Partei.
-b2x-u4-1|La *campaña electoral* costó millones.|Der Wahlkampf kostete Millionen.
-b2x-u4-2|La *candidata* evitó el tema de los impuestos.|Die Kandidatin mied das Thema Steuern.
-b2x-u4-3|Ningún partido obtuvo la *mayoría absoluta*.|Keine Partei erreichte die absolute Mehrheit.
-b2x-u4-4|La *coalición* se rompió por un desacuerdo.|Die Koalition zerbrach an einer Meinungsverschiedenheit.
-b2x-u4-5|El *presidente* fue recibido por los reyes.|Der Präsident wurde vom Königspaar empfangen.
-b2x-u4-6|La *ministra* negó que hubiera recortes.|Die Ministerin bestritt, dass es Kürzungen gebe.
-b2x-u4-8|El *alcalde* inauguró una rotonda.|Der Bürgermeister weihte einen Kreisverkehr ein.
-b2x-u4-9|La *democracia* no se defiende sola.|Die Demokratie verteidigt sich nicht von selbst.
-b2x-u4-11|La *libertad de expresión* también tiene límites.|Auch die Meinungsfreiheit hat Grenzen.
-b2x-u4-12|Trabaja para una organización de *derechos humanos*.|Sie arbeitet für eine Menschenrechtsorganisation.
-b2x-u4-13|Denunció a la empresa por *discriminación*.|Er zeigte die Firma wegen Diskriminierung an.
-b2x-u4-14|El *racismo* también existe en el fútbol.|Rassismus gibt es auch im Fußball.
-b2x-u4-15|Critican el *machismo* de algunas canciones.|Man kritisiert den Sexismus mancher Lieder.
-b2x-u4-16|El *feminismo* defiende la igualdad.|Der Feminismus tritt für Gleichheit ein.
-b2x-u4-18|Los *refugiados* fueron alojados en un gimnasio.|Die Geflüchteten wurden in einer Turnhalle untergebracht.
-b2x-u4-19|Le han concedido el *asilo*.|Man hat ihm Asyl gewährt.
-b2x-u4-21|El *envejecimiento de la población* es un reto para todos.|Die Überalterung ist eine Herausforderung für alle.
-b2x-u4-22|La *natalidad* es la más baja de Europa.|Die Geburtenrate ist die niedrigste Europas.
-b2x-u4-23|Sin el *estado del bienestar* habría más pobreza.|Ohne den Sozialstaat gäbe es mehr Armut.
-b2x-u4-24|Vive con una *pensión* de ochocientos euros.|Sie lebt von achthundert Euro Rente.
-b2x-u5-0|El *pintor* nunca vendió un cuadro.|Der Maler verkaufte nie ein Bild.
-b2x-u5-1|El *retrato* no se parece nada al rey.|Das Porträt sieht dem König überhaupt nicht ähnlich.
-b2x-u5-3|“Las meninas” es la *obra maestra* de Velázquez.|„Las Meninas“ ist das Meisterwerk von Velázquez.
-b2x-u5-5|Dalí es el rey del *surrealismo*.|Dalí ist der König des Surrealismus.
-b2x-u5-6|Mi vecina se ha hecho *escritora*.|Meine Nachbarin ist Schriftstellerin geworden.
-b2x-u5-7|El *poeta* murió pobre y olvidado.|Der Dichter starb arm und vergessen.
-b2x-u5-11|El *personaje* está inspirado en su padre.|Die Figur ist an seinen Vater angelehnt.
-b2x-u5-16|El *reparto* está lleno de caras conocidas.|Die Besetzung ist voller bekannter Gesichter.
-b2x-u5-17|Recoge las entradas en la *taquilla*.|Hol die Karten an der Kinokasse ab.
-b2x-u5-19|La *orquesta* está dirigida por una mujer.|Das Orchester wird von einer Frau dirigiert.
-b2x-u5-21|Se cayó del *escenario* en plena canción.|Er fiel mitten im Lied von der Bühne.
-b2x-u5-22|El público *aplaudió* durante diez minutos.|Das Publikum klatschte zehn Minuten lang.
-b2x-u6-1|La *prensa sensacionalista* inventó un romance.|Die Boulevardpresse erfand eine Romanze.
-b2x-u6-2|Escribió un *artículo de opinión* sobre los exámenes.|Er schrieb einen Meinungsartikel über Prüfungen.
-b2x-u6-3|Leo su *columna* todos los domingos.|Ich lese ihre Kolumne jeden Sonntag.
-b2x-u6-4|La *redactora* corrigió el texto a última hora.|Die Redakteurin korrigierte den Text in letzter Minute.
-b2x-u6-5|Su foto salió en la *portada*.|Sein Foto war auf der Titelseite.
-b2x-u6-6|El entrenador abandonó la *rueda de prensa*.|Der Trainer verließ die Pressekonferenz.
-b2x-u6-7|La empresa publicó un *comunicado* de dos líneas.|Die Firma veröffentlichte eine zweizeilige Mitteilung.
-b2x-u6-8|La revista pagó mucho por la *exclusiva*.|Die Zeitschrift zahlte viel für die Exklusivmeldung.
-b2x-u6-9|Es ilegal *difundir* imágenes privadas.|Private Bilder zu verbreiten ist illegal.
-b2x-u6-12|La *influencer* anuncia cremas que no usa.|Die Influencerin wirbt für Cremes, die sie nicht benutzt.
-b2x-u6-15|El baile *se hizo viral* en un día.|Der Tanz ging an einem Tag viral.
-b2x-u6-18|No des tus *datos personales* por teléfono.|Gib deine persönlichen Daten nicht am Telefon heraus.
-b2x-u6-20|Escucho un *pódcast* mientras cocino.|Ich höre beim Kochen einen Podcast.
-b2y-u1-0|Es *ambiciosa* y quiere llegar lejos.|Sie ist ehrgeizig und will es weit bringen.
-b2y-u1-1|Soy tan *perfeccionista* que nunca termino nada.|Ich bin so perfektionistisch, dass ich nie etwas fertig bekomme.
-b2y-u1-2|Es tan *despistado* que sale en zapatillas.|Er ist so zerstreut, dass er in Hausschuhen hinausgeht.
-b2y-u1-3|Mi padre es *testarudo* como una mula.|Mein Vater ist stur wie ein Esel.
-b2y-u1-4|Mi jefa fue muy *comprensiva* conmigo.|Meine Chefin war sehr verständnisvoll zu mir.
-b2y-u1-5|El profesor es *exigente*, pero justo.|Der Lehrer ist anspruchsvoll, aber gerecht.
-b2y-u1-6|Es tan *tacaño* que reutiliza las bolsitas de té.|Er ist so geizig, dass er Teebeutel wiederverwendet.
-b2y-u1-7|Fuiste muy *generosa* al invitarnos a todos.|Es war sehr großzügig von dir, uns alle einzuladen.
-b2y-u1-8|El camarero estuvo muy *maleducado*.|Der Kellner war sehr unhöflich.
-b2y-u1-9|Sé *sensato* y no conduzcas esta noche.|Sei vernünftig und fahr heute Nacht nicht.
-b2y-u1-10|Fui *ingenua* y le creí.|Ich war naiv und glaubte ihm.
-b2y-u1-11|El zorro es un animal *astuto*.|Der Fuchs ist ein schlaues Tier.
-b2y-u1-12|Desde que sale en la tele se ha vuelto un *creído*.|Seit er im Fernsehen ist, ist er eingebildet geworden.
-b2y-u1-13|A pesar de su fama, sigue siendo *humilde*.|Trotz ihres Ruhms ist sie bescheiden geblieben.
-b2y-u1-14|El portero es muy *cotilla* y lo sabe todo.|Der Hausmeister ist sehr klatschsüchtig und weiß alles.
-b2y-u1-15|Deja de *quejarte* por todo.|Hör auf, dich über alles zu beschweren.
-b2y-u1-16|*Presume* de coche, pero no puede pagarlo.|Er gibt mit seinem Auto an, kann es aber nicht bezahlen.
-b2y-u1-18|*Se disculpó* con un ramo de flores.|Er entschuldigte sich mit einem Blumenstrauß.
-b2y-u1-19|Siempre *cumple su palabra*.|Sie hält immer ihr Wort.
-b2y-u4-0|La *gentrificación* echó a los vecinos de siempre.|Die Gentrifizierung vertrieb die alteingesessenen Anwohner.
-b2y-u4-1|El *centro histórico* se recorre mejor a pie.|Die Altstadt erkundet man am besten zu Fuß.
-b2y-u4-2|Vivo en la *periferia* porque es más barato.|Ich wohne am Stadtrand, weil es billiger ist.
-b2y-u4-3|Han convertido nuestro edificio en *pisos turísticos*.|Man hat unser Haus in Ferienwohnungen umgewandelt.
-b2y-u4-4|Los vecinos impidieron el *desahucio*.|Die Nachbarn verhinderten die Zwangsräumung.
-b2y-u4-5|El *precio de la vivienda* no deja de subir.|Der Wohnungspreis steigt unaufhörlich.
-b2y-u4-6|La *burbuja inmobiliaria* estalló en 2008.|Die Immobilienblase platzte 2008.
-b2y-u4-8|El *inquilino* debe tres meses de alquiler.|Der Mieter schuldet drei Monatsmieten.
-b2y-u4-11|La *contaminación acústica* no nos deja dormir.|Die Lärmbelästigung lässt uns nicht schlafen.
-b2y-u4-13|Creció en un *barrio obrero* de Bilbao.|Er wuchs in einem Arbeiterviertel von Bilbao auf.
-b2y-u4-14|El *urbanismo* debe pensar en los peatones.|Die Stadtplanung muss an die Fußgänger denken.
-b2y-u4-15|Hace falta *vivienda asequible* para que los jóvenes se independicen.|Es braucht bezahlbaren Wohnraum, damit junge Leute ausziehen können.
-b2y-u4-16|A los cuarenta sigue *compartiendo piso*.|Mit vierzig wohnt er immer noch in einer WG.
-b2y-u4-17|El *éxodo rural* vació cientos de aldeas.|Die Landflucht leerte Hunderte von Weilern.
-b2y-u4-18|En la *España vaciada* cierran las escuelas.|Im entvölkerten Spanien schließen die Schulen.
-b2y-u4-19|La *infraestructura* fue construida para los Juegos Olímpicos.|Die Infrastruktur wurde für die Olympischen Spiele gebaut.
-b2y-u5-0|El *turismo de masas* ha cambiado Barcelona.|Der Massentourismus hat Barcelona verändert.
-b2y-u5-1|El *turismo rural* da vida a los pueblos.|Der Landtourismus belebt die Dörfer.
-b2y-u5-3|Los *viajeros* esperaban información en el andén.|Die Reisenden warteten auf dem Bahnsteig auf Informationen.
-b2y-u5-4|En *temporada alta* los precios se duplican.|In der Hochsaison verdoppeln sich die Preise.
-b2y-u5-5|Si fuéramos en *temporada baja*, ahorraríamos mucho.|Wenn wir in der Nebensaison fahren würden, würden wir viel sparen.
-b2y-u5-6|Con el *todo incluido* nadie sale del hotel.|Bei All-inclusive verlässt niemand das Hotel.
-b2y-u5-7|Hicimos una *escapada* a Lisboa.|Wir machten einen Kurztrip nach Lissabon.
-b2y-u5-8|Llovía tanto que no pudimos *hacer turismo*.|Es regnete so sehr, dass wir nichts besichtigen konnten.
-b2y-u5-9|El mapa marca los *lugares de interés*.|Die Karte zeigt die Sehenswürdigkeiten.
-b2y-u5-11|El albergue está lleno de *mochileros*.|Das Hostel ist voller Rucksacktouristen.
-b2y-u5-12|El *choque cultural* duró unas semanas.|Der Kulturschock dauerte ein paar Wochen.
-b2y-u5-13|Me costó *adaptarme* al horario español.|Es fiel mir schwer, mich an die spanischen Zeiten anzupassen.
-b2y-u5-14|La *reclamación* fue rechazada sin explicación.|Die Reklamation wurde ohne Erklärung abgelehnt.
-b2y-u5-15|Llevo meses esperando el *reembolso*.|Ich warte seit Monaten auf die Rückerstattung.
-b2y-u5-16|Si hubiéramos *cancelado* antes, no habríamos pagado nada.|Hätten wir früher storniert, hätten wir nichts bezahlt.
-b2y-u5-17|No encuentran nuestra *reserva*.|Sie finden unsere Reservierung nicht.
-b2y-u5-18|El *seguro de viaje* cubre el robo.|Die Reiseversicherung deckt Diebstahl ab.
-b2y-u5-19|El *guía turístico* se perdió con el grupo.|Der Reiseführer verlief sich mit der Gruppe.
-b2y-u6-0|El proyecto se *llevó a cabo* en dos años.|Das Projekt wurde in zwei Jahren durchgeführt.
-b2y-u6-1|*Ten en cuenta* que mañana es festivo.|Berücksichtige, dass morgen Feiertag ist.
-b2y-u6-2|El ayuntamiento *puso en marcha* un plan de limpieza.|Die Stadt setzte einen Reinigungsplan in Gang.
-b2y-u6-3|*Dio por hecho* que yo pagaría.|Er sah es als selbstverständlich an, dass ich zahle.
-b2y-u6-4|Tuvo que *hacer frente a* muchas deudas.|Sie musste viele Schulden bewältigen.
-b2y-u6-5|Hay que *sacar provecho de* cada oportunidad.|Man muss jede Gelegenheit nutzen.
-b2y-u6-6|Si no *tomamos medidas*, será tarde.|Wenn wir keine Maßnahmen ergreifen, ist es zu spät.
-b2y-u6-7|El jurado *dio a conocer* el nombre del ganador.|Die Jury gab den Namen des Gewinners bekannt.
-b2y-u6-8|El informe *pone de manifiesto* los errores.|Der Bericht macht die Fehler deutlich.
-b2y-u6-9|Siempre me *echa la culpa a* mí.|Er gibt immer mir die Schuld.
-b2y-u6-11|La profesora *hizo hincapié en* la ortografía.|Die Lehrerin betonte die Rechtschreibung.
-b2y-u6-12|Le encanta *llevar la contraria*.|Er widerspricht liebend gern.
-b2y-u6-13|La boda *tuvo lugar* en un castillo.|Die Hochzeit fand in einem Schloss statt.
-b2y-u6-14|El reciclaje ha *cobrado importancia*.|Recycling hat an Bedeutung gewonnen.
-b2y-u6-15|Con tu ayuda *salimos adelante*.|Mit deiner Hilfe haben wir es geschafft.
-b2y-u6-16|*Me quedé en blanco* en el examen oral.|Ich hatte in der mündlichen Prüfung ein Blackout.
-b2y-u6-17|*Estaba a punto de* llamarte.|Ich wollte dich gerade anrufen.
-b2y-u6-18|*A raíz de* la denuncia, cerraron el local.|Infolge der Anzeige wurde das Lokal geschlossen.
-b2y-u6-19|*A la larga* te alegrarás.|Auf lange Sicht wirst du froh sein.
+b2k-u1-0|Hanno creato cento *posti di lavoro*.|Man hat hundert Arbeitsplätze geschaffen.
+b2k-u1-1|Il *personale* è stato ridotto della metà.|Die Belegschaft wurde halbiert.
+b2k-u1-2|Finalmente ho un *contratto a tempo indeterminato*.|Endlich habe ich einen unbefristeten Vertrag.
+b2k-u1-3|Le hanno offerto un *contratto a tempo determinato* di sei mesi.|Man bot ihr einen befristeten Vertrag für sechs Monate an.
+b2k-u1-4|Il *licenziamento* è arrivato senza preavviso.|Die Kündigung kam ohne Vorwarnung.
+b2k-u1-5|Se mi *licenziassero*, aprirei un'attività mia.|Wenn man mich entlassen würde, würde ich mein eigenes Geschäft aufmachen.
+b2k-u1-6|Al Sud la *disoccupazione* giovanile resta alta.|Im Süden bleibt die Jugendarbeitslosigkeit hoch.
+b2k-u1-7|Mio fratello *è disoccupato* da gennaio.|Mein Bruder ist seit Januar arbeitslos.
+b2k-u1-8|Lo *stipendio lordo* sembra alto, ma mancano le tasse.|Das Bruttogehalt wirkt hoch, aber es fehlen noch die Steuern.
+b2k-u1-9|Quanto prendi di *stipendio netto*?|Wie hoch ist dein Nettogehalt?
+b2k-u1-10|Vorrei che riducessero l'*orario di lavoro*.|Ich fände es gut, wenn man die Arbeitszeit verkürzen würde.
+b2k-u1-11|Aspetta una *promozione* da anni.|Sie wartet seit Jahren auf eine Beförderung.
+b2k-u1-12|L'*hanno promossa* a responsabile delle vendite.|Sie wurde zur Verkaufsleiterin befördert.
+b2k-u1-13|Al *colloquio di lavoro* era emozionatissimo.|Beim Vorstellungsgespräch war er furchtbar aufgeregt.
+b2k-u1-14|L'*imprenditrice* ha cominciato vendendo magliette.|Die Unternehmerin fing mit dem Verkauf von T-Shirts an.
+b2k-u1-15|Ha lasciato la banca per lavorare in una *startup*.|Er verließ die Bank, um in einem Start-up zu arbeiten.
+b2k-u1-16|La *concorrenza* vende le stesse cose a meno.|Die Konkurrenz verkauft dasselbe billiger.
+b2k-u1-17|I *profitti* sono raddoppiati in un anno.|Die Gewinne haben sich in einem Jahr verdoppelt.
+b2k-u1-18|Il negozio ha chiuso per le troppe *perdite*.|Der Laden schloss wegen zu hoher Verluste.
+b2k-u1-19|Se avessi dei soldi, li *investirei* nella tua idea.|Wenn ich Geld hätte, würde ich es in deine Idee investieren.
+b2k-u1-20|La formazione è il miglior *investimento*.|Bildung ist die beste Investition.
+b2k-u1-21|L'idraulico ci ha mandato un *preventivo* troppo alto.|Der Klempner hat uns einen zu hohen Kostenvoranschlag geschickt.
+b2k-u1-22|Oggi i macchinisti sono in *sciopero*.|Heute streiken die Lokführer.
+b2k-u1-23|Il *sindacato* tratta con la direzione.|Die Gewerkschaft verhandelt mit der Leitung.
+b2k-u1-24|Magari fosse più facile *conciliare lavoro e famiglia*!|Wäre es doch leichter, Beruf und Familie zu vereinbaren!
+b2k-u1-25|Il *telelavoro* mi fa risparmiare due ore al giorno.|Das Homeoffice spart mir zwei Stunden am Tag.
+b2k-u1-26|I *lavoratori autonomi* non guadagnano quando sono malati.|Selbstständige verdienen nichts, wenn sie krank sind.
+b2k-u2-0|La *ricerca* ha bisogno di tempo e denaro.|Forschung braucht Zeit und Geld.
+b2k-u2-1|La *ricercatrice* ha pubblicato i risultati a maggio.|Die Forscherin veröffentlichte die Ergebnisse im Mai.
+b2k-u2-2|La *scoperta* ha sorpreso tutta la squadra.|Die Entdeckung überraschte das ganze Team.
+b2k-u2-3|Entro giugno avranno concluso lo *studio clinico*.|Bis Juni werden sie die klinische Studie abgeschlossen haben.
+b2k-u2-4|Il *vaccino* protegge per dieci anni.|Der Impfstoff schützt zehn Jahre lang.
+b2k-u2-5|Sono contento che tu *ti sia vaccinata*.|Ich freue mich, dass du dich hast impfen lassen.
+b2k-u2-6|La *cura* dura tre settimane.|Die Behandlung dauert drei Wochen.
+b2k-u2-7|La sonnolenza è un *effetto collaterale* frequente.|Schläfrigkeit ist eine häufige Nebenwirkung.
+b2k-u2-8|L'asma è una *malattia cronica*.|Asthma ist eine chronische Krankheit.
+b2k-u2-9|Lavarsi le mani riduce il rischio di *contagio*.|Händewaschen verringert die Ansteckungsgefahr.
+b2k-u2-10|Mi *avrà contagiato* un compagno di scuola di mia figlia.|Mich wird wohl ein Mitschüler meiner Tochter angesteckt haben.
+b2k-u2-11|Ha chiesto un secondo parere sulla *diagnosi*.|Sie holte eine zweite Meinung zur Diagnose ein.
+b2k-u2-12|La *prevenzione* costa meno delle terapie.|Vorbeugung ist billiger als Therapien.
+b2k-u2-13|L'Italia ha un'alta *aspettativa di vita*.|Italien hat eine hohe Lebenserwartung.
+b2k-u2-14|Della *salute mentale* si parla ancora troppo poco.|Über psychische Gesundheit spricht man noch immer zu wenig.
+b2k-u2-15|Lavora in un *laboratorio* dell'università.|Er arbeitet in einem Labor der Universität.
+b2k-u2-16|Lo studio *dimostra* che camminare fa bene.|Die Studie beweist, dass Gehen gesund ist.
+b2k-u2-17|Spero che abbiano confermato l'*ipotesi*.|Ich hoffe, dass sie die Hypothese bestätigt haben.
+b2k-u2-18|I *progressi* della medicina sono incredibili.|Die Fortschritte der Medizin sind unglaublich.
+b2k-u2-19|Hanno mandato il *campione* di sangue in ospedale.|Sie schickten die Blutprobe ins Krankenhaus.
+b2k-u2-20|Il *sistema sanitario* è sotto pressione.|Das Gesundheitssystem steht unter Druck.
+b2k-u2-21|Questo farmaco si vende solo con *ricetta medica*.|Dieses Medikament gibt es nur auf Rezept.
+b2k-u2-22|Il medico mi *ha prescritto* un antibiotico.|Der Arzt hat mir ein Antibiotikum verschrieben.
+b2k-u2-23|Dopo l'incidente il *ricovero* è stato immediato.|Nach dem Unfall erfolgte die Aufnahme ins Krankenhaus sofort.
+b2k-u2-24|Fra un mese *ti sarai* già *rimesso*.|In einem Monat wirst du dich schon erholt haben.
+b2k-u3-0|Il *cambiamento climatico* riguarda tutti noi.|Der Klimawandel betrifft uns alle.
+b2k-u3-1|Il *riscaldamento globale* scioglie i ghiacciai delle Alpi.|Die Erderwärmung lässt die Alpengletscher schmelzen.
+b2k-u3-2|Se volassimo meno, le *emissioni* diminuirebbero.|Wenn wir weniger fliegen würden, würden die Emissionen sinken.
+b2k-u3-3|Hai calcolato la tua *impronta di carbonio*?|Hast du deinen CO₂-Fußabdruck berechnet?
+b2k-u3-4|Le *energie rinnovabili* creano occupazione.|Erneuerbare Energien schaffen Arbeitsplätze.
+b2k-u3-5|In Puglia si produce molta *energia eolica*.|In Apulien wird viel Windenergie erzeugt.
+b2k-u3-6|Con tutto questo sole, l'*energia solare* è una buona scelta.|Bei so viel Sonne ist Solarenergie eine gute Wahl.
+b2k-u3-7|Dipendiamo ancora dai *combustibili fossili*.|Wir hängen noch immer von fossilen Brennstoffen ab.
+b2k-u3-8|La *siccità* ha quasi prosciugato il Po.|Die Dürre hat den Po fast austrocknen lassen.
+b2k-u3-9|L'*alluvione* del 1966 danneggiò gravemente Firenze.|Die Überschwemmung von 1966 beschädigte Florenz schwer.
+b2k-u3-10|A causa di un *incendio boschivo* hanno chiuso la strada.|Wegen eines Waldbrands wurde die Straße gesperrt.
+b2k-u3-11|La *deforestazione* dell'Amazzonia preoccupa gli esperti.|Die Abholzung des Amazonas beunruhigt die Fachleute.
+b2k-u3-12|Le monocolture riducono la *biodiversità*.|Monokulturen verringern die Artenvielfalt.
+b2k-u3-13|L'orso marsicano è una *specie a rischio di estinzione*.|Der Marsische Braunbär ist eine vom Aussterben bedrohte Art.
+b2k-u3-14|Ogni famiglia produce troppi *rifiuti*.|Jeder Haushalt erzeugt zu viel Abfall.
+b2k-u3-15|In questo comune *si ricicla* quasi tutto.|In dieser Gemeinde wird fast alles recycelt.
+b2k-u3-16|*Riutilizziamo* i barattoli di vetro per le spezie.|Wir verwenden die Gläser für die Gewürze wieder.
+b2k-u3-17|L'*imballaggio* pesa più del prodotto.|Die Verpackung wiegt mehr als das Produkt.
+b2k-u3-18|Ci serve un modello più *sostenibile*.|Wir brauchen ein nachhaltigeres Modell.
+b2k-u3-19|La *sostenibilità* non dovrebbe essere un lusso.|Nachhaltigkeit sollte kein Luxus sein.
+b2k-u3-20|Il *risparmio energetico* comincia a casa.|Energiesparen beginnt zu Hause.
+b2k-u3-21|Se non *inquinassimo* così tanto, respireremmo meglio.|Wenn wir nicht so viel verschmutzen würden, könnten wir besser atmen.
+b2k-u3-22|D'inverno l'*inquinamento* nella Pianura Padana peggiora.|Im Winter nimmt die Verschmutzung in der Poebene zu.
+b2k-u3-23|L'*effetto serra* si studia già a scuola.|Der Treibhauseffekt wird schon in der Schule behandelt.
+b2k-u3-24|Questi *provvedimenti* arrivano troppo tardi.|Diese Maßnahmen kommen zu spät.
+b2k-u4-0|Il *governo* ha annunciato nuovi aiuti.|Die Regierung hat neue Hilfen angekündigt.
+b2k-u4-1|L'*opposizione* ha votato contro.|Die Opposition hat dagegen gestimmt.
+b2k-u4-2|Le *elezioni* politiche si tengono di norma ogni cinque anni.|Die Parlamentswahlen finden in der Regel alle fünf Jahre statt.
+b2k-u4-3|È importante che tutti *votino*.|Es ist wichtig, dass alle wählen gehen.
+b2k-u4-4|Il *voto* è segreto.|Die Stimmabgabe ist geheim.
+b2k-u4-5|La *deputata* è stata eletta per la terza volta.|Die Abgeordnete wurde zum dritten Mal gewählt.
+b2k-u4-6|La *Camera dei deputati* discute oggi la legge di bilancio.|Die Abgeordnetenkammer debattiert heute über das Haushaltsgesetz.
+b2k-u4-7|La *legge* è uguale per tutti.|Das Gesetz ist für alle gleich.
+b2k-u4-8|*Hanno approvato una legge* per proteggere i minori.|Man hat ein Gesetz zum Schutz von Minderjährigen verabschiedet.
+b2k-u4-9|Dopo dieci anni ha ottenuto la *cittadinanza* italiana.|Nach zehn Jahren hat sie die italienische Staatsbürgerschaft erhalten.
+b2k-u4-10|Lo studio è un *diritto*, non un privilegio.|Bildung ist ein Recht, kein Privileg.
+b2k-u4-11|L'*uguaglianza* si insegna fin da piccoli.|Gleichheit lehrt man von klein auf.
+b2k-u4-12|La *disuguaglianza* tra Nord e Sud è ancora forte.|Die Ungleichheit zwischen Nord und Süd ist noch immer groß.
+b2k-u4-13|La *manifestazione* è stata organizzata dagli studenti.|Die Demonstration wurde von den Studierenden organisiert.
+b2k-u4-14|Migliaia di medici *sono scesi in piazza* a Roma.|Tausende Ärzte sind in Rom auf die Straße gegangen.
+b2k-u4-15|La loro principale *rivendicazione* è un salario dignitoso.|Ihre Hauptforderung ist ein anständiger Lohn.
+b2k-u4-16|L'*immigrazione* ringiovanisce il Paese.|Die Einwanderung verjüngt das Land.
+b2k-u4-17|La lingua è la chiave dell'*integrazione*.|Die Sprache ist der Schlüssel zur Integration.
+b2k-u4-18|La *povertà* colpisce sempre più famiglie.|Die Armut trifft immer mehr Familien.
+b2k-u4-19|Nelle grandi città servono più *case popolari*.|In den Großstädten braucht man mehr Sozialwohnungen.
+b2k-u4-20|Il ministro si è dimesso per un caso di *corruzione*.|Der Minister trat wegen eines Korruptionsfalls zurück.
+b2k-u4-21|La *portavoce* non ha voluto rispondere alle domande.|Die Sprecherin wollte die Fragen nicht beantworten.
+b2k-u4-22|Secondo un *sondaggio*, la maggioranza è favorevole.|Laut einer Umfrage ist die Mehrheit dafür.
+b2k-u4-23|All'alba si è arrivati a un *accordo*.|Im Morgengrauen kam man zu einer Einigung.
+b2k-u4-24|La *riforma* è stata criticata da tutti.|Die Reform wurde von allen kritisiert.
+b2k-u5-0|Secondo il museo, quella sedia rotta è un'*opera d'arte*.|Laut Museum ist dieser kaputte Stuhl ein Kunstwerk.
+b2k-u5-1|Il *quadro* è appeso al contrario.|Das Gemälde hängt verkehrt herum.
+b2k-u5-2|La *scultura* è di bronzo.|Die Skulptur ist aus Bronze.
+b2k-u5-3|La *mostra* resterà aperta fino a marzo.|Die Ausstellung ist bis März geöffnet.
+b2k-u5-4|La *curatrice* ha scelto cinquanta fotografie.|Die Kuratorin wählte fünfzig Fotografien aus.
+b2k-u5-5|Ha scritto il *romanzo* in carcere.|Er schrieb den Roman im Gefängnis.
+b2k-u5-6|Alla fine il *protagonista* impazzisce.|Am Ende wird die Hauptfigur verrückt.
+b2k-u5-7|La *trama* è semplice, ma emoziona.|Die Handlung ist einfach, aber sie bewegt.
+b2k-u5-8|Non raccontarmi il *finale*!|Verrate mir nicht das Ende!
+b2k-u5-9|La *messa in scena* è molto moderna.|Die Inszenierung ist sehr modern.
+b2k-u5-10|L'attore si è ammalato il giorno della *prima*.|Der Schauspieler wurde am Tag der Premiere krank.
+b2k-u5-11|L'opera *debuttò* alla Scala di Milano.|Die Oper wurde an der Mailänder Scala uraufgeführt.
+b2k-u5-12|La *critica* è stata unanime: un disastro.|Die Kritik war einhellig: ein Desaster.
+b2k-u5-13|L'opera dei pupi siciliana è *patrimonio culturale* dell'umanità.|Das sizilianische Marionettentheater ist Kulturerbe der Menschheit.
+b2k-u5-14|I *biglietti d'ingresso* sono finiti in un'ora.|Die Eintrittskarten waren in einer Stunde weg.
+b2k-u5-15|La *colonna sonora* è più bella del film.|Der Soundtrack ist schöner als der Film.
+b2k-u5-16|Le *riprese* sono state interrotte dalla pioggia.|Die Dreharbeiten wurden durch den Regen unterbrochen.
+b2k-u5-17|È diventata *regista* senza aver studiato cinema.|Sie wurde Regisseurin, ohne Film studiert zu haben.
+b2k-u5-18|La prima *tiratura* è stata di mille copie.|Die erste Auflage umfasste tausend Exemplare.
+b2k-u5-19|Nessuno si aspettava che diventasse un *campione d'incassi*.|Niemand erwartete, dass es ein Kassenschlager würde.
+b2k-u5-20|È stato un omaggio *commovente*.|Es war eine bewegende Ehrung.
+b2k-u5-21|Le foto della guerra sono *sconvolgenti*.|Die Kriegsfotos sind erschütternd.
+b2k-u5-22|Il finale era del tutto *prevedibile*.|Das Ende war völlig vorhersehbar.
+b2k-u5-23|Il futurismo fu un'*avanguardia* italiana.|Der Futurismus war eine italienische Avantgarde.
+b2k-u5-24|Lorenzo de' Medici fu un grande *mecenate*.|Lorenzo de' Medici war ein großer Mäzen.
+b2k-u6-0|La *stampa* straniera ne parla da giorni.|Die ausländische Presse spricht seit Tagen darüber.
+b2k-u6-1|Molti leggono solo i *titoli di giornale*.|Viele lesen nur die Schlagzeilen.
+b2k-u6-2|Ha condiviso una *notizia falsa* senza accorgersene.|Sie teilte eine Falschmeldung, ohne es zu merken.
+b2k-u6-3|Questa *bufala* gira da anni.|Diese Ente kursiert seit Jahren.
+b2k-u6-4|Un bravo giornalista *verifica* sempre *le informazioni*.|Ein guter Journalist überprüft Informationen immer.
+b2k-u6-5|Qual è la *fonte* di questa notizia?|Was ist die Quelle dieser Nachricht?
+b2k-u6-6|Il *giornalista* ha protetto il suo informatore.|Der Journalist hat seinen Informanten geschützt.
+b2k-u6-7|Il *reportage* mostra la vita in carcere.|Die Reportage zeigt das Leben im Gefängnis.
+b2k-u6-8|La cantante non concede quasi mai *interviste*.|Die Sängerin gibt fast nie Interviews.
+b2k-u6-9|L'*editoriale* di oggi è molto critico.|Der heutige Leitartikel ist sehr kritisch.
+b2k-u6-10|Il programma è stato cancellato per i bassi *ascolti*.|Die Sendung wurde wegen schlechter Einschaltquoten abgesetzt.
+b2k-u6-11|L'*emittente* trasmette musica tutta la notte.|Der Sender spielt die ganze Nacht Musik.
+b2k-u6-12|*Trasmetteranno in diretta* la finale.|Das Finale wird live übertragen.
+b2k-u6-13|Passa ore sui *social network*.|Er verbringt Stunden in den sozialen Netzwerken.
+b2k-u6-14|L'*algoritmo* decide quello che vediamo.|Der Algorithmus entscheidet, was wir sehen.
+b2k-u6-15|Regaliamo la nostra *privacy* senza pensarci.|Wir verschenken unsere Privatsphäre, ohne nachzudenken.
+b2k-u6-16|Ha un milione di *follower* e nessun amico.|Er hat eine Million Follower und keinen Freund.
+b2k-u6-17|Il video del gatto è diventato *virale*.|Das Katzenvideo ging viral.
+b2k-u6-18|La *pubblicità* interrompe il video ogni minuto.|Die Werbung unterbricht das Video jede Minute.
+b2k-u6-19|Lo *spot* è più divertente della serie.|Der Werbespot ist lustiger als die Serie.
+b2k-u6-20|Senza *libertà di stampa* non c'è democrazia.|Ohne Pressefreiheit gibt es keine Demokratie.
+b2k-u6-21|La *censura* vietò la canzone.|Die Zensur verbot das Lied.
+b2k-u6-22|I giornali *riferiscono* di scontri in centro.|Die Zeitungen berichten von Zusammenstößen in der Innenstadt.
+b2k-u6-23|Il canale ha perso migliaia di *abbonati*.|Der Kanal hat Tausende Abonnenten verloren.
+b2k-u6-24|La *disinformazione* si diffonde più in fretta della verità.|Desinformation verbreitet sich schneller als die Wahrheit.
+b2x-u1-3|Non ha superato il *periodo di prova*.|Er hat die Probezeit nicht bestanden.
+b2x-u1-5|La *stagista* lavora quanto gli altri, ma guadagna pochissimo.|Die Praktikantin arbeitet so viel wie die anderen, verdient aber sehr wenig.
+b2x-u1-8|Il mio *collega* sta tutto il giorno al telefono.|Mein Kollege telefoniert den ganzen Tag.
+b2x-u1-10|La *scadenza* è venerdì a mezzogiorno.|Die Frist läuft am Freitagmittag ab.
+b2x-u1-11|È impossibile *rispettare* questa *scadenza*.|Es ist unmöglich, diese Frist einzuhalten.
+b2x-u1-12|Il dottore mi ha fatto un *certificato medico* di una settimana.|Der Arzt hat mich für eine Woche krankgeschrieben.
+b2x-u1-13|*È in malattia* da un mese per problemi alla schiena.|Sie ist seit einem Monat wegen Rückenproblemen krankgeschrieben.
+b2x-u1-14|È tornata al lavoro dopo il *congedo di maternità*.|Nach dem Mutterschaftsurlaub kehrte sie zur Arbeit zurück.
+b2x-u1-15|Grazie all'*orario flessibile* posso andare a prendere i bambini.|Dank der Gleitzeit kann ich die Kinder abholen.
+b2x-u1-16|Nessuno ci paga gli *straordinari*.|Niemand bezahlt uns die Überstunden.
+b2x-u1-17|*Si è licenziato* perché non gli aumentavano lo stipendio.|Er hat gekündigt, weil man sein Gehalt nicht erhöhte.
+b2x-u1-18|I giornali chiedono le *dimissioni* del ministro.|Die Zeitungen fordern den Rücktritt des Ministers.
+b2x-u1-19|Il *mercato del lavoro* richiede la conoscenza delle lingue.|Der Arbeitsmarkt verlangt Sprachkenntnisse.
+b2x-u1-20|Il *tasso di disoccupazione* è sceso al sei per cento.|Die Arbeitslosenquote ist auf sechs Prozent gesunken.
+b2x-u1-21|La *crisi economica* ha lasciato molti senza casa.|Die Wirtschaftskrise machte viele obdachlos.
+b2x-u1-22|Ci ha messo anni a pagare i *debiti*.|Er brauchte Jahre, um die Schulden abzuzahlen.
+b2x-u1-23|Con le *tasse* si finanziano le scuole.|Mit Steuern werden die Schulen finanziert.
+b2x-u1-24|Ci restano vent'anni di *mutuo*.|Wir haben noch zwanzig Jahre Hypothek.
+b2x-u2-0|L'*epidemia* si è diffusa in tutta la regione.|Die Epidemie hat sich in der ganzen Region ausgebreitet.
+b2x-u2-1|Durante la *pandemia* ho imparato a fare il pane.|Während der Pandemie habe ich gelernt, Brot zu backen.
+b2x-u2-3|Questo *batterio* si trasmette con l'acqua.|Dieses Bakterium wird über das Wasser übertragen.
+b2x-u2-4|La febbre è il primo *sintomo*.|Fieber ist das erste Symptom.
+b2x-u2-5|Molte persone *soffrono di* insonnia.|Viele Menschen leiden an Schlaflosigkeit.
+b2x-u2-7|Domani devo fare le *analisi del sangue* a digiuno.|Morgen muss ich nüchtern zur Blutuntersuchung.
+b2x-u2-8|La *chirurgia* moderna lascia pochi segni.|Die moderne Chirurgie hinterlässt kaum Spuren.
+b2x-u2-9|Domani mi *operano* al ginocchio.|Morgen werde ich am Knie operiert.
+b2x-u2-10|Si è svegliato dall'*anestesia* cantando.|Er wachte singend aus der Narkose auf.
+b2x-u2-11|L'hanno portato al *pronto soccorso* con la febbre alta.|Man brachte ihn mit hohem Fieber in die Notaufnahme.
+b2x-u2-12|Lo hanno portato in *barella* fino all'ambulanza.|Man trug ihn auf der Trage zum Krankenwagen.
+b2x-u2-14|L'*ambulatorio* chiude a mezzogiorno.|Die Praxis schließt mittags.
+b2x-u2-15|La *genetica* non spiega tutto.|Die Genetik erklärt nicht alles.
+b2x-u2-16|L'*esperimento* è fallito, ma abbiamo imparato molto.|Das Experiment ist gescheitert, aber wir haben viel gelernt.
+b2x-u2-20|La *teoria* non è ancora stata dimostrata.|Die Theorie wurde noch nicht bewiesen.
+b2x-u2-21|*Controlla* la scadenza prima di prendere la pastiglia.|Überprüf das Verfallsdatum, bevor du die Tablette nimmst.
+b2x-u2-22|Lo sport migliora il *benessere* generale.|Sport verbessert das allgemeine Wohlbefinden.
+b2x-u2-23|La *dipendenza* dal cellulare è un problema reale.|Handysucht ist ein echtes Problem.
+b2x-u3-0|A scuola si parla di *consumo responsabile*.|In der Schule spricht man über verantwortungsvollen Konsum.
+b2x-u3-2|I *prodotti biologici* di solito costano di più.|Bioprodukte sind meist teurer.
+b2x-u3-3|Hanno vietato la *plastica monouso*.|Einwegplastik wurde verboten.
+b2x-u3-4|L'odore della *discarica* arriva fino al paese.|Der Geruch der Mülldeponie zieht bis ins Dorf.
+b2x-u3-5|Lo *strato di ozono* si sta riprendendo.|Die Ozonschicht erholt sich.
+b2x-u3-6|Lo *scioglimento dei ghiacci* apre nuove rotte marittime.|Das Abschmelzen des Eises öffnet neue Seewege.
+b2x-u3-7|Se sale il *livello del mare*, Venezia è in pericolo.|Wenn der Meeresspiegel steigt, ist Venedig in Gefahr.
+b2x-u3-8|Il terremoto di Messina fu una terribile *catastrofe naturale*.|Das Erdbeben von Messina war eine schreckliche Naturkatastrophe.
+b2x-u3-9|L'*uragano* ha lasciato mezzo Paese senza luce.|Durch den Hurrikan war das halbe Land ohne Strom.
+b2x-u3-10|Durante l'*ondata di caldo* dormivamo sul balcone.|Während der Hitzewelle schliefen wir auf dem Balkon.
+b2x-u3-11|L'*esaurimento delle risorse* minaccia l'economia.|Die Erschöpfung der Ressourcen bedroht die Wirtschaft.
+b2x-u3-12|Milioni di persone non hanno *acqua potabile*.|Millionen Menschen haben kein Trinkwasser.
+b2x-u3-13|Non *sprecare* acqua per lavare la macchina.|Verschwende kein Wasser beim Autowaschen.
+b2x-u3-14|Questa app combatte lo *spreco alimentare*.|Diese App bekämpft Lebensmittelverschwendung.
+b2x-u3-15|La *mobilità sostenibile* ha bisogno di treni efficienti.|Nachhaltige Mobilität braucht gut funktionierende Züge.
+b2x-u3-16|Se i prezzi scendessero, comprerei un'*auto elettrica*.|Wenn die Preise sänken, würde ich ein Elektroauto kaufen.
+b2x-u3-17|C'era un furgone parcheggiato sulla *pista ciclabile*.|Auf dem Radweg parkte ein Lieferwagen.
+b2x-u3-18|Il *trasporto pubblico* dovrebbe essere gratuito.|Der öffentliche Verkehr sollte kostenlos sein.
+b2x-u3-19|La *sensibilizzazione* comincia a scuola.|Die Sensibilisierung beginnt in der Schule.
+b2x-u3-20|La campagna vuole *sensibilizzare* i turisti.|Die Kampagne will die Touristen sensibilisieren.
+b2x-u3-22|Un solo pesce può alterare l'*ecosistema*.|Ein einziger Fisch kann das Ökosystem verändern.
+b2x-u3-23|Nella *riserva naturale* vivono lupi e aquile.|Im Naturschutzgebiet leben Wölfe und Adler.
+b2x-u4-0|Ha fondato un *partito politico* tutto suo.|Er hat seine eigene Partei gegründet.
+b2x-u4-1|La *campagna elettorale* è costata milioni.|Der Wahlkampf hat Millionen gekostet.
+b2x-u4-2|La *candidata* ha evitato il tema delle tasse.|Die Kandidatin mied das Thema Steuern.
+b2x-u4-3|Nessun partito ha ottenuto la *maggioranza assoluta*.|Keine Partei erreichte die absolute Mehrheit.
+b2x-u4-4|La *coalizione* si è spaccata per un disaccordo.|Die Koalition zerbrach an einer Meinungsverschiedenheit.
+b2x-u4-5|Il *presidente* della Repubblica abita al Quirinale.|Der Präsident der Republik wohnt im Quirinalspalast.
+b2x-u4-6|La *ministra* ha negato che ci siano dei tagli.|Die Ministerin bestritt, dass es Kürzungen gebe.
+b2x-u4-8|Il *sindaco* ha inaugurato una rotatoria.|Der Bürgermeister hat einen Kreisverkehr eingeweiht.
+b2x-u4-9|La *democrazia* non si difende da sola.|Die Demokratie verteidigt sich nicht von selbst.
+b2x-u4-11|Anche la *libertà di espressione* ha dei limiti.|Auch die Meinungsfreiheit hat Grenzen.
+b2x-u4-12|Lavora per un'organizzazione per i *diritti umani*.|Sie arbeitet für eine Menschenrechtsorganisation.
+b2x-u4-13|Ha denunciato l'azienda per *discriminazione*.|Er hat die Firma wegen Diskriminierung angezeigt.
+b2x-u4-14|Il *razzismo* esiste anche nel calcio.|Rassismus gibt es auch im Fußball.
+b2x-u4-15|Criticano il *maschilismo* di certe canzoni.|Man kritisiert den Sexismus mancher Lieder.
+b2x-u4-16|Il *femminismo* difende la parità.|Der Feminismus tritt für Gleichberechtigung ein.
+b2x-u4-18|I *rifugiati* sono stati ospitati in una palestra.|Die Geflüchteten wurden in einer Turnhalle untergebracht.
+b2x-u4-19|Gli hanno concesso l'*asilo politico*.|Man hat ihm politisches Asyl gewährt.
+b2x-u4-21|L'*invecchiamento della popolazione* è una sfida per tutti.|Die Überalterung der Bevölkerung ist eine Herausforderung für alle.
+b2x-u4-22|La *natalità* italiana è tra le più basse d'Europa.|Die italienische Geburtenrate gehört zu den niedrigsten Europas.
+b2x-u4-23|Senza lo *stato sociale* ci sarebbe più povertà.|Ohne den Sozialstaat gäbe es mehr Armut.
+b2x-u5-1|Il *ritratto* non somiglia per niente al re.|Das Porträt sieht dem König überhaupt nicht ähnlich.
+b2x-u5-4|Firenze fu la culla del *Rinascimento*.|Florenz war die Wiege der Renaissance.
+b2x-u5-5|I suoi quadri pieni di sogni ricordano il *surrealismo*.|Seine Bilder voller Träume erinnern an den Surrealismus.
+b2x-u5-7|Il *poeta* morì povero e dimenticato.|Der Dichter starb arm und vergessen.
+b2x-u5-11|Il *personaggio* è ispirato a suo padre.|Die Figur ist an seinen Vater angelehnt.
+b2x-u5-12|L'*intreccio* del giallo è molto complicato.|Der Plot des Krimis ist sehr verwickelt.
+b2x-u5-14|La *sceneggiatura* è stata riscritta tre volte.|Das Drehbuch wurde dreimal umgeschrieben.
+b2x-u5-15|La prima *inquadratura* mostra una spiaggia deserta.|Die erste Einstellung zeigt einen menschenleeren Strand.
+b2x-u5-16|Il *cast* è pieno di volti noti.|Die Besetzung ist voller bekannter Gesichter.
+b2x-u5-17|Ritira i biglietti in *biglietteria*.|Hol die Karten an der Kasse ab.
+b2x-u5-18|Nel *cinema d'essai* danno un vecchio film di Fellini.|Im Programmkino läuft ein alter Film von Fellini.
+b2x-u5-19|L'*orchestra* è diretta da una donna.|Das Orchester wird von einer Frau dirigiert.
+b2x-u5-21|È caduto dal *palco* a metà canzone.|Er fiel mitten im Lied von der Bühne.
+b2x-u5-22|Il pubblico *ha applaudito* per dieci minuti.|Das Publikum hat zehn Minuten lang geklatscht.
+b2x-u5-24|È un romanzo *avvincente* dalla prima all'ultima pagina.|Es ist ein Roman, der von der ersten bis zur letzten Seite fesselt.
+b2x-u6-0|Mio nonno compra ancora il *quotidiano* in edicola.|Mein Großvater kauft die Tageszeitung noch am Kiosk.
+b2x-u6-1|La *stampa scandalistica* si è inventata una storia d'amore.|Die Boulevardpresse hat eine Romanze erfunden.
+b2x-u6-2|Ha scritto un *articolo di opinione* sugli esami.|Er hat einen Meinungsartikel über Prüfungen geschrieben.
+b2x-u6-3|Leggo la sua *rubrica* ogni domenica.|Ich lese ihre Kolumne jeden Sonntag.
+b2x-u6-4|La *redattrice* ha corretto il testo all'ultimo momento.|Die Redakteurin hat den Text in letzter Minute korrigiert.
+b2x-u6-5|La sua foto è finita in *prima pagina*.|Sein Foto landete auf der Titelseite.
+b2x-u6-6|L'allenatore ha abbandonato la *conferenza stampa*.|Der Trainer hat die Pressekonferenz verlassen.
+b2x-u6-7|L'azienda ha pubblicato un *comunicato* di due righe.|Die Firma hat eine zweizeilige Mitteilung veröffentlicht.
+b2x-u6-8|La rivista ha pagato molto per l'*esclusiva*.|Die Zeitschrift hat viel für die Exklusivmeldung bezahlt.
+b2x-u6-9|È illegale *diffondere* immagini private.|Private Bilder zu verbreiten ist illegal.
+b2x-u6-10|In tempo di guerra è difficile distinguere le notizie dalla *propaganda*.|In Kriegszeiten ist es schwer, Nachrichten von Propaganda zu unterscheiden.
+b2x-u6-12|L'*influencer* pubblicizza creme che non usa.|Die Influencerin wirbt für Cremes, die sie nicht benutzt.
+b2x-u6-14|Il suo hashtag è *di tendenza* da ieri sera.|Ihr Hashtag ist seit gestern Abend im Trend.
+b2x-u6-15|Il balletto *spopola* sul web da una settimana.|Der Tanz ist seit einer Woche der Renner im Netz.
+b2x-u6-17|Nessuno legge l'*informativa sulla privacy*.|Niemand liest die Datenschutzerklärung.
+b2x-u6-18|Non dare i tuoi *dati personali* al telefono.|Gib deine persönlichen Daten nicht am Telefon heraus.
+b2x-u6-19|Ha trovato la bici grazie a un'*inserzione* online.|Er hat das Fahrrad über eine Online-Anzeige gefunden.
+b2x-u6-20|Ascolto un *podcast* mentre cucino.|Ich höre beim Kochen einen Podcast.
+b2x-u6-21|Un'*ascoltatrice* ha telefonato in trasmissione.|Eine Hörerin rief in der Sendung an.
+b2x-u6-22|La RAI *manderà in onda* il documentario domani sera.|Die RAI wird den Dokumentarfilm morgen Abend ausstrahlen.
+b2x-u6-23|Le autorità *hanno oscurato* il sito.|Die Behörden haben die Website gesperrt.
+b2y-u1-1|Sono così *perfezionista* che non finisco mai niente.|Ich bin so perfektionistisch, dass ich nie etwas fertig bekomme.
+b2y-u1-3|Mio padre è *testardo* come un mulo.|Mein Vater ist stur wie ein Esel.
+b2y-u1-4|Il mio capo è stato molto *comprensivo* con me.|Mein Chef war sehr verständnisvoll zu mir.
+b2y-u1-5|La professoressa è *esigente*, ma giusta.|Die Lehrerin ist anspruchsvoll, aber gerecht.
+b2y-u1-6|È così *avaro* che riutilizza le bustine del tè.|Er ist so geizig, dass er Teebeutel wiederverwendet.
+b2y-u1-8|Il cameriere è stato molto *maleducato*.|Der Kellner war sehr unhöflich.
+b2y-u1-9|Sii *ragionevole* e non guidare stanotte.|Sei vernünftig und fahr heute Nacht nicht.
+b2y-u1-10|Sono stata *ingenua* e gli ho creduto.|Ich war naiv und habe ihm geglaubt.
+b2y-u1-11|La volpe è un animale *furbo*.|Der Fuchs ist ein schlaues Tier.
+b2y-u1-12|Da quando va in TV è diventato *presuntuoso*.|Seit er im Fernsehen auftritt, ist er eingebildet geworden.
+b2y-u1-13|Nonostante la fama è rimasta *umile*.|Trotz ihres Ruhms ist sie bescheiden geblieben.
+b2y-u1-14|Il portinaio è molto *pettegolo* e sa tutto di tutti.|Der Hausmeister ist sehr klatschsüchtig und weiß alles über alle.
+b2y-u1-16|*Si vanta della* macchina, ma non può permettersela.|Er gibt mit seinem Auto an, kann es sich aber nicht leisten.
+b2y-u1-18|*Si è scusato* con un mazzo di fiori.|Er hat sich mit einem Blumenstrauß entschuldigt.
+b2y-u1-19|Lei *mantiene* sempre *la parola*.|Sie hält immer ihr Wort.
+b2y-u4-0|La *gentrificazione* ha cacciato i residenti storici.|Die Gentrifizierung hat die alteingesessenen Bewohner vertrieben.
+b2y-u4-1|Il *centro storico* si visita meglio a piedi.|Die Altstadt erkundet man am besten zu Fuß.
+b2y-u4-4|I vicini hanno impedito lo *sfratto*.|Die Nachbarn haben die Zwangsräumung verhindert.
+b2y-u4-5|A Milano il *prezzo delle case* continua a salire.|In Mailand steigen die Wohnungspreise unaufhörlich.
+b2y-u4-6|La *bolla immobiliare* americana è scoppiata nel 2007.|Die amerikanische Immobilienblase platzte 2007.
+b2y-u4-11|L'*inquinamento acustico* non ci lascia dormire.|Die Lärmbelästigung lässt uns nicht schlafen.
+b2y-u4-13|È cresciuto in un *quartiere operaio* di Torino.|Er wuchs in einem Arbeiterviertel von Turin auf.
+b2y-u4-14|L'*urbanistica* deve pensare ai pedoni.|Die Stadtplanung muss an die Fußgänger denken.
+b2y-u4-15|Servono *alloggi a prezzi accessibili* perché i giovani possano andare a vivere da soli.|Es braucht bezahlbaren Wohnraum, damit junge Leute ausziehen können.
+b2y-u4-16|A quarant'anni *condivide* ancora *un appartamento* con altri.|Mit vierzig wohnt er immer noch in einer WG.
+b2y-u4-17|L'*esodo rurale* ha svuotato centinaia di borghi.|Die Landflucht hat Hunderte von Dörfern geleert.
+b2y-u4-18|Nelle *aree interne* dell'Appennino chiudono le scuole.|Im abgelegenen Binnenland des Apennins schließen die Schulen.
+b2y-u4-19|Molte *infrastrutture* sono state costruite per le Olimpiadi.|Ein Großteil der Infrastruktur wurde für die Olympischen Spiele gebaut.
+b2y-u5-0|Il *turismo di massa* ha cambiato Venezia.|Der Massentourismus hat Venedig verändert.
+b2y-u5-1|Il *turismo rurale* dà vita ai piccoli paesi.|Der Landtourismus belebt die kleinen Dörfer.
+b2y-u5-3|I *viaggiatori* aspettavano informazioni sul binario.|Die Reisenden warteten auf dem Bahnsteig auf Informationen.
+b2y-u5-4|In *alta stagione* i prezzi raddoppiano.|In der Hochsaison verdoppeln sich die Preise.
+b2y-u5-5|Se andassimo in *bassa stagione*, risparmieremmo molto.|Wenn wir in der Nebensaison fahren würden, würden wir viel sparen.
+b2y-u5-6|Con il *tutto incluso* nessuno esce dall'albergo.|Bei All-inclusive verlässt niemand das Hotel.
+b2y-u5-7|A Pasquetta è tradizione fare una *gita fuori porta*.|Am Ostermontag macht man traditionell einen Ausflug ins Grüne.
+b2y-u5-8|Pioveva così tanto che non abbiamo potuto *visitare i monumenti*.|Es regnete so sehr, dass wir keine Sehenswürdigkeiten besichtigen konnten.
+b2y-u5-11|Dopo la maturità *ha viaggiato zaino in spalla* per tre mesi.|Nach dem Abitur ist sie drei Monate mit dem Rucksack gereist.
+b2y-u5-12|Lo *shock culturale* è durato qualche settimana.|Der Kulturschock dauerte ein paar Wochen.
+b2y-u5-13|Ho fatto fatica ad *adattarmi* agli orari italiani.|Es fiel mir schwer, mich an die italienischen Zeiten anzupassen.
+b2y-u5-14|Il *reclamo* è stato respinto senza spiegazioni.|Die Beschwerde wurde ohne Erklärung abgelehnt.
+b2y-u5-15|Aspetto il *rimborso* da mesi.|Ich warte seit Monaten auf die Rückerstattung.
+b2y-u5-16|Se *avessimo disdetto* prima, non avremmo pagato nulla.|Hätten wir früher storniert, hätten wir nichts bezahlt.
+b2y-u5-17|Non trovano la nostra *prenotazione*.|Sie finden unsere Reservierung nicht.
+b2y-u5-18|L'*assicurazione di viaggio* copre il furto.|Die Reiseversicherung deckt Diebstahl ab.
+b2y-u5-19|La *guida turistica* si è persa con tutto il gruppo.|Der Reiseführer hat sich mit der ganzen Gruppe verlaufen.
+b2y-u6-0|Il progetto *è stato portato a termine* in due anni.|Das Projekt wurde in zwei Jahren durchgeführt.
+b2y-u6-1|*Tieni conto* del fatto che domani è festa.|Berücksichtige, dass morgen Feiertag ist.
+b2y-u6-2|Il Comune *ha dato il via a* un piano di pulizia.|Die Stadt hat einen Reinigungsplan in Gang gesetzt.
+b2y-u6-3|*Ha dato per scontato* che pagassi io.|Er sah es als selbstverständlich an, dass ich zahle.
+b2y-u6-4|Ha dovuto *far fronte a* molti debiti.|Sie musste viele Schulden bewältigen.
+b2y-u6-5|Sa *trarre vantaggio da* ogni situazione.|Sie weiß aus jeder Situation Nutzen zu ziehen.
+b2y-u6-6|Se non *prendiamo provvedimenti*, sarà troppo tardi.|Wenn wir keine Maßnahmen ergreifen, ist es zu spät.
+b2y-u6-7|La giuria *ha reso noto* il nome del vincitore.|Die Jury hat den Namen des Gewinners bekannt gegeben.
+b2y-u6-8|Il rapporto *mette in luce* gli errori.|Der Bericht macht die Fehler deutlich.
+b2y-u6-9|*Dà* sempre *la colpa a* me.|Er gibt immer mir die Schuld.
+b2y-u6-10|Non *mi ero reso conto* dell'ora.|Mir war gar nicht klar, wie spät es war.
+b2y-u6-11|L'insegnante *ha posto l'accento* sull'ortografia.|Die Lehrerin hat den Schwerpunkt auf die Rechtschreibung gelegt.
+b2y-u6-12|Gli piace un sacco *fare il bastian contrario*.|Er widerspricht liebend gern aus Prinzip.
+b2y-u6-14|La raccolta differenziata *ha acquistato importanza*.|Die Mülltrennung hat an Bedeutung gewonnen.
+b2y-u6-15|Con il tuo aiuto *ce la siamo cavata*.|Mit deiner Hilfe haben wir es geschafft.
+b2y-u6-16|All'orale *ho avuto un vuoto di memoria*.|In der mündlichen Prüfung hatte ich ein Blackout.
+b2y-u6-17|*Ero sul punto di* chiamarti.|Ich war kurz davor, dich anzurufen.
+b2y-u6-18|*In seguito a* una denuncia, il locale è stato chiuso.|Infolge einer Anzeige wurde das Lokal geschlossen.
+b2y-u6-19|*Alla lunga* sarai contento.|Auf lange Sicht wirst du froh sein.
+b2-lavoro-0|Aggiorna il tuo *curriculum* prima di inviarlo.|Aktualisiere deinen Lebenslauf, bevor du ihn abschickst.
+b2-lavoro-1|Tutto il *personale* ha ricevuto un cesto natalizio.|Die ganze Belegschaft hat einen Weihnachtskorb bekommen.
+b2-lavoro-2|Abbiamo dovuto *rimandare* la riunione a giovedì.|Wir mussten die Besprechung auf Donnerstag verschieben.
+b2-lavoro-3|Da anni *svolge* un ruolo importante in azienda.|Seit Jahren übt sie eine wichtige Funktion im Unternehmen aus.
 `;

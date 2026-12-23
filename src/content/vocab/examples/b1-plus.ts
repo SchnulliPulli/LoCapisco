@@ -1,695 +1,695 @@
 /** Eigene Beispielsätze zum B1-Ausbau (b1z). Zeile: Einheit-Position|Satz mit *Zielwort*|Übersetzung */
 export default `
-u1-0|Su *rendimiento* ha mejorado mucho desde Navidad.|Seine Leistung hat sich seit Weihnachten stark verbessert.
-u1-1|Los *docentes* se reúnen una vez al mes.|Die Lehrkräfte treffen sich einmal im Monat.
-u1-2|En el *recreo* los niños juegan al fútbol.|In der Pause spielen die Kinder Fußball.
-u1-3|La *jornada escolar* termina a las dos.|Der Schultag endet um zwei.
-u1-4|El *fracaso escolar* preocupa a muchas familias.|Das Schulversagen macht vielen Familien Sorgen.
-u1-5|Doy *clases particulares* de matemáticas para ganar algo de dinero.|Ich gebe Nachhilfe in Mathe, um etwas Geld zu verdienen.
-u1-6|Después de tres años en Lisboa, *domina* el portugués.|Nach drei Jahren in Lissabon beherrscht sie Portugiesisch.
-u1-7|Si practicas cada día, *progresarás* rápido.|Wenn du jeden Tag übst, wirst du schnell Fortschritte machen.
-u1-8|La profesora está contenta con tus *progresos*.|Die Lehrerin ist mit deinen Fortschritten zufrieden.
-u1-9|Con tanto ruido no puedo *concentrarme*.|Bei so viel Lärm kann ich mich nicht konzentrieren.
-u1-10|*Me distraigo* fácilmente con el móvil.|Ich lasse mich leicht vom Handy ablenken.
-u1-11|Marta es muy *aplicada* y siempre hace los deberes.|Marta ist sehr fleißig und macht immer die Hausaufgaben.
-u1-12|Mi primer profesor era muy *estricto*.|Mein erster Lehrer war sehr streng.
-u1-13|Todo el mundo *se equivoca* alguna vez.|Jeder irrt sich mal.
-u1-14|Tenemos que escribir una *redacción* sobre las vacaciones.|Wir müssen einen Aufsatz über die Ferien schreiben.
-u1-15|Antes del examen leo los *resúmenes*.|Vor der Prüfung lese ich die Zusammenfassungen.
-u1-16|¿Puedes *resumir* el libro en pocas palabras?|Kannst du das Buch in wenigen Worten zusammenfassen?
-u1-17|Siempre *subrayo* las ideas principales en rojo.|Ich unterstreiche die Hauptgedanken immer rot.
-u1-18|Hice un *esquema* para entender mejor el tema.|Ich habe eine Übersicht gemacht, um das Thema besser zu verstehen.
-u1-19|Mi hermana *investiga* en la universidad.|Meine Schwester forscht an der Universität.
-u1-20|El primer *trimestre* acaba en diciembre.|Das erste Trimester endet im Dezember.
-u1-21|*Se graduó* en Derecho el año pasado.|Sie hat letztes Jahr ihren Abschluss in Jura gemacht.
-u1-22|En vez de ir a la universidad, eligió la *formación profesional*.|Statt an die Uni zu gehen, entschied er sich für eine Berufsausbildung.
-u1-23|Quiero *especializarme en* cocina vegetariana.|Ich möchte mich auf vegetarische Küche spezialisieren.
-u1-24|*Dejó los estudios* para trabajar con su padre.|Er brach das Studium ab, um mit seinem Vater zu arbeiten.
-u1-25|Nunca *falta a clase*, ni cuando llueve.|Er fehlt nie im Unterricht, nicht einmal bei Regen.
-u1-26|Para aprender un instrumento hace falta *disciplina*.|Um ein Instrument zu lernen, braucht man Disziplin.
-u1-27|Como *castigo*, no pudo salir el sábado.|Zur Strafe durfte er am Samstag nicht ausgehen.
-u1-28|Sus padres lo *castigaron* sin videojuegos.|Seine Eltern bestraften ihn mit Videospielverbot.
-u1-29|Eres *capaz* de hacerlo tú solo.|Du bist fähig, es allein zu schaffen.
-u1-30|Tiene mucho *talento* para el dibujo.|Sie hat großes Talent zum Zeichnen.
-u1-31|Los domingos *suelo* desayunar tarde.|Sonntags frühstücke ich normalerweise spät.
-u1-32|No *me acostumbro a* cenar a las diez.|Ich gewöhne mich nicht daran, um zehn zu Abend zu essen.
-u1-33|Me gustó tanto la película que la *volví a ver*.|Der Film gefiel mir so gut, dass ich ihn noch einmal sah.
-u1-34|¿*Sigues viviendo* en Bilbao?|Wohnst du immer noch in Bilbao?
-u1-35|*Al principio* no entendía nada.|Am Anfang verstand ich nichts.
-u1-36|*Por último*, añade un poco de sal.|Zuletzt gib etwas Salz dazu.
-u1-37|Mi abuelo cuenta siempre la misma *anécdota*.|Mein Opa erzählt immer dieselbe Anekdote.
-u1-38|Cada noche le leo un *cuento* a mi hija.|Jeden Abend lese ich meiner Tochter eine Geschichte vor.
-u1-39|El *narrador* de la novela es un perro.|Der Erzähler des Romans ist ein Hund.
-u1-40|Todo *sucedió* muy deprisa.|Alles geschah sehr schnell.
-u1-41|¿Qué *ocurrió* anoche en tu calle?|Was ist gestern Nacht in deiner Straße passiert?
-u2-0|El *terremoto* duró solo unos segundos.|Das Erdbeben dauerte nur ein paar Sekunden.
-u2-1|La *erupción* del volcán obligó a cerrar el aeropuerto.|Der Vulkanausbruch zwang zur Schließung des Flughafens.
-u2-2|Esta noche habrá una *tormenta* fuerte.|Heute Nacht wird es ein heftiges Gewitter geben.
-u2-3|Un *rayo* cayó en el árbol más alto.|Ein Blitz schlug in den höchsten Baum ein.
-u2-4|Mi perro tiene miedo de los *truenos*.|Mein Hund hat Angst vor dem Donner.
-u2-5|Por la *nevada* no hubo clase.|Wegen des Schneefalls fiel der Unterricht aus.
-u2-6|La *ola de frío* llegará el jueves.|Die Kältewelle wird am Donnerstag kommen.
-u2-7|Según el *pronóstico*, mañana lloverá.|Laut Vorhersage wird es morgen regnen.
-u2-8|El cielo estará *despejado* todo el día.|Der Himmel wird den ganzen Tag wolkenlos sein.
-u2-9|España y Portugal forman la *península* ibérica.|Spanien und Portugal bilden die Iberische Halbinsel.
-u2-10|Paseamos por la *orilla* del río.|Wir spazierten am Flussufer entlang.
-u2-11|Detrás de la casa hay un *arroyo*.|Hinter dem Haus ist ein Bach.
-u2-12|En la *laguna* viven muchos flamencos.|In der Lagune leben viele Flamingos.
-u2-13|Caminamos tres horas para ver la *cascada*.|Wir wanderten drei Stunden, um den Wasserfall zu sehen.
-u2-14|Los *glaciares* serán más pequeños cada año.|Die Gletscher werden jedes Jahr kleiner werden.
-u2-15|La *fauna* de esta isla es única.|Die Tierwelt dieser Insel ist einzigartig.
-u2-16|En primavera la *flora* de la sierra es preciosa.|Im Frühling ist die Pflanzenwelt des Gebirges wunderschön.
-u2-17|Han *talado* cientos de árboles para hacer la carretera.|Man hat Hunderte Bäume gefällt, um die Straße zu bauen.
-u2-18|La *marea negra* mató a miles de aves.|Die Ölpest tötete Tausende von Vögeln.
-u2-19|El *vidrio* va en el contenedor verde.|Glas kommt in den grünen Container.
-u2-20|Tenemos que *reducir* el uso del coche.|Wir müssen die Autonutzung verringern.
-u2-21|No *desperdicies* el agua, por favor.|Verschwende bitte kein Wasser.
-u2-22|Tirar tanta comida es un *desperdicio*.|So viel Essen wegzuwerfen ist eine Verschwendung.
-u2-23|El *consumo* de carne ha bajado.|Der Fleischkonsum ist gesunken.
-u2-24|Mis vecinos han puesto *paneles solares* en el tejado.|Meine Nachbarn haben Solarmodule auf dem Dach angebracht.
-u2-25|El precio del *combustible* subirá otra vez.|Der Kraftstoffpreis wird wieder steigen.
-u2-26|Muchos países dependen del *petróleo*.|Viele Länder hängen vom Erdöl ab.
-u2-27|Si viajas en tren, tu *huella ecológica* es menor.|Wenn du mit dem Zug reist, ist dein ökologischer Fußabdruck kleiner.
-u2-28|Compro verdura *ecológica* en el mercado.|Ich kaufe Biogemüse auf dem Markt.
-u2-29|El fuego *destruyó* parte del bosque.|Das Feuer zerstörte einen Teil des Waldes.
-u2-30|Si no hacemos nada, muchas playas *desaparecerán*.|Wenn wir nichts tun, werden viele Strände verschwinden.
-u2-31|Pocas plantas *sobreviven* en el desierto.|Wenige Pflanzen überleben in der Wüste.
-u2-32|La *supervivencia* del lince depende de nosotros.|Das Überleben des Luchses hängt von uns ab.
-u2-33|La contaminación *amenaza* la vida en el mar.|Die Verschmutzung bedroht das Leben im Meer.
-u2-34|El plástico es una *amenaza* para las tortugas.|Plastik ist eine Bedrohung für die Schildkröten.
-u2-35|En este parque hay caballos *salvajes*.|In diesem Park gibt es Wildpferde.
-u2-36|El lobo defiende su *territorio*.|Der Wolf verteidigt sein Revier.
-u2-37|El agua cubre gran parte de la *superficie* de la Tierra.|Wasser bedeckt einen großen Teil der Erdoberfläche.
-u2-38|La torre tiene cien metros de *altura*.|Der Turm ist hundert Meter hoch.
-u2-39|El pueblo está *rodeado de* montañas.|Das Dorf ist von Bergen umgeben.
-u2-40|Nadie puede *predecir* el futuro.|Niemand kann die Zukunft vorhersagen.
-u2-41|Sus *predicciones* casi nunca se cumplen.|Seine Vorhersagen treffen fast nie ein.
-u2-42|*En caso de* incendio, no use el ascensor.|Im Brandfall den Aufzug nicht benutzen.
-u3-0|Le tengo mucho *cariño* a mi tía.|Ich habe meine Tante sehr lieb.
-u3-1|Tu perro es muy *cariñoso*.|Dein Hund ist sehr anhänglich.
-u3-2|Me *abrazó* y me deseó suerte.|Sie umarmte mich und wünschte mir Glück.
-u3-3|Se *besaron* por primera vez en la playa.|Sie küssten sich zum ersten Mal am Strand.
-u3-4|Dale un *beso* a tu madre de mi parte.|Gib deiner Mutter einen Kuss von mir.
-u3-5|Los abuelos siempre *miman* a los nietos.|Großeltern verwöhnen immer die Enkel.
-u3-6|Te voy a contar un *secreto*.|Ich verrate dir ein Geheimnis.
-u3-7|Luis no sabe *guardar un secreto*.|Luis kann kein Geheimnis für sich behalten.
-u3-8|Puedes *contar con* nosotros para la mudanza.|Beim Umzug kannst du auf uns zählen.
-u3-9|Descubrí que todo había sido una *mentira*.|Ich fand heraus, dass alles eine Lüge gewesen war.
-u3-10|No le creas, es un *mentiroso*.|Glaub ihm nicht, er ist ein Lügner.
-u3-11|Me *engañaron* con el precio.|Sie haben mich beim Preis betrogen.
-u3-12|Su mejor amigo lo había *traicionado*.|Sein bester Freund hatte ihn verraten.
-u3-13|Ya te lo he *perdonado*.|Ich habe es dir schon verziehen.
-u3-14|Le *pedí perdón* por llegar tarde.|Ich bat sie um Verzeihung, weil ich zu spät kam.
-u3-15|Acepté sus *disculpas* enseguida.|Ich nahm seine Entschuldigung sofort an.
-u3-16|Hablando se resuelven muchos *conflictos*.|Durch Reden lösen sich viele Konflikte.
-u3-17|Rompieron por culpa de los *celos*.|Sie trennten sich wegen der Eifersucht.
-u3-18|Es tan *envidiosa* que nunca se alegra por nadie.|Sie ist so neidisch, dass sie sich nie für jemanden freut.
-u3-19|*Tengo envidia* de tus vacaciones.|Ich bin neidisch auf deinen Urlaub.
-u3-20|Es un amigo *leal* que nunca falla.|Er ist ein treuer Freund, auf den immer Verlass ist.
-u3-21|Prefiero que seas *honesto* conmigo.|Mir ist lieber, du bist ehrlich zu mir.
-u3-22|*Desconfío de* la gente que habla mal de todos.|Ich misstraue Leuten, die über alle schlecht reden.
-u3-23|Mi hermana es más *extrovertida* que yo.|Meine Schwester ist kontaktfreudiger als ich.
-u3-24|De niño era muy *introvertido*.|Als Kind war er sehr introvertiert.
-u3-25|No seas *cabezota* y escúchame.|Sei nicht so dickköpfig und hör mir zu.
-u3-26|En la peluquería siempre *cotilleamos* un rato.|Beim Friseur tratschen wir immer ein bisschen.
-u3-27|Tu novio me *cae bien*.|Dein Freund ist mir sympathisch.
-u3-28|A Ana le *cae mal* su jefe.|Ana findet ihren Chef unsympathisch.
-u3-29|No *tenemos* nada *en común*.|Wir haben nichts gemeinsam.
-u3-30|*Te pareces a* tu padre.|Du siehst deinem Vater ähnlich.
-u3-31|En aquella fiesta intentó *ligar* con todas.|Auf jener Party versuchte er, mit allen zu flirten.
-u3-32|Hace dos años que *sale con* Pablo.|Sie ist seit zwei Jahren mit Pablo zusammen.
-u3-33|Lo nuestro fue un *flechazo*.|Bei uns war es Liebe auf den ersten Blick.
-u3-34|Una *relación a distancia* no es fácil.|Eine Fernbeziehung ist nicht einfach.
-u3-35|Tras la *ruptura* se fue a vivir con su hermano.|Nach der Trennung zog er zu seinem Bruder.
-u3-36|Me *dejó plantada* en la puerta del cine.|Er hat mich vor dem Kino versetzt.
-u3-37|Nunca *nos ponemos de acuerdo* sobre la película.|Wir einigen uns nie auf den Film.
-u3-38|Tengo un *compromiso* familiar esta tarde.|Ich habe heute Nachmittag eine familiäre Verpflichtung.
-u3-39|*Se comprometió a* llamarnos cada semana.|Er verpflichtete sich, uns jede Woche anzurufen.
-u3-40|¿Me *haces un favor*?|Tust du mir einen Gefallen?
-u3-41|Te lo presté en mayo y no me lo has *devuelto*.|Ich habe es dir im Mai geliehen und du hast es mir nicht zurückgegeben.
-u3-42|¿Me *prestas* tu bici? – Sí, te la presto.|Leihst du mir dein Fahrrad? – Ja, ich leihe es dir.
-u3-43|Le *pedí prestada* una chaqueta a mi prima.|Ich lieh mir von meiner Cousine eine Jacke.
-u3-44|Se fue sin *dar las gracias*.|Er ging, ohne sich zu bedanken.
-u3-45|Mis amigos me *animaron* cuando suspendí.|Meine Freunde munterten mich auf, als ich durchfiel.
-u3-46|Nadie podía *consolar* al niño.|Niemand konnte das Kind trösten.
-u3-47|*Convivimos* tres estudiantes y un gato.|Wir wohnen zu viert zusammen: drei Studenten und eine Katze.
-u3-48|El *trato* con los vecinos es muy amable.|Der Umgang mit den Nachbarn ist sehr freundlich.
-u3-49|En España casi todos se *tutean*.|In Spanien duzen sich fast alle.
-u4-0|Durante el *embarazo* no bebió alcohol.|Während der Schwangerschaft trank sie keinen Alkohol.
-u4-1|Mi prima *dio a luz* a dos niñas.|Meine Cousine brachte zwei Mädchen zur Welt.
-u4-2|El *parto* duró seis horas.|Die Entbindung dauerte sechs Stunden.
-u4-3|El *bebé* duerme toda la noche.|Das Baby schläft die ganze Nacht durch.
-u4-4|Cámbiale el *pañal*, por favor.|Wechsle ihm bitte die Windel.
-u4-5|*Adoptaron* a un niño de tres años.|Sie adoptierten einen dreijährigen Jungen.
-u4-6|La *adopción* tardó casi cuatro años.|Die Adoption dauerte fast vier Jahre.
-u4-7|Quedó *huérfano* a los diez años.|Er wurde mit zehn Jahren Waise.
-u4-8|Los *gemelos* llevan siempre ropa diferente.|Die Zwillinge tragen immer unterschiedliche Kleidung.
-u4-9|Mi tío es también mi *padrino*.|Mein Onkel ist auch mein Taufpate.
-u4-10|La *madrina* le regaló una medalla.|Die Taufpatin schenkte ihm ein Medaillon.
-u4-11|En el *bautizo* se comió muy bien.|Bei der Taufe gab es sehr gutes Essen.
-u4-12|Todo el pueblo fue al *entierro*.|Das ganze Dorf ging zur Beerdigung.
-u4-13|El *funeral* se celebró en la iglesia del barrio.|Die Trauerfeier fand in der Kirche des Viertels statt.
-u4-14|El perro ha *enterrado* un hueso en el jardín.|Der Hund hat einen Knochen im Garten vergraben.
-u4-15|Murió sin hacer *testamento*.|Er starb, ohne ein Testament zu machen.
-u4-16|*Heredó* la casa de sus abuelos.|Sie erbte das Haus ihrer Großeltern.
-u4-17|Los hermanos discutieron por la *herencia*.|Die Geschwister stritten um das Erbe.
-u4-18|Mis *antepasados* eran pescadores.|Meine Vorfahren waren Fischer.
-u4-19|Se desconoce el *origen* de esta tradición.|Der Ursprung dieser Tradition ist unbekannt.
-u4-20|En los años sesenta se *emigraba* mucho a Alemania.|In den Sechzigern wanderte man viel nach Deutschland aus.
-u4-21|La familia *se estableció* en Buenos Aires.|Die Familie ließ sich in Buenos Aires nieder.
-u4-22|*Nos instalamos en* Málaga hace un año.|Wir haben uns vor einem Jahr in Málaga niedergelassen.
-u4-23|Pasaron la *luna de miel* en Costa Rica.|Sie verbrachten die Flitterwochen in Costa Rica.
-u4-24|Su *matrimonio* duró cuarenta años.|Ihre Ehe dauerte vierzig Jahre.
-u4-25|Después del *divorcio* siguieron siendo amigos.|Nach der Scheidung blieben sie Freunde.
-u4-26|Mis padres *se separaron* cuando yo tenía ocho años.|Meine Eltern trennten sich, als ich acht war.
-u4-27|La *separación* fue difícil para todos.|Die Trennung war für alle schwer.
-u4-28|No es fácil *educar* a un hijo.|Es ist nicht einfach, ein Kind zu erziehen.
-u4-29|La *crió* su abuela.|Ihre Großmutter hat sie großgezogen.
-u4-30|Me llevo muy bien con mi *padrastro*.|Ich verstehe mich sehr gut mit meinem Stiefvater.
-u4-31|En los cuentos la *madrastra* siempre es mala.|In Märchen ist die Stiefmutter immer böse.
-u4-32|Soy *hijo único*, pero tengo muchos primos.|Ich bin Einzelkind, habe aber viele Cousins.
-u4-33|Los *adolescentes* necesitan dormir más.|Teenager brauchen mehr Schlaf.
-u4-34|Ayuda a esa *anciana* a cruzar la calle.|Hilf der alten Dame über die Straße.
-u4-35|Hay descuentos para la *tercera edad*.|Es gibt Ermäßigungen für Senioren.
-u4-36|Mi abuela *cumple años* el mismo día que yo.|Meine Oma hat am selben Tag Geburtstag wie ich.
-u4-37|En España se es *mayor de edad* a los dieciocho.|In Spanien ist man mit achtzehn volljährig.
-u4-38|No se vende alcohol a *menores de edad*.|An Minderjährige wird kein Alkohol verkauft.
-u4-39|Vivió una *década* en el extranjero.|Er lebte ein Jahrzehnt im Ausland.
-u4-40|La casa se construyó *a mediados de* siglo.|Das Haus wurde Mitte des Jahrhunderts gebaut.
-u4-41|Volveré *a finales de* mes.|Ich komme Ende des Monats zurück.
-u4-42|Se casaron *a principios de* junio.|Sie heirateten Anfang Juni.
-u4-43|*En aquella época* se escribían muchas cartas.|Damals schrieb man viele Briefe.
-u4-44|Desde pequeña *destacó* en el deporte.|Schon als Kind ragte sie im Sport heraus.
-u4-45|*Alcanzó* la fama con su segunda novela.|Mit ihrem zweiten Roman erlangte sie Berühmtheit.
-u4-46|*Triunfó* como actor en México.|Er hatte als Schauspieler in Mexiko Erfolg.
-u4-47|Su primer negocio *fracasó*.|Sein erstes Geschäft scheiterte.
-u4-48|Aprendemos mucho de los *fracasos*.|Wir lernen viel aus Misserfolgen.
-u4-49|Piénsalo bien antes de *tomar una decisión*.|Denk gut nach, bevor du eine Entscheidung triffst.
-u4-50|*Aprovecha* el tiempo mientras seas joven.|Nutze die Zeit, solange du jung bist.
-u4-51|No *me arrepiento de* nada.|Ich bereue nichts.
-u4-52|Ha *superado* una enfermedad muy grave.|Sie hat eine sehr schwere Krankheit überwunden.
-u5-0|*Sueño con* tener una casa junto al mar.|Ich träume von einem Haus am Meer.
-u5-1|No pierdas la *esperanza*.|Verlier nicht die Hoffnung.
-u5-2|¿*Te animas a* venir con nosotros?|Hast du Lust, mit uns mitzukommen?
-u5-3|Un poco de música me sube el *ánimo*.|Ein bisschen Musik hebt meine Stimmung.
-u5-4|Hay que ponerse metas *realistas*.|Man muss sich realistische Ziele setzen.
-u5-5|Su *ambición* es dirigir un hospital.|Ihr Ehrgeiz ist es, ein Krankenhaus zu leiten.
-u5-6|Lo hizo contra su *voluntad*.|Er tat es gegen seinen Willen.
-u5-7|Para dejar el azúcar hace falta *fuerza de voluntad*.|Um auf Zucker zu verzichten, braucht man Willenskraft.
-u5-8|No me gusta *hacer planes* con tanta antelación.|Ich mache ungern so weit im Voraus Pläne.
-u5-9|Ojalá pueda *realizar* mis sueños.|Hoffentlich kann ich meine Träume verwirklichen.
-u5-10|Terminar la carrera fue un gran *logro*.|Das Studium abzuschließen war ein großer Erfolg.
-u5-11|Aprobó al tercer *intento*.|Er bestand beim dritten Versuch.
-u5-12|No quiero que *te rindas* ahora.|Ich will nicht, dass du jetzt aufgibst.
-u5-13|Tuvo que *renunciar a* sus vacaciones.|Sie musste auf ihren Urlaub verzichten.
-u5-14|Es mejor que *pospongamos* el viaje.|Es ist besser, wenn wir die Reise verschieben.
-u5-15|Mi *prioridad* es la familia.|Meine Priorität ist die Familie.
-u5-16|Espero que respetes mi *decisión*.|Ich hoffe, du respektierst meine Entscheidung.
-u5-17|Es *dudoso* que lleguemos a tiempo.|Es ist zweifelhaft, dass wir rechtzeitig ankommen.
-u5-18|Soy tan *indeciso* que nunca sé qué pedir.|Ich bin so unentschlossen, dass ich nie weiß, was ich bestellen soll.
-u5-19|Has hecho una buena *elección*.|Du hast eine gute Wahl getroffen.
-u5-20|Te *recomiendo* que pruebes la tortilla.|Ich empfehle dir, die Tortilla zu probieren.
-u5-21|Fuimos a ese bar por *recomendación* de Eva.|Wir gingen auf Evas Empfehlung in diese Bar.
-u5-22|¿Tienes alguna *sugerencia* para el regalo?|Hast du einen Vorschlag für das Geschenk?
-u5-23|El médico le *ordenó* que descansara.|Der Arzt wies ihn an, sich auszuruhen.
-u5-24|Nadie te *obliga a* venir.|Niemand zwingt dich zu kommen.
-u5-25|Es *obligatorio* que todos lleven casco.|Es ist Pflicht, dass alle einen Helm tragen.
-u5-26|La lluvia nos *impidió* salir.|Der Regen hinderte uns daran, hinauszugehen.
-u5-27|Quiero *evitar* que haya problemas.|Ich möchte vermeiden, dass es Probleme gibt.
-u5-28|Está *prohibido* hacer fotos en el museo.|Es ist verboten, im Museum zu fotografieren.
-u5-29|Cogió el coche sin *pedir permiso*.|Er nahm das Auto, ohne um Erlaubnis zu bitten.
-u5-30|Mis padres no me *dan permiso* para ir al festival.|Meine Eltern erlauben mir nicht, zum Festival zu gehen.
-u5-31|Ojalá *tengas suerte* en el examen.|Hoffentlich hast du Glück in der Prüfung.
-u5-32|Le di la *enhorabuena* por su nuevo trabajo.|Ich gratulierte ihr zu ihrer neuen Arbeit.
-u5-33|Todos la *felicitaron* por el premio.|Alle gratulierten ihr zu dem Preis.
-u5-34|*Brindemos* por los novios.|Stoßen wir auf das Brautpaar an.
-u5-35|Tienes mala cara. ¡*Que te mejores*!|Du siehst schlecht aus. Gute Besserung!
-u5-36|¡Suerte mañana, *que te vaya bien*!|Viel Glück morgen, alles Gute!
-u5-37|Buenas noches, *que descanses*.|Gute Nacht, schlaf gut.
-u5-38|Vámonos *antes de que* empiece a llover.|Gehen wir, bevor es zu regnen anfängt.
-u5-39|*Después de que* cenemos, vemos la serie.|Nachdem wir zu Abend gegessen haben, sehen wir die Serie.
-u5-40|No me iré *hasta que* me digas la verdad.|Ich gehe nicht, bis du mir die Wahrheit sagst.
-u5-41|Te lo explico otra vez *para que* lo entiendas.|Ich erkläre es dir noch einmal, damit du es verstehst.
-u5-42|Salió *sin que* nadie lo viera.|Er ging hinaus, ohne dass ihn jemand sah.
-u5-43|Puedes venir *siempre que* quieras.|Du kannst kommen, wann immer du willst.
-u5-44|Te llamaré *tan pronto como* llegue.|Ich rufe dich an, sobald ich ankomme.
-u5-45|Yo cocino; *mientras tanto*, pon la mesa.|Ich koche; deck du inzwischen den Tisch.
-u5-46|*A largo plazo* me gustaría vivir en el campo.|Langfristig würde ich gern auf dem Land leben.
-u5-47|*A corto plazo* no habrá cambios.|Kurzfristig wird es keine Änderungen geben.
-u5-48|*Tarde o temprano* lo conseguirás.|Früher oder später wirst du es schaffen.
-u5-49|*Algún día* daré la vuelta al mundo.|Eines Tages werde ich um die Welt reisen.
-u5-50|*Poco a poco* voy entendiendo más.|Nach und nach verstehe ich mehr.
-u5-51|Sueña con *montar un negocio* de bicicletas.|Er träumt davon, ein Fahrradgeschäft aufzumachen.
-u5-52|*Aspira a* ser directora algún día.|Sie strebt danach, eines Tages Direktorin zu sein.
-u5-53|No *me imagino* la vida sin música.|Ich kann mir das Leben ohne Musik nicht vorstellen.
-u6-0|Siempre leo primero la *sección* de deportes.|Ich lese immer zuerst den Sportteil.
-u6-1|La *reportera* habló con los vecinos.|Die Reporterin sprach mit den Nachbarn.
-u6-2|El *suceso* ocurrió de madrugada.|Der Vorfall ereignete sich am frühen Morgen.
-u6-3|Mi padre ve el *telediario* todas las noches.|Mein Vater sieht jeden Abend die Nachrichten.
-u6-4|El *presentador* se equivocó de nombre.|Der Moderator vertat sich beim Namen.
-u6-5|El partido se *emite* a las nueve.|Das Spiel wird um neun übertragen.
-u6-6|Vimos el concierto *en directo*.|Wir sahen das Konzert live.
-u6-7|Ganó mil euros en un *concurso*.|Sie gewann tausend Euro in einer Quizshow.
-u6-8|Solo me falta el último *capítulo*.|Mir fehlt nur noch die letzte Folge.
-u6-9|La segunda *temporada* es mejor que la primera.|Die zweite Staffel ist besser als die erste.
-u6-10|Anoche vi un *documental* sobre pulpos.|Gestern Abend sah ich eine Doku über Kraken.
-u6-11|Una *oyente* llamó al programa.|Eine Hörerin rief in der Sendung an.
-u6-12|El periódico ha perdido muchos *lectores*.|Die Zeitung hat viele Leser verloren.
-u6-13|Mañana *comentamos* los resultados.|Morgen besprechen wir die Ergebnisse.
-u6-14|Algunos *comentarios* eran muy desagradables.|Einige Kommentare waren sehr unangenehm.
-u6-15|Creo que esa noticia es *falsa*.|Ich glaube, diese Nachricht ist falsch.
-u6-16|Es una historia *verdadera*.|Es ist eine wahre Geschichte.
-u6-17|No creo que ese periódico sea *imparcial*.|Ich glaube nicht, dass diese Zeitung unparteiisch ist.
-u6-18|Dicen que la foto está *manipulada*.|Man sagt, das Foto sei manipuliert.
-u6-19|El gobierno *censuró* la película.|Die Regierung zensierte den Film.
-u6-20|El *debate* duró más de dos horas.|Die Debatte dauerte über zwei Stunden.
-u6-21|En clase *debatimos* sobre los móviles.|Im Unterricht debattierten wir über Handys.
-u6-22|*Estoy a favor de* cerrar el centro al tráfico.|Ich bin dafür, die Innenstadt für den Verkehr zu sperren.
-u6-23|Mis padres *están en contra de* la idea.|Meine Eltern sind gegen die Idee.
-u6-24|*Por un lado* me apetece, por otro me da pereza.|Einerseits habe ich Lust, andererseits bin ich zu faul.
-u6-25|Es caro; *por otro lado*, dura muchos años.|Es ist teuer; andererseits hält es viele Jahre.
-u6-26|Estaba enfermo; *no obstante*, fue a trabajar.|Er war krank; dennoch ging er zur Arbeit.
-u6-27|No hay pruebas; *por lo tanto*, es inocente.|Es gibt keine Beweise; folglich ist er unschuldig.
-u6-28|*En resumen*, la idea no me convence.|Kurz gesagt, die Idee überzeugt mich nicht.
-u6-29|*En conclusión*, hay más ventajas que inconvenientes.|Als Fazit gibt es mehr Vorteile als Nachteile.
-u6-30|Creo que *tienes razón*.|Ich glaube, du hast recht.
-u6-31|No me *convence* su respuesta.|Seine Antwort überzeugt mich nicht.
-u6-32|Sus argumentos son muy *convincentes*.|Ihre Argumente sind sehr überzeugend.
-u6-33|*No cabe duda de que* es un gran escritor.|Es besteht kein Zweifel, dass er ein großer Schriftsteller ist.
-u6-34|*Seguro que* mañana hace sol.|Morgen scheint bestimmt die Sonne.
-u6-35|*Puede que* tenga razón.|Es kann sein, dass er recht hat.
-u6-36|*Es posible que* lleguen tarde.|Es ist möglich, dass sie zu spät kommen.
-u6-37|*Es probable que* suban los precios.|Wahrscheinlich steigen die Preise.
-u6-38|El ministro *niega* que sea verdad.|Der Minister bestreitet, dass es wahr ist.
-u6-39|El actor *afirmó* que no sabía nada.|Der Schauspieler behauptete, er wisse nichts.
-u6-40|Me *aseguró* que vendría.|Er versicherte mir, dass er kommen würde.
-u6-41|La cantante quiere *aclarar* la situación.|Die Sängerin will die Situation klären.
-u6-42|*Añadió* que estaba muy cansada.|Sie fügte hinzu, dass sie sehr müde sei.
-u6-43|*Anunciaron* que habría una segunda parte.|Sie kündigten an, dass es einen zweiten Teil geben würde.
-u6-44|El testigo *declaró* que no había visto a nadie.|Der Zeuge sagte aus, dass er niemanden gesehen habe.
-u6-45|Hoy ningún político hizo *declaraciones*.|Heute gab kein Politiker eine Erklärung ab.
-u6-46|Corre el *rumor* de que se separan.|Es geht das Gerücht um, dass sie sich trennen.
-u7-0|La leche es buena para los *huesos*.|Milch ist gut für die Knochen.
-u7-1|Me duelen todos los *músculos*.|Mir tun alle Muskeln weh.
-u7-2|Nadar es bueno para las *articulaciones*.|Schwimmen ist gut für die Gelenke.
-u7-3|Tengo el *tobillo* hinchado.|Mein Knöchel ist geschwollen.
-u7-4|Lleva el reloj en la *muñeca* derecha.|Er trägt die Uhr am rechten Handgelenk.
-u7-5|No pongas los *codos* en la mesa.|Leg die Ellbogen nicht auf den Tisch.
-u7-6|Me duele el *hombro* de llevar la mochila.|Mir tut die Schulter vom Rucksacktragen weh.
-u7-7|Fumar daña los *pulmones*.|Rauchen schadet der Lunge.
-u7-8|El alcohol es malo para el *hígado*.|Alkohol ist schlecht für die Leber.
-u7-9|Los *riñones* necesitan mucha agua.|Die Nieren brauchen viel Wasser.
-u7-10|Me mareo cuando veo *sangre*.|Mir wird schwindlig, wenn ich Blut sehe.
-u7-11|El *cerebro* descansa mientras dormimos.|Das Gehirn ruht sich aus, während wir schlafen.
-u7-12|Hay que limpiar bien la *herida*.|Man muss die Wunde gut säubern.
-u7-13|*Me hice daño* al caer de la bici.|Ich habe mir beim Sturz vom Fahrrad wehgetan.
-u7-14|*Se torció el tobillo* jugando al tenis.|Sie verstauchte sich beim Tennis den Knöchel.
-u7-15|De pequeño *me rompí el brazo* dos veces.|Als Kind habe ich mir zweimal den Arm gebrochen.
-u7-16|Todos sus amigos firmaron la *escayola*.|Alle seine Freunde unterschrieben auf dem Gips.
-u7-17|Tuvo que andar con *muletas* un mes.|Er musste einen Monat an Krücken gehen.
-u7-18|La enfermera me puso una *venda*.|Die Krankenschwester legte mir einen Verband an.
-u7-19|¿Tienes una *tirita*? Me he cortado.|Hast du ein Pflaster? Ich habe mich geschnitten.
-u7-20|Tengo un *moratón* en la pierna.|Ich habe einen blauen Fleck am Bein.
-u7-21|Se dio un *golpe* en la cabeza.|Er hat sich den Kopf gestoßen.
-u7-22|Ten cuidado de no *caerte*.|Pass auf, dass du nicht hinfällst.
-u7-23|En el autobús siempre *me mareo*.|Im Bus wird mir immer übel.
-u7-24|El niño *vomitó* toda la noche.|Das Kind hat sich die ganze Nacht übergeben.
-u7-25|No para de *toser*.|Er hört nicht auf zu husten.
-u7-26|En primavera *estornudo* sin parar.|Im Frühling niese ich ununterbrochen.
-u7-27|Media clase tiene *gripe*.|Die halbe Klasse hat Grippe.
-u7-28|Soy *alérgica* a los gatos.|Ich bin gegen Katzen allergisch.
-u7-29|Tiene *intolerancia* a la lactosa.|Sie hat eine Laktoseunverträglichkeit.
-u7-30|No te acerques, no quiero *contagiarte*.|Komm nicht näher, ich will dich nicht anstecken.
-u7-31|¿Es *contagioso*, doctora?|Ist es ansteckend, Frau Doktor?
-u7-32|Tómese una *pastilla* cada ocho horas.|Nehmen Sie alle acht Stunden eine Tablette.
-u7-33|Este *jarabe* sabe a fresa.|Dieser Hustensaft schmeckt nach Erdbeere.
-u7-34|Póngase la *pomada* dos veces al día.|Tragen Sie die Salbe zweimal täglich auf.
-u7-35|Los *antibióticos* no sirven contra un virus.|Antibiotika helfen nicht gegen ein Virus.
-u7-36|Le hicieron una *radiografía* del pie.|Man hat seinen Fuß geröntgt.
-u7-37|La *operación* salió muy bien.|Die Operation verlief sehr gut.
-u7-38|Mi padre *se operó de* la rodilla.|Mein Vater ließ sich am Knie operieren.
-u7-39|La *cirujana* explicó los riesgos.|Die Chirurgin erklärte die Risiken.
-u7-40|Pasamos la noche en *urgencias*.|Wir verbrachten die Nacht in der Notaufnahme.
-u7-41|La *ambulancia* llegó en cinco minutos.|Der Krankenwagen kam in fünf Minuten.
-u7-42|Tengo que *pedir cita* con el dentista.|Ich muss einen Termin beim Zahnarzt machen.
-u7-43|La *sala de espera* estaba llena.|Das Wartezimmer war voll.
-u7-44|El tiempo lo *cura* todo.|Die Zeit heilt alles.
-u7-45|Desde que bebo menos café no tengo *insomnio*.|Seit ich weniger Kaffee trinke, leide ich nicht an Schlaflosigkeit.
-u7-46|Mi marido *ronca* como un oso.|Mein Mann schnarcht wie ein Bär.
-u7-47|Hagamos un *descanso* de diez minutos.|Machen wir zehn Minuten Pause.
-u7-48|Cierra los ojos y *respira hondo*.|Schließ die Augen und atme tief durch.
-u7-49|Después de correr hay que *estirar*.|Nach dem Laufen muss man sich dehnen.
-u7-50|*Levanta pesas* tres veces por semana.|Sie hebt dreimal pro Woche Gewichte.
-u7-51|Con este calor *sudo* mucho.|Bei dieser Hitze schwitze ich viel.
-u7-52|Las lentejas tienen mucha *proteína*.|Linsen haben viel Protein.
-u7-53|El pan integral tiene más *fibra*.|Vollkornbrot hat mehr Ballaststoffe.
-u7-54|Comemos *legumbres* dos veces por semana.|Wir essen zweimal pro Woche Hülsenfrüchte.
-u7-55|Un puñado de *frutos secos* quita el hambre.|Eine Handvoll Nüsse stillt den Hunger.
-u7-56|Intento evitar los *alimentos procesados*.|Ich versuche, verarbeitete Lebensmittel zu meiden.
-u7-57|Para el análisis hay que venir *en ayunas*.|Zur Blutuntersuchung muss man nüchtern kommen.
-u7-58|Me hice *vegetariana* hace dos años.|Ich bin vor zwei Jahren Vegetarierin geworden.
-u7-59|¿Tienen algún postre *vegano*?|Haben Sie einen veganen Nachtisch?
-u8-0|No funciona porque no lo has *enchufado*.|Es geht nicht, weil du es nicht eingesteckt hast.
-u8-1|*Desenchufa* la plancha antes de salir.|Zieh den Stecker vom Bügeleisen, bevor du gehst.
-u8-2|¿Me dejas tu *cargador*?|Leihst du mir dein Ladegerät?
-u8-3|Detrás de la mesa hay un lío de *cables*.|Hinter dem Tisch ist ein Kabelsalat.
-u8-4|Ponte los *auriculares*, que quiero leer.|Setz die Kopfhörer auf, ich will lesen.
-u8-5|He comprado un *altavoz* para la cocina.|Ich habe einen Lautsprecher für die Küche gekauft.
-u8-6|La *impresora* se ha quedado sin tinta.|Der Drucker hat keine Tinte mehr.
-u8-7|*Escanea* el código para ver el menú.|Scanne den Code, um die Speisekarte zu sehen.
-u8-8|El *mando a distancia* siempre está debajo del sofá.|Die Fernbedienung liegt immer unter dem Sofa.
-u8-9|En el pueblo no hay *cobertura*.|Im Dorf gibt es kein Netz.
-u8-10|Te llamaría, pero *me he quedado sin batería*.|Ich würde dich anrufen, aber mein Akku ist leer.
-u8-11|Apaga los *datos móviles* cuando viajes.|Schalte auf Reisen die mobilen Daten aus.
-u8-12|Escribe la palabra en el *buscador*.|Gib das Wort in die Suchmaschine ein.
-u8-13|Para comprar tienes que *crear una cuenta*.|Zum Einkaufen musst du ein Konto anlegen.
-u8-14|No puedo *iniciar sesión* sin la contraseña.|Ohne Passwort kann ich mich nicht einloggen.
-u8-15|Acuérdate de *cerrar sesión* en el hotel.|Denk im Hotel daran, dich auszuloggen.
-u8-16|*Se registró* en una página para aprender idiomas.|Sie registrierte sich auf einer Seite zum Sprachenlernen.
-u8-17|Tu mensaje estaba en el *correo basura*.|Deine Nachricht war im Spam.
-u8-18|¿Me *reenvías* el correo de Lucía?|Leitest du mir Lucías Mail weiter?
-u8-19|Siempre *sube una foto* de su desayuno.|Er lädt immer ein Foto von seinem Frühstück hoch.
-u8-20|Guarda el *documento* antes de cerrar.|Speichere das Dokument vor dem Schließen.
-u8-21|No basta con *copiar y pegar* un texto.|Es reicht nicht, einen Text zu kopieren und einzufügen.
-u8-22|La *tecla* de la eñe no funciona.|Die Ñ-Taste funktioniert nicht.
-u8-23|*Pulsa* el botón rojo para parar.|Drück den roten Knopf, um anzuhalten.
-u8-24|*Haz clic en* el enlace que te he mandado.|Klick auf den Link, den ich dir geschickt habe.
-u8-25|¿Para qué sirve este *botón*?|Wozu dient dieser Knopf?
-u8-26|Conozco a un *informático* que podría ayudarte.|Ich kenne einen Informatiker, der dir helfen könnte.
-u8-27|Los niños aprenden a *programar* jugando.|Die Kinder lernen spielerisch programmieren.
-u8-28|Un *robot* limpia la casa por mí.|Ein Roboter putzt für mich die Wohnung.
-u8-29|La ciencia *avanza* muy deprisa.|Die Wissenschaft schreitet sehr schnell voran.
-u8-30|Alguien debería *inventar* un paraguas que no se pierda.|Jemand sollte einen Regenschirm erfinden, der nicht verloren geht.
-u8-31|Mi abuelo fue el *inventor* de esta máquina.|Mein Großvater war der Erfinder dieser Maschine.
-u8-32|Es una empresa pequeña, pero muy *innovadora*.|Es ist eine kleine, aber sehr innovative Firma.
-u8-33|Este *aparato* mide la temperatura.|Dieses Gerät misst die Temperatur.
-u8-34|El diccionario es una *herramienta* muy útil.|Das Wörterbuch ist ein sehr nützliches Werkzeug.
-u8-35|*Se ha estropeado* la nevera.|Der Kühlschrank ist kaputtgegangen.
-u8-36|El técnico encontró la *avería* enseguida.|Der Techniker fand den Defekt sofort.
-u8-37|Sería más barato *reparar* el portátil.|Es wäre billiger, den Laptop zu reparieren.
-u8-38|Mi vecina sabe *arreglar* bicicletas.|Meine Nachbarin kann Fahrräder reparieren.
-u8-39|La *garantía* dura tres años.|Die Garantie gilt drei Jahre.
-u8-40|Falta una *pieza* del puzle.|Ein Puzzleteil fehlt.
-u8-41|Las máquinas no pueden *sustituir* a los profesores.|Maschinen können Lehrer nicht ersetzen.
-u8-42|El reloj necesita una *pila* nueva.|Die Uhr braucht eine neue Batterie.
-u8-43|Uso un ratón *inalámbrico*.|Ich benutze eine kabellose Maus.
-u8-44|Los domingos hago una *videollamada* con mi familia.|Sonntags mache ich einen Videoanruf mit meiner Familie.
-u8-45|Tengo tres *llamadas perdidas* de mi jefa.|Ich habe drei verpasste Anrufe von meiner Chefin.
-u8-46|No *cuelgues*, que ahora se pone Ana.|Leg nicht auf, Ana kommt gleich ans Telefon.
-u8-47|La *protección de datos* es un derecho.|Datenschutz ist ein Recht.
-u8-48|La policía investiga un *fraude* en internet.|Die Polizei ermittelt wegen eines Internetbetrugs.
-u8-49|Ese correo es una *estafa*.|Diese Mail ist Betrug.
-u8-50|Lo *estafaron* con una web falsa.|Er wurde mit einer gefälschten Website betrogen.
-u8-51|Mi hijo *está enganchado al* móvil.|Mein Sohn ist handysüchtig.
-u8-52|Yo no podría *depender de* una máquina.|Ich könnte nicht von einer Maschine abhängig sein.
-u8-53|Es una aplicación muy *útil* para viajar.|Das ist eine sehr nützliche App zum Reisen.
-u8-54|Me regalaron un aparato totalmente *inútil*.|Man schenkte mir ein völlig nutzloses Gerät.
-u9-0|Nadie debe *discriminar* a otra persona por su origen.|Niemand darf einen anderen wegen seiner Herkunft diskriminieren.
-u9-1|Es vergonzoso que alguien haga comentarios *racistas*.|Es ist beschämend, dass jemand rassistische Kommentare macht.
-u9-2|La *diversidad* enriquece a una sociedad.|Vielfalt bereichert eine Gesellschaft.
-u9-3|La *mayoría* de los vecinos votó que sí.|Die Mehrheit der Nachbarn stimmte mit Ja.
-u9-4|*Se integró* rápido gracias al equipo de fútbol.|Dank der Fußballmannschaft integrierte er sich schnell.
-u9-5|Los *ciudadanos* piden más parques.|Die Bürger fordern mehr Parks.
-u9-6|Las familias solo piden *justicia*.|Die Familien verlangen nur Gerechtigkeit.
-u9-7|Pasó cinco años en la *cárcel*.|Er verbrachte fünf Jahre im Gefängnis.
-u9-8|La policía detuvo al *delincuente*.|Die Polizei nahm den Straftäter fest.
-u9-9|Ha habido un *robo* en la joyería.|Es gab einen Raub im Juweliergeschäft.
-u9-10|Me han *robado* la cartera en el metro.|Man hat mir in der U-Bahn die Geldbörse gestohlen.
-u9-11|El *ladrón* escapó por la ventana.|Der Dieb entkam durch das Fenster.
-u9-12|Vi un *atraco* a plena luz del día.|Ich sah einen Überfall am helllichten Tag.
-u9-13|La *víctima* no quiso hablar.|Das Opfer wollte nicht reden.
-u9-14|Hubo dos *testigos* del accidente.|Es gab zwei Zeugen des Unfalls.
-u9-15|La *violencia* nunca es la solución.|Gewalt ist nie die Lösung.
-u9-16|Todos queremos vivir en *paz*.|Wir alle wollen in Frieden leben.
-u9-17|Ese *partido* perdió las elecciones.|Diese Partei verlor die Wahlen.
-u9-18|La *protesta* fue pacífica.|Der Protest war friedlich.
-u9-19|Los alumnos *protestaron* contra el nuevo horario.|Die Schüler protestierten gegen den neuen Stundenplan.
-u9-20|Tienes derecho a *reclamar* tu dinero.|Du hast das Recht, dein Geld zurückzufordern.
-u9-21|El hotel recibió muchas *quejas*.|Das Hotel erhielt viele Beschwerden.
-u9-22|La *riqueza* está mal repartida.|Der Reichtum ist schlecht verteilt.
-u9-23|El curso es gratis para los *desempleados*.|Der Kurs ist für Arbeitslose kostenlos.
-u9-24|*Doné* toda la ropa que no usaba.|Ich spendete die ganze Kleidung, die ich nicht trug.
-u9-25|Gracias a las *donaciones* hay un nuevo comedor.|Dank der Spenden gibt es eine neue Essensausgabe.
-u9-26|Se necesitan *voluntarios* para limpiar la playa.|Es werden Freiwillige zum Strandsäubern gebraucht.
-u9-27|Trabaja para una *ONG* en Perú.|Sie arbeitet für eine NGO in Peru.
-u9-28|En invierno reparten mantas a los *sintecho*.|Im Winter verteilen sie Decken an Obdachlose.
-u9-29|Fue muy *solidario* por tu parte.|Das war sehr hilfsbereit von dir.
-u9-30|Es *beneficioso* que haya más árboles.|Es ist von Vorteil, dass es mehr Bäume gibt.
-u9-31|No seas tan *negativa*.|Sei nicht so negativ.
-u9-32|No entienden la *gravedad* del problema.|Sie verstehen den Ernst des Problems nicht.
-u9-33|Es *preocupante* que suban tanto los alquileres.|Es ist besorgniserregend, dass die Mieten so stark steigen.
-u9-34|Es *sorprendente* que nadie dijera nada.|Es ist überraschend, dass niemand etwas gesagt hat.
-u9-35|El estado de la carretera es *lamentable*.|Der Zustand der Straße ist erbärmlich.
-u9-36|Me parece *indignante* que cobren menos.|Ich finde es empörend, dass sie weniger verdienen.
-u9-37|Es *absurdo* que discutamos por eso.|Es ist absurd, dass wir uns deswegen streiten.
-u9-38|Me siento *ridículo* con este sombrero.|Ich komme mir mit diesem Hut lächerlich vor.
-u9-39|Es *vergonzoso* tirar tanta comida.|Es ist beschämend, so viel Essen wegzuwerfen.
-u9-40|Su valentía es *admirable*.|Ihr Mut ist bewundernswert.
-u9-41|El servicio fue *pésimo*.|Der Service war miserabel.
-u9-42|Es una idea *excelente*.|Das ist eine ausgezeichnete Idee.
-u9-43|La película me pareció *mediocre*.|Ich fand den Film mittelmäßig.
-u9-44|Es *conveniente* que lleguéis antes.|Es ist ratsam, dass ihr früher kommt.
-u9-45|En mi trabajo no me *valoran*.|Bei meiner Arbeit werde ich nicht geschätzt.
-u9-46|Es fácil *criticar* sin ayudar.|Es ist leicht, zu kritisieren, ohne zu helfen.
-u9-47|Todos *alabaron* su trabajo.|Alle lobten ihre Arbeit.
-u9-48|*Merece la pena* visitar ese museo.|Es lohnt sich, dieses Museum zu besuchen.
-u9-49|*Me parece bien que* cierren la calle los domingos.|Ich finde es gut, dass sie die Straße sonntags sperren.
-u9-50|*No hay derecho a que* nos traten así.|Es ist nicht in Ordnung, dass man uns so behandelt.
-u9-51|Los vecinos notaron la *mejora* enseguida.|Die Nachbarn bemerkten die Verbesserung sofort.
-u9-52|El número de turistas *aumenta* cada año.|Die Zahl der Touristen nimmt jedes Jahr zu.
-u9-53|Piden un *aumento* de las ayudas.|Sie fordern eine Erhöhung der Hilfen.
-u9-54|Han *disminuido* los robos en el barrio.|Die Diebstähle im Viertel haben abgenommen.
-u9-55|El *nivel de vida* es más alto en la capital.|Der Lebensstandard ist in der Hauptstadt höher.
-u10-0|No hay *vuelo directo* a Oaxaca.|Es gibt keinen Direktflug nach Oaxaca.
-u10-1|El *aterrizaje* fue muy suave.|Die Landung war sehr sanft.
-u10-2|Durante el *despegue* hay que estar sentado.|Während des Starts muss man sitzen.
-u10-3|El avión *despegó* con una hora de retraso.|Das Flugzeug startete mit einer Stunde Verspätung.
-u10-4|Cuando llegamos, los demás ya habían *embarcado*.|Als wir ankamen, waren die anderen schon eingestiegen.
-u10-5|Han cambiado la *puerta de embarque*.|Das Gate wurde geändert.
-u10-6|Pregunte en el *mostrador* de información.|Fragen Sie am Informationsschalter.
-u10-7|En la *aduana* me abrieron la maleta.|Beim Zoll haben sie meinen Koffer geöffnet.
-u10-8|Había mucha cola en el *control de seguridad*.|An der Sicherheitskontrolle war eine lange Schlange.
-u10-9|Mi pasaporte *caduca* en marzo.|Mein Reisepass läuft im März ab.
-u10-10|No pudo viajar porque tenía el carné *caducado*.|Er konnte nicht reisen, weil sein Ausweis abgelaufen war.
-u10-11|Para ese país necesitas *visado*.|Für dieses Land brauchst du ein Visum.
-u10-12|Nos vemos en la *recogida de equipajes*.|Wir sehen uns an der Gepäckausgabe.
-u10-13|Por favor, *abróchense el cinturón*.|Bitte schnallen Sie sich an.
-u10-14|Los *pasajeros* esperaron seis horas.|Die Passagiere warteten sechs Stunden.
-u10-15|La *tripulación* fue muy amable.|Die Besatzung war sehr freundlich.
-u10-16|La *azafata* me trajo una manta.|Die Flugbegleiterin brachte mir eine Decke.
-u10-17|La *cancelación* es gratis hasta el viernes.|Die Stornierung ist bis Freitag kostenlos.
-u10-18|Pedimos una *indemnización* por el retraso.|Wir verlangten eine Entschädigung für die Verspätung.
-u10-19|Si no me ayudan, pediré la *hoja de reclamaciones*.|Wenn man mir nicht hilft, verlange ich das Beschwerdeformular.
-u10-20|La *agencia de viajes* nos dijo que todo estaba incluido.|Das Reisebüro sagte uns, dass alles inklusive sei.
-u10-21|La *visita guiada* empieza a las once.|Die Führung beginnt um elf.
-u10-22|*Nos alojamos* en un hotel pequeño.|Wir übernachteten in einem kleinen Hotel.
-u10-23|Hemos reservado con *media pensión*.|Wir haben mit Halbpension gebucht.
-u10-24|Con *pensión completa* no hay que buscar restaurante.|Bei Vollpension muss man kein Restaurant suchen.
-u10-25|Si compras el billete *con antelación*, es más barato.|Wenn du die Fahrkarte im Voraus kaufst, ist sie billiger.
-u10-26|Aún no he *deshecho la maleta*.|Ich habe den Koffer noch nicht ausgepackt.
-u10-27|El *recorrido* dura unas dos horas.|Der Rundgang dauert etwa zwei Stunden.
-u10-28|*Recorrimos* Chile en autobús.|Wir bereisten Chile mit dem Bus.
-u10-29|El *sendero* llega hasta la playa.|Der Pfad führt bis zum Strand.
-u10-30|Me cuesta *orientarme* sin mapa.|Ohne Karte fällt es mir schwer, mich zu orientieren.
-u10-31|Tomamos un *atajo* y nos perdimos.|Wir nahmen eine Abkürzung und verliefen uns.
-u10-32|La *carretera* de la costa tiene muchas curvas.|Die Küstenstraße hat viele Kurven.
-u10-33|El *carril* derecho está cerrado.|Die rechte Spur ist gesperrt.
-u10-34|En la *rotonda*, tome la segunda salida.|Nehmen Sie im Kreisverkehr die zweite Ausfahrt.
-u10-35|Cruza siempre por el *paso de peatones*.|Geh immer über den Zebrastreifen.
-u10-36|Un *peatón* cruzó con el semáforo en rojo.|Ein Fußgänger ging bei Rot über die Ampel.
-u10-37|Aquí está prohibido *adelantar*.|Hier ist Überholen verboten.
-u10-38|Tuve que *frenar* de golpe.|Ich musste plötzlich bremsen.
-u10-39|Los *frenos* de la bici no funcionan bien.|Die Bremsen des Fahrrads funktionieren nicht gut.
-u10-40|No *aceleres*, que hay hielo.|Gib kein Gas, es ist glatt.
-u10-41|Nunca uses el móvil al *volante*.|Benutze nie das Handy am Steuer.
-u10-42|No llevábamos *rueda de repuesto*.|Wir hatten keinen Ersatzreifen dabei.
-u10-43|Tuvimos un *pinchazo* en la autopista.|Wir hatten auf der Autobahn eine Reifenpanne.
-u10-44|Las maletas no caben en el *maletero*.|Die Koffer passen nicht in den Kofferraum.
-u10-45|Llene el *depósito*, por favor.|Bitte volltanken.
-u10-46|Paramos a *echar gasolina* antes de la frontera.|Wir hielten vor der Grenze an, um zu tanken.
-u10-47|La *grúa* se llevó mi coche.|Der Abschleppwagen hat mein Auto mitgenommen.
-u10-48|El *mecánico* dijo que tardaría dos días.|Der Mechaniker sagte, es würde zwei Tage dauern.
-u10-49|Por suerte, el *accidente* no fue grave.|Zum Glück war der Unfall nicht schlimm.
-u10-50|El taxi *chocó con* una moto.|Das Taxi stieß mit einem Motorrad zusammen.
-u10-51|El *límite de velocidad* es de treinta.|Das Tempolimit liegt bei dreißig.
-u10-52|Con el *abono de transporte* ahorras mucho.|Mit der Zeitkarte sparst du viel.
-u10-53|De jóvenes *hacíamos autoestop*.|In unserer Jugend fuhren wir per Anhalter.
-u10-54|El *tranvía* pasa cada diez minutos.|Die Straßenbahn kommt alle zehn Minuten.
-u10-55|Mis abuelos hicieron un *crucero* por el Mediterráneo.|Meine Großeltern machten eine Mittelmeerkreuzfahrt.
-u10-56|El *ferri* a Ibiza sale por la noche.|Die Fähre nach Ibiza fährt nachts ab.
-u10-57|Hay doscientas personas *a bordo*.|Es sind zweihundert Personen an Bord.
-u10-58|Si surge algún *imprevisto*, te aviso.|Wenn etwas dazwischenkommt, sage ich dir Bescheid.
-u11-0|El *propietario* quiere que pintemos el piso.|Der Eigentümer möchte, dass wir die Wohnung streichen.
-u11-1|Lee bien el *contrato de alquiler* antes de firmarlo.|Lies den Mietvertrag gut, bevor du ihn unterschreibst.
-u11-2|Guardamos las bicis en el *sótano*.|Wir stellen die Räder in den Keller.
-u11-3|Vivo en la *planta baja*.|Ich wohne im Erdgeschoss.
-u11-4|Te espero en el *portal*.|Ich warte am Hauseingang auf dich.
-u11-5|El *portero* recoge los paquetes.|Der Hausmeister nimmt die Pakete an.
-u11-6|Cuidado con el *escalón*.|Vorsicht, Stufe!
-u11-7|El gato se ha subido al *tejado*.|Die Katze ist aufs Dach geklettert.
-u11-8|En invierno encendemos la *chimenea*.|Im Winter machen wir den Kamin an.
-u11-9|No pongas la ropa encima del *radiador*.|Leg die Kleidung nicht auf den Heizkörper.
-u11-10|Cierra el *grifo* mientras te lavas los dientes.|Dreh den Hahn zu, während du dir die Zähne putzt.
-u11-11|Llama al *fontanero*, que hay agua en el suelo.|Ruf den Klempner, da ist Wasser auf dem Boden.
-u11-12|La *electricista* vendrá el lunes.|Die Elektrikerin kommt am Montag.
-u11-13|Los *albañiles* empiezan a las ocho.|Die Maurer fangen um acht an.
-u11-14|Vamos a *reformar* la cocina.|Wir werden die Küche renovieren.
-u11-15|Hay una *gotera* en el techo del baño.|An der Badezimmerdecke ist eine undichte Stelle.
-u11-16|El grifo *gotea* toda la noche.|Der Wasserhahn tropft die ganze Nacht.
-u11-17|*Se ha atascado* el lavabo.|Das Waschbecken ist verstopft.
-u11-18|Cambiamos la *cerradura* después del robo.|Nach dem Diebstahl wechselten wir das Schloss.
-u11-19|No olvides *cerrar con llave*.|Vergiss nicht abzuschließen.
-u11-20|El *timbre* no funciona, llama a la puerta.|Die Klingel geht nicht, klopf an die Tür.
-u11-21|Hay que cambiar la *bombilla* del pasillo.|Man muss die Glühbirne im Flur wechseln.
-u11-22|Baja la *persiana*, que entra mucho sol.|Lass den Rollladen runter, die Sonne scheint stark herein.
-u11-23|Pon *sábanas* limpias para los invitados.|Zieh für die Gäste frische Bettwäsche auf.
-u11-24|La *funda* del sofá se puede lavar.|Den Sofabezug kann man waschen.
-u11-25|En verano no uso *edredón*.|Im Sommer benutze ich keine Bettdecke.
-u11-26|Las tijeras están en el primer *cajón*.|Die Schere ist in der obersten Schublade.
-u11-27|El dormitorio tiene un *armario empotrado*.|Das Schlafzimmer hat einen Einbauschrank.
-u11-28|Me encanta *decorar* la casa en Navidad.|Ich liebe es, das Haus zu Weihnachten zu dekorieren.
-u11-29|No me gusta la *decoración* de este bar.|Mir gefällt die Einrichtung dieser Bar nicht.
-u11-30|Buscamos un salón más *espacioso*.|Wir suchen ein geräumigeres Wohnzimmer.
-u11-31|Quiero que la habitación sea *exterior*.|Ich möchte, dass das Zimmer nach außen liegt.
-u11-32|No metas ese jersey en la *secadora*.|Steck diesen Pulli nicht in den Trockner.
-u11-33|Queda helado en el *congelador*.|Im Gefrierfach ist noch Eis.
-u11-34|Calienta la sopa en el *microondas*.|Mach die Suppe in der Mikrowelle warm.
-u11-35|La *aspiradora* hace mucho ruido.|Der Staubsauger macht viel Lärm.
-u11-36|Pásame la *escoba*, que se ha roto un vaso.|Gib mir den Besen, ein Glas ist zerbrochen.
-u11-37|¿Dónde has puesto el *recogedor*?|Wo hast du die Kehrschaufel hingetan?
-u11-38|Pasa la *fregona* por la cocina.|Wisch die Küche mit dem Mopp.
-u11-39|Limpia la mesa con un *trapo* húmedo.|Wisch den Tisch mit einem feuchten Lappen ab.
-u11-40|Hoy te toca a ti *sacar la basura*.|Heute bist du dran, den Müll rauszubringen.
-u11-41|No echo *suavizante* a las toallas.|An die Handtücher gebe ich keinen Weichspüler.
-u11-42|Esta *mancha* de vino no sale.|Dieser Weinfleck geht nicht raus.
-u11-43|Quítate los zapatos para no *manchar* la alfombra.|Zieh die Schuhe aus, um den Teppich nicht schmutzig zu machen.
-u11-44|No soporto el *desorden*.|Ich kann Unordnung nicht ausstehen.
-u11-45|Odio *limpiar los cristales*.|Ich hasse es, Fenster zu putzen.
-u11-46|*Quita el polvo* antes de pasar la aspiradora.|Wisch Staub, bevor du saugst.
-u11-47|Los sábados *hacemos la colada*.|Samstags waschen wir die Wäsche.
-u11-48|*Dobla la ropa* y guárdala en el armario.|Leg die Wäsche zusammen und räum sie in den Schrank.
-u11-49|Es mejor que *repartamos las tareas*.|Es ist besser, wenn wir die Aufgaben aufteilen.
-u11-50|Una de las *normas de convivencia* es no fumar.|Eine der Hausregeln ist, nicht zu rauchen.
-u11-51|No *hagáis ruido* después de las once.|Macht nach elf keinen Lärm.
-u11-52|La *comunidad de vecinos* se reúne mañana.|Die Eigentümergemeinschaft trifft sich morgen.
-u11-53|La *factura* de la luz ha subido mucho.|Die Stromrechnung ist stark gestiegen.
-u11-54|¿El agua *está incluida* en el precio?|Ist das Wasser im Preis inbegriffen?
-u11-55|Hay que pagar dos meses *por adelantado*.|Man muss zwei Monate im Voraus zahlen.
-u11-56|Por fin siento que este es mi *hogar*.|Endlich fühle ich, dass das hier mein Zuhause ist.
-u12-0|Busca *empleo* desde septiembre.|Sie sucht seit September Arbeit.
-u12-1|Los *solicitantes* deben hablar inglés.|Die Bewerber müssen Englisch sprechen.
-u12-2|La empresa paga la *formación continua*.|Die Firma bezahlt die Weiterbildung.
-u12-3|Empezó de *aprendiz* en una panadería.|Er begann als Lehrling in einer Bäckerei.
-u12-4|¿Dónde tengo que *firmar*?|Wo muss ich unterschreiben?
-u12-5|Muchos *se quedaron en paro* durante la crisis.|Viele wurden während der Krise arbeitslos.
-u12-6|*Cobró el paro* durante seis meses.|Er bezog sechs Monate lang Arbeitslosengeld.
-u12-7|El director *dimitió* por motivos personales.|Der Direktor trat aus persönlichen Gründen zurück.
-u12-8|Mi padre está *jubilado* y viaja mucho.|Mein Vater ist im Ruhestand und reist viel.
-u12-9|Este año ha subido el *salario mínimo*.|Dieses Jahr ist der Mindestlohn gestiegen.
-u12-10|Para alquilar te piden la última *nómina*.|Zum Mieten verlangt man deine letzte Gehaltsabrechnung.
-u12-11|En diciembre cobramos la *paga extra*.|Im Dezember bekommen wir die Sonderzahlung.
-u12-12|Me gustaría *ganar dinero* con mis fotos.|Ich würde gern mit meinen Fotos Geld verdienen.
-u12-13|Con *horario partido* llego a casa a las nueve.|Mit geteilter Arbeitszeit bin ich erst um neun zu Hause.
-u12-14|Esta semana he hecho diez *horas extras*.|Diese Woche habe ich zehn Überstunden gemacht.
-u12-15|Dos días a la semana *teletrabajo*.|Zwei Tage pro Woche arbeite ich im Homeoffice.
-u12-16|El médico me dio la *baja médica*.|Der Arzt hat mich krankgeschrieben.
-u12-17|Mi *día libre* es el miércoles.|Mein freier Tag ist der Mittwoch.
-u12-18|Mañana es *día festivo* y no se trabaja.|Morgen ist Feiertag und es wird nicht gearbeitet.
-u12-19|La empresa tiene treinta *empleados*.|Die Firma hat dreißig Angestellte.
-u12-20|Quiero hablar con el *encargado*.|Ich möchte mit dem Verantwortlichen sprechen.
-u12-21|Van a abrir una *sucursal* en Toledo.|Sie werden eine Filiale in Toledo eröffnen.
-u12-22|La *fábrica* en la que trabajaba ha cerrado.|Die Fabrik, in der ich arbeitete, hat geschlossen.
-u12-23|Los *obreros* piden mejores condiciones.|Die Arbeiter fordern bessere Bedingungen.
-u12-24|Las cajas están en el *almacén*.|Die Kisten sind im Lager.
-u12-25|La jefa *convocó una reunión* urgente.|Die Chefin berief eine dringende Besprechung ein.
-u12-26|El primer punto del *orden del día* es el horario.|Der erste Punkt der Tagesordnung ist die Arbeitszeit.
-u12-27|Tengo que *redactar* un informe para el lunes.|Ich muss bis Montag einen Bericht verfassen.
-u12-28|Traiga una *fotocopia* del pasaporte.|Bringen Sie eine Kopie des Reisepasses mit.
-u12-29|La *fotocopiadora* vuelve a estar rota.|Der Kopierer ist schon wieder kaputt.
-u12-30|¿Quién ha cogido mi *grapadora*?|Wer hat meinen Tacker genommen?
-u12-31|Si trabajamos juntos, *cumpliremos el plazo*.|Wenn wir zusammenarbeiten, halten wir die Frist ein.
-u12-32|Su *pedido* llegará el martes.|Ihre Bestellung kommt am Dienstag an.
-u12-33|Cambiamos de *proveedor* porque era caro.|Wir wechselten den Lieferanten, weil er teuer war.
-u12-34|El *negocio* va mejor que nunca.|Das Geschäft läuft besser denn je.
-u12-35|Habría que *negociar* el precio.|Man müsste über den Preis verhandeln.
-u12-36|Las *negociaciones* duraron semanas.|Die Verhandlungen dauerten Wochen.
-u12-37|Por fin *llegaron a un acuerdo*.|Endlich erzielten sie eine Einigung.
-u12-38|Me gusta *trabajar en equipo*.|Ich arbeite gern im Team.
-u12-39|Yo *me encargo de* las bebidas.|Ich kümmere mich um die Getränke.
-u12-40|¿Quién *se ocupa de* los clientes nuevos?|Wer kümmert sich um die neuen Kunden?
-u12-41|Nos encanta *organizar* fiestas.|Wir organisieren gern Partys.
-u12-42|En esta empresa la *puntualidad* es importante.|In dieser Firma ist Pünktlichkeit wichtig.
-u12-43|Necesitamos una solución *eficaz*.|Wir brauchen eine wirksame Lösung.
-u12-44|Mi jefe es bastante *flexible* con las vacaciones.|Mein Chef ist beim Urlaub ziemlich flexibel.
-u12-45|No está en este momento. ¿Quiere *dejar un recado*?|Er ist gerade nicht da. Möchten Sie eine Nachricht hinterlassen?
-u12-46|Lleva veinte años en el *sector* del turismo.|Sie ist seit zwanzig Jahren in der Tourismusbranche.
-u12-47|En la *hostelería* se trabaja los fines de semana.|Im Gastgewerbe arbeitet man am Wochenende.
-u12-48|Aprendió el *oficio* de su abuelo.|Er lernte das Handwerk seines Großvaters.
-u12-49|Es enfermera por *vocación*.|Sie ist Krankenschwester aus Berufung.
-u12-50|*Está muy cualificada* para el puesto.|Sie ist für die Stelle sehr qualifiziert.
-u12-51|Sería un trabajo menos *estresante*.|Das wäre eine weniger stressige Arbeit.
-u12-52|El *turno de noche* se paga mejor.|Die Nachtschicht wird besser bezahlt.
-u13-0|Tiene un gran sentido del *humor*.|Er hat viel Sinn für Humor.
-u13-1|Estaba tan *emocionada* que no podía hablar.|Sie war so gerührt, dass sie nicht sprechen konnte.
-u13-2|Me *entusiasma* la idea de viajar en tren.|Mich begeistert die Idee, mit dem Zug zu reisen.
-u13-3|Me *sorprende* que no lo sepas.|Es überrascht mich, dass du es nicht weißt.
-u13-4|¡Qué *susto* me has dado!|Hast du mich erschreckt!
-u13-5|No *asustes* al gato.|Erschreck die Katze nicht.
-u13-6|El niño está *asustado* por la tormenta.|Das Kind ist wegen des Gewitters verängstigt.
-u13-7|*Temo* que sea demasiado tarde.|Ich fürchte, es ist zu spät.
-u13-8|Les tengo *pánico* a las arañas.|Ich habe panische Angst vor Spinnen.
-u13-9|Me *da miedo* conducir de noche.|Nachts Auto zu fahren macht mir Angst.
-u13-10|Me *da pena* que te vayas.|Es macht mich traurig, dass du gehst.
-u13-11|Me *da rabia* que siempre llegue tarde.|Es ärgert mich, dass er immer zu spät kommt.
-u13-12|Me *da igual* lo que piensen.|Mir ist egal, was sie denken.
-u13-13|Le *dan asco* los insectos.|Insekten ekeln ihn an.
-u13-14|Lloró de *rabia*.|Sie weinte vor Wut.
-u13-15|Ese ruido es *irritante*.|Dieses Geräusch ist nervig.
-u13-16|*Me pongo nervioso* antes de hablar en público.|Ich werde nervös, bevor ich öffentlich spreche.
-u13-17|Cuando la miras, *se pone roja*.|Wenn du sie ansiehst, wird sie rot.
-u13-18|*Se puso contento* al ver el regalo.|Er freute sich, als er das Geschenk sah.
-u13-19|*Me pongo triste* cuando oigo esta canción.|Ich werde traurig, wenn ich dieses Lied höre.
-u13-20|*Me voy a volver loca* con tanto trabajo.|Ich werde noch verrückt bei so viel Arbeit.
-u13-21|Al leer la carta *se echó a llorar*.|Als sie den Brief las, brach sie in Tränen aus.
-u13-22|Nos miramos y *nos echamos a reír*.|Wir sahen uns an und brachen in Gelächter aus.
-u13-23|Se secó las *lágrimas* con la mano.|Er wischte sich mit der Hand die Tränen ab.
-u13-24|Tu *risa* es contagiosa.|Dein Lachen ist ansteckend.
-u13-25|No *te rías de* mí.|Lach mich nicht aus.
-u13-26|*Sonríe*, que hago una foto.|Lächle, ich mache ein Foto.
-u13-27|No hace falta que *grites*.|Du brauchst nicht zu schreien.
-u13-28|Oímos un *grito* en la calle.|Wir hörten einen Schrei auf der Straße.
-u13-29|*Suspiró* y cerró el libro.|Sie seufzte und schloss das Buch.
-u13-30|Le *tiemblan* las manos de frío.|Ihm zittern die Hände vor Kälte.
-u13-31|Se durmió de *aburrimiento*.|Er schlief vor Langeweile ein.
-u13-32|Sentí un gran *alivio* al ver el resultado.|Ich spürte große Erleichterung, als ich das Ergebnis sah.
-u13-33|Estoy *satisfecha* con mi trabajo.|Ich bin mit meiner Arbeit zufrieden.
-u13-34|Habla de su hija con *orgullo*.|Er spricht voller Stolz von seiner Tochter.
-u13-35|Está *frustrado* porque nadie lo escucha.|Er ist frustriert, weil ihm niemand zuhört.
-u13-36|Estaba *desesperada* porque no encontraba las llaves.|Sie war verzweifelt, weil sie die Schlüssel nicht fand.
-u13-37|Está *deprimido* desde que perdió el trabajo.|Er ist deprimiert, seit er die Arbeit verloren hat.
-u13-38|Te veo un poco *desanimado*, ¿qué te pasa?|Du wirkst etwas niedergeschlagen, was ist los?
-u13-39|Es un hombre *solitario*, pero amable.|Er ist ein Einzelgänger, aber nett.
-u13-40|A veces *me siento sola* en esta ciudad.|Manchmal fühle ich mich in dieser Stadt einsam.
-u13-41|*Añoro* el mar de mi infancia.|Ich sehne mich nach dem Meer meiner Kindheit.
-u13-42|Yo no *tengo la culpa* de eso.|Daran bin ich nicht schuld.
-u13-43|No te sientas *culpable*.|Fühl dich nicht schuldig.
-u13-44|Estoy *confundido*: ¿es hoy o mañana?|Ich bin verwirrt: Ist es heute oder morgen?
-u13-45|En una emergencia hay que *mantener la calma*.|In einem Notfall muss man Ruhe bewahren.
-u13-46|*Cálmate* y cuéntamelo todo.|Beruhige dich und erzähl mir alles.
-u13-47|Nunca *pierde los nervios* con los niños.|Er verliert bei den Kindern nie die Nerven.
-u13-48|Hay que *tener paciencia* con los principiantes.|Man muss mit Anfängern Geduld haben.
-u13-49|Es muy *sensible* y llora con las películas.|Sie ist sehr sensibel und weint bei Filmen.
-u13-50|Hoy *estoy hecha polvo*.|Heute bin ich fix und fertig.
-u13-51|No *aguanto* más este calor.|Ich halte diese Hitze nicht mehr aus.
-u13-52|No *soporto* que me mientan.|Ich ertrage es nicht, belogen zu werden.
-u13-53|Me *fascinan* las estrellas.|Die Sterne faszinieren mich.
-u13-54|Me *pone de los nervios* que haga ese ruido.|Es geht mir auf die Nerven, dass er dieses Geräusch macht.
-u13-55|¿Te *apetece* dar un paseo?|Hast du Lust auf einen Spaziergang?
-u13-56|He perdido el bus, ¡*qué rabia*!|Ich habe den Bus verpasst, wie ärgerlich!
-u13-57|*Menos mal* que has llamado.|Zum Glück hast du angerufen.
-u13-58|¿Pagar tú? ¡*Ni hablar*!|Du zahlen? Kommt nicht in Frage!
-u13-59|¿Se casan? ¡*No me digas*!|Sie heiraten? Was du nicht sagst!
-u13-60|¿Lo dices *en serio*?|Meinst du das ernst?
-u13-61|Su *reacción* me sorprendió mucho.|Ihre Reaktion hat mich sehr überrascht.
-u13-62|Le cuesta *controlar* sus emociones.|Es fällt ihm schwer, seine Gefühle zu beherrschen.
+u1-0|Il suo *rendimento* è migliorato molto da Natale.|Seine Leistung hat sich seit Weihnachten stark verbessert.
+u1-1|I *docenti* si riuniscono una volta al mese.|Die Lehrkräfte treffen sich einmal im Monat.
+u1-2|Durante la *ricreazione* i bambini giocano a calcio.|In der Pause spielen die Kinder Fußball.
+u1-3|La *giornata scolastica* finisce alle due.|Der Schultag endet um zwei.
+u1-4|L'*insuccesso scolastico* preoccupa molte famiglie.|Das Schulversagen macht vielen Familien Sorgen.
+u1-5|Do *lezioni private* di matematica per guadagnare qualcosa.|Ich gebe Nachhilfestunden in Mathe, um etwas zu verdienen.
+u1-6|Dopo tre anni a Lisbona *padroneggia* il portoghese.|Nach drei Jahren in Lissabon beherrscht sie Portugiesisch.
+u1-7|Se ti eserciti ogni giorno, *farai progressi* in fretta.|Wenn du jeden Tag übst, wirst du schnell Fortschritte machen.
+u1-8|Il *progresso* della medicina è impressionante.|Der Fortschritt der Medizin ist beeindruckend.
+u1-9|Con tutto questo rumore non riesco a *concentrarmi*.|Bei all dem Lärm kann ich mich nicht konzentrieren.
+u1-10|*Mi distraggo* facilmente con il cellulare.|Ich lasse mich leicht vom Handy ablenken.
+u1-11|Marta è molto *diligente* e fa sempre i compiti.|Marta ist sehr fleißig und macht immer die Hausaufgaben.
+u1-12|Il mio primo maestro era molto *severo*.|Mein erster Lehrer war sehr streng.
+u1-13|Tutti *si sbagliano* ogni tanto.|Jeder irrt sich mal.
+u1-14|Dobbiamo scrivere un *tema* sulle vacanze.|Wir müssen einen Aufsatz über die Ferien schreiben.
+u1-15|Prima dell'esame leggo i *riassunti*.|Vor der Prüfung lese ich die Zusammenfassungen.
+u1-16|Puoi *riassumere* il libro in poche parole?|Kannst du das Buch in wenigen Worten zusammenfassen?
+u1-17|*Sottolineo* sempre in rosso le idee principali.|Ich unterstreiche die Hauptgedanken immer rot.
+u1-18|Ho fatto uno *schema* per capire meglio l'argomento.|Ich habe eine Übersicht gemacht, um das Thema besser zu verstehen.
+u1-19|Mia sorella *fa ricerca* all'università.|Meine Schwester forscht an der Universität.
+u1-20|Il primo *quadrimestre* finisce a gennaio.|Das erste Schulhalbjahr endet im Januar.
+u1-21|*Si è laureata* in Giurisprudenza l'anno scorso.|Sie hat letztes Jahr ihr Jurastudium abgeschlossen.
+u1-22|Invece dell'università ha scelto la *formazione professionale*.|Statt der Universität hat er eine Berufsausbildung gewählt.
+u1-23|Vorrei *specializzarmi in* cucina vegetariana.|Ich möchte mich auf vegetarische Küche spezialisieren.
+u1-24|*Ha abbandonato gli studi* per lavorare con suo padre.|Er hat das Studium abgebrochen, um mit seinem Vater zu arbeiten.
+u1-25|Non *manca* mai *a lezione*, nemmeno quando piove.|Er fehlt nie im Unterricht, nicht einmal bei Regen.
+u1-26|Per imparare uno strumento ci vuole *disciplina*.|Um ein Instrument zu lernen, braucht man Disziplin.
+u1-27|Per *punizione* sabato non è potuto uscire.|Zur Strafe durfte er am Samstag nicht ausgehen.
+u1-28|I genitori lo *hanno punito*: niente videogiochi per una settimana.|Seine Eltern haben ihn bestraft: eine Woche keine Videospiele.
+u1-29|Sei *capace* di farlo da solo.|Du bist fähig, es allein zu schaffen.
+u1-30|Ha molto *talento* per il disegno.|Sie hat großes Talent zum Zeichnen.
+u1-31|La domenica *ho l'abitudine di* fare colazione tardi.|Sonntags pflege ich spät zu frühstücken.
+u1-32|Non *mi abituo a* cenare alle dieci.|Ich gewöhne mich nicht daran, um zehn zu Abend zu essen.
+u1-33|Ho sbagliato tutto: devo *rifare* l'esercizio.|Ich habe alles falsch gemacht: Ich muss die Übung noch einmal machen.
+u1-34|*Continui a studiare* il violino?|Lernst du weiterhin Geige?
+u1-35|*All'inizio* non capivo niente.|Am Anfang verstand ich nichts.
+u1-36|*Infine* aggiungi un po' di sale.|Gib zuletzt etwas Salz dazu.
+u1-37|Mio nonno racconta sempre lo stesso *aneddoto*.|Mein Opa erzählt immer dieselbe Anekdote.
+u1-38|Ogni sera leggo una *fiaba* a mia figlia.|Jeden Abend lese ich meiner Tochter ein Märchen vor.
+u1-39|Il *narratore* del romanzo è un cane.|Der Erzähler des Romans ist ein Hund.
+u1-40|Tutto *è accaduto* molto in fretta.|Alles ist sehr schnell geschehen.
+u1-41|Ti *è* mai *capitato* di perdere le chiavi?|Ist es dir schon mal passiert, dass du die Schlüssel verloren hast?
+u2-0|Il *terremoto* è durato solo pochi secondi.|Das Erdbeben hat nur ein paar Sekunden gedauert.
+u2-1|Per l'*eruzione* dell'Etna hanno chiuso l'aeroporto di Catania.|Wegen des Ätna-Ausbruchs hat man den Flughafen von Catania geschlossen.
+u2-2|Stanotte ci sarà un forte *temporale*.|Heute Nacht wird es ein heftiges Gewitter geben.
+u2-3|Un *fulmine* ha colpito l'albero più alto.|Ein Blitz hat in den höchsten Baum eingeschlagen.
+u2-4|Il mio cane ha paura dei *tuoni*.|Mein Hund hat Angst vor dem Donner.
+u2-5|Per la *nevicata* le scuole sono rimaste chiuse.|Wegen des Schneefalls blieben die Schulen geschlossen.
+u2-6|L'*ondata di freddo* arriverà giovedì.|Die Kältewelle wird am Donnerstag kommen.
+u2-7|Secondo le *previsioni del tempo* domani pioverà.|Laut Wettervorhersage wird es morgen regnen.
+u2-8|Il cielo sarà *sereno* tutto il giorno.|Der Himmel wird den ganzen Tag wolkenlos sein.
+u2-9|La *penisola* italiana ha la forma di uno stivale.|Die italienische Halbinsel hat die Form eines Stiefels.
+u2-10|Abbiamo passeggiato lungo la *riva* del lago.|Wir sind am Seeufer entlangspaziert.
+u2-11|Dietro la casa c'è un *ruscello*.|Hinter dem Haus ist ein Bach.
+u2-12|Venezia si trova al centro di una *laguna*.|Venedig liegt in der Mitte einer Lagune.
+u2-13|Abbiamo camminato tre ore per vedere la *cascata*.|Wir sind drei Stunden gewandert, um den Wasserfall zu sehen.
+u2-14|I *ghiacciai* delle Alpi saranno ogni anno più piccoli.|Die Alpengletscher werden jedes Jahr kleiner werden.
+u2-15|La *fauna* di quest'isola è unica.|Die Tierwelt dieser Insel ist einzigartig.
+u2-16|In primavera la *flora* delle Dolomiti è meravigliosa.|Im Frühling ist die Pflanzenwelt der Dolomiten wunderschön.
+u2-17|*Hanno abbattuto* centinaia di alberi per costruire la strada.|Man hat Hunderte Bäume gefällt, um die Straße zu bauen.
+u2-18|La *marea nera* ha ucciso migliaia di uccelli.|Die Ölpest hat Tausende von Vögeln getötet.
+u2-19|Il *vetro* va nella campana verde.|Glas kommt in den grünen Container.
+u2-20|Dobbiamo *ridurre* l'uso della macchina.|Wir müssen die Autonutzung verringern.
+u2-21|Non *sprecare* l'acqua, per favore.|Verschwende bitte kein Wasser.
+u2-22|Buttare via tutto questo cibo è uno *spreco*.|So viel Essen wegzuwerfen ist eine Verschwendung.
+u2-23|Il *consumo* di carne è diminuito.|Der Fleischkonsum ist gesunken.
+u2-24|I miei vicini hanno messo i *pannelli solari* sul tetto.|Meine Nachbarn haben Solarmodule auf dem Dach angebracht.
+u2-25|Il prezzo del *carburante* salirà di nuovo.|Der Kraftstoffpreis wird wieder steigen.
+u2-26|Molti paesi dipendono dal *petrolio*.|Viele Länder hängen vom Erdöl ab.
+u2-27|Se viaggi in treno, la tua *impronta ecologica* è minore.|Wenn du mit dem Zug reist, ist dein ökologischer Fußabdruck kleiner.
+u2-28|Compro verdura *biologica* al mercato.|Ich kaufe Biogemüse auf dem Markt.
+u2-29|Il fuoco *ha distrutto* una parte del bosco.|Das Feuer hat einen Teil des Waldes zerstört.
+u2-30|Se non facciamo niente, molte spiagge *scompariranno*.|Wenn wir nichts tun, werden viele Strände verschwinden.
+u2-31|Poche piante *sopravvivono* nel deserto.|Wenige Pflanzen überleben in der Wüste.
+u2-32|La *sopravvivenza* della lince dipende da noi.|Das Überleben des Luchses hängt von uns ab.
+u2-33|L'inquinamento *minaccia* la vita nel mare.|Die Verschmutzung bedroht das Leben im Meer.
+u2-34|La plastica è una *minaccia* per le tartarughe.|Plastik ist eine Bedrohung für die Schildkröten.
+u2-35|In questo parco ci sono cavalli *selvatici*.|In diesem Park gibt es Wildpferde.
+u2-36|Il lupo difende il suo *territorio*.|Der Wolf verteidigt sein Revier.
+u2-37|L'acqua copre gran parte della *superficie* della Terra.|Wasser bedeckt einen großen Teil der Erdoberfläche.
+u2-38|La torre raggiunge un'*altezza* di cento metri.|Der Turm erreicht eine Höhe von hundert Metern.
+u2-39|Il paese è *circondato dalle* montagne.|Das Dorf ist von Bergen umgeben.
+u2-40|Nessuno può *prevedere* il futuro.|Niemand kann die Zukunft vorhersagen.
+u2-41|I suoi *pronostici* non sono quasi mai giusti.|Seine Prognosen stimmen fast nie.
+u2-42|*In caso di* incendio non usare l'ascensore.|Im Brandfall den Aufzug nicht benutzen.
+u3-0|Provo molto *affetto* per mia zia.|Ich empfinde viel Zuneigung für meine Tante.
+u3-1|Il tuo cane è molto *affettuoso*.|Dein Hund ist sehr anhänglich.
+u3-2|Mi *ha abbracciato* e mi ha augurato buona fortuna.|Er hat mich umarmt und mir viel Glück gewünscht.
+u3-3|Si *sono baciati* per la prima volta sulla spiaggia.|Sie haben sich zum ersten Mal am Strand geküsst.
+u3-4|Da' un *bacio* a tua madre da parte mia.|Gib deiner Mutter einen Kuss von mir.
+u3-5|I nonni *viziano* sempre i nipoti.|Großeltern verwöhnen immer die Enkel.
+u3-6|Ti racconto un *segreto*.|Ich verrate dir ein Geheimnis.
+u3-7|Luigi non sa *mantenere un segreto*.|Luigi kann kein Geheimnis für sich behalten.
+u3-8|Per il trasloco puoi *contare su* di noi.|Beim Umzug kannst du auf uns zählen.
+u3-9|Ho scoperto che era tutta una *bugia*.|Ich habe herausgefunden, dass alles eine Lüge war.
+u3-10|Non credergli, è un *bugiardo*.|Glaub ihm nicht, er ist ein Lügner.
+u3-11|Le apparenze possono *ingannare*.|Der Schein kann trügen.
+u3-12|Il suo migliore amico lo aveva *tradito*.|Sein bester Freund hatte ihn verraten.
+u3-13|Ti *ho* già *perdonato*.|Ich habe dir schon verziehen.
+u3-14|*Ho chiesto scusa a* Paola per il ritardo.|Ich habe mich bei Paola für die Verspätung entschuldigt.
+u3-15|Ho accettato subito le sue *scuse*.|Ich habe seine Entschuldigung sofort angenommen.
+u3-16|Parlando si risolvono molti *conflitti*.|Durch Reden lösen sich viele Konflikte.
+u3-17|Si sono lasciati per colpa della *gelosia*.|Sie haben sich wegen der Eifersucht getrennt.
+u3-18|È così *invidiosa* che non è mai contenta per gli altri.|Sie ist so neidisch, dass sie sich nie für andere freut.
+u3-19|Ti *invidio* per le tue vacanze.|Ich beneide dich um deinen Urlaub.
+u3-20|È un amico *leale*, che non ti delude mai.|Er ist ein loyaler Freund, der dich nie enttäuscht.
+u3-21|Preferisco che tu sia *onesto* con me.|Mir ist lieber, du bist ehrlich zu mir.
+u3-22|*Diffido delle* persone che parlano male di tutti.|Ich misstraue Leuten, die über alle schlecht reden.
+u3-23|Mia sorella è più *estroversa* di me.|Meine Schwester ist kontaktfreudiger als ich.
+u3-24|Da bambino era molto *introverso*.|Als Kind war er sehr introvertiert.
+u3-25|Non essere *testardo* e ascoltami.|Sei nicht so dickköpfig und hör mir zu.
+u3-26|Dal parrucchiere *spettegoliamo* sempre un po'.|Beim Friseur tratschen wir immer ein bisschen.
+u3-27|Il tuo ragazzo mi *sta simpatico*.|Dein Freund ist mir sympathisch.
+u3-28|Ad Anna *sta antipatico* il suo capo.|Anna findet ihren Chef unsympathisch.
+u3-29|Non *abbiamo* niente *in comune*.|Wir haben nichts gemeinsam.
+u3-30|*Assomigli a* tuo padre.|Du siehst deinem Vater ähnlich.
+u3-31|A quella festa *ci ha provato con* tutte.|Auf jener Party hat er alle angebaggert.
+u3-32|*Sta con* Paolo da due anni.|Sie ist seit zwei Jahren mit Paolo zusammen.
+u3-33|Il nostro è stato un *colpo di fulmine*.|Bei uns war es Liebe auf den ersten Blick.
+u3-34|Una *relazione a distanza* non è facile.|Eine Fernbeziehung ist nicht einfach.
+u3-35|Dopo la *rottura* è andato a vivere da suo fratello.|Nach der Trennung ist er zu seinem Bruder gezogen.
+u3-36|Mi *ha dato buca* davanti al cinema.|Er hat mich vor dem Kino versetzt.
+u3-37|Non *ci mettiamo* mai *d'accordo* sul film.|Wir einigen uns nie auf den Film.
+u3-38|Oggi pomeriggio ho un *impegno* di famiglia.|Ich habe heute Nachmittag eine familiäre Verpflichtung.
+u3-39|*Si è impegnato a* chiamarci ogni settimana.|Er hat sich verpflichtet, uns jede Woche anzurufen.
+u3-40|Mi *fai un favore*?|Tust du mir einen Gefallen?
+u3-41|Te l'ho prestato a maggio e non me l'hai *restituito*.|Ich habe es dir im Mai geliehen und du hast es mir nicht zurückgegeben.
+u3-42|Mi *presti* la bici? – Sì, te la presto.|Leihst du mir dein Fahrrad? – Ja, ich leihe es dir.
+u3-43|*Ho preso in prestito* una giacca da mia cugina.|Ich habe mir von meiner Cousine eine Jacke ausgeliehen.
+u3-44|Se n'è andato senza *ringraziare*.|Er ist gegangen, ohne sich zu bedanken.
+u3-45|I miei amici mi *hanno incoraggiato* a riprovare.|Meine Freunde haben mich ermutigt, es noch einmal zu versuchen.
+u3-46|Nessuno riusciva a *consolare* il bambino.|Niemand konnte das Kind trösten.
+u3-47|*Conviviamo* da un anno e va tutto bene.|Wir leben seit einem Jahr zusammen und alles läuft gut.
+u3-48|Il *rapporto* con i vicini è molto cordiale.|Das Verhältnis zu den Nachbarn ist sehr herzlich.
+u3-49|Possiamo *darci del tu*?|Können wir uns duzen?
+u4-0|Durante la *gravidanza* non ha bevuto alcolici.|Während der Schwangerschaft hat sie keinen Alkohol getrunken.
+u4-1|Mia cugina *ha partorito* due bambine.|Meine Cousine hat zwei Mädchen zur Welt gebracht.
+u4-2|Il *parto* è durato sei ore.|Die Entbindung hat sechs Stunden gedauert.
+u4-3|Il *neonato* dorme quasi tutto il giorno.|Das Neugeborene schläft fast den ganzen Tag.
+u4-4|Cambiagli il *pannolino*, per favore.|Wechsle ihm bitte die Windel.
+u4-5|*Hanno adottato* un bambino di tre anni.|Sie haben einen dreijährigen Jungen adoptiert.
+u4-6|Per l'*adozione* ci sono voluti quasi quattro anni.|Die Adoption hat fast vier Jahre gedauert.
+u4-7|È rimasto *orfano* a dieci anni.|Er wurde mit zehn Jahren Waise.
+u4-8|I *gemelli* portano sempre vestiti diversi.|Die Zwillinge tragen immer unterschiedliche Kleidung.
+u4-9|Mio zio è anche il mio *padrino*.|Mein Onkel ist auch mein Taufpate.
+u4-10|La *madrina* gli ha regalato una medaglietta.|Die Taufpatin hat ihm ein kleines Medaillon geschenkt.
+u4-11|Al *battesimo* abbiamo mangiato benissimo.|Bei der Taufe haben wir sehr gut gegessen.
+u4-12|La *sepoltura* è avvenuta nel cimitero del paese.|Die Beisetzung fand auf dem Dorffriedhof statt.
+u4-13|Tutto il paese è andato al *funerale*.|Das ganze Dorf ist zur Beerdigung gegangen.
+u4-14|Il cane *ha seppellito* un osso in giardino.|Der Hund hat einen Knochen im Garten vergraben.
+u4-15|È morto senza fare *testamento*.|Er ist gestorben, ohne ein Testament zu machen.
+u4-16|*Ha ereditato* la casa dei nonni.|Sie hat das Haus der Großeltern geerbt.
+u4-17|I fratelli hanno litigato per l'*eredità*.|Die Geschwister haben sich um das Erbe gestritten.
+u4-18|I miei *antenati* erano pescatori.|Meine Vorfahren waren Fischer.
+u4-19|Non si conosce l'*origine* di questa tradizione.|Der Ursprung dieser Tradition ist unbekannt.
+u4-20|Negli anni Sessanta molti italiani *emigravano* in Germania.|In den Sechzigern wanderten viele Italiener nach Deutschland aus.
+u4-21|La famiglia *si è stabilita* a Buenos Aires.|Die Familie hat sich in Buenos Aires niedergelassen.
+u4-22|*Ci siamo sistemati* a Lecce un anno fa.|Wir haben uns vor einem Jahr in Lecce eingerichtet.
+u4-23|Hanno passato la *luna di miele* in Costa Rica.|Sie haben die Flitterwochen in Costa Rica verbracht.
+u4-24|Il loro *matrimonio* è durato quarant'anni.|Ihre Ehe hat vierzig Jahre gedauert.
+u4-25|Dopo il *divorzio* sono rimasti amici.|Nach der Scheidung sind sie Freunde geblieben.
+u4-26|I miei genitori *si sono separati* quando avevo otto anni.|Meine Eltern haben sich getrennt, als ich acht war.
+u4-27|La *separazione* è stata difficile per tutti.|Die Trennung war für alle schwer.
+u4-28|Non è facile *educare* un figlio.|Es ist nicht einfach, ein Kind zu erziehen.
+u4-29|L'*ha allevata* la nonna.|Ihre Großmutter hat sie großgezogen.
+u4-30|Vado molto d'accordo con il mio *patrigno*.|Ich verstehe mich sehr gut mit meinem Stiefvater.
+u4-31|Nelle fiabe la *matrigna* è sempre cattiva.|In Märchen ist die Stiefmutter immer böse.
+u4-32|Sono *figlio unico*, ma ho molti cugini.|Ich bin Einzelkind, habe aber viele Cousins.
+u4-33|Gli *adolescenti* hanno bisogno di dormire di più.|Teenager brauchen mehr Schlaf.
+u4-34|Aiuta quell'*anziana* ad attraversare la strada.|Hilf der alten Dame über die Straße.
+u4-35|L'università della *terza età* offre corsi interessanti.|Die Seniorenuniversität bietet interessante Kurse an.
+u4-36|Mia nonna *compie gli anni* il mio stesso giorno.|Meine Oma hat am selben Tag Geburtstag wie ich.
+u4-37|In Italia si diventa *maggiorenni* a diciotto anni.|In Italien wird man mit achtzehn volljährig.
+u4-38|È vietato vendere alcolici ai *minorenni*.|Es ist verboten, Alkohol an Minderjährige zu verkaufen.
+u4-39|Ha vissuto un *decennio* all'estero.|Er hat ein Jahrzehnt im Ausland gelebt.
+u4-40|Ci vediamo *a metà* settembre.|Wir sehen uns Mitte September.
+u4-41|Torno *verso la fine del* mese.|Ich komme gegen Ende des Monats zurück.
+u4-42|Si sono sposati *ai primi di* giugno.|Sie haben Anfang Juni geheiratet.
+u4-43|*A quei tempi* si scrivevano molte lettere.|Damals schrieb man viele Briefe.
+u4-44|Fin da piccola *si è distinta* nello sport.|Schon als Kind hat sie sich im Sport hervorgetan.
+u4-45|*Ha raggiunto* la fama con il suo secondo romanzo.|Mit ihrem zweiten Roman hat sie Berühmtheit erlangt.
+u4-46|*Ha avuto successo* come attore a Hollywood.|Er hatte als Schauspieler in Hollywood Erfolg.
+u4-47|Il suo primo ristorante *è fallito*.|Sein erstes Restaurant ist pleitegegangen.
+u4-48|Dai *fallimenti* si impara molto.|Aus Misserfolgen lernt man viel.
+u4-49|Pensaci bene prima di *prendere una decisione*.|Denk gut nach, bevor du eine Entscheidung triffst.
+u4-50|*Approfitta del* tempo finché sei giovane.|Nutze die Zeit, solange du jung bist.
+u4-51|Non *mi pento di* niente.|Ich bereue nichts.
+u4-52|*Ha superato* una malattia molto grave.|Sie hat eine sehr schwere Krankheit überwunden.
+u5-0|*Sogno di* avere una casa sul mare.|Ich träume davon, ein Haus am Meer zu haben.
+u5-1|Non perdere la *speranza*.|Verlier nicht die Hoffnung.
+u5-2|Finalmente *si è deciso a* venire con noi.|Endlich hat er sich entschlossen, mit uns mitzukommen.
+u5-3|Un po' di musica mi tira su il *morale*.|Ein bisschen Musik hebt meine Stimmung.
+u5-4|Bisogna porsi obiettivi *realistici*.|Man muss sich realistische Ziele setzen.
+u5-5|La sua *ambizione* è dirigere un ospedale.|Ihr Ehrgeiz ist es, ein Krankenhaus zu leiten.
+u5-6|L'ha fatto contro la sua *volontà*.|Er hat es gegen seinen Willen getan.
+u5-7|Per rinunciare allo zucchero ci vuole *forza di volontà*.|Um auf Zucker zu verzichten, braucht man Willenskraft.
+u5-8|Non mi piace *fare progetti* con tanto anticipo.|Ich mache ungern so weit im Voraus Pläne.
+u5-9|Hanno *realizzato* un parco giochi per il quartiere.|Sie haben einen Spielplatz für das Viertel verwirklicht.
+u5-10|La festa è stata un grande *successo*.|Das Fest war ein großer Erfolg.
+u5-11|Ha superato l'esame al terzo *tentativo*.|Er hat die Prüfung beim dritten Versuch bestanden.
+u5-12|Non voglio che tu *ti arrenda* adesso.|Ich will nicht, dass du jetzt aufgibst.
+u5-13|Ha dovuto *rinunciare alle* vacanze.|Sie musste auf ihren Urlaub verzichten.
+u5-14|È meglio *rimandare* il viaggio.|Es ist besser, die Reise zu verschieben.
+u5-15|La mia *priorità* è la famiglia.|Meine Priorität ist die Familie.
+u5-16|Spero che tu rispetti la mia *decisione*.|Ich hoffe, du respektierst meine Entscheidung.
+u5-17|È *incerto* se arriveremo in tempo.|Es ist ungewiss, ob wir rechtzeitig ankommen.
+u5-18|Sono così *indeciso* che non so mai che cosa ordinare.|Ich bin so unentschlossen, dass ich nie weiß, was ich bestellen soll.
+u5-19|Hai fatto un'ottima *scelta*.|Du hast eine sehr gute Wahl getroffen.
+u5-20|Ti *raccomando* di prenotare in anticipo.|Ich lege dir ans Herz, im Voraus zu reservieren.
+u5-21|Siamo andati in quel locale su *consiglio* di Eva.|Wir sind auf Evas Rat hin in das Lokal gegangen.
+u5-22|Hai qualche *suggerimento* per il regalo?|Hast du einen Vorschlag für das Geschenk?
+u5-23|Il medico gli *ha ordinato* di riposare.|Der Arzt hat ihm verordnet, sich auszuruhen.
+u5-24|Nessuno ti *obbliga a* venire.|Niemand zwingt dich zu kommen.
+u5-25|In moto il casco è *obbligatorio*.|Auf dem Motorrad ist der Helm Pflicht.
+u5-26|La pioggia ci *ha impedito* di uscire.|Der Regen hat uns daran gehindert, hinauszugehen.
+u5-27|Voglio *evitare* che ci siano problemi.|Ich möchte vermeiden, dass es Probleme gibt.
+u5-28|È *vietato* fare foto nel museo.|Es ist verboten, im Museum zu fotografieren.
+u5-29|Ha preso la macchina senza *chiedere il permesso*.|Er hat das Auto genommen, ohne um Erlaubnis zu bitten.
+u5-30|I miei non mi *danno il permesso* di andare al festival.|Meine Eltern geben mir nicht die Erlaubnis, zum Festival zu gehen.
+u5-31|*Abbiamo avuto fortuna* con il tempo.|Wir hatten Glück mit dem Wetter.
+u5-32|Le ho fatto le *congratulazioni* per il nuovo lavoro.|Ich habe ihr zur neuen Arbeit gratuliert.
+u5-33|Tutti *si sono congratulati con* lei per il premio.|Alle haben ihr zu dem Preis gratuliert.
+u5-34|*Brindiamo* agli sposi!|Stoßen wir auf das Brautpaar an!
+u5-35|Ho saputo che stai male: *buona guarigione*!|Ich habe gehört, dass es dir schlecht geht: gute Besserung!
+u5-36|*In bocca al lupo* per domani!|Viel Glück für morgen!
+u5-37|Buonanotte e *sogni d'oro*!|Gute Nacht und träum süß!
+u5-38|Andiamo *prima che* cominci a piovere.|Gehen wir, bevor es zu regnen anfängt.
+u5-39|*Dopo che* avremo cenato, guarderemo la serie.|Nachdem wir zu Abend gegessen haben, sehen wir die Serie.
+u5-40|Non me ne vado *finché non* mi dici la verità.|Ich gehe nicht, bis du mir die Wahrheit sagst.
+u5-41|Te lo spiego di nuovo *affinché* tu lo capisca.|Ich erkläre es dir noch einmal, damit du es verstehst.
+u5-42|È uscito *senza che* nessuno lo vedesse.|Er ist hinausgegangen, ohne dass ihn jemand sah.
+u5-43|*Ogni volta che* sento questa canzone, penso a te.|Jedes Mal, wenn ich dieses Lied höre, denke ich an dich.
+u5-44|Ti chiamo *non appena* arrivo.|Ich rufe dich an, sobald ich ankomme.
+u5-45|Io cucino; tu *nel frattempo* apparecchia la tavola.|Ich koche; deck du inzwischen den Tisch.
+u5-46|*A lungo termine* mi piacerebbe vivere in campagna.|Langfristig würde ich gern auf dem Land leben.
+u5-47|*A breve termine* non ci saranno cambiamenti.|Kurzfristig wird es keine Änderungen geben.
+u5-48|*Prima o poi* ce la farai.|Früher oder später wirst du es schaffen.
+u5-49|*Un giorno* farò il giro del mondo.|Eines Tages werde ich um die Welt reisen.
+u5-50|*A poco a poco* capisco sempre di più.|Nach und nach verstehe ich immer mehr.
+u5-51|Vorrebbe *aprire un'attività* di biciclette a noleggio.|Er würde gern einen Fahrradverleih gründen.
+u5-52|*Aspira a* diventare direttrice un giorno.|Sie strebt danach, eines Tages Direktorin zu werden.
+u5-53|Non *mi immagino* la vita senza musica.|Ich kann mir das Leben ohne Musik nicht vorstellen.
+u6-0|Leggo sempre per prima la *rubrica* di cucina.|Ich lese immer zuerst die Kochrubrik.
+u6-1|L'*inviata* ha parlato con gli abitanti.|Die Reporterin hat mit den Einwohnern gesprochen.
+u6-2|L'*episodio* è avvenuto all'alba.|Der Vorfall hat sich im Morgengrauen ereignet.
+u6-3|Mio padre guarda il *telegiornale* tutte le sere.|Mein Vater sieht jeden Abend die Nachrichten.
+u6-4|Il *conduttore* ha sbagliato nome.|Der Moderator hat sich beim Namen vertan.
+u6-5|*Trasmettono* la partita alle nove.|Das Spiel wird um neun übertragen.
+u6-6|Abbiamo visto il Festival di Sanremo *in diretta*.|Wir haben das Festival von Sanremo live gesehen.
+u6-7|Ha vinto mille euro a un *concorso* fotografico.|Sie hat bei einem Fotowettbewerb tausend Euro gewonnen.
+u6-8|Mi manca solo l'ultima *puntata*.|Mir fehlt nur noch die letzte Folge.
+u6-9|La seconda *stagione* è migliore della prima.|Die zweite Staffel ist besser als die erste.
+u6-10|Ieri sera ho visto un *documentario* sui polpi.|Gestern Abend habe ich eine Doku über Kraken gesehen.
+u6-11|Un'*ascoltatrice* ha telefonato al programma.|Eine Hörerin hat in der Sendung angerufen.
+u6-12|Il giornale ha perso molti *lettori*.|Die Zeitung hat viele Leser verloren.
+u6-13|Domani *commentiamo* i risultati.|Morgen besprechen wir die Ergebnisse.
+u6-14|Alcuni *commenti* erano molto sgradevoli.|Einige Kommentare waren sehr unangenehm.
+u6-15|Credo che questa notizia sia *falsa*.|Ich glaube, diese Nachricht ist falsch.
+u6-16|È una storia *vera*.|Es ist eine wahre Geschichte.
+u6-17|Non credo che quel giornale sia *imparziale*.|Ich glaube nicht, dass diese Zeitung unparteiisch ist.
+u6-18|Dicono che la foto sia stata *manipolata*.|Man sagt, das Foto sei manipuliert worden.
+u6-19|Il governo *ha censurato* il film.|Die Regierung hat den Film zensiert.
+u6-20|Il *dibattito* è durato più di due ore.|Die Debatte hat über zwei Stunden gedauert.
+u6-21|In classe *abbiamo discusso di* cellulari.|Im Unterricht haben wir über Handys diskutiert.
+u6-22|*Sono a favore della* chiusura del centro al traffico.|Ich bin dafür, die Innenstadt für den Verkehr zu sperren.
+u6-23|I miei genitori *sono contrari all'*idea.|Meine Eltern sind gegen die Idee.
+u6-24|*Da un lato* ne ho voglia, dall'altro sono troppo pigro.|Einerseits habe ich Lust, andererseits bin ich zu faul.
+u6-25|È caro; *d'altra parte* dura molti anni.|Es ist teuer; andererseits hält es viele Jahre.
+u6-26|Era malato; *tuttavia* è andato al lavoro.|Er war krank; dennoch ist er zur Arbeit gegangen.
+u6-27|Non ci sono prove; *pertanto* è innocente.|Es gibt keine Beweise; folglich ist er unschuldig.
+u6-28|*In sintesi*, l'idea non mi convince.|Kurz gesagt, die Idee überzeugt mich nicht.
+u6-29|*In conclusione*, ci sono più vantaggi che svantaggi.|Als Fazit gibt es mehr Vorteile als Nachteile.
+u6-30|Credo che tu *abbia ragione*.|Ich glaube, du hast recht.
+u6-31|La sua risposta non mi *convince*.|Seine Antwort überzeugt mich nicht.
+u6-32|I suoi argomenti sono molto *convincenti*.|Ihre Argumente sind sehr überzeugend.
+u6-33|*Non c'è dubbio che* sia un grande scrittore.|Es besteht kein Zweifel, dass er ein großer Schriftsteller ist.
+u6-34|Domani c'è *di sicuro* il sole.|Morgen scheint bestimmt die Sonne.
+u6-35|*Può darsi che* abbia ragione.|Es kann sein, dass er recht hat.
+u6-36|*È possibile che* arrivino tardi.|Es ist möglich, dass sie zu spät kommen.
+u6-37|*È probabile che* i prezzi aumentino.|Es ist wahrscheinlich, dass die Preise steigen.
+u6-38|Il ministro *nega* che sia vero.|Der Minister bestreitet, dass es wahr ist.
+u6-39|L'attore *ha affermato* di non sapere niente.|Der Schauspieler hat behauptet, nichts zu wissen.
+u6-40|Mi *ha assicurato* che sarebbe venuto.|Er hat mir versichert, dass er kommen würde.
+u6-41|La cantante vuole *chiarire* la situazione.|Die Sängerin will die Situation klären.
+u6-42|*Ha aggiunto* che era molto stanca.|Sie hat hinzugefügt, dass sie sehr müde sei.
+u6-43|*Hanno annunciato* che ci sarebbe stata una seconda parte.|Sie haben angekündigt, dass es einen zweiten Teil geben würde.
+u6-44|Il testimone *ha dichiarato* di non aver visto nessuno.|Der Zeuge hat ausgesagt, niemanden gesehen zu haben.
+u6-45|Oggi nessun politico ha rilasciato *dichiarazioni*.|Heute hat kein Politiker eine Erklärung abgegeben.
+u6-46|Gira *voce* che si stiano separando.|Es geht das Gerücht um, dass sie sich trennen.
+u7-0|Il latte fa bene alle *ossa*.|Milch ist gut für die Knochen.
+u7-1|Mi fanno male tutti i *muscoli*.|Mir tun alle Muskeln weh.
+u7-2|Nuotare fa bene alle *articolazioni*.|Schwimmen ist gut für die Gelenke.
+u7-3|Ho la *caviglia* gonfia.|Mein Knöchel ist geschwollen.
+u7-4|Porta l'orologio al *polso* destro.|Er trägt die Uhr am rechten Handgelenk.
+u7-5|Non mettere i *gomiti* sul tavolo.|Leg die Ellbogen nicht auf den Tisch.
+u7-6|Mi fa male la *spalla* per colpa dello zaino.|Mir tut wegen des Rucksacks die Schulter weh.
+u7-7|Fumare danneggia i *polmoni*.|Rauchen schadet der Lunge.
+u7-8|L'alcol fa male al *fegato*.|Alkohol ist schlecht für die Leber.
+u7-9|I *reni* hanno bisogno di molta acqua.|Die Nieren brauchen viel Wasser.
+u7-10|Mi gira la testa quando vedo il *sangue*.|Mir wird schwindlig, wenn ich Blut sehe.
+u7-11|Il *cervello* lavora anche mentre dormiamo.|Das Gehirn arbeitet auch, während wir schlafen.
+u7-12|Bisogna pulire bene la *ferita*.|Man muss die Wunde gut säubern.
+u7-13|*Mi sono fatto male* cadendo dalla bici.|Ich habe mir beim Sturz vom Fahrrad wehgetan.
+u7-14|*Ha preso una storta* giocando a tennis.|Sie ist beim Tennisspielen umgeknickt.
+u7-15|Da piccolo *mi sono rotto un braccio* due volte.|Als Kind habe ich mir zweimal den Arm gebrochen.
+u7-16|Tutti i suoi amici hanno firmato il *gesso*.|Alle seine Freunde haben auf dem Gips unterschrieben.
+u7-17|Ha dovuto camminare con le *stampelle* per un mese.|Er musste einen Monat an Krücken gehen.
+u7-18|L'infermiera mi ha messo una *benda*.|Die Krankenschwester hat mir einen Verband angelegt.
+u7-19|Hai un *cerotto*? Mi sono tagliata.|Hast du ein Pflaster? Ich habe mich geschnitten.
+u7-20|Ho un *livido* sulla gamba.|Ich habe einen blauen Fleck am Bein.
+u7-21|Ha preso una *botta* in testa.|Er hat einen Schlag auf den Kopf bekommen.
+u7-22|Sta' attento a non *cadere*.|Pass auf, dass du nicht hinfällst.
+u7-23|In autobus *ho* sempre *la nausea*.|Im Bus ist mir immer übel.
+u7-24|Il bambino *ha vomitato* tutta la notte.|Das Kind hat sich die ganze Nacht übergeben.
+u7-25|Non smette di *tossire*.|Er hört nicht auf zu husten.
+u7-26|In primavera *starnutisco* continuamente.|Im Frühling niese ich ununterbrochen.
+u7-27|Metà classe ha l'*influenza*.|Die halbe Klasse hat Grippe.
+u7-28|Sono *allergica* ai gatti.|Ich bin gegen Katzen allergisch.
+u7-29|Ha un'*intolleranza* al lattosio.|Sie hat eine Laktoseunverträglichkeit.
+u7-30|Non avvicinarti, non voglio *contagiarti*.|Komm nicht näher, ich will dich nicht anstecken.
+u7-31|È *contagioso*, dottoressa?|Ist es ansteckend, Frau Doktor?
+u7-32|Prenda una *compressa* ogni otto ore.|Nehmen Sie alle acht Stunden eine Tablette.
+u7-33|Questo *sciroppo* sa di fragola.|Dieser Hustensaft schmeckt nach Erdbeere.
+u7-34|Metta la *pomata* due volte al giorno.|Tragen Sie die Salbe zweimal täglich auf.
+u7-35|Gli *antibiotici* non servono contro un virus.|Antibiotika helfen nicht gegen ein Virus.
+u7-36|Gli hanno fatto una *radiografia* al piede.|Man hat seinen Fuß geröntgt.
+u7-37|L'*operazione* è andata molto bene.|Die Operation ist sehr gut verlaufen.
+u7-38|Mio padre *si è operato al* ginocchio.|Mein Vater hat sich am Knie operieren lassen.
+u7-39|La *chirurga* ha spiegato i rischi.|Die Chirurgin hat die Risiken erklärt.
+u7-40|Abbiamo passato la notte al *pronto soccorso*.|Wir haben die Nacht in der Notaufnahme verbracht.
+u7-41|L'*ambulanza* è arrivata in cinque minuti.|Der Krankenwagen war in fünf Minuten da.
+u7-42|Devo *prendere un appuntamento* dal dentista.|Ich muss einen Termin beim Zahnarzt vereinbaren.
+u7-43|La *sala d'attesa* era piena.|Das Wartezimmer war voll.
+u7-44|Con questa cura *guarirà* presto.|Mit dieser Behandlung wird er bald gesund.
+u7-45|Da quando bevo meno caffè non soffro più d'*insonnia*.|Seit ich weniger Kaffee trinke, leide ich nicht mehr an Schlaflosigkeit.
+u7-46|Mio marito *russa* come un orso.|Mein Mann schnarcht wie ein Bär.
+u7-47|Facciamo una *pausa* di dieci minuti.|Machen wir zehn Minuten Pause.
+u7-48|Chiudi gli occhi e *respira a fondo*.|Schließ die Augen und atme tief durch.
+u7-49|Dopo la corsa bisogna *fare stretching*.|Nach dem Laufen muss man sich dehnen.
+u7-50|*Solleva pesi* tre volte alla settimana.|Sie hebt dreimal pro Woche Gewichte.
+u7-51|Con questo caldo *sudo* molto.|Bei dieser Hitze schwitze ich viel.
+u7-52|Le lenticchie contengono molte *proteine*.|Linsen enthalten viel Protein.
+u7-53|Il pane integrale ha più *fibre*.|Vollkornbrot hat mehr Ballaststoffe.
+u7-54|Mangiamo *legumi* due volte alla settimana.|Wir essen zweimal pro Woche Hülsenfrüchte.
+u7-55|Una manciata di *frutta secca* toglie la fame.|Eine Handvoll Nüsse stillt den Hunger.
+u7-56|Cerco di evitare gli *alimenti confezionati*.|Ich versuche, abgepackte Lebensmittel zu meiden.
+u7-57|Per le analisi del sangue bisogna venire *a digiuno*.|Zur Blutuntersuchung muss man nüchtern kommen.
+u7-58|Sono diventata *vegetariana* due anni fa.|Ich bin vor zwei Jahren Vegetarierin geworden.
+u7-59|Avete un dolce *vegano*?|Haben Sie einen veganen Nachtisch?
+u8-0|Non funziona perché non *hai attaccato la spina*.|Es geht nicht, weil du den Stecker nicht eingesteckt hast.
+u8-1|*Stacca la spina* del ferro da stiro prima di uscire.|Zieh den Stecker vom Bügeleisen, bevor du gehst.
+u8-2|Mi presti il *caricabatterie*?|Leihst du mir dein Ladegerät?
+u8-3|Dietro la scrivania c'è un groviglio di *cavi*.|Hinter dem Schreibtisch ist ein Kabelsalat.
+u8-4|Mettiti le *cuffie*, voglio leggere.|Setz die Kopfhörer auf, ich will lesen.
+u8-5|Ho comprato un *altoparlante* per la cucina.|Ich habe einen Lautsprecher für die Küche gekauft.
+u8-6|La *stampante* ha finito l'inchiostro.|Der Drucker hat keine Tinte mehr.
+u8-7|*Scansiona* il codice per vedere il menù.|Scanne den Code, um die Speisekarte zu sehen.
+u8-8|Il *telecomando* è sempre sotto il divano.|Die Fernbedienung liegt immer unter dem Sofa.
+u8-9|In montagna non *ho campo*.|In den Bergen habe ich keinen Empfang.
+u8-10|Ti chiamerei, ma *ho la batteria scarica*.|Ich würde dich anrufen, aber mein Akku ist leer.
+u8-11|Quando viaggi, disattiva i *dati mobili*.|Schalte auf Reisen die mobilen Daten aus.
+u8-12|Scrivi la parola nel *motore di ricerca*.|Gib das Wort in die Suchmaschine ein.
+u8-13|Per comprare devi *creare un account*.|Zum Einkaufen musst du ein Konto anlegen.
+u8-14|Senza password non posso *effettuare l'accesso*.|Ohne Passwort kann ich mich nicht einloggen.
+u8-15|In hotel ricordati di *disconnetterti*.|Denk im Hotel daran, dich auszuloggen.
+u8-16|*Si è registrata* su un sito per imparare le lingue.|Sie hat sich auf einer Seite zum Sprachenlernen registriert.
+u8-17|Il tuo messaggio era finito nello *spam*.|Deine Nachricht war im Spam gelandet.
+u8-18|Mi *inoltri* l'e-mail di Lucia?|Leitest du mir Lucias Mail weiter?
+u8-19|*Carica* sempre *una foto* della sua colazione.|Er lädt immer ein Foto von seinem Frühstück hoch.
+u8-20|Salva il *documento* prima di chiudere.|Speichere das Dokument vor dem Schließen.
+u8-21|Non basta *copiare e incollare* un testo.|Es reicht nicht, einen Text zu kopieren und einzufügen.
+u8-22|Il *tasto* della «a» non funziona.|Die A-Taste funktioniert nicht.
+u8-23|*Premi* il bottone rosso per fermare la macchina.|Drück den roten Knopf, um die Maschine anzuhalten.
+u8-24|*Clicca sul* link che ti ho mandato.|Klick auf den Link, den ich dir geschickt habe.
+u8-25|A che cosa serve questo *pulsante*?|Wozu dient dieser Knopf?
+u8-26|Conosco un *informatico* che potrebbe aiutarti.|Ich kenne einen Informatiker, der dir helfen könnte.
+u8-27|I bambini imparano a *programmare* giocando.|Die Kinder lernen spielerisch programmieren.
+u8-28|Un *robot* pulisce la casa al posto mio.|Ein Roboter putzt an meiner Stelle die Wohnung.
+u8-29|La scienza *ha fatto* grandi *passi avanti*.|Die Wissenschaft hat große Fortschritte gemacht.
+u8-30|Qualcuno dovrebbe *inventare* un ombrello che non si perda.|Jemand sollte einen Regenschirm erfinden, der nicht verloren geht.
+u8-31|Alessandro Volta fu l'*inventore* della pila.|Alessandro Volta war der Erfinder der Batterie.
+u8-32|È un'azienda piccola, ma molto *innovativa*.|Es ist eine kleine, aber sehr innovative Firma.
+u8-33|Questo *apparecchio* misura la temperatura.|Dieses Gerät misst die Temperatur.
+u8-34|Il dizionario è uno *strumento* molto utile.|Das Wörterbuch ist ein sehr nützliches Werkzeug.
+u8-35|*Si è guastato* il frigorifero.|Der Kühlschrank ist kaputtgegangen.
+u8-36|Il tecnico ha trovato subito il *guasto*.|Der Techniker hat den Defekt sofort gefunden.
+u8-37|Sarebbe più economico *riparare* il portatile.|Es wäre billiger, den Laptop zu reparieren.
+u8-38|Il mio vicino sa *aggiustare* le biciclette.|Mein Nachbar kann Fahrräder reparieren.
+u8-39|La *garanzia* dura due anni.|Die Garantie gilt zwei Jahre.
+u8-40|Manca un *pezzo* del puzzle.|Ein Puzzleteil fehlt.
+u8-41|Le macchine non possono *sostituire* gli insegnanti.|Maschinen können Lehrer nicht ersetzen.
+u8-42|Il telecomando ha bisogno di *pile* nuove.|Die Fernbedienung braucht neue Batterien.
+u8-43|Uso un mouse *senza fili*.|Ich benutze eine kabellose Maus.
+u8-44|La domenica faccio una *videochiamata* con la mia famiglia.|Sonntags mache ich einen Videoanruf mit meiner Familie.
+u8-45|Ho tre *chiamate perse* della mia capa.|Ich habe drei verpasste Anrufe von meiner Chefin.
+u8-46|Non *riattaccare*, ti passo subito Anna.|Leg nicht auf, ich gebe dir gleich Anna.
+u8-47|La *protezione dei dati* è un diritto.|Datenschutz ist ein Recht.
+u8-48|La polizia indaga su una *frode* informatica.|Die Polizei ermittelt wegen eines Computerbetrugs.
+u8-49|Quell'e-mail è una *truffa*.|Diese Mail ist eine Abzocke.
+u8-50|Lo *hanno truffato* con un sito falso.|Er wurde mit einer gefälschten Website betrogen.
+u8-51|Mio figlio *è dipendente dal* cellulare.|Mein Sohn ist handysüchtig.
+u8-52|Tutto *dipende dalla* qualità della connessione.|Alles hängt von der Qualität der Verbindung ab.
+u8-53|È un'app molto *utile* per viaggiare.|Das ist eine sehr nützliche App zum Reisen.
+u8-54|Mi hanno regalato un oggetto del tutto *inutile*.|Man hat mir einen völlig nutzlosen Gegenstand geschenkt.
+u9-0|Nessuno deve *discriminare* gli altri per la loro origine.|Niemand darf andere wegen ihrer Herkunft diskriminieren.
+u9-1|Trovo grave che qualcuno faccia commenti *razzisti*.|Ich finde es schlimm, dass jemand rassistische Kommentare macht.
+u9-2|La *diversità* arricchisce una società.|Vielfalt bereichert eine Gesellschaft.
+u9-3|La *maggioranza* dei residenti ha votato sì.|Die Mehrheit der Anwohner hat mit Ja gestimmt.
+u9-4|*Si è integrato* in fretta grazie alla squadra di calcio.|Dank der Fußballmannschaft hat er sich schnell integriert.
+u9-5|I *cittadini* chiedono più parchi.|Die Bürger fordern mehr Parks.
+u9-6|Le famiglie chiedono solo *giustizia*.|Die Familien verlangen nur Gerechtigkeit.
+u9-7|Ha passato cinque anni in *carcere*.|Er hat fünf Jahre im Gefängnis verbracht.
+u9-8|La polizia ha arrestato il *delinquente*.|Die Polizei hat den Verbrecher festgenommen.
+u9-9|C'è stato un *furto* in gioielleria.|Es gab einen Diebstahl im Juweliergeschäft.
+u9-10|Mi *hanno rubato* il portafoglio in metropolitana.|Man hat mir in der U-Bahn die Geldbörse gestohlen.
+u9-11|Il *ladro* è scappato dalla finestra.|Der Dieb ist durch das Fenster entkommen.
+u9-12|Ho assistito a una *rapina* in pieno giorno.|Ich habe am helllichten Tag einen Raubüberfall miterlebt.
+u9-13|La *vittima* non ha voluto parlare.|Das Opfer wollte nicht reden.
+u9-14|C'erano due *testimoni* dell'incidente.|Es gab zwei Zeugen des Unfalls.
+u9-15|La *violenza* non è mai la soluzione.|Gewalt ist nie die Lösung.
+u9-16|Tutti vogliamo vivere in *pace*.|Wir alle wollen in Frieden leben.
+u9-17|Quel *partito* ha perso le elezioni.|Diese Partei hat die Wahlen verloren.
+u9-18|La *protesta* è stata pacifica.|Der Protest war friedlich.
+u9-19|Gli studenti *hanno protestato* contro il nuovo orario.|Die Schüler haben gegen den neuen Stundenplan protestiert.
+u9-20|Se il prodotto è rotto, hai il diritto di *reclamare*.|Wenn das Produkt kaputt ist, hast du das Recht zu reklamieren.
+u9-21|L'albergo ha ricevuto molti *reclami*.|Das Hotel hat viele Beschwerden erhalten.
+u9-22|La *ricchezza* è distribuita male.|Der Reichtum ist schlecht verteilt.
+u9-23|Il corso è gratuito per i *disoccupati*.|Der Kurs ist für Arbeitslose kostenlos.
+u9-24|*Ho donato* tutti i vestiti che non mettevo.|Ich habe alle Kleider gespendet, die ich nicht trug.
+u9-25|Grazie alle *donazioni* c'è una nuova ambulanza.|Dank der Spenden gibt es einen neuen Krankenwagen.
+u9-26|Si cercano *volontari* per pulire la spiaggia.|Es werden Freiwillige zum Strandsäubern gesucht.
+u9-27|Lavora per un'*ONG* in Kenya.|Sie arbeitet für eine NGO in Kenia.
+u9-28|D'inverno distribuiscono coperte ai *senzatetto*.|Im Winter verteilen sie Decken an Obdachlose.
+u9-29|Gli abitanti sono stati *solidali* con i nuovi arrivati.|Die Bewohner waren mit den Neuankömmlingen solidarisch.
+u9-30|Questa offerta è *vantaggiosa* per tutti.|Dieses Angebot ist für alle vorteilhaft.
+u9-31|Non essere così *negativa*.|Sei nicht so negativ.
+u9-32|Non capiscono la *gravità* del problema.|Sie verstehen den Ernst des Problems nicht.
+u9-33|È *preoccupante* che gli affitti aumentino così tanto.|Es ist besorgniserregend, dass die Mieten so stark steigen.
+u9-34|È *sorprendente* che nessuno abbia detto niente.|Es ist überraschend, dass niemand etwas gesagt hat.
+u9-35|Lo stato della strada è *penoso*.|Der Zustand der Straße ist erbärmlich.
+u9-36|Trovo *scandaloso* che le donne guadagnino meno.|Ich finde es empörend, dass Frauen weniger verdienen.
+u9-37|È *assurdo* che litighiamo per questo.|Es ist absurd, dass wir uns deswegen streiten.
+u9-38|Mi sento *ridicolo* con questo cappello.|Ich komme mir mit diesem Hut lächerlich vor.
+u9-39|È *vergognoso* buttare via tutto questo cibo.|Es ist beschämend, so viel Essen wegzuwerfen.
+u9-40|Il suo coraggio è *ammirevole*.|Ihr Mut ist bewundernswert.
+u9-41|Il servizio era *pessimo*.|Der Service war miserabel.
+u9-42|È un'idea *eccellente*.|Das ist eine ausgezeichnete Idee.
+u9-43|Il film mi è sembrato *mediocre*.|Ich fand den Film mittelmäßig.
+u9-44|È *opportuno* che arriviate prima.|Es ist ratsam, dass ihr früher kommt.
+u9-45|Al lavoro non mi *apprezzano*.|Bei der Arbeit werde ich nicht geschätzt.
+u9-46|È facile *criticare* senza aiutare.|Es ist leicht, zu kritisieren, ohne zu helfen.
+u9-47|Tutti *hanno lodato* il suo lavoro.|Alle haben ihre Arbeit gelobt.
+u9-48|*Vale la pena* visitare quel museo.|Es lohnt sich, dieses Museum zu besuchen.
+u9-49|*Mi sembra giusto che* chiudano la strada la domenica.|Ich finde es richtig, dass sie die Straße sonntags sperren.
+u9-50|*Non è accettabile che* ci trattino così.|Es ist nicht akzeptabel, dass man uns so behandelt.
+u9-51|Tutti hanno notato subito il *miglioramento*.|Alle haben die Verbesserung sofort bemerkt.
+u9-52|Il numero dei turisti *aumenta* ogni anno.|Die Zahl der Touristen nimmt jedes Jahr zu.
+u9-53|Chiedono un *aumento* degli aiuti.|Sie fordern eine Erhöhung der Hilfen.
+u9-54|I furti nel quartiere *sono diminuiti*.|Die Diebstähle im Viertel haben abgenommen.
+u9-55|Nelle grandi città il *tenore di vita* è spesso più alto.|In den großen Städten ist der Lebensstandard oft höher.
+u10-0|Non c'è un *volo diretto* per Lampedusa.|Es gibt keinen Direktflug nach Lampedusa.
+u10-1|L'*atterraggio* è stato molto dolce.|Die Landung war sehr sanft.
+u10-2|Durante il *decollo* bisogna restare seduti.|Während des Starts muss man sitzen bleiben.
+u10-3|L'aereo *è decollato* con un'ora di ritardo.|Das Flugzeug ist mit einer Stunde Verspätung gestartet.
+u10-4|Quando siamo arrivati, gli altri *si erano* già *imbarcati*.|Als wir ankamen, waren die anderen schon an Bord gegangen.
+u10-5|Hanno cambiato il *gate* all'ultimo momento.|Das Gate wurde im letzten Moment geändert.
+u10-6|Chieda allo *sportello* informazioni.|Fragen Sie am Informationsschalter.
+u10-7|Alla *dogana* mi hanno aperto la valigia.|Beim Zoll haben sie meinen Koffer geöffnet.
+u10-8|C'era una lunga fila al *controllo di sicurezza*.|An der Sicherheitskontrolle war eine lange Schlange.
+u10-9|Il mio passaporto *scade* a marzo.|Mein Reisepass läuft im März ab.
+u10-10|Non è potuto partire perché aveva il documento *scaduto*.|Er konnte nicht reisen, weil sein Ausweis abgelaufen war.
+u10-11|Per quel paese ti serve il *visto*.|Für dieses Land brauchst du ein Visum.
+u10-12|Ci vediamo al *ritiro bagagli*.|Wir sehen uns an der Gepäckausgabe.
+u10-13|Vi preghiamo di *allacciare le cinture*.|Bitte schnallen Sie sich an.
+u10-14|I *passeggeri* hanno aspettato sei ore.|Die Passagiere haben sechs Stunden gewartet.
+u10-15|L'*equipaggio* è stato molto gentile.|Die Besatzung war sehr freundlich.
+u10-16|L'*assistente di volo* mi ha portato una coperta.|Die Flugbegleiterin hat mir eine Decke gebracht.
+u10-17|La *cancellazione* è gratuita fino a venerdì.|Die Stornierung ist bis Freitag kostenlos.
+u10-18|Abbiamo chiesto un *risarcimento* per il ritardo.|Wir haben eine Entschädigung für die Verspätung verlangt.
+u10-19|Se non mi aiutate, compilo il *modulo* di reclamo.|Wenn Sie mir nicht helfen, fülle ich das Beschwerdeformular aus.
+u10-20|L'*agenzia di viaggi* ci ha detto che era tutto compreso.|Das Reisebüro hat uns gesagt, dass alles inklusive sei.
+u10-21|La *visita guidata* comincia alle undici.|Die Führung beginnt um elf.
+u10-22|*Abbiamo alloggiato* in un piccolo albergo.|Wir haben in einem kleinen Hotel übernachtet.
+u10-23|Abbiamo prenotato con *mezza pensione*.|Wir haben mit Halbpension gebucht.
+u10-24|Con la *pensione completa* non bisogna cercare un ristorante.|Bei Vollpension muss man kein Restaurant suchen.
+u10-25|Se compri il biglietto *con largo anticipo*, costa meno.|Wenn du die Fahrkarte weit im Voraus kaufst, kostet sie weniger.
+u10-26|Non *ho* ancora *disfatto la valigia*.|Ich habe den Koffer noch nicht ausgepackt.
+u10-27|Il *percorso* dura circa due ore.|Der Rundgang dauert etwa zwei Stunden.
+u10-28|*Abbiamo percorso* tutta la Puglia in bicicletta.|Wir haben ganz Apulien mit dem Fahrrad durchquert.
+u10-29|Il *sentiero* arriva fino alla spiaggia.|Der Pfad führt bis zum Strand.
+u10-30|Senza cartina faccio fatica a *orientarmi*.|Ohne Karte fällt es mir schwer, mich zu orientieren.
+u10-31|Abbiamo preso una *scorciatoia* e ci siamo persi.|Wir haben eine Abkürzung genommen und uns verlaufen.
+u10-32|La *strada statale* lungo la costa ha molte curve.|Die Landstraße an der Küste hat viele Kurven.
+u10-33|La *corsia* di destra è chiusa.|Die rechte Spur ist gesperrt.
+u10-34|Alla *rotonda* prenda la seconda uscita.|Nehmen Sie im Kreisverkehr die zweite Ausfahrt.
+u10-35|Attraversa sempre sulle *strisce pedonali*.|Geh immer über den Zebrastreifen.
+u10-36|Un *pedone* ha attraversato con il semaforo rosso.|Ein Fußgänger ist bei Rot über die Ampel gegangen.
+u10-37|Qui è vietato *sorpassare*.|Hier ist Überholen verboten.
+u10-38|Ho dovuto *frenare* di colpo.|Ich musste plötzlich bremsen.
+u10-39|I *freni* della bici non funzionano bene.|Die Bremsen des Fahrrads funktionieren nicht gut.
+u10-40|Non *accelerare*, c'è ghiaccio.|Gib kein Gas, es ist glatt.
+u10-41|Tieni sempre le mani sul *volante*.|Halte die Hände immer am Lenkrad.
+u10-42|Non avevamo la *ruota di scorta*.|Wir hatten keinen Ersatzreifen dabei.
+u10-43|Siamo rimasti in autostrada con una *gomma a terra*.|Wir sind auf der Autobahn mit einem Platten liegen geblieben.
+u10-44|Le valigie non entrano nel *bagagliaio*.|Die Koffer passen nicht in den Kofferraum.
+u10-45|Il *serbatoio* è quasi vuoto.|Der Tank ist fast leer.
+u10-46|Ci siamo fermati a *fare benzina* prima del confine.|Wir haben vor der Grenze angehalten, um zu tanken.
+u10-47|Il *carro attrezzi* ha portato via la mia macchina.|Der Abschleppwagen hat mein Auto mitgenommen.
+u10-48|Il *meccanico* ha detto che ci sarebbero voluti due giorni.|Der Mechaniker hat gesagt, es würde zwei Tage dauern.
+u10-49|Per fortuna l'*incidente* non è stato grave.|Zum Glück war der Unfall nicht schlimm.
+u10-50|Il taxi *si è scontrato con* una moto.|Das Taxi ist mit einem Motorrad zusammengestoßen.
+u10-51|Il *limite di velocità* è di trenta all'ora.|Das Tempolimit liegt bei dreißig.
+u10-52|Con l'*abbonamento* dell'autobus risparmi molto.|Mit der Zeitkarte für den Bus sparst du viel.
+u10-53|Da giovani *facevamo l'autostop*.|In unserer Jugend fuhren wir per Anhalter.
+u10-54|Il *tram* passa ogni dieci minuti.|Die Straßenbahn kommt alle zehn Minuten.
+u10-55|I miei nonni hanno fatto una *crociera* nel Mediterraneo.|Meine Großeltern haben eine Mittelmeerkreuzfahrt gemacht.
+u10-56|Il *traghetto* per la Sardegna parte di notte.|Die Fähre nach Sardinien fährt nachts ab.
+u10-57|Ci sono duecento persone *a bordo*.|Es sind zweihundert Personen an Bord.
+u10-58|Se c'è qualche *imprevisto*, ti avviso.|Wenn etwas dazwischenkommt, sage ich dir Bescheid.
+u11-0|Il *proprietario* vuole che imbianchiamo l'appartamento.|Der Eigentümer möchte, dass wir die Wohnung streichen.
+u11-1|Leggi bene il *contratto d'affitto* prima di firmarlo.|Lies den Mietvertrag gut, bevor du ihn unterschreibst.
+u11-2|Teniamo le bici in *cantina*.|Wir haben die Räder im Keller.
+u11-3|Abito al *pianterreno*.|Ich wohne im Erdgeschoss.
+u11-4|Ti aspetto davanti al *portone*.|Ich warte vor der Haustür auf dich.
+u11-5|Il *portinaio* ritira i pacchi.|Der Hausmeister nimmt die Pakete an.
+u11-6|Attenzione al *gradino*!|Vorsicht, Stufe!
+u11-7|Il gatto è salito sul *tetto*.|Die Katze ist aufs Dach geklettert.
+u11-8|D'inverno accendiamo il *camino*.|Im Winter machen wir den Kamin an.
+u11-9|Non mettere i vestiti sul *termosifone*.|Leg die Kleidung nicht auf den Heizkörper.
+u11-10|Chiudi il *rubinetto* mentre ti lavi i denti.|Dreh den Hahn zu, während du dir die Zähne putzt.
+u11-11|Chiama l'*idraulico*, c'è acqua sul pavimento.|Ruf den Klempner, da ist Wasser auf dem Boden.
+u11-12|L'*elettricista* viene lunedì.|Die Elektrikerin kommt am Montag.
+u11-13|I *muratori* cominciano alle otto.|Die Maurer fangen um acht an.
+u11-14|Vogliamo *ristrutturare* la cucina.|Wir wollen die Küche renovieren.
+u11-15|C'è una *perdita d'acqua* in bagno.|Im Badezimmer gibt es ein Wasserleck.
+u11-16|Il rubinetto *gocciola* tutta la notte.|Der Wasserhahn tropft die ganze Nacht.
+u11-17|*Si è intasato* il lavandino.|Das Waschbecken ist verstopft.
+u11-18|Dopo il furto abbiamo cambiato la *serratura*.|Nach dem Diebstahl haben wir das Schloss ausgewechselt.
+u11-19|Non dimenticare di *chiudere a chiave*.|Vergiss nicht abzuschließen.
+u11-20|Il *campanello* non funziona, bussa alla porta.|Die Klingel geht nicht, klopf an die Tür.
+u11-21|Bisogna cambiare la *lampadina* del corridoio.|Man muss die Glühbirne im Flur wechseln.
+u11-22|Abbassa la *tapparella*, entra troppo sole.|Lass den Rollladen runter, es kommt zu viel Sonne herein.
+u11-23|Metti le *lenzuola* pulite per gli ospiti.|Zieh für die Gäste frische Bettwäsche auf.
+u11-24|La *fodera* del divano si può lavare.|Den Sofabezug kann man waschen.
+u11-25|D'estate non uso il *piumone*.|Im Sommer benutze ich keine Bettdecke.
+u11-26|Le forbici sono nel primo *cassetto*.|Die Schere ist in der obersten Schublade.
+u11-27|La camera da letto ha un *armadio a muro*.|Das Schlafzimmer hat einen Einbauschrank.
+u11-28|Adoro *decorare* la casa a Natale.|Ich liebe es, das Haus zu Weihnachten zu dekorieren.
+u11-29|Non mi piace l'*arredamento* di questo bar.|Mir gefällt die Einrichtung dieser Bar nicht.
+u11-30|Cerchiamo un soggiorno più *spazioso*.|Wir suchen ein geräumigeres Wohnzimmer.
+u11-31|Vorrei una camera *luminosa*, con una grande finestra.|Ich möchte ein helles Zimmer mit einem großen Fenster.
+u11-32|Non mettere quel maglione nell'*asciugatrice*.|Steck diesen Pulli nicht in den Trockner.
+u11-33|C'è ancora del gelato nel *congelatore*.|Im Gefrierfach ist noch Eis.
+u11-34|Scalda la minestra nel *microonde*.|Mach die Suppe in der Mikrowelle warm.
+u11-35|L'*aspirapolvere* fa molto rumore.|Der Staubsauger macht viel Lärm.
+u11-36|Passami la *scopa*, si è rotto un bicchiere.|Gib mir den Besen, ein Glas ist zerbrochen.
+u11-37|Dove hai messo la *paletta*?|Wo hast du die Kehrschaufel hingetan?
+u11-38|Passa il *mocio* in cucina.|Wisch die Küche mit dem Mopp.
+u11-39|Pulisci il tavolo con uno *straccio* umido.|Wisch den Tisch mit einem feuchten Lappen ab.
+u11-40|Oggi tocca a te *portare fuori la spazzatura*.|Heute bist du dran, den Müll rauszubringen.
+u11-41|Per gli asciugamani non uso l'*ammorbidente*.|Für die Handtücher benutze ich keinen Weichspüler.
+u11-42|Questa *macchia* di vino non va via.|Dieser Weinfleck geht nicht raus.
+u11-43|Togliti le scarpe per non *macchiare* il tappeto.|Zieh die Schuhe aus, um den Teppich nicht schmutzig zu machen.
+u11-44|Non sopporto il *disordine*.|Ich kann Unordnung nicht ausstehen.
+u11-45|Odio *lavare i vetri*.|Ich hasse es, Fenster zu putzen.
+u11-46|*Spolvera* prima di passare l'aspirapolvere.|Wisch Staub, bevor du saugst.
+u11-47|Il sabato *facciamo il bucato*.|Samstags waschen wir die Wäsche.
+u11-48|*Piega i vestiti* e mettili nell'armadio.|Leg die Kleidung zusammen und räum sie in den Schrank.
+u11-49|È meglio che *ci dividiamo i compiti*.|Es ist besser, wenn wir uns die Aufgaben aufteilen.
+u11-50|Una delle *regole della casa* è non fumare.|Eine der Hausregeln ist, nicht zu rauchen.
+u11-51|Non *fate rumore* dopo le undici.|Macht nach elf keinen Lärm.
+u11-52|Nel nostro *condominio* vivono dodici famiglie.|In unserem Mehrfamilienhaus leben zwölf Familien.
+u11-53|La *bolletta* della luce è aumentata molto.|Die Stromrechnung ist stark gestiegen.
+u11-54|L'acqua *è compresa* nel prezzo?|Ist das Wasser im Preis inbegriffen?
+u11-55|Bisogna pagare due mesi *in anticipo*.|Man muss zwei Monate im Voraus zahlen.
+u11-56|Finalmente qui *mi sento a casa*.|Endlich fühle ich mich hier zu Hause.
+u12-0|Cerca un *impiego* da settembre.|Sie sucht seit September eine Anstellung.
+u12-1|I *candidati* devono parlare inglese.|Die Bewerber müssen Englisch sprechen.
+u12-2|L'azienda paga il *corso di aggiornamento*.|Die Firma bezahlt den Fortbildungskurs.
+u12-3|Ha cominciato come *apprendista* in una panetteria.|Er hat als Lehrling in einer Bäckerei angefangen.
+u12-4|Dove devo *firmare*?|Wo muss ich unterschreiben?
+u12-5|Durante la crisi molti *sono restati disoccupati*.|Viele sind während der Krise arbeitslos geworden.
+u12-6|Ha ricevuto il *sussidio di disoccupazione* per sei mesi.|Er hat sechs Monate lang Arbeitslosengeld bezogen.
+u12-7|Il direttore *si è dimesso* per motivi personali.|Der Direktor ist aus persönlichen Gründen zurückgetreten.
+u12-8|Mio padre *è in pensione* e viaggia molto.|Mein Vater ist in Rente und reist viel.
+u12-9|In Italia si discute da anni del *salario minimo*.|In Italien diskutiert man seit Jahren über den Mindestlohn.
+u12-10|Per l'affitto ti chiedono l'ultima *busta paga*.|Zum Mieten verlangt man deine letzte Gehaltsabrechnung.
+u12-11|A dicembre arriva la *tredicesima*.|Im Dezember kommt das dreizehnte Monatsgehalt.
+u12-12|Mi piacerebbe *guadagnarmi da vivere* con le mie foto.|Ich würde gern mit meinen Fotos meinen Lebensunterhalt verdienen.
+u12-13|Con l'*orario spezzato* torno a casa alle nove.|Mit geteilter Arbeitszeit bin ich erst um neun zu Hause.
+u12-14|Questa settimana ho fatto dieci ore di *straordinari*.|Diese Woche habe ich zehn Überstunden gemacht.
+u12-15|Due giorni alla settimana *lavoro da casa*.|Zwei Tage pro Woche arbeite ich im Homeoffice.
+u12-16|Il collega *è in malattia* fino a lunedì.|Der Kollege ist bis Montag krankgeschrieben.
+u12-17|Il mio *giorno libero* è il mercoledì.|Mein freier Tag ist der Mittwoch.
+u12-18|Domani è un *giorno festivo* e non si lavora.|Morgen ist Feiertag und es wird nicht gearbeitet.
+u12-19|L'azienda ha trenta *impiegati*.|Die Firma hat dreißig Angestellte.
+u12-20|Vorrei parlare con il *responsabile*.|Ich möchte mit dem Verantwortlichen sprechen.
+u12-21|Apriranno una *filiale* a Bolzano.|Sie werden eine Filiale in Bozen eröffnen.
+u12-22|La *fabbrica* in cui lavoravo ha chiuso.|Die Fabrik, in der ich arbeitete, hat geschlossen.
+u12-23|Gli *operai* chiedono condizioni migliori.|Die Arbeiter fordern bessere Bedingungen.
+u12-24|Le scatole sono in *magazzino*.|Die Kisten sind im Lager.
+u12-25|La direttrice *ha convocato una riunione* urgente.|Die Direktorin hat eine dringende Besprechung einberufen.
+u12-26|Il primo punto all'*ordine del giorno* è l'orario.|Der erste Punkt der Tagesordnung ist die Arbeitszeit.
+u12-27|Devo *redigere* una relazione per lunedì.|Ich muss bis Montag einen Bericht verfassen.
+u12-28|Porti una *fotocopia* del passaporto.|Bringen Sie eine Kopie des Reisepasses mit.
+u12-29|La *fotocopiatrice* è di nuovo rotta.|Der Kopierer ist schon wieder kaputt.
+u12-30|Chi ha preso la mia *cucitrice*?|Wer hat meinen Tacker genommen?
+u12-31|Se lavoriamo insieme, *rispetteremo la scadenza*.|Wenn wir zusammenarbeiten, halten wir die Frist ein.
+u12-32|Il Suo *ordine* arriverà martedì.|Ihre Bestellung kommt am Dienstag an.
+u12-33|Abbiamo cambiato *fornitore* perché era caro.|Wir haben den Lieferanten gewechselt, weil er teuer war.
+u12-34|Gli *affari* vanno meglio che mai.|Die Geschäfte laufen besser denn je.
+u12-35|Bisognerebbe *negoziare* il prezzo.|Man müsste über den Preis verhandeln.
+u12-36|Le *trattative* sono durate settimane.|Die Verhandlungen haben Wochen gedauert.
+u12-37|Finalmente *hanno raggiunto un accordo*.|Endlich haben sie eine Einigung erzielt.
+u12-38|Mi piace *lavorare in squadra*.|Ich arbeite gern im Team.
+u12-39|*Gestisce* un piccolo albergo a Rimini.|Sie leitet ein kleines Hotel in Rimini.
+u12-40|Chi *si occupa dei* nuovi clienti?|Wer kümmert sich um die neuen Kunden?
+u12-41|Ci piace molto *organizzare* feste.|Wir organisieren sehr gern Partys.
+u12-42|In questa azienda la *puntualità* è importante.|In dieser Firma ist Pünktlichkeit wichtig.
+u12-43|Abbiamo bisogno di una soluzione *efficace*.|Wir brauchen eine wirksame Lösung.
+u12-44|Il mio capo è abbastanza *flessibile* con le ferie.|Mein Chef ist beim Urlaub ziemlich flexibel.
+u12-45|In questo momento non c'è. Vuole *lasciare un messaggio*?|Er ist gerade nicht da. Möchten Sie eine Nachricht hinterlassen?
+u12-46|Lavora da vent'anni nel *settore* del turismo.|Sie arbeitet seit zwanzig Jahren in der Tourismusbranche.
+u12-47|Nella *ristorazione* si lavora anche nel fine settimana.|Im Gastgewerbe arbeitet man auch am Wochenende.
+u12-48|Ha imparato il *mestiere* da suo nonno.|Er hat das Handwerk von seinem Großvater gelernt.
+u12-49|Fa l'infermiera per *vocazione*.|Sie ist Krankenschwester aus Berufung.
+u12-50|*È* molto *qualificata* per questo posto.|Sie ist für diese Stelle sehr qualifiziert.
+u12-51|Sarebbe un lavoro meno *stressante*.|Das wäre eine weniger stressige Arbeit.
+u12-52|Il *turno di notte* è pagato meglio.|Die Nachtschicht wird besser bezahlt.
+u13-0|Il suo *umore* cambia da un momento all'altro.|Seine Laune ändert sich von einem Moment zum anderen.
+u13-1|Era così *emozionata* che non riusciva a parlare.|Sie war so aufgeregt, dass sie nicht sprechen konnte.
+u13-2|Mi *entusiasma* l'idea di viaggiare in treno.|Mich begeistert die Idee, mit dem Zug zu reisen.
+u13-3|Mi *sorprende* che tu non lo sappia.|Es überrascht mich, dass du es nicht weißt.
+u13-4|Che *spavento* mi hai fatto prendere!|Hast du mir einen Schrecken eingejagt!
+u13-5|Non *spaventare* il gatto.|Erschreck die Katze nicht.
+u13-6|Il bambino è *spaventato* per il temporale.|Das Kind ist wegen des Gewitters verängstigt.
+u13-7|*Temo* che sia troppo tardi.|Ich fürchte, es ist zu spät.
+u13-8|Quando vedo un ragno, mi prende il *panico*.|Wenn ich eine Spinne sehe, packt mich die Panik.
+u13-9|Guidare di notte mi *fa paura*.|Nachts Auto zu fahren macht mir Angst.
+u13-10|Quel cane abbandonato mi *fa pena*.|Dieser ausgesetzte Hund tut mir leid.
+u13-11|Mi *fa rabbia* che arrivi sempre tardi.|Es ärgert mich, dass er immer zu spät kommt.
+u13-12|*Non* mi *importa* quello che pensano.|Mir ist egal, was sie denken.
+u13-13|Gli insetti gli *fanno schifo*.|Insekten ekeln ihn an.
+u13-14|Ha pianto di *rabbia*.|Sie hat vor Wut geweint.
+u13-15|Questo rumore è *irritante*.|Dieses Geräusch ist nervig.
+u13-16|*Mi innervosisco* prima di parlare in pubblico.|Ich werde nervös, bevor ich öffentlich spreche.
+u13-17|Quando la guardi, *arrossisce*.|Wenn du sie ansiehst, wird sie rot.
+u13-18|*Si è rallegrato* alla vista del regalo.|Er hat sich beim Anblick des Geschenks gefreut.
+u13-19|Questa canzone mi *rattrista* sempre.|Dieses Lied macht mich immer traurig.
+u13-20|Con tutto questo lavoro *impazzisco*.|Bei so viel Arbeit werde ich verrückt.
+u13-21|Leggendo la lettera *è scoppiata a piangere*.|Als sie den Brief las, brach sie in Tränen aus.
+u13-22|Ci siamo guardati e *siamo scoppiati a ridere*.|Wir haben uns angesehen und sind in Gelächter ausgebrochen.
+u13-23|Si è asciugato le *lacrime* con la mano.|Er hat sich mit der Hand die Tränen abgewischt.
+u13-24|La tua *risata* è contagiosa.|Dein Lachen ist ansteckend.
+u13-25|Non *ridere di* me.|Lach mich nicht aus.
+u13-26|*Sorridi*, faccio una foto.|Lächle, ich mache ein Foto.
+u13-27|Non c'è bisogno di *gridare*.|Du brauchst nicht zu schreien.
+u13-28|Abbiamo sentito un *urlo* per strada.|Wir haben einen Schrei auf der Straße gehört.
+u13-29|*Ha sospirato* e ha chiuso il libro.|Sie hat geseufzt und das Buch geschlossen.
+u13-30|Gli *tremano* le mani dal freddo.|Ihm zittern die Hände vor Kälte.
+u13-31|Si è addormentato dalla *noia*.|Er ist vor Langeweile eingeschlafen.
+u13-32|Ho provato un grande *sollievo* quando ho visto il risultato.|Ich habe große Erleichterung verspürt, als ich das Ergebnis sah.
+u13-33|Sono *soddisfatta* del mio lavoro.|Ich bin mit meiner Arbeit zufrieden.
+u13-34|Parla di sua figlia con *orgoglio*.|Er spricht voller Stolz von seiner Tochter.
+u13-35|È *frustrato* perché nessuno lo ascolta.|Er ist frustriert, weil ihm niemand zuhört.
+u13-36|Era *disperata* perché non trovava le chiavi.|Sie war verzweifelt, weil sie die Schlüssel nicht fand.
+u13-37|È *depresso* da quando ha perso il lavoro.|Er ist deprimiert, seit er die Arbeit verloren hat.
+u13-38|Ti vedo un po' *scoraggiato*, che cosa succede?|Du wirkst etwas entmutigt, was ist los?
+u13-39|È un uomo *solitario*, ma gentile.|Er ist ein Einzelgänger, aber nett.
+u13-40|A volte *mi sento sola* in questa città.|Manchmal fühle ich mich in dieser Stadt einsam.
+u13-41|*Ho nostalgia del* mare della mia infanzia.|Ich sehne mich nach dem Meer meiner Kindheit.
+u13-42|Non *ho la colpa* di quello che è successo.|Ich bin nicht schuld an dem, was passiert ist.
+u13-43|Non sentirti *colpevole*.|Fühl dich nicht schuldig.
+u13-44|Sono *confuso*: è oggi o domani?|Ich bin verwirrt: Ist es heute oder morgen?
+u13-45|In un'emergenza bisogna *mantenere la calma*.|In einem Notfall muss man Ruhe bewahren.
+u13-46|*Calmati* e raccontami tutto.|Beruhige dich und erzähl mir alles.
+u13-47|Non *perde* mai *la pazienza* con i bambini.|Er verliert bei den Kindern nie die Geduld.
+u13-48|Bisogna *avere pazienza* con i principianti.|Man muss mit Anfängern Geduld haben.
+u13-49|È molto *sensibile* e piange guardando i film.|Sie ist sehr sensibel und weint bei Filmen.
+u13-50|Oggi *sono a pezzi*.|Heute bin ich fix und fertig.
+u13-51|Con questo caldo non *resisto* più.|Bei dieser Hitze halte ich es nicht mehr aus.
+u13-52|Non *sopporto* che mi dicano bugie.|Ich ertrage es nicht, belogen zu werden.
+u13-53|Le stelle mi *affascinano*.|Die Sterne faszinieren mich.
+u13-54|Mi *dà sui nervi* che faccia quel rumore.|Es geht mir auf die Nerven, dass er dieses Geräusch macht.
+u13-55|Ti *va* di fare una passeggiata?|Hast du Lust auf einen Spaziergang?
+u13-56|Ho perso l'autobus, *che rabbia*!|Ich habe den Bus verpasst, wie ärgerlich!
+u13-57|*Meno male* che hai chiamato.|Zum Glück hast du angerufen.
+u13-58|Paghi tu? *Non se ne parla*!|Du zahlst? Kommt nicht in Frage!
+u13-59|Si sposano? *Non mi dire*!|Sie heiraten? Was du nicht sagst!
+u13-60|Dici *sul serio*?|Meinst du das ernst?
+u13-61|La sua *reazione* mi ha sorpreso molto.|Ihre Reaktion hat mich sehr überrascht.
+u13-62|Fa fatica a *controllare* le sue emozioni.|Es fällt ihm schwer, seine Gefühle zu beherrschen.
 `;
