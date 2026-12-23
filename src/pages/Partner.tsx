@@ -35,11 +35,11 @@ function Hub({ open }: { open: (id: string) => void }) {
       <div className="partner-hero">
         {!academic && !joking && <Buddy mood="happy" size={typeof window !== 'undefined' && window.matchMedia('(max-width:760px)').matches ? 84 : 130} />}
         <div>
-          <h1>{academic ? tr('Gesprächssimulationen') : <>¡Hablemos! <span className="h1-ico" aria-hidden>💬</span></>}</h1>
+          <h1>{academic ? tr('Gesprächssimulationen') : <>Parliamo! <span className="h1-ico" aria-hidden>💬</span></>}</h1>
           <p className="muted">{academic
             ? tr('Rollenspiele zu Alltag, Studium und Beruf (A1–C2). Wähle eine Antwort oder sprich sie ein – mit Rückmeldung zu Grammatik, Register und Pragmatik.')
             : tr('Übe echte Gespräche mit Gina, deiner Lernpartnerin. Antworte per Klick oder per Mikrofon – sie sagt dir, was gut war und was nicht.')}</p>
-          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>{tr('😂 Gina, cuéntame un chiste')}</button>}
+          {!academic && settings.jokes !== 'off' && !joking && <button className="btn sm" onClick={() => setJoking(true)}>{tr('😂 Gina, raccontami una barzelletta')}</button>}
         </div>
       </div>
       <div className="dlg-grid">
@@ -157,7 +157,7 @@ function Chat({ d, onExit, onAgain }: { d: Dialogue; onExit: () => void; onAgain
         </div>
       ) : (
         <div className="card chat-end">
-          <h2>{score >= 80 ? '¡Fenomenal! 🎉' : score >= 50 ? '¡Bien hecho! 👍' : '¡Sigue practicando! 💪'}</h2>
+          <h2>{score >= 80 ? 'Fantastico! 🎉' : score >= 50 ? 'Ben fatto! 👍' : 'Continua a esercitarti! 💪'}</h2>
           <p><b>{score} %</b> {tr('passende Antworten · +')}{10 + Math.round(score / 10)} {tr('XP (Sprechen)')}</p>
           <div className="row">
             <button className="btn" onClick={onAgain}>{tr('Nochmal')}</button>

@@ -12,7 +12,7 @@ export const lastWordAt = () => wordAt;
 export const useTalking = () => useSyncExternalStore((cb) => (subs.add(cb), () => subs.delete(cb)), () => talking);
 let fake: ReturnType<typeof setTimeout> | undefined;
 
-/** Gina spricht einen spanischen Satz (Stimme etwas höher, Figur bewegt den Mund). */
+/** Gina spricht einen italienischen Satz (Stimme etwas höher, Figur bewegt den Mund). */
 export function buddySay(text: string, s: Pick<Settings, 'dialect' | 'ttsRate'>, onEnd?: () => void) {
   clearTimeout(fake);
   const stop = () => { talking = false; emit(); onEnd?.(); };

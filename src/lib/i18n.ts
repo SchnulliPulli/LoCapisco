@@ -1,6 +1,6 @@
 /**
- * Oberflächensprache. Der deutsche Text ist der Schlüssel; ES liefert die
- * spanische Fassung. Platzhalter: {n}. Ein Test prüft, dass jeder t('…')-Text
+ * Oberflächensprache. Der deutsche Text ist der Schlüssel; IT liefert die
+ * italienische Fassung. Platzhalter: {n}. Ein Test prüft, dass jeder t('…')-Text
  * im Quellcode eine Übersetzung hat.
  */
 import { IT } from './i18n-it';
@@ -19,26 +19,26 @@ export type T = typeof tr;
 /** Datumsformat passend zur Sprache */
 export const locale = () => (current === 'it' ? 'it-IT' : 'de-DE');
 
-/** Aufgabenstellungen aus den Inhalten: häufige deutsche Formeln auf Spanisch */
+/** Aufgabenstellungen aus den Inhalten: häufige deutsche Formeln auf Italienisch */
 const PROMPTS: [RegExp, string][] = [
-  [/^Ordne zu\.?$/, 'Relaciona.'], [/^Ordne Ausdruck und Bedeutung zu\.?$/, 'Relaciona cada expresión con su significado.'],
-  [/^Ordne (.+) zu\.?$/, 'Relaciona: $1.'],
-  [/^Sprich nach\.?$/, 'Repite.'], [/^Sprich den Satz nach\.?$/, 'Repite la frase.'], [/^Sprich den Satz nach \(Shadowing\)\.?$/, 'Repite la frase (shadowing).'],
-  [/^Sprich frei nach und achte auf den Rhythmus\.?$/, 'Repite libremente y fíjate en el ritmo.'],
-  [/^„(.+)“ bedeutet …$/, '«$1» significa…'], [/^„(.+)“ bedeutet hier …$/, '«$1» significa aquí…'], [/^„(.+)“ ist …$/, '«$1» es…'],
-  [/^„(.+)“ drückt aus …$/, '«$1» expresa…'], [/^„(.+)“ entspricht …$/, '«$1» equivale a…'], [/^„(.+)“ leitet ein …$/, '«$1» introduce…'],
-  [/^„(.+)“ – Welche Technik wird verwendet\?$/, '«$1» – ¿Qué técnica se usa?'],
-  [/^Welches Wort ist das Gegenteil von „(.+)“\?$/, '¿Qué palabra es lo contrario de «$1»?'],
-  [/^Welcher Satz ist (normgerecht|stilistisch korrekt)\?$/, '¿Qué frase es correcta?'], [/^Welcher Ausdruck ist formeller\?$/, '¿Qué expresión es más formal?'],
-  [/^Welche Form ist Voseo\?$/, '¿Qué forma es voseo?'], [/^Wie sagst du „(.+)“\?$/, '¿Cómo dices «$1»?'],
-  [/^Wo liegt die Betonung bei „(.+)“\?$/, '¿Dónde está el acento en «$1»?'], [/^Imperativ von „(.+)“ \((.+)\):$/, 'Imperativo de «$1» ($2):'],
-  [/^Wähle: (.+)$/, 'Elige: $1'], [/^Ergänze[: ]*(.*)$/, 'Completa: $1'], [/^Setze ein[: ]*(.*)$/, 'Completa: $1'],
-  [/^Welche Zeit\?$/, '¿Qué tiempo verbal?'], [/^Richtig oder falsch\?$/, '¿Verdadero o falso?'],
+  [/^Ordne zu\.?$/, 'Abbina.'], [/^Ordne Ausdruck und Bedeutung zu\.?$/, 'Abbina ogni espressione al suo significato.'],
+  [/^Ordne (.+) zu\.?$/, 'Abbina: $1.'],
+  [/^Sprich nach\.?$/, 'Ripeti.'], [/^Sprich den Satz nach\.?$/, 'Ripeti la frase.'], [/^Sprich den Satz nach \(Shadowing\)\.?$/, 'Ripeti la frase (shadowing).'],
+  [/^Sprich frei nach und achte auf den Rhythmus\.?$/, 'Ripeti liberamente e fai attenzione al ritmo.'],
+  [/^„(.+)“ bedeutet …$/, '«$1» significa…'], [/^„(.+)“ bedeutet hier …$/, '«$1» qui significa…'], [/^„(.+)“ ist …$/, '«$1» è…'],
+  [/^„(.+)“ drückt aus …$/, '«$1» esprime…'], [/^„(.+)“ entspricht …$/, '«$1» equivale a…'], [/^„(.+)“ leitet ein …$/, '«$1» introduce…'],
+  [/^„(.+)“ – Welche Technik wird verwendet\?$/, '«$1» – Quale tecnica si usa?'],
+  [/^Welches Wort ist das Gegenteil von „(.+)“\?$/, 'Qual è il contrario di «$1»?'],
+  [/^Welcher Satz ist (normgerecht|stilistisch korrekt|richtig|korrekt)\?$/, 'Quale frase è corretta?'], [/^Welcher Ausdruck ist formeller\?$/, 'Quale espressione è più formale?'],
+  [/^Wie sagst du „(.+)“\?$/, 'Come si dice «$1»?'],
+  [/^Wo liegt die Betonung bei „(.+)“\?$/, 'Dove cade l\'accento in «$1»?'], [/^Imperativ von „(.+)“ \((.+)\):$/, 'Imperativo di «$1» ($2):'],
+  [/^Wähle: (.+)$/, 'Scegli: $1'], [/^Ergänze[: ]*(.*)$/, 'Completa: $1'], [/^Setze ein[: ]*(.*)$/, 'Completa: $1'],
+  [/^Welche Zeit\?$/, 'Quale tempo verbale?'], [/^Richtig oder falsch\?$/, 'Vero o falso?'],
 ];
 const NOTES: [RegExp, string][] = [
-  [/\(Vermutung\)/g, '(suposición)'], [/\(Tatsache\)/g, '(hecho)'], [/\(positiv\)/g, '(afirmativo)'], [/\(negativ\)/g, '(negativo)'],
-  [/\(Konzession, Unsicherheit\)/g, '(concesión, duda)'], [/\(Pronomen hinten\)/g, '(pronombre detrás)'], [/\(Wunsch\)/g, '(deseo)'],
-  [/\(Plural\)/g, '(plural)'], [/\(Singular\)/g, '(singular)'], [/\(Vergangenheit\)/g, '(pasado)'], [/\(Zukunft\)/g, '(futuro)'],
+  [/\(Vermutung\)/g, '(supposizione)'], [/\(Tatsache\)/g, '(fatto)'], [/\(positiv\)/g, '(affermativo)'], [/\(negativ\)/g, '(negativo)'],
+  [/\(Konzession, Unsicherheit\)/g, '(concessione, dubbio)'], [/\(Pronomen hinten\)/g, '(pronome in fondo)'], [/\(Wunsch\)/g, '(desiderio)'],
+  [/\(Plural\)/g, '(plurale)'], [/\(Singular\)/g, '(singolare)'], [/\(Vergangenheit\)/g, '(passato)'], [/\(Zukunft\)/g, '(futuro)'],
 ];
 export function tp(s: string, lang: UiLang = current): string {
   if (lang !== 'it' || !s) return s;

@@ -117,22 +117,25 @@ function Texts() {
   );
 }
 
-// ---------- Minimalpaare: Betonung, r/rr, ñ, l/r ----------
+// ---------- Minimalpaare: Doppelkonsonanten, Betonung, n/gn, l/gl ----------
 const PAIRS: { a: string[]; de: string[]; topic: string }[] = [
-  { a: ['pero', 'perro'], de: ['aber', 'Hund'], topic: 'r / rr' }, { a: ['caro', 'carro'], de: ['teuer', 'Karren / Auto'], topic: 'r / rr' },
-  { a: ['cero', 'cerro'], de: ['null', 'Hügel'], topic: 'r / rr' }, { a: ['para', 'parra'], de: ['für', 'Weinrebe'], topic: 'r / rr' },
-  { a: ['coro', 'corro'], de: ['Chor', 'ich renne'], topic: 'r / rr' }, { a: ['moro', 'morro'], de: ['Maure', 'Schnauze'], topic: 'r / rr' },
-  { a: ['pena', 'peña'], de: ['Kummer', 'Felsen / Clique'], topic: 'n / ñ' }, { a: ['cana', 'caña'], de: ['graues Haar', 'Rohr / kleines Bier'], topic: 'n / ñ' },
-  { a: ['una', 'uña'], de: ['eine', 'Fingernagel'], topic: 'n / ñ' }, { a: ['mono', 'moño'], de: ['Affe', 'Haarknoten'], topic: 'n / ñ' },
-  { a: ['pelo', 'pero'], de: ['Haar', 'aber'], topic: 'l / r' }, { a: ['lata', 'rata'], de: ['Dose', 'Ratte'], topic: 'l / r' },
-  { a: ['hablo', 'habló'], de: ['ich spreche', 'er sprach'], topic: 'Betonung' }, { a: ['canto', 'cantó'], de: ['ich singe', 'sie sang'], topic: 'Betonung' },
-  { a: ['trabajo', 'trabajó'], de: ['Arbeit / ich arbeite', 'er arbeitete'], topic: 'Betonung' }, { a: ['cambio', 'cambió'], de: ['Wechsel', 'er wechselte'], topic: 'Betonung' },
-  { a: ['papa', 'papá'], de: ['Kartoffel / Papst', 'Papa'], topic: 'Betonung' }, { a: ['sabana', 'sábana'], de: ['Savanne', 'Bettlaken'], topic: 'Betonung' },
-  { a: ['término', 'termino', 'terminó'], de: ['Begriff', 'ich beende', 'er beendete'], topic: 'Betonung' }, { a: ['público', 'publico', 'publicó'], de: ['Publikum', 'ich veröffentliche', 'sie veröffentlichte'], topic: 'Betonung' },
-  { a: ['práctica', 'practica', 'practicó'], de: ['Praxis', 'er übt', 'er übte'], topic: 'Betonung' }, { a: ['hacia', 'hacía'], de: ['in Richtung', 'er machte'], topic: 'Betonung' },
-  { a: ['secretaria', 'secretaría'], de: ['Sekretärin', 'Sekretariat'], topic: 'Betonung' }, { a: ['cortes', 'cortés'], de: ['Schnitte', 'höflich'], topic: 'Betonung' },
-  { a: ['esta', 'está'], de: ['diese', 'ist'], topic: 'Betonung' }, { a: ['cantara', 'cantará'], de: ['(dass) er sänge', 'er wird singen'], topic: 'Betonung' },
-  { a: ['callo', 'cayó'], de: ['ich schweige', 'er fiel'], topic: 'Betonung' },
+  { a: ['pala', 'palla'], de: ['Schaufel', 'Ball'], topic: 'Doppelkonsonanten' }, { a: ['note', 'notte'], de: ['Noten', 'Nacht'], topic: 'Doppelkonsonanten' },
+  { a: ['nono', 'nonno'], de: ['neunter', 'Großvater'], topic: 'Doppelkonsonanten' }, { a: ['casa', 'cassa'], de: ['Haus', 'Kasse'], topic: 'Doppelkonsonanten' },
+  { a: ['capello', 'cappello'], de: ['Haar', 'Hut'], topic: 'Doppelkonsonanten' }, { a: ['caro', 'carro'], de: ['teuer / lieb', 'Karren'], topic: 'Doppelkonsonanten' },
+  { a: ['sete', 'sette'], de: ['Durst', 'sieben'], topic: 'Doppelkonsonanten' }, { a: ['copia', 'coppia'], de: ['Kopie', 'Paar'], topic: 'Doppelkonsonanten' },
+  { a: ['sera', 'serra'], de: ['Abend', 'Gewächshaus'], topic: 'Doppelkonsonanten' }, { a: ['fato', 'fatto'], de: ['Schicksal', 'gemacht / Tatsache'], topic: 'Doppelkonsonanten' },
+  { a: ['eco', 'ecco'], de: ['Echo', 'hier ist / bitte sehr'], topic: 'Doppelkonsonanten' }, { a: ['camino', 'cammino'], de: ['Kamin', 'Weg'], topic: 'Doppelkonsonanten' },
+  { a: ['pena', 'penna'], de: ['Kummer / Strafe', 'Stift'], topic: 'Doppelkonsonanten' }, { a: ['rosa', 'rossa'], de: ['Rose / rosa', 'rot (f.)'], topic: 'Doppelkonsonanten' },
+  { a: ['parlo', 'parlò'], de: ['ich spreche', 'er sprach'], topic: 'Betonung' }, { a: ['canto', 'cantò'], de: ['ich singe / Gesang', 'sie sang'], topic: 'Betonung' },
+  { a: ['lavoro', 'lavorò'], de: ['Arbeit / ich arbeite', 'er arbeitete'], topic: 'Betonung' }, { a: ['cambio', 'cambiò'], de: ['Wechsel', 'er wechselte'], topic: 'Betonung' },
+  { a: ['papa', 'papà'], de: ['Papst', 'Papa'], topic: 'Betonung' }, { a: ['pero', 'però'], de: ['Birnbaum', 'aber'], topic: 'Betonung' },
+  { a: ['meta', 'metà'], de: ['Ziel', 'Hälfte'], topic: 'Betonung' }, { a: ['faro', 'farò'], de: ['Leuchtturm / Scheinwerfer', 'ich werde machen'], topic: 'Betonung' },
+  { a: ['porto', 'portò'], de: ['Hafen / ich bringe', 'er brachte'], topic: 'Betonung' }, { a: ['casino', 'casinò'], de: ['Durcheinander (ugs.)', 'Spielcasino'], topic: 'Betonung' },
+  { a: ['leggero', 'leggerò'], de: ['leicht', 'ich werde lesen'], topic: 'Betonung' }, { a: ['passo', 'passò'], de: ['Schritt', 'er ging vorbei'], topic: 'Betonung' },
+  { a: ['sono', 'sogno'], de: ['ich bin', 'Traum'], topic: 'n / gn' }, { a: ['campana', 'campagna'], de: ['Glocke', 'Land / Kampagne'], topic: 'n / gn' },
+  { a: ['anello', 'agnello'], de: ['Ring', 'Lamm'], topic: 'n / gn' }, { a: ['spanna', 'Spagna'], de: ['Handspanne', 'Spanien'], topic: 'n / gn' },
+  { a: ['pala', 'paglia'], de: ['Schaufel', 'Stroh'], topic: 'l / gl' }, { a: ['fili', 'figli'], de: ['Fäden', 'Söhne / Kinder'], topic: 'l / gl' },
+  { a: ['vela', 'veglia'], de: ['Segel', 'Nachtwache'], topic: 'l / gl' }, { a: ['tela', 'teglia'], de: ['Leinwand', 'Backblech'], topic: 'l / gl' },
 ];
 function Pairs() {
   const { settings } = useProgress();
@@ -149,14 +152,14 @@ function Pairs() {
   const next = () => { setI(i + 1); setPicked(null); const nt = Math.floor(Math.random() * list[(i + 1) % list.length].a.length); setTarget(nt); setTimeout(() => speak(list[(i + 1) % list.length].a[nt], settings), 150); };
   return (
     <>
-      <div className="tabs small">{['alle', 'Betonung', 'r / rr', 'n / ñ', 'l / r'].map((x) => <button key={x} className={topic === x ? 'on' : ''} onClick={() => { setTopic(x); setI(0); setPicked(null); }}>{tr(x)}</button>)}</div>
+      <div className="tabs small">{['alle', 'Doppelkonsonanten', 'Betonung', 'n / gn', 'l / gl'].map((x) => <button key={x} className={topic === x ? 'on' : ''} onClick={() => { setTopic(x); setI(0); setPicked(null); }}>{tr(x)}</button>)}</div>
       <div className="card center">
         <p className="muted">{tr('Welches Wort hörst du?')} <b>{score.ok}/{score.n}</b></p>
         <button className="btn primary" onClick={play}>{tr('🔊 Anhören')}</button>
         <div className="options">{p.a.map((w, k) => <button key={w} className={`opt ${picked !== null && k === t ? 'right' : ''} ${picked === k && k !== t ? 'bad' : ''}`} onClick={() => pick(k)}>{w} <small className="muted">– {p.de[k]}</small></button>)}</div>
         {picked !== null && <div className="row center">{p.a.map((w) => <button key={w} className="chip" onClick={() => speak(w, settings)}>🔊 {w}</button>)}<button className="btn primary" onClick={next}>{tr('Weiter')}</button></div>}
       </div>
-      <p className="muted small">Tipp: Die Betonung entscheidet über die Bedeutung – hablo (ich spreche) vs. habló (er sprach). Die Browserstimme betont nicht immer perfekt; vergleiche nach der Antwort beide Wörter.</p>
+      <p className="muted small">{tr('Tipp: Doppelkonsonanten und Betonung entscheiden über die Bedeutung – pala (Schaufel) und palla (Ball), parlo (ich spreche) und parlò (er sprach). Die Browserstimme ist nicht immer perfekt; vergleiche nach der Antwort beide Wörter.')}</p>
     </>
   );
 }

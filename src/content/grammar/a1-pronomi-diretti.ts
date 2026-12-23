@@ -1,46 +1,47 @@
 import type { GrammarTopic } from '../../types';
 
 export const topic: GrammarTopic = {
-  id: 'a1-pronomi-diretti', level: 'A1', title: 'lo, la, los, las & „se“ unpersönlich',
-  summary: 'Direkte Objektpronomen ersetzen Dinge und Personen; „se + 3. Person“ entspricht deutschem „man“.',
+  id: 'a1-pronomi-diretti', level: 'A1', title: 'lo, la, li, le & unpersönliches „si“',
+  summary: 'Direkte Objektpronomen ersetzen Dinge und Personen; „si + 3. Person“ entspricht deutschem „man“.',
   sections: [
     {
       heading: 'Direkte Objektpronomen (Akkusativ)',
-      body: 'Sie ersetzen das, was du **kaufst, isst, siehst, kennst …** (Wen oder was?).',
+      body: "Sie ersetzen das, was du **kaufst, isst, siehst, kennst …** (Wen oder was?). Vor Vokal und h werden lo/la oft zu **l'**: *l'ascolto, l'ho visto*. Bei li und le nie.",
       table: {
         head: ['Person', 'Pronomen'],
         rows: [
-          ['mich / dich', 'me / te'],
+          ['mich / dich', 'mi / ti'],
           ['ihn, es (m.) / sie, es (f.)', 'lo / la'],
-          ['uns / euch', 'nos / os'],
-          ['sie (m. Pl.) / sie (f. Pl.)', 'los / las'],
+          ['Sie (höflich)', 'La'],
+          ['uns / euch', 'ci / vi'],
+          ['sie (m. Pl.) / sie (f. Pl.)', 'li / le'],
         ],
       },
     },
     {
       heading: 'Stellung',
-      body: '- **vor dem konjugierten Verb**: *El café lo quiero con leche. No lo compro.*\n- **hinten an den Infinitiv (oder vor das Modalverb)**: *No quiero comprarlo.* = *No lo quiero comprar.*\n- Bei Personen steht davor das **a**: *Agustín conoce a Rosa → Agustín la conoce.* Mit Betonung: *A ella la conoce Agustín.*',
+      body: '- **vor dem konjugierten Verb**: *Il caffè lo prendo con il latte. Non lo compro.*\n- **hinten an den Infinitiv, der sein -e verliert (oder vor das Modalverb)**: *Non voglio comprarlo.* = *Non lo voglio comprare.*\n- Personen genauso, ohne Präposition: *Marco conosce Rosa → Marco la conosce.*',
       examples: [
-        { it: '¿Las aceitunas? ¿Las quieres verdes o negras?', de: 'Die Oliven? Willst du sie grün oder schwarz?' },
-        { it: 'Miguel compra los vaqueros. Miguel los compra.', de: 'Miguel kauft die Jeans. Miguel kauft sie.' },
+        { it: 'Le olive? Le vuoi verdi o nere?', de: 'Die Oliven? Willst du sie grün oder schwarz?' },
+        { it: 'Michele compra i jeans. Michele li compra.', de: 'Michele kauft die Jeans. Michele kauft sie.' },
       ],
     },
     {
-      heading: 'se + 3. Person (man)',
-      body: '*se* + Verb in der 3. Person: Singular, wenn das Ding im Singular steht, **Plural**, wenn es im Plural steht.',
+      heading: 'si + 3. Person (man)',
+      body: '*si* + Verb in der 3. Person: Singular, wenn das Ding im Singular steht (oder keins genannt wird), **Plural**, wenn es im Plural steht.',
       examples: [
-        { it: 'En Alemania se bebe mucha cerveza.', de: 'In Deutschland trinkt man viel Bier.' },
-        { it: 'En las fiestas se beben muchas cervezas.', de: 'Auf Festen werden viele Biere getrunken.' },
-        { it: 'En esta región se hablan dos lenguas.', de: 'In dieser Region werden zwei Sprachen gesprochen.' },
+        { it: 'In Germania si beve molta birra.', de: 'In Deutschland trinkt man viel Bier.' },
+        { it: 'Alle feste si bevono molte birre.', de: 'Auf Festen werden viele Biere getrunken.' },
+        { it: 'In questa regione si parlano due lingue.', de: 'In dieser Region werden zwei Sprachen gesprochen.' },
       ],
     },
   ],
   exercises: [
-    { id: 'g-a1-po-1', type: 'gap', text: 'La camisa azul: Miguel ___ compra.', answers: [['la']] },
-    { id: 'g-a1-po-2', type: 'gap', text: 'Los vaqueros: no ___ quiero comprar.', answers: [['los']] },
-    { id: 'g-a1-po-3', type: 'translate', direction: 'de-it', prompt: 'Den Pullover will ich nicht kaufen. (Pronomen hinten)', answers: ['No quiero comprarlo', 'El jersey, no quiero comprarlo'] },
-    { id: 'g-a1-po-4', type: 'gap', text: 'A Rosa ___ conoce Agustín.', answers: [['la']] },
-    { id: 'g-a1-po-5', type: 'choice', prompt: 'En España ___ come tarde.', options: ['se', 'lo', 'me', 'le'], answer: 0 },
-    { id: 'g-a1-po-6', type: 'choice', prompt: 'En los bares ___ tapas.', options: ['se come', 'se comen', 'se comes', 'comen se'], answer: 1 },
+    { id: 'g-a1-po-1', type: 'gap', text: 'La camicia blu: Michele ___ compra.', answers: [['la']] },
+    { id: 'g-a1-po-2', type: 'gap', text: 'I jeans: non ___ voglio comprare.', answers: [['li']] },
+    { id: 'g-a1-po-3', type: 'translate', direction: 'de-it', prompt: 'Den Pullover will ich nicht kaufen. (Pronomen hinten)', answers: ['Non voglio comprarlo', '(Il maglione), non voglio comprarlo', 'Il maglione non voglio comprarlo'] },
+    { id: 'g-a1-po-4', type: 'gap', text: 'Rosa? Agostino ___ conosce bene.', answers: [['la']] },
+    { id: 'g-a1-po-5', type: 'choice', prompt: 'In Italia ___ mangia spesso la pasta. (man)', options: ['si', 'lo', 'mi', 'ci'], answer: 0 },
+    { id: 'g-a1-po-6', type: 'choice', prompt: 'La mattina, nei bar, ___ molti cappuccini. (man trinkt)', options: ['si beve', 'si bevono', 'si bevi', 'bevono si'], answer: 1 },
   ],
 };

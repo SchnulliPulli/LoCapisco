@@ -8,21 +8,24 @@ import { SpeakButton } from '../components/SpeakButton';
 import { levelOf, useProgress, useT } from '../store';
 import { LEVELS, type Level } from '../types';
 
-type Branch = Mood | 'Perífrasis';
-const COLORS: Record<Branch, string> = { Indicativo: '#3d7be0', Subjuntivo: '#8b4fd6', Imperativo: '#e2603f', 'Formas no personales': '#1f9d74', 'Perífrasis': '#d99a1e' };
-const BRANCH_DE: Record<Branch, string> = { Indicativo: 'Wirklichkeit', Subjuntivo: 'Wunsch, Zweifel, Gefühl', Imperativo: 'Aufforderung', 'Formas no personales': 'Infinite Formen', 'Perífrasis': 'Umschreibungen' };
-const label = (t: TenseDef) => t.label.replace(/ \(.*\)$/, '').replace(/^Pretérito /, 'P. ').replace(' de subjuntivo', '');
+type Branch = Mood | 'Perifrasi';
+const COLORS: Record<Branch, string> = { Indicativo: '#3d7be0', Condizionale: '#2a9fb8', Congiuntivo: '#8b4fd6', Imperativo: '#e2603f', 'Forme implicite': '#1f9d74', 'Perifrasi': '#d99a1e' };
+const BRANCH_DE: Record<Branch, string> = { Indicativo: 'Wirklichkeit', Condizionale: 'Möglichkeit, Höflichkeit', Congiuntivo: 'Wunsch, Zweifel, Meinung', Imperativo: 'Aufforderung', 'Forme implicite': 'Infinite Formen', 'Perifrasi': 'Umschreibungen' };
+const label = (t: TenseDef) => t.label.replace(/ \(.*\)$/, '').replace(/^Congiuntivo /, 'Cong. ').replace(/^Condizionale /, 'Cond. ');
 const fullLabel = (t: TenseDef) => t.label.replace(/ \(.*\)$/, '');
 
 const strip = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-const MODEL: Record<string, string> = { ar: 'hablar', er: 'comer', ir: 'vivir', arse: 'llamarse' };
-/** true, wenn die Form vom regelmäßigen Muster abweicht (Stammwechsel, eigener Stamm, Rechtschreibänderung) */
+/** regelmäßige Musterverben je Konjugation */
+const MODEL: Record<string, string> = { are: 'parlare', ere: 'credere', ire: 'dormire' };
+/** true, wenn die Form vom regelmäßigen Muster abweicht (eigener Stamm, -isc-, Rechtschreibänderung, essere statt avere zählt nicht) */
 function irregular(v: Verb, t: TenseDef, i: number, form: string): boolean {
-  const end = v.inf.endsWith('arse') ? 'arse' : v.inf.replace(/se$/, '').slice(-2);
-  const model = verbByInf(MODEL[end] ?? 'hablar')!;
-  const mStem = strip(model.inf.replace(/se$/, '').slice(0, -2)), vStem = strip(v.inf.replace(/se$/, '').slice(0, -2));
-  const expected = t.forms(model)[i].map((f) => strip(f).replace(mStem, vStem));
-  return !expected.includes(strip(form));
+  const end = /rre$/.test(v.base) ? 'ere' : v.base.slice(-3);
+  const model = verbByInf(MODEL[end] ?? 'parlare')!;
+  const same: Verb = { ...model, base: model.base, pron: v.pron, aux: v.aux };
+  const mStem = model.base.slice(0, -3), vStem = v.base.slice(0, -3);
+  const plain = strip(form);
+  const expected = t.forms(same)[i].map((f) => strip(f).replace(mStem, strip(vStem)));
+  return !expected.includes(plain);
 }
 
 export default function VerbMap() {
@@ -50,10 +53,10 @@ export default function VerbMap() {
       <div className="card vm-key">
         <b>🧭 {t('So hängt alles zusammen')}</b>
         <ul>
-          <li>{t('Zusammengesetzte Zeiten = haber + Partizip: Wer die unregelmäßigen Partizipien kann, kann alle sieben zusammengesetzten Zeiten.')}</li>
-          <li>{t('Futur und Konditional teilen sich dieselben 12 unregelmäßigen Stämme (tendr-, har-, dir- …).')}</li>
-          <li>{t('Subjuntivo presente kommt von der yo-Form des Präsens (tengo → tenga), Subjuntivo imperfecto von der 3. Person Plural des Indefinido (tuvieron → tuviera).')}</li>
-          <li>{t('Der verneinte Imperativ und die usted-Formen sind Subjuntivo.')}</li>
+          <li>{t('Zusammengesetzte Zeiten = avere oder essere + Partizip: Wer Hilfsverb und unregelmäßige Partizipien kann, kann alle zusammengesetzten Zeiten. Mit essere richtet sich das Partizip nach dem Subjekt (è andata, sono andati).')}</li>
+          <li>{t('Futur und Konditional teilen sich dieselben unregelmäßigen Stämme (avr-, sar-, andr-, verr-, vorr- …).')}</li>
+          <li>{t('Congiuntivo presente kommt von der io-Form des Präsens (vengo → venga), Congiuntivo imperfetto vom Stamm des Imperfetto (facevo → facessi, dicevo → dicessi).')}</li>
+          <li>{t('Die Lei-Form des Imperativs ist Congiuntivo (Venga! Mi dica!); verneint man tu, steht der Infinitiv (Non parlare!).')}</li>
         </ul>
       </div>
       {open && <Detail id={open} onClose={() => setOpen(null)} />}
@@ -62,15 +65,15 @@ export default function VerbMap() {
 }
 
 const branchesOf = () => {
-  const moods: Mood[] = ['Indicativo', 'Subjuntivo', 'Imperativo', 'Formas no personales'];
+  const moods: Mood[] = ['Indicativo', 'Condizionale', 'Congiuntivo', 'Imperativo', 'Forme implicite'];
   return [...moods.map((m) => ({ b: m as Branch, leaves: TENSES.filter((x) => x.mood === m).map((x) => ({ id: x.id, text: label(x), level: x.level, irr: TENSE_INFO[x.id]?.irr.length ?? 0 })) })),
-    { b: 'Perífrasis' as Branch, leaves: PERIPHRASES.map((x, k) => ({ id: `peri-${k}`, text: x.it, level: x.level as Level, irr: 0 })) }];
+    { b: 'Perifrasi' as Branch, leaves: PERIPHRASES.map((x, k) => ({ id: `peri-${k}`, text: x.it, level: x.level as Level, irr: 0 })) }];
 };
 
 const ROWS = ['Gegenwart', 'Vergangenheit', 'Zusammengesetzt', 'Zukunft & Möglichkeit'] as const;
 const ROW_ICO = ['⏺', '⏪', '🧩', '⏩'];
 const ROW_OF: Record<string, number> = { pres: 0, indef: 1, impf: 1, perf: 2, plus: 2, ant: 2, futperf: 2, condperf: 2, fut: 3, cond: 3,
-  spres: 0, simpf: 1, sperf: 2, splus: 2, sfut: 3, impa: 0, impn: 0, ger: 0, part: 0 };
+  spres: 0, simpf: 1, sperf: 2, splus: 2, impa: 0, impn: 0, ger: 0, gerp: 2, part: 1 };
 
 /** Systematische Mindmap: eine Spalte je Modus, darin Zeitstufen; jeder Punkt klappt ein Beispiel auf; seitlich scrollbar */
 function Board({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) => boolean }) {
@@ -87,8 +90,8 @@ function Board({ onOpen, dim }: { onOpen: (id: string) => void; dim: (l: Level) 
         <div className="vm-board">
           {br.map(({ b, leaves }) => (
             <section key={b} className="vm-col" style={{ ['--bc' as string]: COLORS[b] }}>
-              <header className="vm-colh"><b>{b === 'Formas no personales' ? 'No personales' : b}</b><small>{t(BRANCH_DE[b])}</small></header>
-              {b === 'Perífrasis' ? (
+              <header className="vm-colh"><b>{b}</b><small>{t(BRANCH_DE[b])}</small></header>
+              {b === 'Perifrasi' ? (
                 <div className="vm-cell">{leaves.map((l, k) => {
                   const P = PERIPHRASES[k], o = ex.has(l.id);
                   return (

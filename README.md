@@ -1,24 +1,28 @@
-# ¡LoCapisco!
+# LoCapisco!
 
-Fortgeschrittene Spanisch-Lernapp (für Deutschsprachige) von **A1 bis C2** – als Web-App/PWA.
-Inspiriert von Plattformen wie Indorado, mit Fokus auf alle vier Fertigkeiten plus Grammatik und Wortschatz.
+Italienisch-Lernapp (für Deutschsprachige) von **A1 bis C2** – als Web-App/PWA.
+Alle vier Fertigkeiten plus Grammatik und Wortschatz, mit Lernpartnerin Gina, einer Luchsin aus den italienischen Alpen.
+Aufbau und Technik stammen von der Schwester-App LoEntiendo (Spanisch); die Inhalte sind für das Italienische neu geschrieben.
 
-## Funktionen (Grundgerüst)
+## Funktionen
 
-| Bereich | Stand |
+| Bereich | Was drin ist |
 |---|---|
-| **Lernpfad** A1–C2 mit Lektionen & Lernzielen („Ich kann …“) | ✅ Struktur + 6 Beispiel-Lektionen |
-| **Übungstypen**: Multiple Choice, Lückentext (mehrere Lücken), Übersetzen, Satzbau, Zuordnen, Diktat/Hörverstehen, Nachsprechen | ✅ |
-| **Grammatik**: Lehrplan mit 48 Themen A1–C2, Erklärungen, Tabellen, Beispiele, Übungen | ✅ 6 Themen geschrieben, 42 „geplant“ |
-| **Wortschatz** mit Spaced Repetition (SM-2), beide Richtungen, Region/Register-Tags | ✅ |
-| **Hören**: Diktat & Hörverstehen (Sprachausgabe oder eigene Audiodateien) | ✅ |
-| **Lesen**: Texte mit Glossar (Tippen auf Wort) und Verständnisfragen | ✅ |
-| **Sprechen**: Shadowing mit Spracherkennung + Wort-Feedback, Monolog-Aufnahme | ✅ |
-| **Schreiben**: Aufgaben je Niveau, Wortzähler, Selbstcheck-Liste, Textarchiv | ✅ |
-| **Einstufungstest**, **Prüfungs-Hub** (DELE/SIELE-Struktur) | ✅ / 🟡 Modelltests geplant |
-| **Gamification**: XP, Serie, Tagesziel, Stufen, Fertigkeitsstatistik | ✅ |
-| Varietäten (es-ES / es-MX / es-AR) für Sprachausgabe & Erkennung | ✅ |
-| Daten-Export/-Import, Dark Mode, mobil-optimiert | ✅ |
+| **Lernpfad** A1–C2 | Landkarte mit Einheiten, Lektionen, Lernzielen („Ich kann …“) und Truhen |
+| **Übungstypen** | Multiple Choice, Lückentext, Übersetzen, Satzbau, Zuordnen, Diktat/Hörverstehen, Nachsprechen |
+| **Grammatik** A1–C2 | Erklärungen, Tabellen, Beispiele, Merksätze, typische Fehler – z. B. *Passato prossimo mit essere/avere*, *ci und ne*, *Congiuntivo*, *Periodo ipotetico*, *Passato remoto* |
+| **Verben** | Verbentrainer, Konjugator und Verben-Mindmap mit allen Zeiten und Modi |
+| **Wortschatz** | Spaced Repetition (SM-2), beide Richtungen, Beispielsätze, Lückensätze, Merkhilfen |
+| **Hören** | Training, Hörtexte mit Tempo, Minimalpaare (z. B. *pala/palla*, *parlo/parlò*) |
+| **Lesen** | Texte mit Antippen-Übersetzung, Vorlesen, Lesetempo, Lückentext, Verständnisfragen |
+| **Sprechen** | Shadowing mit Spracherkennung, Monolog, Scioglilingua, Gespräche mit Gina |
+| **Schreiben** | Aufgaben je Niveau, freies Schreiben, Offline-Textprüfer (Akzente, Apostrophe, typische Fehler) |
+| **Mein Weg** | Tagesplan, Vortests, Förder-Lektionen, Fehlertraining, Wiederholung, Kompetenzmodell |
+| **Übersetzer** | Italienisch ↔ Deutsch: KI mit eigenem Schlüssel, Gerät, MyMemory oder Offline-Wortanalyse |
+| **Spiele** | 18 Lernspiele |
+| **Prüfungen** | Einstufungstest, Überblick über CILS, CELI und PLIDA (Modelltests geplant) |
+| **Motivation** | XP, Serie, Tagesziel, Stufen, Erfolge, Lernnachweis als PDF |
+| **Sonstiges** | Stimmen it-IT / it-CH, Oberfläche Deutsch oder Italienisch, hell/dunkel, zwei Designs, offline als PWA, Sync über Ordner/NAS/Google Drive |
 
 Siehe [`docs/ROADMAP.md`](docs/ROADMAP.md) für alles, was als Nächstes kommt.
 
@@ -27,7 +31,7 @@ Siehe [`docs/ROADMAP.md`](docs/ROADMAP.md) für alles, was als Nächstes kommt.
 ```bash
 npm install
 npm run dev            # http://localhost:5173
-npm test               # Unit-Tests (SRS, Textvergleich)
+npm test               # Unit-Tests
 npm run validate:content   # Inhalte auf Konsistenz prüfen
 npm run build          # Produktions-Build nach dist/
 ```
@@ -45,11 +49,12 @@ Alle Inhalte liegen als typisierte TypeScript-Daten in `src/content/` – siehe 
 ```
 src/
   types/        Datenmodell (Level, Übungen, Lektionen, Grammatik, Fortschritt)
-  content/      Lehrplan & Inhalte (lessons, grammar, vocab, reading, writing, placement)
-  lib/          SRS (SM-2), Textnormalisierung, Sprachausgabe/-erkennung, XP
+  content/      Lehrplan & Inhalte (course, lessons, ext, pool, grammar, vocab, dialogues, reading, writing, placement …)
+  lib/          SRS (SM-2), Kompetenzmodell, Textprüfung, Akzente, Sprachausgabe/-erkennung, Übersetzer, i18n, sync/
+  games/        Lernspiele
   store/        Fortschrittsspeicher (localStorage, useSyncExternalStore)
   components/   ExercisePlayer (alle Übungstypen), Layout, Tabs, Ergebnis
   pages/        Dashboard, Lernpfad, Lektion, Grammatik, Wortschatz, Hören, Lesen, Sprechen, Schreiben, …
 ```
 
-Stack: React 18 · TypeScript · Vite · React Router (HashRouter) · Vitest. Keine Backend-Abhängigkeit.
+Stack: React 18 · TypeScript · Vite · React Router (HashRouter) · three.js · Vitest. Keine Backend-Abhängigkeit.

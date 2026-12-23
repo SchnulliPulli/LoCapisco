@@ -1,6 +1,6 @@
 /**
  * Welches Grammatikthema gehört zu einer Aufgabe? Nur exakte Zuordnungen (Thema der Aufgabe,
- * Zeitform per ID) – keine Stichwortsuche, die z. B. „pretérito“ dem falschen Thema zuordnet.
+ * Zeitform per ID) – keine Stichwortsuche, die z. B. „passato“ dem falschen Thema zuordnet.
  */
 import { GRAMMAR } from '../content/grammar';
 import { lessonById } from '../content/lessons';
@@ -10,26 +10,25 @@ import { EX_TOPIC } from '../content/exTopics';
 import { topicOfExercise } from './mastery';
 import type { Exercise } from '../types';
 
-/** Grammatikthema zu einer Zeitform – nimmt eine Tense-ID („indef“) oder einen Namen („Pretérito indefinido“, „Subjuntivo presente“) */
+/** Grammatikthema zu einer Zeitform – nimmt eine Tense-ID („indef“) oder einen Namen („Passato remoto“, „Congiuntivo presente“) */
 export function tenseGrammar(tense: string): string[] {
   const n = (tenseById(tense)?.label ?? tense).toLowerCase();
   const has = (w: string) => n.includes(w);
   if (has('imperativo')) return has('negativo') ? ['b1-imperativo'] : ['a2-imperativo-ricette', 'b1-imperativo'];
-  if (has('gerundio')) return ['a2-gerundio'];
-  if (has('participio')) return ['a1-passato-prossimo'];
-  if (has('subjuntivo')) {
-    if (has('futuro')) return [];
-    if (has('imperfecto')) return ['b2-congiuntivo-imperfetto'];
-    if (has('perfecto')) return ['b2-congiuntivo-passato-trapassato']; // auch Plusquamperfekt
+  if (has('gerundio')) return has('passato') ? ['c1-gerundio-participio'] : ['a2-gerundio'];
+  if (has('participio')) return ['a2-participi-irregolari', 'a1-passato-prossimo'];
+  if (has('congiuntivo')) {
+    if (has('imperfetto')) return ['b2-congiuntivo-imperfetto'];
+    if (has('passato') || has('trapassato')) return ['b2-congiuntivo-passato-trapassato'];
     return ['b1-congiuntivo-presente'];
   }
-  if (has('futuro perfecto') || has('condicional perfecto') || has('condicional compuesto')) return ['b2-futuro-anteriore'];
-  if (has('condicional')) return ['b1-condizionale'];
-  if (has('futuro')) return ['b1-futuro-semplice'];
-  if (has('pluscuamperfecto')) return ['b1-trapassato-prossimo'];
-  if (has('indefinido')) return ['a2-passato-ausiliari'];
-  if (has('imperfecto')) return ['a2-imperfetto'];
-  if (has('perfecto')) return ['a1-passato-prossimo'];
+  if (has('condizionale')) return has('passato') ? ['b2-futuro-anteriore'] : ['b1-condizionale'];
+  if (has('futuro anteriore')) return ['b2-futuro-anteriore'];
+  if (has('futuro')) return ['a2-futuro', 'b1-futuro-semplice'];
+  if (has('trapassato')) return has('remoto') ? ['b1-passato-remoto'] : ['b1-trapassato-prossimo'];
+  if (has('passato remoto')) return ['b1-passato-remoto'];
+  if (has('imperfetto')) return ['a2-imperfetto'];
+  if (has('passato prossimo')) return ['a1-passato-prossimo', 'a2-passato-ausiliari'];
   if (has('presente')) return ['a1-presente-irregolare', 'a1-presente-regolare'];
   return [];
 }
@@ -60,12 +59,12 @@ export function grammarOfExercise(ex: Exercise): string[] {
     case 'gram': {
       const g = grammarOfPrompt(tail);
       if (g) return [g];
-      if (SE.some((x) => x[0] === tail)) return ['a2-essere-stare-avere', 'a1-essere-avere-stare'];
+      if (SE.some((x) => x[0] === tail)) return ['a2-passato-ausiliari', 'a1-passato-prossimo'];
       if (PP.some((x) => x[0] === tail)) return ['a2-di-da-per'];
       return [];
     }
     case 'gender': return ['a1-articoli'];
-    case 'tilde': return ['b1-accentazione'];
+    case 'tilde': return ['a2-accenti-apostrofo', 'b1-accentazione'];
     default: return [];
   }
 }

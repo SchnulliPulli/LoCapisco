@@ -107,7 +107,7 @@ function Certificate({ p }: { p: ProgressState }) {
   const activeDays = Object.values(p.dayXp).filter((x) => x > 0).length;
   return (
     <section className="certificate print-only">
-      <header><p className="cert-brand">¡Lo<b>{tr('Entiendo')}</b>!</p><h1>{tr('Lernnachweis Spanisch')}</h1><p>{tr('Selbstständiges Begleitstudium · Stand:')} {date}</p></header>
+      <header><p className="cert-brand">Lo<b>Capisco</b>!</p><h1>{tr('Lernnachweis Italienisch')}</h1><p>{tr('Selbstständiges Begleitstudium · Stand:')} {date}</p></header>
       <table className="cert-meta"><tbody>
         <tr><th>{tr('Name')}</th><td>{s.learnerName || '—'}</td><th>{tr('Kurs')}</th><td>{s.courseName || '—'} ({lv}{s.courseUnit ? `, Einheit ${s.courseUnit}` : ''})</td></tr>
         <tr><th>{tr('Aktive Lerntage')}</th><td>{activeDays}</td><th>{tr('Gesammelte XP')}</th><td>{p.xp}</td></tr>
@@ -123,7 +123,7 @@ function Certificate({ p }: { p: ProgressState }) {
       <table><tbody>{(Object.keys(AREA_LABEL) as Area[]).map((a) => (
         <tr key={a}><th>{AREA_LABEL[a]}</th><td>{CAN_DO[lv][a]}</td><td>{status(cov[a])[2]} ({Math.round(cov[a] * 100)} %)</td></tr>
       ))}</tbody></table>
-      <p className="cert-note">{tr('Dieser Nachweis dokumentiert die selbstständige Arbeit mit der Lern-App LoCapisco und ersetzt kein offizielles Zertifikat (z. B. DELE/SIELE).')}</p>
+      <p className="cert-note">{tr('Dieser Nachweis dokumentiert die selbstständige Arbeit mit der Lern-App LoCapisco und ersetzt kein offizielles Zertifikat (z. B. CILS/CELI/PLIDA).')}</p>
       <div className="cert-sign"><span>{tr('Ort, Datum')}</span><span>{tr('Unterschrift Lehrkraft')}</span></div>
     </section>
   );

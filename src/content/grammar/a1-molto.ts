@@ -1,25 +1,25 @@
 import type { GrammarTopic } from '../../types';
 
 export const topic: GrammarTopic = {
-  id: 'a1-molto', level: 'A1', title: 'muy vs. mucho',
-  summary: 'muy steht vor Adjektiven und Adverbien (unveränderlich); mucho/-a/-os/-as vor Nomen oder nach dem Verb.',
+  id: 'a1-molto', level: 'A1', title: 'molto, poco, troppo: Adverb oder Begleiter?',
+  summary: 'Vor Adjektiven, Adverbien und nach dem Verb bleibt molto unverändert („sehr“, „viel“); vor Nomen passt es sich an: molto/-a/-i/-e.',
   sections: [
     {
       heading: 'Die Regel',
-      body: '- **muy + Adjektiv**: *una ciudad muy bonita*\n- **muy + Adverb**: *Estamos muy bien. Habla muy rápidamente.*\n- **mucho/-a/-os/-as + Nomen** (passt sich an): *mucho calor, mucha gente, muchos amigos, muchas personas*\n- **Verb + mucho** (unveränderlich): *Me gusta mucho. Come mucho.*\n\nEselsbrücke: Steht ein Nomen dabei → **mucho**, mit Anpassung. Wird ein Adjektiv/Adverb verstärkt → **muy**.',
+      body: "- **molto + Adjektiv** (unveränderlich, „sehr“): *una città molto bella*, *ragazze molto simpatiche*\n- **molto + Adverb** (unveränderlich): *Stiamo molto bene. Parla molto velocemente.*\n- **Verb + molto** (unveränderlich): *Mi piace molto. Mangia molto.*\n- **molto/-a/-i/-e + Nomen** (passt sich an, „viel/viele“): *molto tempo, molta gente, molti amici, molte persone*\n\nGenauso funktionieren **poco** (*poco tempo, poca gente, pochi amici, poche persone*) und **troppo** (*troppo caro*, aber *troppe macchine*).\n\nEselsbrücke: Steht ein Nomen dabei → anpassen. Sonst → immer **-o**.",
       examples: [
-        { it: 'En Sevilla hace mucho calor.', de: 'In Sevilla ist es sehr heiß.' },
-        { it: 'Jorge es muy simpático.', de: 'Jorge ist sehr nett.' },
-        { it: 'Jürgen bebe mucha cerveza.', de: 'Jürgen trinkt viel Bier.' },
+        { it: 'A Palermo fa molto caldo.', de: 'In Palermo ist es sehr heiß.' },
+        { it: 'Giorgio è molto simpatico.', de: 'Giorgio ist sehr nett.' },
+        { it: 'Jürgen beve molta birra.', de: 'Jürgen trinkt viel Bier.' },
       ],
     },
   ],
   exercises: [
-    { id: 'g-a1-mm-1', type: 'gap', text: 'San Sebastián es una ciudad ___ bonita.', answers: [['muy']] },
-    { id: 'g-a1-mm-2', type: 'gap', text: 'En el norte llueve ___.', answers: [['mucho']] },
-    { id: 'g-a1-mm-3', type: 'gap', text: 'Marta tiene ___ amigos en Núremberg.', answers: [['muchos']] },
-    { id: 'g-a1-mm-4', type: 'gap', text: 'En la exposición hay ___ personas.', answers: [['muchas']] },
-    { id: 'g-a1-mm-5', type: 'choice', prompt: 'Estamos ___ bien.', options: ['muy', 'mucho', 'mucha', 'muchos'], answer: 0 },
-    { id: 'g-a1-mm-6', type: 'translate', direction: 'de-it', prompt: 'Ich mag Nürnberg sehr.', answers: ['Me gusta mucho Núremberg', 'Me gusta mucho Nuremberg'] },
+    { id: 'g-a1-mm-1', type: 'gap', text: 'Firenze è una città ___ bella. (sehr)', answers: [['molto']] },
+    { id: 'g-a1-mm-2', type: 'gap', text: 'Al nord piove ___. (viel)', answers: [['molto']] },
+    { id: 'g-a1-mm-3', type: 'gap', text: 'Marta ha ___ amici a Norimberga. (viele)', answers: [['molti']] },
+    { id: 'g-a1-mm-4', type: 'gap', text: 'Alla mostra ci sono ___ persone. (viele)', answers: [['molte']] },
+    { id: 'g-a1-mm-5', type: 'choice', prompt: 'Stiamo ___ bene.', options: ['molto', 'molti', 'molta', 'molte'], answer: 0 },
+    { id: 'g-a1-mm-6', type: 'translate', direction: 'de-it', prompt: 'Mir gefällt Nürnberg sehr.', answers: ['Mi piace molto Norimberga', 'Norimberga mi piace molto', 'A me piace molto Norimberga'] },
   ],
 };

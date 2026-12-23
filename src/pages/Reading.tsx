@@ -14,17 +14,17 @@ import type { Exercise, Level, ReadingText } from '../types';
 import { tr } from '../lib/i18n';
 
 const WPM_GOAL: Record<Level, number> = { A1: 60, A2: 80, B1: 110, B2: 140, C1: 170, C2: 200 };
-const STOP = new Set('el la los las un una unos unas de del al a en y o que por para con sin se lo le les me te nos os su sus mi mis tu tus es son está están era fue muy más pero como este esta esto ese esa eso no sí ya también hay'.split(' '));
+const STOP = new Set('il lo la i gli le un uno una di del dello della dei degli delle a al allo alla ai agli alle da dal dallo dalla dai dagli dalle in nel nello nella nei negli nelle su sul sullo sulla sui sugli sulle e ed o che per con si ci ne lo li mi ti vi non è sono era erano fu ha hanno c più molto ma come questo questa quello quella queste questi quelle anche già sì perché quando dove suo sua suoi sue loro mio mia tuo tua'.split(' '));
 
-/** Lückentext aus einem Absatz: jedes ~6. Inhaltswort wird zur Lücke (Akzente zählen). */
+/** Lückentext aus einem Absatz: jedes ~6. Inhaltswort wird zur Lücke (Akzente zählen; ein elidierter Artikel wie „l'“ bleibt stehen). */
 function clozeFrom(r: ReadingText): Exercise[] {
   return r.paragraphs.map((p, pi) => {
     const toks = p.split(/(\s+)/);
     const answers: string[][] = [];
     let n = 0;
     const text = toks.map((t) => {
-      const m = /^([¿¡("«]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)([.,;:!?)"»]*)$/.exec(t);
-      if (!m || m[2].length < 4 || STOP.has(m[2].toLowerCase()) || /^[A-ZÁÉÍÓÚÑ]/.test(m[2]) || ++n % 6 !== 3 || answers.length >= 5) return t;
+      const m = /^([("«„]*(?:[A-Za-zÀ-ÿ]+['’])?)([A-Za-zÀ-ÿ]+)([.,;:!?)"»“…]*)$/.exec(t);
+      if (!m || m[2].length < 4 || STOP.has(m[2].toLowerCase()) || /^[A-ZÀ-Þ]/.test(m[2]) || ++n % 6 !== 3 || answers.length >= 5) return t;
       answers.push([m[2]]);
       return `${m[1]}___${m[3]}`;
     }).join('');
@@ -66,8 +66,9 @@ function ReadView({ r, onBack }: { r: ReadingText; onBack: () => void }) {
   const words = useMemo(() => r.paragraphs.join(' ').split(/\s+/).length, [r]);
   const cloze = useMemo(() => clozeFrom(r), [r]);
   const vocabIds = useMemo(() => {
-    const keys = new Set(Object.keys(r.glossary ?? {}).map((k) => plain(k.toLowerCase())));
-    return VOCAB.filter((v) => keys.has(plain(v.it.replace(/^(el|la|los|las) |,.*$|\(.*?\)/g, '').trim().toLowerCase()))).map((v) => v.id);
+    const bare = (x: string) => plain(x.toLowerCase().replace(/’/g, "'").replace(/^(?:(?:il\/la|il|lo|la|i|gli|le|un|uno|una) |(?:l|un)')|,.*$|\s*\/.*$|\(.*?\)/g, '').trim());
+    const keys = new Set(Object.keys(r.glossary ?? {}).map(bare));
+    return VOCAB.filter((v) => keys.has(bare(v.it))).map((v) => v.id);
   }, [r]);
 
   const readFrom = (i: number) => {

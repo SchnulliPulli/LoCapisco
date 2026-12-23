@@ -21,10 +21,13 @@ const fresh = (): ProgressState => ({
   settings: defaultSettings,
 });
 
+/** Unbekannte Varietäten (alte oder fremde Stände) auf Standarditalienisch setzen */
+const cleanSettings = (s: Settings): Settings => (s.dialect === 'it-IT' || s.dialect === 'it-CH' ? s : { ...s, dialect: 'it-IT' });
+
 /** Hebt jeden älteren Stand (v1 …) auf das aktuelle Schema. */
 export function migrate(p: Partial<ProgressState>): ProgressState {
   const f = fresh();
-  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, mastery: p.mastery ?? {}, settings: { ...f.settings, ...p.settings }, skillXp: { ...f.skillXp, ...p.skillXp } };
+  return { ...f, ...p, version: 2, updatedAt: p.updatedAt ?? 0, verbs: p.verbs ?? {}, achievements: p.achievements ?? {}, dayCount: p.dayCount ?? {}, freezes: p.freezes ?? 0, games: p.games ?? {}, dialogues: p.dialogues ?? {}, chests: p.chests ?? {}, mistakes: p.mistakes ?? {}, mastery: p.mastery ?? {}, settings: cleanSettings({ ...f.settings, ...p.settings }), skillXp: { ...f.skillXp, ...p.skillXp } };
 }
 
 function load(): ProgressState {
@@ -43,7 +46,7 @@ function detect(prev: ProgressState, next: ProgressState): ProgressState {
     const a = levelFromXp(prev.xp).lvl, b = levelFromXp(next.xp).lvl;
     if (b > a) celebrate({ kind: 'level', title: tr('Stufe {n} erreicht!', { n: b }), text: tr('Du wirst immer besser.'), icon: '🚀' });
     const t = todayKey(), goal = next.settings.dailyGoalXp;
-    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: tr('Tagesziel geschafft!'), text: tr('{n} XP heute – ¡genial!', { n: goal }), icon: '🎯' });
+    if ((prev.dayXp[t] ?? 0) < goal && (next.dayXp[t] ?? 0) >= goal) celebrate({ kind: 'goal', title: tr('Tagesziel geschafft!'), text: tr('{n} XP heute – fantastico!', { n: goal }), icon: '🎯' });
   }
   if (next.streak > prev.streak && next.streak > 1) celebrate({ kind: 'streak', title: tr('{n} Tage in Folge', { n: next.streak }), text: next.streak % 7 === 0 ? tr('Bonus: Streak-Schutz erhalten.') : tr('Bleib dran – morgen geht’s weiter.'), icon: '🔥' });
   const ach = { ...next.achievements };
@@ -84,7 +87,7 @@ export const useLevel = (): Level => levelOf(useProgress());
 /** Akzente streng bewerten: ab B1 immer, darunter nach Einstellung */
 export const strictAccentsFor = (s: ProgressState): boolean => s.settings.strictAccents || LEVELS.indexOf(levelOf(s)) >= 2;
 export const useStrictAccents = (): boolean => strictAccentsFor(useProgress());
-/** Genauigkeit je Niveau: Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen (¿ ¡) ab C1 – oder immer alles („Streng“) */
+/** Genauigkeit je Niveau: Akzente ab B1, Groß-/Kleinschreibung ab B2, Satzzeichen (? ! .) ab C1 – oder immer alles („Streng“) */
 export const strictnessFor = (s: ProgressState): { accents: boolean; caps: boolean; punct: boolean } => {
   const i = LEVELS.indexOf(levelOf(s));
   if (s.settings.strictness === 'strict') return { accents: true, caps: true, punct: true };

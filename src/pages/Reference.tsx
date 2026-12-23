@@ -15,7 +15,7 @@ type Tab = 'spick' | 'konj' | 'themen';
 export default function Reference() {
   const [sp, setSp] = useSearchParams();
   const tab = (sp.get('tab') as Tab) ?? 'spick';
-  const verb = sp.get('verb') ?? 'tener';
+  const verb = sp.get('verb') ?? 'avere';
   const [q, setQ] = useState(sp.get('q') ?? '');
   const [lvl, setLvl] = useState<Level | 'all'>('all');
   const [open, setOpen] = useState<string | null>(sp.get('open'));
@@ -36,7 +36,7 @@ export default function Reference() {
   return (
     <>
       <h1>{tr('Nachschlagen')}</h1>
-      <input className="input search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('🔍 Suche: z. B. subjuntivo, por para, Akzent, tener …')} />
+      <input className="input search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('🔍 Suche: z. B. congiuntivo, di da, Akzent, avere …')} />
       {q ? (
         <div className="list compact-list">
           {hits.length === 0 && <p className="muted">{tr('Keine Treffer für „')}{q}“.</p>}

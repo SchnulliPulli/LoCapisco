@@ -24,24 +24,26 @@ export const germanAnswers = (de: string) => [...new Set(clean(de).replace(/,\s*
 const rnd = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const upTo = (l: Level) => LEVELS.slice(0, LEVELS.indexOf(l) + 1);
 
-/** „ramo de flores, el“ → „el ramo de flores“ (natürlicher zu lesen) */
-const show = (s: string) => { const c = clean(s); const m = /^(.*),\s*(el|la|los|las)$/.exec(c); return m ? `${m[2]} ${m[1]}` : c; };
+const show = clean;
+const SING = ['il', 'lo', 'la', "l'"], PLUR = ['i', 'gli', 'le'];
+/** „l'acqua“ → [l', acqua]; null bei Doppelformen und Nicht-Nomen */
+const articleOf = (it: string) => { const m = /^(il|lo|la|i|gli|le) ([^/]+)$|^(l')([^/]+)$/.exec(it); return m ? { art: m[1] ?? m[3], word: m[2] ?? m[4] } : null; };
 
 type VKind = 'choice-de' | 'choice-it' | 'type-it' | 'type-de' | 'gender' | 'listen';
 
 /** Eine Vokabelaufgabe; id = „vocab:<id>“, damit Fehler eindeutig wiedererkannt werden */
 export function vocabExercise(v: VocabItem, pool: VocabItem[] = VOCAB, kind?: VKind): Exercise {
   const ita = show(v.it), de = clean(v.de);
-  const gender = /,\s*(el|la)$/.exec(clean(v.it));
+  const gender = articleOf(ita);
   const kinds: VKind[] = ['choice-de', 'choice-it', 'type-it', 'type-de', 'listen', ...(gender ? ['gender' as VKind] : [])];
   const k = kind ?? rnd(kinds);
   const id = `vocab:${v.id}`;
   const others = (key: 'it' | 'de') => [...new Set(shuffle(pool.filter((x) => x.id !== v.id && x.level === v.level)).map((x) => show(x[key])))].filter((x) => x !== show(v[key])).slice(0, 3);
   if (k === 'choice-de') { const o = shuffle([de, ...others('de')]); if (o.length >= 3) return { id, type: 'choice', prompt: `„${ita}“ bedeutet …`, options: o, answer: o.indexOf(de) }; }
   if (k === 'choice-it') { const o = shuffle([ita, ...others('it')]); if (o.length >= 3) return { id, type: 'choice', prompt: `Wie sagst du „${de}“?`, options: o, answer: o.indexOf(ita) }; }
-  if (k === 'gender' && gender) { const word = clean(v.it).replace(/,\s*(el|la)$/, ''); return { id, type: 'choice', prompt: `___ ${word} (${de})`, options: ['el', 'la'], answer: gender[1] === 'el' ? 0 : 1 }; }
+  if (k === 'gender' && gender) { const o = PLUR.includes(gender.art) ? PLUR : SING; return { id, type: 'choice', prompt: `___ ${gender.word} (${de})`, options: o, answer: o.indexOf(gender.art) }; }
   if (k === 'type-de') return { id, type: 'translate', direction: 'it-de', prompt: ita, answers: germanAnswers(v.de) };
-  if (k === 'listen') { const a = italianAnswers(v.it); return { id, type: 'listen', mode: 'dictation', speak: a.find((x) => /^(el|la) /.test(x)) ?? a[0], answers: a }; }
+  if (k === 'listen') { const a = italianAnswers(v.it); return { id, type: 'listen', mode: 'dictation', speak: a[0], answers: a }; }
   return { id, type: 'translate', direction: 'de-it', prompt: v.de, answers: italianAnswers(v.it), explanation: v.example };
 }
 

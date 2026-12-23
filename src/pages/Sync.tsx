@@ -57,7 +57,7 @@ export default function Sync() {
 
   const csv = () => {
     const rows = VOCAB.filter((v) => p.cards[v.id]).map((v) => { const c = p.cards[v.id]; return [v.id, v.it, v.de, v.topic, c.interval, c.reps, c.lapses, new Date(c.due).toISOString().slice(0, 10)]; });
-    download(`locapisco-vokabelstatistik-${stamp()}.csv`, ['id;es;de;thema;intervall_tage;wiederholungen;fehler;faellig', ...rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv');
+    download(`locapisco-vokabelstatistik-${stamp()}.csv`, ['id;it;de;thema;intervall_tage;wiederholungen;fehler;faellig', ...rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv');
   };
   const anki = () => {
     const rows = VOCAB.map((v) => [v.it, v.de, `${v.level} ${v.topic}`.replace(/\t/g, ' '), v.example ?? ''].join('\t'));

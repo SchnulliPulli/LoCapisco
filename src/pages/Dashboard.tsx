@@ -21,7 +21,7 @@ import { ROUND_MINS, loadRound, planRound, roundDone, roundMinOf, roundMinutes, 
 
 function greeting() {
   const h = new Date().getHours();
-  return h < 6 ? tr('Noch wach?') : h < 12 ? '¡Buenos días!' : h < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
+  return h < 6 ? tr('Noch wach?') : h < 12 ? 'Buongiorno!' : h < 18 ? 'Buon pomeriggio!' : 'Buonasera!';
 }
 
 const DEFAULT_LAYOUT = ['gina', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 'plan', 'mastery', 't:/mix', 't:/fehler', 't:/aufwaermen', 't:/lernpartner', 'road', 'quests'];
@@ -63,7 +63,7 @@ export default function Dashboard() {
       { id: 'gina', icon: '🐱', label: t('Gina'), wide: true, render: () => playful ? (joking ? <JokeBubble onClose={() => setJoking(false)} /> : <BuddyBubble line={line} mood={atRisk ? 'think' : n > 0 ? 'wow' : 'happy'} size={84} compact><button type="button" className="b-btn" onClick={() => setN(n + 1)}>💡</button>{p.settings.jokes !== 'off' && <button type="button" className="b-btn" onClick={() => setJoking(true)} aria-label={t('Witz')}>😂</button>}<Link className="b-btn" to="/lernpartner" aria-label={t('Gespräch')}>💬</Link></BuddyBubble>) : null },
       { id: 'next', icon: '▶️', label: t('Tagesrunde'), wide: true, render: () => !hasLevel ? (
         <div className="card hero">
-          <h2>{t('In welchem Spanischkurs bist du?')}</h2>
+          <h2>{t('In welchem Italienischkurs bist du?')}</h2>
           <p>{t('Wähle dein Kurs-Niveau – die App zeigt dir dann passende Inhalte.')}</p>
           <div className="tabs lvlpick">{LEVELS.map((l) => <button key={l} onClick={() => actions.setSettings({ courseLevel: l })}>{l}</button>)}</div>
           <p><Link className="hero-link" to="/einstufung">{t('Unsicher? Einstufungstest →')}</Link></p>

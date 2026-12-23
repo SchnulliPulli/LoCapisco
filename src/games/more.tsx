@@ -2,7 +2,7 @@ import { keepFocus } from '../lib/keepFocus';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { TENSES } from '../content/tenses';
 import { PERSONS, VERBS } from '../content/verbs';
-import { hasTilde, plain, syllables, tildeReason } from '../lib/accent';
+import { hasTilde, plain, tildeReason } from '../lib/accent';
 import { norm, shuffle, stripAccents } from '../lib/normalize';
 import { speak, ttsSupported } from '../lib/speech';
 import { getState, strictAccentsFor, useProgress } from '../store';
@@ -16,55 +16,9 @@ import { tenseGrammar } from '../lib/grammarFor';
 const rank = (l: Level) => LEVELS.indexOf(l);
 const Missed = ({ items }: { items: string[] }) => items.length ? <div className="missed"><p className="eyebrow">{tr('Zum Wiederholen')}</p>{items.slice(0, 14).map((m, i) => <span key={i} className="chip">{m}</span>)}</div> : null;
 
-// ---------- 1. Tilde-Jagd ----------
-interface TItem { word: string; hint: string }
-function tildePool(level: Level): TItem[] {
-  const ws = words(level, { single: true, minLen: 4, maxLen: 14 }).map((w) => ({ word: w.it.toLowerCase(), hint: w.de }));
-  const ts = TENSES.filter((t) => rank(t.level) <= rank(level) && !t.single && t.mood !== 'Imperativo');
-  const vf: TItem[] = shuffle(VERBS.filter((v) => v.group !== 'reflexive')).slice(0, 40).map((v) => {
-    const t = ts[Math.floor(Math.random() * ts.length)]; const p = Math.floor(Math.random() * 6);
-    return { word: t.forms(v)[p][0], hint: `${v.inf} · ${PERSONS[p].split('/')[0]} · ${t.label.replace(/ \(.*\)$/, '')}` };
-  }).filter((x) => !x.word.includes(' '));
-  // mehrsilbig, ausgewogen mit/ohne Tilde
-  const all = [...ws, ...vf].filter((x) => syllables(x.word).length >= 2 && /^[a-zñáéíóúü]+$/.test(x.word));
-  const withT = all.filter((x) => hasTilde(x.word)), without = all.filter((x) => !hasTilde(x.word));
-  return shuffle([...withT.slice(0, 60), ...without.slice(0, 40)]);
-}
-export function Tilde({ level, onEnd }: GameProps) {
-  const pool = useMemo(() => tildePool(level), [level]);
-  const [i, setI] = useState(0);
-  const [score, setScore] = useState(0);
-  const [last, setLast] = useState<ReactNode>(null);
-  const missed = useRef<string[]>([]);
-  const { flash, show } = useFlash();
-  const s = useRef(score); s.current = score;
-  const cor = useCorrection();
-  const { left, add } = useCountdown(60, () => onEnd(s.current, <Missed items={missed.current} />), cor.paused);
-  const it = pool[i % pool.length];
-  const syl = syllables(it.word);
-  const right = syl.findIndex((x) => hasTilde(x)); // -1 = keine Tilde
-  const answer = (k: number) => {
-    if (left === 0 || cor.paused) return;
-    if (k === right) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.word}</span>); }
-    else { add(-3); show('bad'); missed.current.push(it.word); missTilde(it.word); cor.show(<><b>{it.word}</b> – {tildeReason(it.word)}</>, { ids: it.hint.includes(' · ') ? ['a2-accenti-apostrofo', 'b1-accentazione'] : ['b1-accentazione'] }); setLast(<span><b className="bad-text">✗ {it.word}</b> – {tildeReason(it.word)}</span>); }
-    setI(i + 1);
-  };
-  return (
-    <div className={`flashwrap ${flash}`}>
-      {cor.node}<Hud time={left} score={score} />
-      <div className="card big-q"><small>{tr('Wo gehört die Tilde hin?')}</small>
-        <div className="syl-row">{syl.map((x, k) => <button key={k} className="syl" onClick={() => answer(k)}>{plain(x)}</button>)}</div>
-        <small className="muted">{it.hint}</small></div>
-      <button className="btn wide" onClick={() => answer(-1)}>{tr('Keine Tilde')}</button>
-      {last && <p className="small center">{last}</p>}
-      <p className="muted small">{tr('Tippe die Silbe an, die eine Tilde bekommt. Falsch kostet 3 Sekunden.')}</p>
-    </div>
-  );
-}
-
-// ---------- Schnelle Auswahl (für ser/estar, por/para, falsche Freunde) ----------
+// ---------- Schnelle Auswahl (für Akzente, essere/avere, di/da, falsche Freunde) ----------
 interface CItem { q: string; opts: string[]; a: number; why: string; sub?: string }
-function QuickChoice({ items, onEnd, seconds = 60, label, gram }: { items: CItem[]; onEnd: GameProps['onEnd']; seconds?: number; label: string; gram?: string[] }) {
+function QuickChoice({ items, onEnd, seconds = 60, label, gram, note, miss }: { items: CItem[]; onEnd: GameProps['onEnd']; seconds?: number; label: string; gram?: string[]; note?: string; miss?: (x: CItem) => void }) {
   const pool = useMemo(() => shuffle(items).map((x) => { const o = shuffle(x.opts.map((t, k) => ({ t, ok: k === x.a }))); return { ...x, o }; }), [items]);
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
@@ -77,8 +31,13 @@ function QuickChoice({ items, onEnd, seconds = 60, label, gram }: { items: CItem
   const it = pool[i % pool.length];
   const pick = (ok: boolean) => {
     if (left === 0 || cor.paused) return;
+    const sol = it.opts[it.a];
     if (ok) { setScore(score + 1); show('ok'); setLast(<span className="ok-text">✓ {it.why}</span>); }
-    else { add(-3); show('bad'); missed.current.push(`${it.q.replace('___', it.opts[it.a])}`); missChoice(`gram:${it.q}`, it.q, it.opts, it.a, it.why); cor.show(<><b>{it.opts[it.a]}</b>: {it.why}</>, gram ? { ids: gram } : undefined); setLast(<span className="bad-text">✗ {it.opts[it.a]}: {it.why}</span>); }
+    else {
+      add(-3); show('bad'); missed.current.push(it.q.includes('___') ? it.q.replace('___', sol) : `${it.q} = ${sol}`);
+      if (miss) miss(it); else missChoice(`gram:${it.q}`, it.q, it.opts, it.a, it.why);
+      cor.show(<><b>{sol}</b>: {it.why}</>, gram ? { ids: gram } : undefined); setLast(<span className="bad-text">✗ {sol}: {it.why}</span>);
+    }
     setI(i + 1);
   };
   return (
@@ -87,38 +46,78 @@ function QuickChoice({ items, onEnd, seconds = 60, label, gram }: { items: CItem
       <div className="card big-q"><small>{label}</small><b>{it.q}</b>{it.sub && <small className="muted">{it.sub}</small>}</div>
       <div className={`options ${it.o.length === 2 ? 'two' : ''}`}>{it.o.map((o) => <button key={o.t} className="opt" onClick={() => pick(o.ok)}>{o.t}</button>)}</div>
       {last && <p className="small center">{last}</p>}
+      {note && <p className="muted small">{note}</p>}
     </div>
   );
 }
 
-// ---------- 2. ¿Ser o estar? ----------
-import { SE } from '../content/quick';
-export function SerEstar({ level, onEnd }: GameProps) {
-  const items = useMemo<CItem[]>(() => SE.slice(0, rank(level) < 1 ? 20 : SE.length).map(([q, a, f, why]) => ({ q, opts: ['ser', 'estar'], a, why: `${f} – ${why}` })), [level]);
-  return <QuickChoice items={items} onEnd={onEnd} label={tr('ser oder estar?')} gram={['a2-essere-stare-avere', 'a1-essere-avere-stare']} />;
+// ---------- 1. Accento o no? ----------
+/** Wörter, die sich nur im Satz entscheiden lassen: [Satz, Schreibungen (die erste stimmt), eigene Begründung] */
+const ACC: [string, string[], string?][] = [
+  ['Luca ___ stanco.', ['è', 'e', 'é']], ['Vorrei pane ___ acqua.', ['e', 'è']], ['Non vengo ___ sono malato.', ['perché', 'perchè', 'perche']],
+  ['Vorrei un ___ di zucchero.', ["po'", 'pò', 'po']], ['Roma è una ___ bellissima.', ['città', 'citta', "citta'"]], ['___ il tuo numero?', ['Qual è', "Qual'è"], 'quale verliert vor è nur das e – ohne Apostroph.'],
+  ['___, hai ragione!', ['Sì', 'Si']], ['Anna ___ alza presto.', ['si', 'sì']], ['Marco mi ___ una mano.', ['dà', 'da']],
+  ['Il treno arriva ___ Milano.', ['da', 'dà', "da'"]], ['Non mangio né carne ___ pesce.', ['né', 'nè', 'ne']], ['Quante mele vuoi? – ___ voglio due.', ['Ne', 'Né']],
+  ['Il gatto è ___, sotto il tavolo.', ['lì', 'li']], ['I libri? ___ leggo domani.', ['Li', 'Lì']], ['Pensa solo a ___.', ['sé', 'sè', 'se']],
+  ['___ piove, resto a casa.', ['Se', 'Sé']], ['Domani (io) ___ a casa tardi.', ['tornerò', 'tornero', "tornero'"]], ['Nel 1492 Cristoforo Colombo ___ per le Indie.', ['partì', 'parti']],
+  ['La farmacia è ___ vicino.', ['qui', 'quì']], ['Grazie, ___ bene.', ['sto', 'stò']], ['Non lo ___.', ['so', 'sò']],
+  ['La nonna ___ la torta ogni domenica.', ['fa', 'fà', "fa'"]], ['Giulia è ___ di mia sorella.', ["un'amica", 'un amica'], 'una verliert vor Vokal das a → Apostroph (nur weiblich).'], ['Paolo è ___ di mio fratello.', ['un amico', "un'amico"], 'un ist die volle männliche Form, es fällt nichts weg → kein Apostroph.'],
+  ['___ la stazione?', ["Dov'è", 'Dovè', 'Dove']], ['Prendo un ___.', ['caffè', 'caffé', 'caffe']], ['Mio cugino ha ___ anni.', ['ventitré', 'ventitrè', 'ventitre']],
+  ['Oggi Sara non ___ venire.', ['può', 'puo', "puo'"]], ['Ne vorrei di ___.', ['più', 'piu', "piu'"]], ['Oggi è ___.', ['lunedì', 'lunedi', "lunedi'"]],
+];
+const END_ACC: Record<string, string> = { a: 'à', e: 'é', i: 'ì', o: 'ò', u: 'ù' };
+/** Auswahl aus einem einzelnen Wort: mit Akzent gegen die typischen Fehler, ohne Akzent gegen eine falsche Endbetonung */
+function spell(word: string, hint: string): CItem {
+  const bare = plain(word), end = word.slice(-1);
+  const wrong = !hasTilde(word) ? [bare.slice(0, -1) + END_ACC[bare.slice(-1)]] : [bare, end === 'é' ? `${bare.slice(0, -1)}è` : end === 'è' ? `${bare.slice(0, -1)}é` : `${bare}'`];
+  return { q: hint, opts: [word, ...wrong], a: 0, why: tildeReason(word) };
+}
+function accentPool(level: Level): CItem[] {
+  const ws = words(level, { single: true, minLen: 4, maxLen: 14 }).map((w) => ({ word: w.it, hint: w.de }));
+  const ts = TENSES.filter((t) => rank(t.level) <= rank(level) && !t.single && t.mood !== 'Imperativo');
+  const vf = shuffle(VERBS.filter((v) => v.group !== 'reflexive')).slice(0, 60).map((v) => {
+    const t = ts[Math.floor(Math.random() * ts.length)]; const p = Math.floor(Math.random() * 6);
+    return { word: t.forms(v)[p]?.[0] ?? '', hint: `${v.inf} · ${PERSONS[p].split('/')[0]} · ${t.label.replace(/ \(.*\)$/, '')}` };
+  });
+  // nur Wörter auf Vokal, ausgewogen mit/ohne Akzent
+  const all = [...ws, ...vf].filter((x) => /^[a-zàèéìòù]{4,}$/.test(x.word) && /[aeiouàèéìòù]$/.test(x.word));
+  const withT = all.filter((x) => hasTilde(x.word)), without = all.filter((x) => !hasTilde(x.word));
+  return [...ACC.map(([q, opts, why]) => ({ q, opts, a: 0, why: why ?? tildeReason(opts[0]) })), ...[...withT.slice(0, 40), ...shuffle(without).slice(0, 25)].map((x) => spell(x.word, x.hint))];
+}
+export function Tilde({ level, onEnd }: GameProps) {
+  const items = useMemo(() => accentPool(level), [level]);
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('Welche Schreibung stimmt?')} gram={['a2-accenti-apostrofo', 'b1-accentazione']}
+    note={tr('Akzent, Apostroph oder nichts von beidem? Falsch kostet 3 Sekunden.')} miss={(x) => missTilde(x.opts[x.a], x.q, x.opts, x.a, x.why)} />;
 }
 
-// ---------- 3. ¿Por o para? ----------
+// ---------- 2. Essere o avere? ----------
+import { SE } from '../content/quick';
+export function SerEstar({ level, onEnd }: GameProps) {
+  const items = useMemo<CItem[]>(() => SE.slice(0, rank(level) < 1 ? 20 : SE.length).map(([q, a, f, why]) => ({ q, opts: ['essere', 'avere'], a, why: `${f} – ${why}` })), [level]);
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('Hilfsverb: essere oder avere?')} gram={['a2-passato-ausiliari', 'a1-passato-prossimo']} />;
+}
+
+// ---------- 3. Di o da? ----------
 import { PP } from '../content/quick';
 export function PorPara({ onEnd }: GameProps) {
-  const items = useMemo<CItem[]>(() => PP.map(([q, a, why]) => ({ q, opts: ['por', 'para'], a, why })), []);
-  return <QuickChoice items={items} onEnd={onEnd} label={tr('por oder para?')} gram={['a2-di-da-per']} />;
+  const items = useMemo<CItem[]>(() => PP.map(([q, a, why]) => ({ q, opts: ['di', 'da'], a, why })), []);
+  return <QuickChoice items={items} onEnd={onEnd} label={tr('di oder da?')} gram={['a2-di-da-per']} />;
 }
 
 // ---------- 4. Falsche Freunde ----------
 const FF: [string, string, string, string, string][] = [
-  // [spanisch, richtig, Falle, dritte Option, Merksatz]
-  ['el gimnasio', 'Fitnessstudio', 'Gymnasium', 'Turnhalle der Uni', 'Gymnasium = el instituto'], ['el mantel', 'Tischdecke', 'Mantel', 'Decke', 'Mantel = el abrigo'],
-  ['la tasa', 'Gebühr, Rate', 'Tasse', 'Tasche', 'Tasse = la taza'], ['la taza', 'Tasse', 'Steuer', 'Tasche', 'Steuer = el impuesto / la tasa'], ['el bombero', 'Feuerwehrmann', 'Bomber', 'Bonbonverkäufer', ''],
-  ['la bala', 'Kugel (Geschoss)', 'Ball', 'Ballen', 'Ball = la pelota / el balón'], ['el pastel', 'Kuchen', 'Pastellfarbe', 'Pastete', ''], ['largo', 'lang', 'groß', 'breit', 'groß = grande'],
-  ['la firma', 'Unterschrift', 'Firma', 'Stempel', 'Firma = la empresa'], ['constipado', 'erkältet', 'verstopft', 'gestresst', 'verstopft = estreñido'], ['el preservativo', 'Kondom', 'Konservierungsstoff', 'Schutzhülle', 'Konservierungsstoff = el conservante'],
-  ['el mapa', 'Landkarte', 'Mappe', 'Plan', 'Mappe = la carpeta'], ['la carpeta', 'Mappe, Ordner', 'Teppich', 'Karte', 'Teppich = la alfombra'], ['el éxito', 'Erfolg', 'Ausgang', 'Exil', 'Ausgang = la salida'],
-  ['el rato', 'Weile', 'Rat', 'Ratte', 'Rat = el consejo · Ratte = la rata'], ['el chiste', 'Witz', 'Kiste', 'Kirsche', 'Kiste = la caja'], ['la cola', 'Schlange (Warteschlange), Schwanz', 'Cola', 'Kohle', ''],
-  ['el coche', 'Auto', 'Kutsche', 'Koch', 'Kutsche = el carruaje'], ['la mesa', 'Tisch', 'Messe', 'Messer', 'Messe = la feria / la misa'], ['el tenedor', 'Gabel', 'Tenor', 'Teller', 'Teller = el plato'],
-  ['el bufete', 'Anwaltskanzlei', 'Buffet', 'Büfett-Schrank', 'Buffet = el bufé'], ['la vela', 'Kerze, Segel', 'Velo (Fahrrad)', 'Schleier', 'Fahrrad = la bicicleta'], ['el compás', 'Zirkel, Takt', 'Kompass', 'Vergleich', 'Kompass = la brújula'],
-  ['la jarra', 'Krug', 'Jahr', 'Gitarre', 'Jahr = el año'], ['el despacho', 'Büro, Arbeitszimmer', 'Depesche', 'Abfertigung', ''], ['la camarera', 'Kellnerin', 'Kamera', 'Kameradin', 'Kamera = la cámara'],
-  ['el mono', 'Affe (auch: Overall)', 'Mono (Ton)', 'Mönch', ''], ['la carta', 'Brief, Speisekarte', 'Fahrkarte', 'Karton', 'Fahrkarte = el billete'], ['simpático', 'sympathisch, nett', 'mitfühlend', 'sympathisierend', 'Das ist ausnahmsweise kein falscher Freund 😉'],
-  ['la regla', 'Lineal, Regel (auch: Periode)', 'Regal', 'Reling', 'Regal = la estantería'], ['el talón', 'Ferse, Scheck', 'Talent', 'Gutschein', 'Talent = el talento'], ['la nota', 'Note (Schule), Notiz', 'Nötigung', 'Notar', ''],
+  // [italienisch, richtig, Falle, dritte Option, Merksatz]
+  ['la firma', 'Unterschrift', 'Firma', 'Stempel', "Firma = l'azienda, la ditta"], ['caldo', 'warm, heiß', 'kalt', 'lauwarm', 'kalt = freddo'],
+  ['la tassa', 'Steuer, Gebühr', 'Tasse', 'Tasche', 'Tasse = la tazza'], ['la tasca', 'Hosentasche', 'Handtasche', 'Tasse', 'Handtasche = la borsa'], ['il burro', 'Butter', 'Büro', 'Bürste', "Büro = l'ufficio"],
+  ['la camera', 'Zimmer', 'Kamera', 'Keller', 'Fotokamera = la macchina fotografica'], ['la birra', 'Bier', 'Birne', 'Brille', 'Birne = la pera'], ['alto', 'hoch, groß', 'alt', 'laut', 'alt = vecchio'],
+  ['la nonna', 'Oma', 'Nonne', 'Tante', 'Nonne = la suora'], ['il compasso', 'Zirkel', 'Kompass', 'Takt', 'Kompass = la bussola'], ['lo statista', 'Staatsmann', 'Statist', 'Statistiker', 'Statist = la comparsa'],
+  ['la mappa', 'Landkarte, Plan', 'Mappe', 'Wappen', 'Mappe = la cartella'], ['il regalo', 'Geschenk', 'Regal', 'Regel', 'Regal = lo scaffale'], ['la notizia', 'Nachricht', 'Notiz', 'Note', "Notiz = l'appunto"],
+  ['la fattoria', 'Bauernhof', 'Fabrik', 'Faktor', 'Fabrik = la fabbrica'], ['il dirigente', 'Führungskraft', 'Dirigent', 'Direktflug', "Dirigent = il direttore d'orchestra"], ["l'autista", 'Fahrer', 'Autist', 'Automechaniker', 'Autist = la persona autistica'],
+  ['la cantina', 'Keller', 'Kantine', 'Gesang', 'Kantine = la mensa'], ['la stufa', 'Ofen', 'Stufe', 'Stoff', 'Stufe = il gradino'], ['il peperone', 'Paprika', 'scharfe Peperoni', 'Pfeffer', 'scharfe Peperoni = il peperoncino'],
+  ['la gamba', 'Bein', 'Garnele', 'Gummi', 'Garnele = il gambero'], ['il concorso', 'Wettbewerb', 'Konkurs', 'Konzert', 'Konkurs = il fallimento'], ['la rata', 'Rate', 'Ratte', 'Rat', 'Ratte = il ratto · Rat = il consiglio'],
+  ['il latte', 'Milch', 'Milchkaffee', 'Holzlatte', 'Wer „un latte“ bestellt, bekommt ein Glas Milch'], ['morbido', 'weich', 'morbid, krankhaft', 'mürrisch', 'morbid = morboso'], ['bravo', 'gut, tüchtig', 'brav', 'mutig', 'brav = ubbidiente'],
+  ['nove', 'neun', 'neu', 'November', 'neu = nuovo'], ["l'equipaggio", 'Besatzung, Crew', 'Gepäck', 'Kutsche', 'Gepäck = il bagaglio'], ['simpatico', 'sympathisch, nett', 'mitfühlend', 'sympathisierend', 'Das ist ausnahmsweise kein falscher Freund 😉'],
+  ['il confetto', 'Zuckermandel', 'Konfetti', 'Pralinenschachtel', 'Konfetti = i coriandoli'], ['il casino', 'Durcheinander (ugs.)', 'Spielkasino', 'Offiziersclub', 'Spielkasino = il casinò – mit Akzent!'], ['il fantasma', 'Gespenst', 'Fantasie', 'Fan', 'Fantasie = la fantasia'],
 ];
 export function Falsos({ onEnd }: GameProps) {
   const items = useMemo<CItem[]>(() => FF.map(([ita, ok, trap, other, tip]) => ({ q: ita, opts: [ok, trap, other], a: 0, why: `${ita} = ${ok}${tip ? ` (${tip})` : ''}` })), []);
@@ -133,6 +132,7 @@ export function Detective({ level, onEnd }: GameProps) {
       const v = VERBS[Math.floor(Math.random() * VERBS.length)];
       const t = ts[Math.floor(Math.random() * ts.length)];
       const ps = t.forms(v).map((f, i) => (f.length ? i : -1)).filter((i) => i >= 0);
+      if (!ps.length) continue;
       const p = ps[Math.floor(Math.random() * ps.length)];
       const f = t.forms(v)[p][0];
       // nur eindeutige Formen: darf in keiner anderen gewählten Zeit vorkommen

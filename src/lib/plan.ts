@@ -17,12 +17,12 @@ export interface UnitPlan {
 
 /** Regionen der Reise – jedes Niveau ist eine Etappe */
 export const REGIONS: Record<Level, { place: string; icon: string; color: string }> = {
-  A1: { place: 'Salamanca', icon: '🏛️', color: '#e8a33d' },
-  A2: { place: 'Sevilla', icon: '💃', color: '#e2603f' },
-  B1: { place: 'Valencia', icon: '🍊', color: '#d9415a' },
-  B2: { place: 'Ciudad de México', icon: '🌮', color: '#8b4fd6' },
-  C1: { place: 'Buenos Aires', icon: '🧉', color: '#3d7be0' },
-  C2: { place: 'Bogotá', icon: '🦜', color: '#1f9d74' },
+  A1: { place: 'Roma', icon: '🏛️', color: '#e8a33d' },
+  A2: { place: 'Bologna', icon: '🍝', color: '#e2603f' },
+  B1: { place: 'Napoli', icon: '🌋', color: '#d9415a' },
+  B2: { place: 'Palermo', icon: '🍋', color: '#8b4fd6' },
+  C1: { place: 'Milano', icon: '🎭', color: '#3d7be0' },
+  C2: { place: 'Firenze', icon: '🎨', color: '#1f9d74' },
 };
 
 export function unitsOf(p: ProgressState, level: Level): UnitPlan[] {

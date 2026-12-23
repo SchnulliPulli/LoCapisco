@@ -27,143 +27,147 @@ function v(...templates: string[]): string[] {
 
 /* ---------- c1-u6-proposte ---------- */
 const pro = topic('c1-u6-proposte');
-const PROPUESTAS: Exercise[] = [
-  pro.ch(1, '„solventar un problema“ bedeutet …', ['ein Problem verursachen', 'ein Problem lösen', 'ein Problem verschweigen', 'ein Problem vergrößern'], 1, 'solventar = lösen, bereinigen (gehoben, auch: eine Schuld begleichen).'),
-  pro.ch(2, 'Nominalisiere: „Es necesario que se revise el presupuesto.“', ['Es necesario la revisión del presupuesto.', 'Es necesaria la revisión del presupuesto.', 'Es necesaria revisar el presupuesto.', 'Es necesario el revisando del presupuesto.'], 1, 'Nominalstil: revisar → la revisión; das Adjektiv richtet sich nach dem Nomen (necesaria).'),
-  pro.ch(3, 'Welches Verb passt? „Antes de decidir, conviene ___ los pros y los contras.“', ['subsanar', 'recabar', 'sopesar', 'agilizar'], 2, 'sopesar = abwägen (wörtlich: in der Hand wiegen).'),
-  pro.ch(4, 'Welche Schlussformel passt in einen formellen Geschäftsbrief?', ['Venga, un abrazo y hablamos.', 'Sin otro particular, le saluda atentamente,', 'Besos y hasta pronto.', 'Bueno, ya me dices algo.'], 1, '„Sin otro particular“ = ohne weiteres Anliegen; „le saluda atentamente“ = mit freundlichen Grüßen.'),
-  pro.gp(5, 'La dirección ha decidido ___ (verschieben) el lanzamiento hasta el próximo trimestre.', [['aplazar', 'posponer', 'postergar']], 'aplazar / posponer / postergar = verschieben, vertagen.'),
-  pro.gp(6, 'Le ___ (rogar, yo) que ___ (tener, usted) en cuenta nuestra propuesta.', [['ruego'], ['tenga']], 'rogar (o → ue) que + Subjuntivo: formelle Bitte. tener en cuenta = berücksichtigen.'),
-  pro.gp(7, 'La ___ (implantar → Substantiv) del teletrabajo ha reducido notablemente los costes.', [['implantación']], 'Nominalisierung auf -ción: implantar → la implantación (die Einführung).'),
-  pro.gp(8, 'Es imprescindible que el equipo ___ (priorizar) las tareas y ___ (optimizar) los recursos.', [['priorice'], ['optimice']], 'es imprescindible que + Subjuntivo; Verben auf -zar/-car ändern die Schreibung: priorice, optimice.'),
+const PROPOSTE: Exercise[] = [
+  pro.ch(1, '„appianare un problema“ bedeutet …', ['ein Problem verursachen', 'ein Problem beseitigen', 'ein Problem verschweigen', 'ein Problem vergrößern'], 1, 'appianare = aus dem Weg räumen, beilegen (wörtlich: ebnen; gehoben).'),
+  pro.ch(2, 'Nominalisiere: „È necessario che il bilancio venga rivisto.“', ['È necessario la revisione del bilancio.', 'È necessaria la revisione del bilancio.', 'È necessaria rivedere il bilancio.', 'È necessario il rivedendo del bilancio.'], 1, 'Nominalstil: rivedere → la revisione; das Adjektiv richtet sich nach dem Nomen (necessaria).'),
+  pro.ch(3, 'Welches Verb passt? „Prima di decidere, conviene ___ i pro e i contro.“', ['sanare', 'reperire', 'soppesare', 'snellire'], 2, 'soppesare = abwägen (wörtlich: in der Hand wiegen).'),
+  pro.ch(4, 'Welche Schlussformel passt in einen formellen Geschäftsbrief?', ['Dai, un abbraccio e ci sentiamo.', 'In attesa di un Suo cortese riscontro, porgo distinti saluti.', 'Baci e a presto.', 'Vabbè, poi fammi sapere.'], 1, '„In attesa di un Suo cortese riscontro“ = in Erwartung Ihrer freundlichen Antwort; „distinti saluti“ = mit freundlichen Grüßen.'),
+  pro.gp(5, 'La direzione ha deciso di ___ (verschieben) il lancio al prossimo trimestre.', [['rinviare', 'rimandare', 'posticipare', 'spostare', 'differire']], 'rinviare / rimandare / posticipare = verschieben, vertagen.'),
+  pro.gp(6, 'La ___ (pregare, io) di ___ (tenere) conto della nostra proposta.', [['prego'], ['tenere']], 'La prego di + Infinitiv: formelle Bitte. tenere conto di = berücksichtigen.'),
+  pro.gp(7, "L'___ (introdurre → Substantiv) del telelavoro ha ridotto notevolmente i costi.", [['introduzione']], "Nominalisierung auf -zione: introdurre → l'introduzione (die Einführung)."),
+  pro.gp(8, 'È indispensabile che il team ___ (stabilire) le priorità e ___ (ottimizzare) le risorse.', [['stabilisca'], ['ottimizzi']], 'è indispensabile che + Congiuntivo; stabilire gehört zu den -isc-Verben: stabilisca.'),
   pro.tr(9, 'Wir schlagen vor, die Arbeitszeiten flexibler zu gestalten.', v(
-    'Proponemos {flexibilizar/hacer más flexibles} los horarios {de trabajo/laborales}.',
-    'Proponemos {flexibilizar/hacer más flexible} el horario {de trabajo/laboral}.',
-    'Proponemos que se flexibilicen los horarios {de trabajo/laborales}.',
-    'Proponemos que se flexibilice el horario {de trabajo/laboral}.',
-  ), 'proponer + Infinitiv oder proponer que + Subjuntivo; flexibilizar = flexibler gestalten.'),
+    'Proponiamo di rendere più flessibili gli orari {di lavoro/lavorativi}.',
+    'Proponiamo di rendere gli orari {di lavoro/lavorativi} più flessibili.',
+    "Proponiamo di rendere più flessibile l'orario {di lavoro/lavorativo}.",
+    "Proponiamo di rendere l'orario {di lavoro/lavorativo} più flessibile.",
+    "Proponiamo di flessibilizzare {gli orari di lavoro/l'orario di lavoro}.",
+    'Proponiamo che gli orari di lavoro {siano/vengano} resi più flessibili.',
+  ), 'proporre di + Infinitiv (gleiches Subjekt) oder proporre che + Congiuntivo; rendere + Adjektiv = … machen.'),
   pro.tr(10, 'Die Umsetzung des Plans erfordert die Unterstützung der Geschäftsleitung.', v(
-    '{La implementación/La implantación/La puesta en marcha/La ejecución} del plan {requiere/exige/precisa} {el apoyo/el respaldo} de {la dirección/la gerencia}.',
-  ), 'Nominalstil: la puesta en marcha / la implementación = die Umsetzung; el respaldo = die Rückendeckung.'),
-  pro.od(11, 'Wir bitten um Ihre Zustimmung zu dem beigefügten Vorschlag.', ['Solicitamos', 'su', 'aprobación', 'de', 'la', 'propuesta', 'adjunta'], 'solicitar = erbitten (formell); adjunto/-a = beigefügt, angeglichen an la propuesta.'),
-  pro.mt(12, 'Ordne Verb und Bedeutung zu.', [['acometer', 'in Angriff nehmen'], ['respaldar', 'unterstützen'], ['rentabilizar', 'rentabel machen'], ['consensuar', 'gemeinsam vereinbaren'], ['reforzar', 'verstärken']], 'Typische Verben des gehobenen Berufsregisters.'),
+    "{L'attuazione/La realizzazione/L'implementazione/La messa in atto/L'esecuzione} del piano {richiede/esige} {il sostegno/l'appoggio/il supporto} {della direzione/della dirigenza/del management}.",
+  ), "Nominalstil: l'attuazione / la messa in atto = die Umsetzung; il sostegno = die Unterstützung."),
+  pro.od(11, 'Wir bitten um Ihre Zustimmung zu dem beigefügten Vorschlag.', ['Chiediamo', 'la', 'Vostra', 'approvazione', 'della', 'proposta', 'allegata'], 'allegato/-a = beigefügt, angeglichen an la proposta; Vostro (groß) = förmlich gegenüber Firmen.'),
+  pro.mt(12, 'Ordne Verb und Bedeutung zu.', [['intraprendere', 'in Angriff nehmen'], ['sostenere', 'unterstützen'], ['mettere a frutto', 'gewinnbringend nutzen'], ['concordare', 'gemeinsam vereinbaren'], ['potenziare', 'ausbauen, verstärken']], 'Typische Verben des gehobenen Berufsregisters.'),
 ];
 
 /* ---------- c1-u6b-negoziare ---------- */
 const neg = topic('c1-u6b-negoziare');
-const NEGOCIAR: Exercise[] = [
-  neg.ch(1, '„regatear“ bedeutet …', ['nachgeben', 'kündigen', 'feilschen', 'unterschreiben'], 2, 'regatear = feilschen, handeln (um den Preis).'),
-  neg.ch(2, '„Aceptaremos el pedido con tal de que lo ___ por adelantado.“', ['pagan', 'paguen', 'pagarán', 'pagaron'], 1, 'con tal de que (= sofern, wenn nur) verlangt den Subjuntivo.'),
-  neg.ch(3, '„___ aceptar ustedes nuestras condiciones, firmaríamos mañana mismo.“ (= Falls Sie … akzeptieren würden)', ['Por', 'Al', 'De', 'Con tal'], 2, 'de + Infinitiv kann einen Bedingungssatz ersetzen: de aceptar = si aceptaran.'),
-  neg.ch(4, 'Welche Konjunktion steht mit dem Indikativ?', ['excepto si', 'a condición de que', 'en el supuesto de que', 'con tal de que'], 0, 'excepto si / salvo si verhalten sich wie si: Indikativ (excepto si llueve). Die anderen verlangen den Subjuntivo.'),
-  neg.gp(5, 'Bajaremos el precio a condición de que ___ (aumentar, ustedes) el volumen del pedido.', [['aumenten']], 'a condición de que + Subjuntivo = unter der Bedingung, dass …'),
-  neg.gp(6, 'En el supuesto de que la mercancía ___ (llegar) dañada, el proveedor la ___ (sustituir – Futur).', [['llegue'], ['sustituirá']], 'en el supuesto de que (= für den Fall, dass) + Subjuntivo; Hauptsatz im Futur.'),
-  neg.gp(7, 'De no ___ (sein) por su intervención, no habríamos cerrado el trato.', [['ser', 'haber sido']], 'de no ser por … / de no haber sido por … = wenn … nicht gewesen wäre.'),
-  neg.gp(8, 'Si nos ___ (avisar, ustedes – Subj. Plusquamperfekt) antes, habríamos ajustado la oferta.', [['hubieran avisado', 'hubiesen avisado']], 'Irreale Bedingung der Vergangenheit: si + Subj. Plusquamperfekt, Hauptsatz im Condicional compuesto.'),
+const NEGOZIARE: Exercise[] = [
+  neg.ch(1, '„mercanteggiare“ bedeutet …', ['nachgeben', 'kündigen', 'feilschen', 'unterschreiben'], 2, 'mercanteggiare = feilschen (oft abwertend); neutral: contrattare, trattare sul prezzo.'),
+  neg.ch(2, '„Accetteremo l\'ordine purché lo ___ in anticipo.“', ['pagate', 'paghiate', 'pagherete', 'avete pagato'], 1, 'purché (= sofern, wenn nur) verlangt den Congiuntivo.'),
+  neg.ch(3, '„___ accettaste le nostre condizioni, firmeremmo domani stesso.“ (= Falls Sie … akzeptieren würden)', ['Poiché', 'Benché', 'Qualora', 'Affinché'], 2, 'qualora (gehoben) = falls, sofern; es ersetzt „se“ und steht immer mit Congiuntivo.'),
+  neg.ch(4, 'Welche Konjunktion kann mit dem Indikativ stehen?', ['salvo se', 'a condizione che', 'a patto che', 'purché'], 0, 'salvo se / tranne se verhalten sich wie se: Indikativ (salvo se piove). Die anderen verlangen den Congiuntivo.'),
+  neg.gp(5, "Abbasseremo il prezzo a condizione che voi ___ (aumentare) il volume dell'ordine.", [['aumentiate']], 'a condizione che + Congiuntivo = unter der Bedingung, dass …'),
+  neg.gp(6, 'Nel caso in cui la merce ___ (arrivare) danneggiata, il fornitore la ___ (sostituire – Futuro).', [['arrivi', 'arrivasse'], ['sostituirà']], 'nel caso in cui (= für den Fall, dass) + Congiuntivo presente oder imperfetto; Hauptsatz im Futur.'),
+  neg.gp(7, "Non ___ (essere) stato per il suo intervento, non avremmo concluso l'affare.", [['fosse']], '„Non fosse stato per …“ = wäre nicht … gewesen; der Congiuntivo trapassato ohne „se“ ersetzt den Bedingungssatz.'),
+  neg.gp(8, "Qualora ci ___ (avvisare, voi – Congiuntivo trapassato) prima, avremmo modificato l'offerta.", [['aveste avvisato', 'aveste avvisati', 'aveste avvisate']], 'Irreale Bedingung der Vergangenheit: qualora/se + Congiuntivo trapassato, Hauptsatz im Condizionale passato.'),
   neg.tr(9, 'Wir sind bereit nachzugeben, sofern Sie bar bezahlen.', v(
-    'Estamos dispuestos a {ceder/hacer concesiones}, {siempre que/siempre y cuando/con tal de que/a condición de que} {paguen/nos paguen} {en efectivo/al contado}.',
-  ), 'estar dispuesto a = bereit sein zu; Bedingungskonjunktionen + Subjuntivo.'),
-  neg.tr(10, 'De lo contrario, tendremos que buscar otro proveedor.', v(
+    'Siamo {disposti/pronti} a {cedere/fare concessioni}, {purché/a condizione che/a patto che/sempre che} {paghiate/ci paghiate/Lei paghi/paghino} in contanti.',
+    'Siamo {disposte/pronte} a {cedere/fare concessioni}, {purché/a condizione che/a patto che} {paghiate/Lei paghi} in contanti.',
+  ), 'essere disposto a = bereit sein zu; Bedingungskonjunktionen + Congiuntivo.'),
+  neg.tr(10, 'In caso contrario dovremo cercare un altro fornitore.', v(
     '{Andernfalls/Anderenfalls/Ansonsten/Sonst} müssen wir (uns) einen anderen {Lieferanten/Anbieter/Zulieferer} suchen.',
     '{Andernfalls/Anderenfalls/Ansonsten/Sonst} werden wir (uns) einen anderen {Lieferanten/Anbieter/Zulieferer} suchen müssen.',
-  ), 'de lo contrario = andernfalls, sonst.', 'it-de'),
-  neg.od(11, 'Falls ein Problem auftritt, zögern Sie nicht, uns anzurufen.', ['En', 'caso', 'de', 'que', 'surja', 'algún', 'problema', 'no', 'duden', 'en', 'llamarnos'], 'en caso de que + Subjuntivo; no dudar en + Infinitiv = nicht zögern, zu …'),
-  neg.mt(12, 'Ordne zu.', [['por consiguiente', 'folglich'], ['en cualquier caso', 'auf jeden Fall'], ['el margen de beneficio', 'die Gewinnspanne'], ['la penalización', 'die Vertragsstrafe'], ['el pedido', 'die Bestellung']], 'Diskursmarker und Wirtschaftswortschatz für Verhandlungen.'),
+  ), 'in caso contrario = andernfalls, sonst.', 'it-de'),
+  neg.od(11, 'Falls ein Problem auftritt, zögern Sie nicht, uns anzurufen.', ['Qualora', 'sorgesse', 'un', 'problema', 'non', 'esitate', 'a', 'chiamarci'], 'qualora + Congiuntivo (meist imperfetto); non esitare a + Infinitiv = nicht zögern, zu …'),
+  neg.mt(12, 'Ordne zu.', [['di conseguenza', 'folglich'], ['in ogni caso', 'auf jeden Fall'], ['il margine di guadagno', 'die Gewinnspanne'], ['la penale', 'die Vertragsstrafe'], ["l'ordine", 'die Bestellung']], 'Diskursmarker und Wirtschaftswortschatz für Verhandlungen.'),
 ];
 
 /* ---------- c1-u7-emozioni ---------- */
 const emo = topic('c1-u7-emozioni');
-const EMOCIONES: Exercise[] = [
-  emo.ch(1, '„Me da vergüenza ajena.“ bedeutet …', ['Ich bin eifersüchtig.', 'Ich fühle mich fremd.', 'Ich bin stolz auf ihn.', 'Ich schäme mich fremd.'], 3, 'la vergüenza ajena = Fremdscham.'),
-  emo.ch(2, '„Me da rabia que siempre ___ tarde.“', ['llegue', 'llega', 'llegará', 'llegaba'], 0, 'dar rabia que (= wütend machen) ist ein Gefühlsausdruck → Subjuntivo.'),
-  emo.ch(3, '„El hecho de que no te ___ llamado no significa que no le importes.“', ['ha', 'había', 'haya', 'habría'], 2, 'el hecho de que steht meist mit Subjuntivo, wenn die Tatsache bewertet oder kommentiert wird.'),
-  emo.ch(4, '„No te imaginas ___ que me alegré de verte.“', ['lo cual', 'lo mucho', 'lo que mucho', 'cuanto lo'], 1, 'lo mucho que + Verb = wie sehr; lo neutro verstärkt die Intensität.'),
-  emo.gp(5, 'Me hace mucha ilusión que ___ (venir, vosotros) a mi graduación.', [['vengáis']], 'hacer ilusión que + Subjuntivo = sich darauf freuen, dass …'),
-  emo.gp(6, 'Me sorprendió ___ bien que ___ (reaccionar, ella – Indefinido) ante la noticia.', [['lo'], ['reaccionó']], 'lo + Adverb + que = wie (gut) …; nach lo … que steht der Indikativ.'),
-  emo.gp(7, 'Temo que mis padres se ___ (llevar) una decepción cuando se enteren.', [['lleven']], 'temer que + Subjuntivo; llevarse una decepción = enttäuscht werden.'),
-  emo.gp(8, 'Estoy ___ (es satt haben) de que nadie me ___ (escuchar).', [['harto', 'harta'], ['escuche']], 'estar harto/-a de que + Subjuntivo = es satthaben, dass …'),
+const EMOZIONI: Exercise[] = [
+  emo.ch(1, '„Che imbarazzo, mi vergogno io per lui!“ bedeutet …', ['Ich bin eifersüchtig auf ihn.', 'Ich fühle mich bei ihm fremd.', 'Ich bin stolz auf ihn.', 'Ich schäme mich für ihn (fremd).'], 3, 'vergognarsi per qualcuno = sich für jemanden (fremd)schämen; vergognarsi di = sich wegen etwas schämen.'),
+  emo.ch(2, '„Mi fa rabbia che ___ sempre in ritardo.“', ['arrivi', 'arriva', 'arriverà', 'arrivava'], 0, 'fare rabbia che (= wütend machen) ist ein Gefühlsausdruck → Congiuntivo.'),
+  emo.ch(3, '„Il fatto che non ti ___ chiamato non significa che non ti voglia bene.“', ['avere', 'ebbe', 'abbia', 'avrebbe'], 2, 'il fatto che steht meist mit Congiuntivo, wenn die Tatsache bewertet oder kommentiert wird.'),
+  emo.ch(4, '„Ieri ___ a chiedere scusa per primo, non lui.“', ['ho stato io', 'sono stato io', 'mi sono io', 'io era'], 1, 'Spaltsatz: essere + Subjekt + a + Infinitiv hebt hervor, wer es war (= Ich war es, der …).'),
+  emo.gp(5, 'Sono felicissima che voi ___ (venire) alla mia festa di laurea.', [['veniate']], 'essere felice che + Congiuntivo = sich freuen, dass …'),
+  emo.gp(6, 'Di quella storia ___ ho parlato solo con te, perché ___ di te che mi fido.', [['ne'], ['è']], 'Linksdislokation: „di quella storia“ wird durch „ne“ wieder aufgenommen. Spaltsatz: è + di te + che.'),
+  emo.gp(7, 'Temo che i miei genitori ___ (rimanere) delusi quando lo sapranno.', [['rimangano']], 'temere che + Congiuntivo; rimanere deluso = enttäuscht sein/werden.'),
+  emo.gp(8, 'Sono ___ (es satt haben) che nessuno mi ___ (ascoltare).', [['stufo', 'stufa', 'stanco', 'stanca'], ['ascolti']], 'essere stufo/-a che + Congiuntivo = es satthaben, dass …'),
   emo.tr(9, 'Es tut mir leid, dass du dich so allein fühlst.', v(
-    '{Siento/Lamento/Me da pena/Me da lástima/Me apena/Me sabe mal} que te sientas tan {solo/sola}.',
-  ), 'Gefühlsausdruck + que + Subjuntivo (te sientas).'),
-  emo.tr(10, 'Wir wussten nicht, wie traurig er war.', v(
-    'No {sabíamos/nos imaginábamos} lo triste que {estaba/se sentía}.',
-    'No sabíamos {qué/cuán} triste {estaba/se sentía}.',
-  ), 'lo + Adjektiv + que = wie (sehr) …'),
-  emo.od(11, 'Es ärgert mich, dass er sich nie entschuldigt.', ['Me', 'fastidia', 'que', 'nunca', 'pida', 'perdón'], 'fastidiar que + Subjuntivo; pedir perdón = sich entschuldigen.'),
-  emo.mt(12, 'Ordne Gefühl und Bedeutung zu.', [['la vergüenza', 'die Scham'], ['la envidia', 'der Neid'], ['el desasosiego', 'die innere Unruhe'], ['el orgullo', 'der Stolz'], ['la angustia', 'die Beklemmung']], 'Nuancierter Gefühlswortschatz.'),
+    '{Mi dispiace/Mi spiace/Mi rincresce/Mi rattrista} che (tu) ti senta così {solo/sola}.',
+  ), 'Gefühlsausdruck + che + Congiuntivo (ti senta).'),
+  emo.tr(10, 'Er ist es, der mir fehlt, nicht die Stadt.', [
+    'È lui che mi manca, non la città', 'È lui a mancarmi, non la città', 'È lui quello che mi manca, non la città', 'A mancarmi è lui, non la città', 'Quello che mi manca è lui, non la città',
+  ], 'Spaltsatz: è + hervorgehobenes Element + che. Achtung: mi manca = er/sie fehlt mir, ich vermisse ihn/sie.'),
+  emo.od(11, 'Es ärgert mich, dass er sich nie entschuldigt.', ['Mi', 'dà', 'fastidio', 'che', 'non', 'chieda', 'mai', 'scusa'], 'dare fastidio che + Congiuntivo; chiedere scusa = sich entschuldigen.'),
+  emo.mt(12, 'Ordne Gefühl und Bedeutung zu.', [['la vergogna', 'die Scham'], ["l'invidia", 'der Neid'], ["l'inquietudine", 'die innere Unruhe'], ["l'orgoglio", 'der Stolz'], ["l'angoscia", 'die Beklemmung']], 'Nuancierter Gefühlswortschatz.'),
 ];
 
 /* ---------- c1-u7b-conflitti ---------- */
 const con = topic('c1-u7b-conflitti');
-const CONFLICTOS: Exercise[] = [
-  con.ch(1, '„dar el brazo a torcer“ bedeutet …', ['sich durchsetzen', 'nachgeben', 'jemanden verletzen', 'handgreiflich werden'], 1, 'dar el brazo a torcer = nachgeben, klein beigeben (meist verneint: no da su brazo a torcer).'),
-  con.ch(2, '„Me habla como si yo ___ la culpa de todo.“', ['tengo', 'tenga', 'tuviera', 'tendré'], 2, 'como si + Subjuntivo Imperfecto (oder Plusquamperfekt) = als ob.'),
-  con.ch(3, '„___ yo sepa, nadie le ha pedido explicaciones.“', ['Que', 'Lo que', 'Como', 'Según que'], 0, 'que yo sepa = soweit ich weiß (feste Wendung mit Subjuntivo).'),
-  con.ch(4, 'Welcher Marker verstärkt ein Argument? „No me apetece verlo; ___, ni siquiera sé si quiero volver a hablarle.“', ['en cambio', 'sin embargo', 'por cierto', 'es más'], 3, 'es más = mehr noch, ja sogar – steigert das vorherige Argument.'),
-  con.gp(5, 'Digas lo que ___ (decir, tú), no pienso cambiar de opinión.', [['digas']], 'Reduplikation: digas lo que digas = egal, was du sagst.'),
-  con.gp(6, 'Deberíamos sentarnos a hablar para limar ___ (Unstimmigkeiten).', [['asperezas']], 'limar asperezas = Unstimmigkeiten ausräumen (wörtlich: Rauheiten abfeilen).'),
-  con.gp(7, 'Todo fue un ___ (Missverständnis); ___ (anders gesagt), nadie quiso ofenderte.', [['malentendido'], ['dicho de otro modo', 'dicho de otra manera', 'en otras palabras', 'es decir', 'o sea']], 'el malentendido = das Missverständnis; dicho de otro modo / en otras palabras = anders gesagt.'),
-  con.gp(8, 'Quizás ___ (exagerar, yo – Subj. Perfekt) un poco, pero me sentí ignorada.', [['haya exagerado']], 'quizás / tal vez + Subjuntivo betont den Zweifel; mit Indikativ klingt es sicherer.'),
+const CONFLITTI: Exercise[] = [
+  con.ch(1, '„darla vinta a qualcuno“ bedeutet …', ['sich gegen jemanden durchsetzen', 'jemandem nachgeben', 'jemanden verletzen', 'jemandem gratulieren'], 1, 'darla vinta a qualcuno = jemandem nachgeben, klein beigeben (oft verneint: non gliela do vinta).'),
+  con.ch(2, '„Mi tratta come se ___ colpa mia.“', ['è', 'sia', 'fosse', 'sarà'], 2, 'come se + Congiuntivo imperfetto (oder trapassato) = als ob.'),
+  con.ch(3, '„___ io sappia, nessuno gli ha chiesto spiegazioni.“', ['Che', 'Quello che', 'Come', 'Secondo che'], 0, 'che io sappia = soweit ich weiß (feste Wendung mit Congiuntivo).'),
+  con.ch(4, 'Welcher Marker verstärkt ein Argument? „Non ho voglia di vederlo; ___, non so nemmeno se voglio ancora parlargli.“', ['invece', 'tuttavia', 'a proposito', 'anzi'], 3, 'anzi = ja sogar, mehr noch – steigert oder korrigiert das vorherige Argument.'),
+  con.gp(5, 'Qualunque cosa tu ___ (dire), non ho intenzione di cambiare idea.', [['dica']], 'qualunque cosa + Congiuntivo = egal, was du sagst.'),
+  con.gp(6, 'Dovremmo sederci a parlare per appianare le ___ (Unstimmigkeiten).', [['divergenze', 'controversie', 'incomprensioni', 'discordie', 'differenze']], 'appianare le divergenze = Unstimmigkeiten ausräumen (wörtlich: ebnen).'),
+  con.gp(7, 'È stato tutto un ___ (Missverständnis); ___ (anders gesagt), nessuno voleva offenderti.', [['malinteso', 'equivoco', 'fraintendimento'], ['in altre parole', 'in altri termini', 'detto altrimenti', 'detto in altro modo', 'cioè', 'vale a dire', 'ossia']], 'il malinteso = das Missverständnis; in altre parole / in altri termini = anders gesagt.'),
+  con.gp(8, "Può darsi che io ___ (esagerare – Congiuntivo passato) un po', ma mi sono sentita ignorata.", [['abbia esagerato']], 'può darsi che + Congiuntivo betont die Möglichkeit; mit „forse“ stünde der Indikativ: forse ho esagerato.'),
   con.tr(9, 'Er hegt keinen Groll gegen seine Schwester.', v(
-    'No {le guarda/guarda/le tiene} rencor a su hermana.',
-    'No {siente/guarda} rencor hacia su hermana.',
-  ), 'guardar / tener rencor a alguien = jemandem grollen.'),
+    'Non {porta/serba/prova} rancore {a/verso/contro/nei confronti di} sua sorella.',
+    "Non ce l'ha con sua sorella.",
+  ), "portare / serbare rancore a qualcuno = jemandem grollen; ugs.: avercela con qualcuno."),
   con.tr(10, 'Wir sollten diese Diskussion ein für alle Mal beenden.', v(
-    '{Deberíamos/Tendríamos que} {zanjar/poner fin a/acabar con/terminar} {esta/esa} discusión de una vez {por todas/para siempre}.',
-  ), 'zanjar una discusión = einen Streit beilegen, beenden; de una vez por todas = ein für alle Mal.'),
-  con.od(11, 'Sie tut so, als ob nichts passiert wäre.', ['Hace', 'como', 'si', 'no', 'hubiera', 'pasado', 'nada'], 'hacer como si + Subj. Plusquamperfekt = so tun, als ob … gewesen wäre.'),
-  con.mt(12, 'Ordne zu.', [['sacar de quicio', 'auf die Palme bringen'], ['mediar', 'vermitteln'], ['reconciliarse', 'sich versöhnen'], ['la tirantez', 'die Spannung'], ['pelearse', 'sich streiten']], 'Wortschatz rund um Streit und Versöhnung.'),
+    '{Dovremmo/Bisognerebbe} {chiudere/concludere/finire/terminare/porre fine a/mettere fine a} questa discussione una volta per {tutte/sempre}.',
+    '{Dovremmo/Bisognerebbe} {chiudere/concludere/finire/terminare} una volta per tutte questa discussione.',
+    '{Dovremmo/Bisognerebbe} {porre/mettere} fine una volta per tutte a questa discussione.',
+  ), 'porre fine a = beenden; una volta per tutte = ein für alle Mal.'),
+  con.od(11, 'Sie tut so, als ob nichts passiert wäre.', ['Fa', 'come', 'se', 'non', 'fosse', 'successo', 'niente'], 'fare come se + Congiuntivo trapassato = so tun, als ob … gewesen wäre.'),
+  con.mt(12, 'Ordne zu.', [['mandare in bestia', 'auf die Palme bringen'], ['fare da paciere', 'vermitteln'], ['riconciliarsi', 'sich versöhnen'], ['la tensione', 'die Spannung'], ['litigare', 'sich streiten']], 'Wortschatz rund um Streit und Versöhnung.'),
 ];
 
 /* ---------- c1-u8-recensioni ---------- */
 const res = topic('c1-u8-recensioni');
-const RESENAS: Exercise[] = [
-  res.ch(1, '„una película soporífera“ ist …', ['ein spannender Film', 'ein umstrittener Film', 'ein einschläfernder Film', 'ein preisgekrönter Film'], 2, 'soporífero = einschläfernd, sterbenslangweilig.'),
-  res.ch(2, '„El protagonista se enamora de su vecina, ___ desencadena una serie de malentendidos.“', ['la cual', 'lo cual', 'el cual', 'cuyo'], 1, 'lo cual / lo que bezieht sich auf den ganzen vorherigen Satz, nicht auf ein einzelnes Nomen.'),
-  res.ch(3, '„Los actores, ___ interpretaciones son magistrales, salvan la película.“', ['cuyos', 'cuya', 'cuyas', 'de quienes'], 2, 'cuyo richtet sich nach dem Besitz (las interpretaciones → cuyas).'),
-  res.ch(4, '„___ leído la novela, la adaptación me decepcionó.“ (= Da ich den Roman gelesen hatte)', ['Habiendo', 'Habido', 'Haber', 'Habiendo sido'], 0, 'Gerundio compuesto (habiendo + Partizip): vorzeitige Handlung, oft mit kausaler Bedeutung.'),
-  res.gp(5, 'Los críticos, con ___ (mit denen – Personen) hablé después del estreno, coincidían en que el desenlace era flojo.', [['quienes', 'los que', 'los cuales']], 'Nach Präposition für Personen: quienes / los que / los cuales.'),
-  res.gp(6, 'La trama es ___ (rasant, fesselnd) y el ___ (Ausgang, Schluss) resulta del todo inesperado.', [['trepidante', 'apasionante', 'absorbente', 'emocionante'], ['desenlace', 'final']], 'trepidante = rasant; el desenlace = die Auflösung, der Ausgang einer Handlung.'),
-  res.gp(7, 'Es un ensayo ___ (nichtssagend): no aporta nada nuevo.', [['anodino', 'insulso', 'insustancial']], 'anodino = nichtssagend, belanglos.'),
-  res.gp(8, 'La obra, ___ (basieren → Partizip) en hechos reales, retrata la posguerra con crudeza.', [['basada', 'inspirada']], 'Partizip als Einschub, angeglichen an la obra: basada en = basierend auf.'),
+const RECENSIONI: Exercise[] = [
+  res.ch(1, '„un film soporifero“ ist …', ['ein spannender Film', 'ein umstrittener Film', 'ein einschläfernder Film', 'ein preisgekrönter Film'], 2, 'soporifero = einschläfernd, sterbenslangweilig.'),
+  res.ch(2, '„Le due protagoniste non si parlano mai, ___ rende la trama poco credibile.“', ['le quali', 'il che', 'cui', 'il cui'], 1, 'il che (gehoben, = e questo) bezieht sich auf den ganzen vorherigen Satz, nicht auf ein einzelnes Nomen.'),
+  res.ch(3, '„Gli attori, ___ interpretazioni sono magistrali, salvano il film.“', ['i cui', 'la cui', 'le cui', 'di cui'], 2, 'Artikel + cui (= deren/dessen): Der Artikel richtet sich nach dem Besitz (le interpretazioni → le cui).'),
+  res.ch(4, "„___ letto il romanzo, sono rimasto deluso dall'adattamento.“ (= Da ich den Roman gelesen hatte)", ['Avendo', 'Avuto', 'Essendo', 'Avente'], 0, 'Gerundio passato (avendo + Partizip): vorzeitige Handlung, oft mit kausaler Bedeutung.'),
+  res.gp(5, 'I critici con ___ (mit denen) ho parlato dopo la prima concordavano nel dire che il finale era debole.', [['cui', 'i quali']], 'Nach Präposition: cui (unveränderlich) oder Artikel + quale: con i quali.'),
+  res.gp(6, 'La trama è ___ (fesselnd) e il ___ (Ausgang, Schluss) risulta del tutto inaspettato.', [['avvincente', 'appassionante', 'coinvolgente', 'travolgente', 'incalzante'], ['finale']], 'avvincente = fesselnd; il finale = der Ausgang einer Handlung.'),
+  res.gp(7, 'È un saggio ___ (nichtssagend): non aggiunge nulla di nuovo.', [['insignificante', 'insulso', 'banale', 'scialbo', 'anonimo']], 'insulso = nichtssagend, fad; scialbo = farblos.'),
+  res.gp(8, "L'opera, ___ (basare → Partizip) su fatti reali, ritrae il dopoguerra con crudezza.", [['basata']], "Partizip als Einschub, angeglichen an l'opera (f.): basata su = basierend auf."),
   res.tr(9, 'Das Buch, auf dem die Serie basiert, ist viel besser.', v(
-    'El libro en {el que/el cual/que} se basa la serie es mucho mejor.',
-    'El libro en {el que/el cual} está basada la serie es mucho mejor.',
-  ), 'Präposition + el que / el cual: basarse en algo → el libro en el que se basa …'),
+    'Il libro {su cui/sul quale} {si basa la serie/la serie si basa/è basata la serie/la serie è basata} è {molto migliore/molto meglio/nettamente migliore/di gran lunga migliore}.',
+  ), 'Präposition + cui / il quale: basarsi su qualcosa → il libro su cui si basa …'),
   res.tr(10, 'Die Besetzung ist hervorragend, aber das Drehbuch ist ungleichmäßig.', v(
-    '{El reparto/El elenco} es {excelente/magnífico/extraordinario/magistral/espléndido}, pero el {guion/guión} es {desigual/irregular}.',
-  ), 'el reparto / el elenco = die Besetzung; desigual = ungleichmäßig, mit Höhen und Tiefen.'),
-  res.od(11, 'Ich habe die Rezension gelesen, laut der der Film ein Meisterwerk ist.', ['He', 'leído', 'la', 'reseña', 'según', 'la', 'cual', 'la', 'película', 'es', 'una', 'obra', 'maestra'], 'según la cual = laut der, der zufolge; nach mehrsilbigen Präpositionen steht meist el/la cual.'),
-  res.mt(12, 'Ordne zu.', [['verosímil', 'glaubwürdig'], ['sobrecogedor', 'ergreifend'], ['pretencioso', 'prätentiös'], ['la banda sonora', 'der Soundtrack'], ['la puesta en escena', 'die Inszenierung']], 'Bewertender Wortschatz für Rezensionen.'),
+    'Il cast è {eccellente/ottimo/straordinario/magnifico/eccezionale/splendido}, ma la sceneggiatura è {discontinua/disomogenea/diseguale/disuguale/altalenante}.',
+  ), 'il cast = die Besetzung; discontinuo = ungleichmäßig, mit Höhen und Tiefen.'),
+  res.od(11, 'Ich habe die Rezension gelesen, laut der der Film ein Meisterwerk ist.', ['Ho', 'letto', 'la', 'recensione', 'secondo', 'la', 'quale', 'il', 'film', 'è', 'un', 'capolavoro'], 'secondo la quale = laut der, der zufolge; nach mehrsilbigen Präpositionen steht meist il/la quale.'),
+  res.mt(12, 'Ordne zu.', [['verosimile', 'glaubwürdig'], ['toccante', 'ergreifend'], ['pretenzioso', 'prätentiös'], ['la colonna sonora', 'der Soundtrack'], ['la messinscena', 'die Inszenierung']], 'Bewertender Wortschatz für Rezensionen.'),
 ];
 
 /* ---------- c1-u8b-sfumature ---------- */
 const mat = topic('c1-u8b-sfumature');
-const MATIZAR: Exercise[] = [
-  mat.ch(1, '„rebatir un argumento“ bedeutet …', ['ein Argument wiederholen', 'ein Argument widerlegen', 'ein Argument übernehmen', 'ein Argument abschwächen'], 1, 'rebatir = widerlegen, entkräften.'),
-  mat.ch(2, '„Por muy convincente que ___, no me fío de sus datos.“', ['parece', 'pareció', 'parecerá', 'parezca'], 3, 'por muy + Adjektiv + que + Subjuntivo = so … auch immer.'),
-  mat.ch(3, '„No pienso disculparme, ___ me lo pidan de rodillas.“ (= und wenn sie mich auf Knien darum bitten)', ['así', 'si bien', 'ya que', 'puesto que'], 0, 'así + Subjuntivo = selbst wenn (gehoben, nachdrücklich).'),
-  mat.ch(4, 'Welcher Ausdruck fasst eine Diskussion zusammen?', ['Pese a ello', 'Por si acaso', 'En resumidas cuentas', 'Por cierto'], 2, 'en resumidas cuentas = kurz und gut, alles in allem.'),
-  mat.gp(5, 'Pese a que el estudio ___ (presentar) algunas lagunas, sus conclusiones son válidas.', [['presenta', 'presente']], 'pese a que / a pesar de que + Indikativ (Tatsache) oder Subjuntivo (bekannt bzw. unwichtig) – beides ist möglich.'),
-  mat.gp(6, 'Quisiera ___ (präzisieren) mi postura: no ___ (ablehnen, yo) la idea, solo su planteamiento.', [['matizar', 'puntualizar', 'precisar'], ['rechazo']], 'matizar / puntualizar = präzisieren, nuancieren.'),
-  mat.gp(7, 'Aun cuando ___ (tener, tú) razón, deberías decirlo con más tacto.', [['tengas', 'tuvieras', 'tuvieses']], 'aun cuando + Subjuntivo = selbst wenn (gehoben).'),
-  mat.gp(8, 'Con ___ que ___ (trabajar, él), y aún no le han subido el sueldo.', [['lo'], ['trabaja']], 'con lo que + Indikativ = obwohl er doch so viel …; konzessiv mit Vorwurf oder Erstaunen.'),
+const SFUMATURE: Exercise[] = [
+  mat.ch(1, '„confutare un argomento“ bedeutet …', ['ein Argument wiederholen', 'ein Argument widerlegen', 'ein Argument übernehmen', 'ein Argument abschwächen'], 1, 'confutare = widerlegen, entkräften.'),
+  mat.ch(2, '„Per quanto convincente ___, non mi fido dei suoi dati.“', ['sembra', 'sembrò', 'sembrerà', 'sembri'], 3, 'per quanto + Adjektiv + Congiuntivo = so … auch immer.'),
+  mat.ch(3, '„Non ho intenzione di scusarmi, ___ me lo chiedessero in ginocchio.“ (= selbst wenn sie mich auf Knien darum bäten)', ['neanche se', 'poiché', 'dato che', 'finché'], 0, 'neanche se + Congiuntivo imperfetto = selbst dann nicht, wenn; bejaht: anche se / quand\'anche.'),
+  mat.ch(4, 'Welcher Ausdruck fasst eine Diskussion zusammen?', ['Ciononostante', 'Non si sa mai', 'Tutto sommato', 'A proposito'], 2, 'tutto sommato = alles in allem, unterm Strich.'),
+  mat.gp(5, 'Benché lo studio ___ (presentare) alcune lacune, le sue conclusioni sono valide.', [['presenti']], 'benché / sebbene / nonostante + Congiuntivo – auch bei Tatsachen; anche se dagegen mit Indikativ.'),
+  mat.gp(6, "Vorrei ___ (präzisieren) la mia posizione: non ___ (ablehnen, io) l'idea, ma il modo in cui è impostata.", [['precisare', 'chiarire', 'specificare'], ['rifiuto', 'respingo', 'rigetto']], 'precisare = präzisieren, genauer fassen; respingere / rifiutare = ablehnen.'),
+  mat.gp(7, "Quand'anche tu ___ (avere) ragione, dovresti dirlo con più tatto.", [['avessi']], "quand'anche + Congiuntivo (imperfetto) = selbst wenn (gehoben)."),
+  mat.gp(8, 'Pur ___ (lavorare) tantissimo, Paolo non ___ ancora ricevuto un aumento.', [['lavorando'], ['ha']], 'pur + Gerundio = obwohl; das Subjekt muss in beiden Satzteilen dasselbe sein.'),
   mat.tr(9, 'Ich bin anderer Meinung, auch wenn ich deine Argumente respektiere.', v(
-    '{Discrepo/No estoy de acuerdo/Pienso de otra manera/Pienso de otro modo/Opino distinto/Tengo otra opinión}, {aunque/si bien} respeto tus argumentos.',
-  ), 'discrepar = anderer Meinung sein; aunque / si bien + Indikativ bei einer Tatsache.'),
+    "{Non sono d'accordo/La penso diversamente/La penso in modo diverso/Sono di un altro parere/Sono di parere diverso/Sono di un'altra opinione/Ho un'altra opinione/Dissento}, {anche se rispetto/pur rispettando/benché rispetti/sebbene rispetti/benché io rispetti/sebbene io rispetti} {i tuoi argomenti/le tue argomentazioni}.",
+  ), 'dissentire = anderer Meinung sein; anche se + Indikativ bei einer Tatsache, benché/sebbene + Congiuntivo.'),
   mat.tr(10, 'Trotzdem muss man betonen, dass die Ergebnisse vorläufig sind.', v(
-    '{Aun así/Con todo/No obstante/Sin embargo/De todos modos/Pese a ello/A pesar de ello}, {hay que/cabe/conviene} {recalcar/subrayar/destacar/señalar/insistir en} que los resultados son {provisionales/preliminares}.',
-  ), 'con todo / aun así = dennoch; recalcar = betonen; cabe + Infinitiv = man muss / sollte.'),
-  mat.od(11, 'Wie dem auch sei, wir müssen eine Entscheidung treffen.', ['Sea', 'como', 'sea', 'tenemos', 'que', 'tomar', 'una', 'decisión'], 'sea como sea = wie dem auch sei (Reduplikation mit Subjuntivo).'),
-  mat.mt(12, 'Ordne zu.', [['mal que le pese', 'ob es ihm passt oder nicht'], ['objetar', 'einwenden'], ['con todo', 'dennoch'], ['en suma', 'kurzum'], ['a mi entender', 'meines Erachtens']], 'Konzessive Wendungen und Marker zum Abwägen.'),
+    '{Tuttavia/Ciononostante/Ciò nonostante/Nonostante ciò/Malgrado ciò/In ogni caso}, {bisogna/occorre/si deve} {sottolineare/evidenziare/ribadire/precisare} che i risultati sono {provvisori/preliminari}.',
+    '{Tuttavia/Ciononostante/Ciò nonostante/Nonostante ciò/Malgrado ciò}, va {sottolineato/evidenziato/ribadito/precisato} che i risultati sono {provvisori/preliminari}.',
+  ), 'ciononostante / tuttavia = dennoch; va sottolineato = muss betont werden (andare + Partizip).'),
+  mat.od(11, 'Wie dem auch sei, wir müssen eine Entscheidung treffen.', ['Sia', 'come', 'sia', 'dobbiamo', 'prendere', 'una', 'decisione'], 'sia come sia = wie dem auch sei (Reduplikation mit Congiuntivo).'),
+  mat.mt(12, 'Ordne zu.', [['volente o nolente', 'ob man will oder nicht'], ['obiettare', 'einwenden'], ['ciononostante', 'dennoch'], ['insomma', 'kurzum'], ['a mio avviso', 'meines Erachtens']], 'Konzessive Wendungen und Marker zum Abwägen.'),
 ];
 
 /** Zusatz-Aufgaben für die Erweiterungs-Einheiten (src/content/ext/c1.ts); Schlüssel = Lektions-ID */
 export const POOL_EXT_C1: Record<string, Exercise[]> = {
-  'c1-u6-proposte': PROPUESTAS,
-  'c1-u6b-negoziare': NEGOCIAR,
-  'c1-u7-emozioni': EMOCIONES,
-  'c1-u7b-conflitti': CONFLICTOS,
-  'c1-u8-recensioni': RESENAS,
-  'c1-u8b-sfumature': MATIZAR,
+  'c1-u6-proposte': PROPOSTE,
+  'c1-u6b-negoziare': NEGOZIARE,
+  'c1-u7-emozioni': EMOZIONI,
+  'c1-u7b-conflitti': CONFLITTI,
+  'c1-u8-recensioni': RECENSIONI,
+  'c1-u8b-sfumature': SFUMATURE,
 };

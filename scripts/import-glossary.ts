@@ -2,7 +2,7 @@
  * Importiert Kurs-Glossare (pdftotext -layout) nach src/content/vocab/<out>.json
  * Aufruf: npx tsx scripts/import-glossary.ts <ausgabe-name> <level> <datei.txt>...
  *
- * Format: Seitenkopf „ELE.O A2_U3_<Thema> <n>“, danach Blöcke „U<n> <spanisch>“ + deutsche Zeile(n),
+ * Format: Seitenkopf „KURS A2_U3_<Thema> <n>“, danach Blöcke „U<n> <italienisch>“ + deutsche Zeile(n),
  * getrennt durch Leerzeilen.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const [, , outName, level, ...files] = process.argv;
 if (!outName || !level || !files.length) { console.error('Usage: import-glossary.ts <name> <level> <datei>...'); process.exit(1); }
 
-const head = /^\s*ELE\.?O\s*[A-Z0-9]+_U(\d+)_(.+?)\s*\d*\s*$/;
+const head = /^\s*[A-Z.]+\s*[A-Z0-9]+_U(\d+)_(.+?)\s*\d*\s*$/;
 const entry = /^U(\d+)\s+(.+)$/;
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 

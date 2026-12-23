@@ -4,7 +4,7 @@ import { checkText, shuffle, stripAccents } from '../lib/normalize';
 import { LEVELS, type Level } from '../types';
 import { GRAMMAR } from '../content/grammar';
 import { Hud, useStopwatch, type GameProps } from './kit';
-import { grammarChoices, words, type W } from './pool';
+import { grammarChoices, withArt, words, type W } from './pool';
 import { tr } from '../lib/i18n';
 import { fx } from '../lib/fx';
 
@@ -48,14 +48,14 @@ export function Lluvia({ level, onEnd }: GameProps) {
     }
   }, [lives, score, onEnd]);
   const drops = dropsRef.current;
-  const noArt = (x: string) => x.replace(/^(el|la|los|las|un|una)\s+/i, '');
-  const find = (v: string) => drops.find((d) => checkText(v, [d.w.it, d.w.art ? `${d.w.art} ${d.w.it}` : d.w.it], false) !== 'wrong' || (noArt(v).length > 2 && checkText(noArt(v), [noArt(d.w.it)], false) !== 'wrong'));
+  const noArt = (x: string) => x.replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l|un)['’])/i, '');
+  const find = (v: string) => drops.find((d) => checkText(v, [d.w.it, withArt(d.w)], false) !== 'wrong' || (noArt(v).length > 2 && checkText(noArt(v), [noArt(d.w.it)], false) !== 'wrong'));
   const [bad, setBad] = useState(false);
   const hit = (d: Drop) => { dropsRef.current = dropsRef.current.filter((x) => x.id !== d.id); setScore(score + 1); setVal(''); setBad(false); };
   // Auto-Treffer beim Tippen (nur exakt), Absenden mit Enter/✓ akzeptiert auch Artikel & Tippfehler-Toleranz
   const type = (v: string) => {
     setVal(v); setBad(false);
-    const d = drops.find((x) => checkText(v, [x.w.it, x.w.art ? `${x.w.art} ${x.w.it}` : x.w.it], false) === 'correct');
+    const d = drops.find((x) => checkText(v, [x.w.it, withArt(x.w)], false) === 'correct');
     if (d) hit(d);
   };
   const submit = () => {
@@ -71,7 +71,7 @@ export function Lluvia({ level, onEnd }: GameProps) {
         <div className="ground" />
       </div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <input className={`input ${bad ? 'shake' : ''}`} autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Spanisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+        <input className={`input ${bad ? 'shake' : ''}`} autoFocus value={val} onChange={(e) => type(e.target.value)} placeholder="Italienisch eintippen – Treffer verschwinden automatisch" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
         <button type="submit" className="ok-btn" aria-label="Absenden" disabled={!val.trim()}>✓</button>
       </form>
       <p className="muted small">{tr('Akzente sind egal. Das Tempo steigt mit jedem Treffer.')}</p>
@@ -81,7 +81,7 @@ export function Lluvia({ level, onEnd }: GameProps) {
 
 // ---------- Buchstabensuppe ----------
 const DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1]];
-const LETTERS = 'ABCDEFGHIJLMNOPRSTUVÑ';
+const LETTERS = 'AABCDEEFGHIILMNOOPQRSTUVZ';
 export function Sopa({ level, onEnd }: GameProps) {
   const size = LEVELS.indexOf(level) < 2 ? 9 : 11;
   const { grid, placed } = useMemo(() => {
@@ -136,7 +136,7 @@ export function Sopa({ level, onEnd }: GameProps) {
   );
 }
 
-// ---------- La Escalera ----------
+// ---------- La Scala ----------
 interface Q { prompt: string; options: string[]; answer: number; topic?: string; tip?: string }
 const STEPS = 12;
 function buildQuestions(level: Level): Q[] {
@@ -151,7 +151,7 @@ function buildQuestions(level: Level): Q[] {
       const w = ws.find((x) => !used.has(x.id))!;
       used.add(w.id);
       const opts = shuffle([w.de, ...shuffle(ws.filter((x) => x.de !== w.de)).slice(0, 3).map((x) => x.de)]);
-      out.push({ prompt: `Was bedeutet „${w.it}“?`, options: opts, answer: opts.indexOf(w.de), tip: `Wortschatz ${w.level}` });
+      out.push({ prompt: `Was bedeutet „${withArt(w)}“?`, options: opts, answer: opts.indexOf(w.de), tip: `Wortschatz ${w.level}` });
     } else {
       const g = grammarChoices(L).filter((e) => LEVELS.indexOf(e.level) >= LEVELS.indexOf(L) - 1 && !used.has(e.id));
       const e = g[0] ?? grammarChoices(L).find((x) => !used.has(x.id));

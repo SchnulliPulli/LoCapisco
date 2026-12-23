@@ -65,7 +65,7 @@ export function GinaPeek() {
     return () => window.clearTimeout(id);
   }, [loc.pathname, show]);
 
-  // Länger nichts getan → „¿Sigues ahí?“
+  // Länger nichts getan → „Ci sei ancora?“
   useEffect(() => {
     let id = window.setTimeout(() => show('idle'), IDLE);
     const reset = () => { window.clearTimeout(id); id = window.setTimeout(() => show('idle'), IDLE); };
@@ -113,7 +113,7 @@ export function GinaPeek() {
             <p className="lp-es"><TapText text={shown.it} onOpenChange={reading} /></p>
             {de && <p className="lp-de">{shown.de}</p>}
             <div className="lp-actions">
-              <button type="button" onClick={() => setDe(!de)}>{de ? 'ES' : 'DE'}</button>
+              <button type="button" onClick={() => setDe(!de)}>{de ? 'IT' : 'DE'}</button>
               {peek.punch && !punch && <button type="button" onClick={tap}>😏 {t('Pointe')}</button>}
               <button type="button" onClick={hide} aria-label={t('Schließen')}>✕</button>
             </div>

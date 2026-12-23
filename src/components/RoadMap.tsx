@@ -13,8 +13,8 @@ type Item =
   | { kind: 'fix'; key: string; title: string; to: string; y: number; x: number };
 
 const DECOR: Record<Level, string[]> = {
-  A1: ['🌻', '🏰', '🐑', '🌳'], A2: ['🍊', '⛪', '🌞', '🎸'], B1: ['🌊', '🥘', '⛵', '🎆'],
-  B2: ['🌵', '🏜️', '🌶️', '🎺'], C1: ['💃', '🌉', '🥩', '🎭'], C2: ['🌴', '☕', '⛰️', '🦋'],
+  A1: ['⛲', '🛵', '🐺', '🌳'], A2: ['🍝', '🧀', '🚲', '🏰'], B1: ['🍕', '⛵', '🌊', '🎆'],
+  B2: ['🐟', '🌞', '🏖️', '🌵'], C1: ['👗', '☕', '🚋', '🎻'], C2: ['🖋️', '🌻', '🍷', '📜'],
 };
 
 /** Glatte Kurve durch alle Punkte (Catmull-Rom → Bézier) */

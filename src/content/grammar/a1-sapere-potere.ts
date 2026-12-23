@@ -1,39 +1,39 @@
 import type { GrammarTopic } from '../../types';
 
 export const topic: GrammarTopic = {
-  id: 'a1-sapere-potere', level: 'A1', title: 'saber vs. poder, querer, tener que',
-  summary: 'saber = Wissen/Können (gelernt), poder = Möglichkeit/Erlaubnis. Dazu die wichtigsten Modalverben mit Infinitiv.',
+  id: 'a1-sapere-potere', level: 'A1', title: 'sapere vs. potere, volere, dovere',
+  summary: 'sapere = Wissen/Können (gelernt), potere = Möglichkeit/Erlaubnis. Dazu die wichtigsten Modalverben mit Infinitiv.',
   sections: [
     {
-      heading: 'saber oder poder?',
-      body: '**saber** + Infinitiv: eine **erlernte Fähigkeit** (*Sé nadar*) und **Wissen** (*Sé tu número*).\n**poder** + Infinitiv: **Möglichkeit** oder **Erlaubnis** (*¿Puedo abrir la ventana?*). Wer schwimmen *kann* (saber), aber heute ein Loch im Ohr hat, *kann nicht* (no puede).',
+      heading: 'sapere oder potere?',
+      body: '**sapere** + Infinitiv: eine **erlernte Fähigkeit** (*So nuotare*) und **Wissen** (*So il tuo numero*).\n**potere** + Infinitiv: **Möglichkeit** oder **Erlaubnis** (*Posso aprire la finestra?*). Wer schwimmen *kann* (sa nuotare), aber heute Ohrenschmerzen hat, *kann nicht* (non può).',
       table: {
-        head: ['', 'saber', 'poder [o→ue]'],
+        head: ['', 'sapere', 'potere', 'volere', 'dovere'],
         rows: [
-          ['yo', 'sé', 'puedo'],
-          ['tú', 'sabes', 'puedes'],
-          ['él/ella/usted', 'sabe', 'puede'],
-          ['nosotros', 'sabemos', 'podemos'],
-          ['vosotros', 'sabéis', 'podéis'],
-          ['ellos/ustedes', 'saben', 'pueden'],
+          ['io', 'so', 'posso', 'voglio', 'devo'],
+          ['tu', 'sai', 'puoi', 'vuoi', 'devi'],
+          ['lui/lei/Lei', 'sa', 'può', 'vuole', 'deve'],
+          ['noi', 'sappiamo', 'possiamo', 'vogliamo', 'dobbiamo'],
+          ['voi', 'sapete', 'potete', 'volete', 'dovete'],
+          ['loro', 'sanno', 'possono', 'vogliono', 'devono'],
         ],
       },
       examples: [
-        { it: 'Marta sabe conducir muy bien, pero hoy no puede conducir: el taxi está en el taller.', de: 'Marta kann sehr gut fahren, aber heute kann sie nicht: das Taxi ist in der Werkstatt.' },
-        { it: 'Silvia sabe bailar flamenco.', de: 'Silvia kann Flamenco tanzen (gelernt).' },
+        { it: "Marta sa guidare molto bene, ma oggi non può guidare: il taxi è dal meccanico.", de: 'Marta kann sehr gut fahren, aber heute kann sie nicht: Das Taxi ist in der Werkstatt.' },
+        { it: 'Silvia sa ballare il tango.', de: 'Silvia kann Tango tanzen (gelernt).' },
       ],
     },
     {
-      heading: 'querer, preferir, tener que, hay que',
-      body: '- **querer + Infinitiv**: *Quiero viajar a Madrid.*\n- **preferir + Infinitiv**: *Prefiero viajar en tren.*\n- **tener que + Infinitiv** (persönliche Pflicht): *Tienes que tomar esta calle.*\n- **hay que + Infinitiv** (allgemein, „man muss“): *Hay que estudiar mucho.*',
+      heading: 'volere, preferire, dovere, bisogna',
+      body: '- **volere + Infinitiv**: *Voglio andare a Roma.* Höflicher: *Vorrei …*\n- **preferire + Infinitiv**: *Preferisco viaggiare in treno.*\n- **dovere + Infinitiv** (persönliche Pflicht): *Devi prendere questa strada.*\n- **bisogna + Infinitiv** (allgemein, „man muss“, unveränderlich): *Bisogna studiare molto.*\n\nNach Modalverben steht der Infinitiv **ohne** Präposition.',
     },
   ],
   exercises: [
-    { id: 'g-a1-sp-1', type: 'choice', prompt: 'Raquel ___ esquiar muy bien, es profesional.', options: ['sabe', 'puede', 'sé', 'puedes'], answer: 0 },
-    { id: 'g-a1-sp-2', type: 'choice', prompt: 'Este invierno no ___ esquiar: tiene un problema en la rodilla.', options: ['sabe', 'puede', 'quiere', 'hay'], answer: 1 },
-    { id: 'g-a1-sp-3', type: 'gap', text: '¿___ (yo, poder) abrir la ventana?', answers: [['Puedo']] },
-    { id: 'g-a1-sp-4', type: 'gap', text: 'Nosotros ___ (saber) hacer tartas.', answers: [['sabemos']] },
-    { id: 'g-a1-sp-5', type: 'gap', text: 'Para el examen ___ que estudiar mucho. (man muss)', answers: [['hay']] },
-    { id: 'g-a1-sp-6', type: 'translate', direction: 'de-it', prompt: 'Ich kann nicht kommen, ich habe keine Zeit.', answers: ['No puedo venir, no tengo tiempo', 'No puedo venir porque no tengo tiempo'] },
+    { id: 'g-a1-sp-1', type: 'choice', prompt: 'Raffaella ___ sciare molto bene, è una professionista.', options: ['sa', 'può', 'so', 'puoi'], answer: 0 },
+    { id: 'g-a1-sp-2', type: 'choice', prompt: "Quest'inverno Marco non ___ sciare: ha un problema al ginocchio.", options: ['sa', 'può', 'posso', 'so'], answer: 1 },
+    { id: 'g-a1-sp-3', type: 'gap', text: '___ (io, potere) aprire la finestra?', answers: [['Posso']] },
+    { id: 'g-a1-sp-4', type: 'gap', text: 'Noi ___ (sapere) fare le torte.', answers: [['sappiamo']] },
+    { id: 'g-a1-sp-5', type: 'gap', text: "Per l'esame ___ studiare molto. (man muss)", answers: [['bisogna', 'si deve']] },
+    { id: 'g-a1-sp-6', type: 'translate', direction: 'de-it', prompt: 'Ich kann nicht kommen, ich habe keine Zeit.', answers: ['Non posso venire, non ho tempo', 'Non posso venire perché non ho tempo'] },
   ],
 };

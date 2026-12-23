@@ -25,12 +25,12 @@ export default function Settings() {
     <>
       <h1>{tr('Einstellungen')}</h1>
       <div className="card lang-card">
-        <b>🌍 Sprache der App · Idioma de la app</b>
+        <b>🌍 Sprache der App · Lingua dell'app</b>
         <div className="seg">
           <button type="button" className={s.uiLang === 'de' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'de' })}>🇩🇪 Deutsch</button>
-          <button type="button" className={s.uiLang === 'it' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'it' })}>🇪🇸 Español</button>
+          <button type="button" className={s.uiLang === 'it' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'it' })}>🇮🇹 Italiano</button>
         </div>
-        <small className="muted">{tr('Menüs, Aufgabenstellungen und Rückmeldungen auf Spanisch – volle Immersion. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben auf Deutsch.')}</small>
+        <small className="muted">{tr('Menüs, Aufgabenstellungen und Rückmeldungen auf Italienisch – volle Immersion. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben auf Deutsch.')}</small>
       </div>
       <div className="row" style={{ marginTop: '.5rem' }}><button type="button" className="btn" onClick={() => { actions.setSettings({ tourDone: false }); window.scrollTo(0, 0); }}>🧭 {tr('App-Tour erneut starten')}</button></div>
       <Sec title={tr('Darstellung')} open>
@@ -65,7 +65,7 @@ export default function Settings() {
           <label className="check"><input type="checkbox" checked={s.fullscreen !== false} onChange={(e) => actions.setSettings({ fullscreen: e.target.checked })} /> {tr('Vollbild bei Spielen & Training (Handy)')}</label>
           <label className="check"><input type="checkbox" checked={s.ginaPeek} onChange={(e) => actions.setSettings({ ginaPeek: e.target.checked })} /> {tr('Gina schaut ab und zu vom Bildschirmrand herein')}</label>
           <label className="check"><input type="checkbox" checked={s.sounds} onChange={(e) => actions.setSettings({ sounds: e.target.checked })} /> Töne &amp; Sprachausgabe der Lernpartnerin</label>
-          <p className="muted">{tr('Gina spricht mit der spanischen Stimme deines Browsers/Geräts. Fehlt eine spanische Stimme, kannst du sie in den Systemeinstellungen nachinstallieren.')}</p>
+          <p className="muted">{tr('Gina spricht mit der italienischen Stimme deines Browsers/Geräts. Fehlt eine italienische Stimme, kannst du sie in den Systemeinstellungen nachinstallieren.')}</p>
         </div>
       </Sec>
       <Sec title={tr('Mein Kurs')}>
@@ -87,14 +87,14 @@ export default function Settings() {
       </Sec>
       <Sec title={tr('Lernen')}>
         <div className="card form">
-          <label>{tr('Spanische Varietät (Sprachausgabe & Erkennung)')}
+          <label>{tr('Italienische Varietät (Sprachausgabe & Erkennung)')}
             <select value={s.dialect} onChange={(e) => actions.setSettings({ dialect: e.target.value as typeof s.dialect })}>
-              <option value="it-IT">{tr('Español de España')}</option><option value="es-MX">{tr('Español de México')}</option><option value="es-AR">{tr('Español rioplatense (AR)')}</option>
+              <option value="it-IT">{tr('Italienisch (Italien)')}</option><option value="it-CH">{tr('Italienisch (Schweiz)')}</option>
             </select></label>
           <VoicePick s={s} />
           <label>{tr('Sprechtempo:')} {s.ttsRate.toFixed(2)}×
             <input type="range" min="0.5" max="1.3" step="0.05" value={s.ttsRate} onChange={(e) => actions.setSettings({ ttsRate: +e.target.value })} />
-            <button className="chip" onClick={() => speak('Hola, ¿cómo estás? Me alegro de verte.', s)}>{tr('🔊 Test')}</button></label>
+            <button className="chip" onClick={() => speak('Ciao, come stai? Che bello vederti!', s)}>{tr('🔊 Test')}</button></label>
           <label>{tr('Tagesziel (XP)')}
             <select value={s.dailyGoalXp} onChange={(e) => actions.setSettings({ dailyGoalXp: +e.target.value })}>{[20, 50, 100, 200].map((n) => <option key={n}>{n}</option>)}</select></label>
           <label className="check"><input type="checkbox" checked={!!s.confidence} onChange={(e) => actions.setSettings({ confidence: e.target.checked })} /> {tr('Selbsteinschätzung vor jeder Antwort (geraten / ziemlich / sicher) – trainiert dein Gespür fürs eigene Wissen')}</label>
@@ -102,7 +102,7 @@ export default function Settings() {
           <label className="check"><input type="checkbox" checked={!!s.skipSpeak} onChange={(e) => actions.setSettings({ skipSpeak: e.target.checked })} /> {tr('Sprechaufgaben (Mikrofon) immer auslassen – z. B. unterwegs')}</label>
           <label>{tr('Bewertung bei Texteingaben')}
             <select value={s.strictness ?? 'auto'} onChange={(e) => actions.setSettings({ strictness: e.target.value as 'auto' | 'strict' })}>
-              <option value="auto">{tr('Nach Niveau (A1–A2 locker · Akzente ab B1 · Groß-/Kleinschreibung ab B2 · ¿ ¡ ab C1)')}</option>
+              <option value="auto">{tr('Nach Niveau (A1–A2 locker · Akzente ab B1 · Groß-/Kleinschreibung ab B2 · Satzzeichen ab C1)')}</option>
               <option value="strict">{tr('Immer streng (Akzente, Groß-/Kleinschreibung, Satzzeichen)')}</option>
             </select></label>
           <label className="check"><input type="checkbox" checked={b1plus || s.strictAccents} disabled={b1plus} onChange={(e) => actions.setSettings({ strictAccents: e.target.checked })} /> {tr('Akzente streng bewerten')}{b1plus ? ' – ab B1 immer aktiv' : ' (ab B1 automatisch)'}</label>
@@ -142,7 +142,7 @@ function VoicePick({ s }: { s: Settings }) {
   if (!ttsSupported() || !shown.length) return null;
   return (
     <label>{tr('Stimme')}
-      <select value={s.voiceName ?? ''} onChange={(e) => { actions.setSettings({ voiceName: e.target.value }); setPreferredVoice(e.target.value); window.setTimeout(() => speak('Hola, ¿cómo estás? Me alegro de verte.', s), 50); }}>
+      <select value={s.voiceName ?? ''} onChange={(e) => { actions.setSettings({ voiceName: e.target.value }); setPreferredVoice(e.target.value); window.setTimeout(() => speak('Ciao, come stai? Che bello vederti!', s), 50); }}>
         <option value="">{tr('Automatisch')}</option>
         {shown.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang}){v.localService ? '' : ' ☁'}</option>)}
       </select></label>

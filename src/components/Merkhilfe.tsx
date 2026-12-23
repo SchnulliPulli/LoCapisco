@@ -4,7 +4,7 @@ import { actions, useProgress } from '../store';
 import { tr } from '../lib/i18n';
 import type { VocabItem } from '../types';
 
-const strip = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(el|la|los|las|un|una|se) /, '');
+const strip = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(il |lo |la |l'|i |gli |le |un |una |uno |un')/, '');
 /** Wörter mit gleichem Wortstamm (erste ≥ 4 Buchstaben) → Wortfamilie als Gedächtnisanker */
 function family(v: VocabItem): VocabItem[] {
   const w = strip(v.it).split(/\s+/)[0]; if (w.length < 4) return [];
@@ -33,7 +33,7 @@ export function Merkhilfe({ v }: { v: VocabItem }) {
       {note && !edit && <p className="merk-note">„{note}“ <button type="button" className="linkish" onClick={() => setEdit(true)}>✎</button></p>}
       {lapses >= 2 && <>
         <p className="muted">{tech[0]} {tr(tech[1])}: {tr(tech[2])}</p>
-        {v.pos === 'n' && v.gender && <p className="muted">⚥ {v.gender === 'm' ? 'el' : 'la'} {v.it.replace(/^(el|la) /, '')} – {tr('Artikel gleich mitlernen!')}</p>}
+        {v.pos === 'n' && v.gender && <p className="muted">⚥ {v.gender === 'm' ? tr('männlich') : tr('weiblich')}: {v.it} – {tr('Artikel gleich mitlernen!')}</p>}
         {fam.length > 0 && <p className="muted">🌳 {tr('Wortfamilie')}: {fam.map((f) => `${f.it} (${f.de})`).join(' · ')}</p>}
       </>}
       {(edit || (!note && lapses >= 2)) && (edit

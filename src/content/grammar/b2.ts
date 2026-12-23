@@ -1,70 +1,70 @@
 import type { GrammarTopic } from '../../types';
 import { ch, gap, mt, tr } from './a2-helpers';
 
-const P = ['yo', 'tú', 'él/ella/usted', 'nosotros/-as', 'vosotros/-as', 'ellos/ellas/ustedes'];
+const P = ['io', 'tu', 'lui/lei/Lei', 'noi', 'voi', 'loro'];
 
 export const subjImp: GrammarTopic = {
-  id: 'b2-congiuntivo-imperfetto', level: 'B2', title: 'Subjuntivo imperfecto: Bildung und Zeitenfolge',
-  summary: 'Aus der 3. Person Plural Indefinido gebildet. Steht nach Auslösern in der Vergangenheit, im Konditional und in irrealen Bedingungen.',
+  id: 'b2-congiuntivo-imperfetto', level: 'B2', title: 'Congiuntivo imperfetto: Bildung und Zeitenfolge',
+  summary: 'Aus dem Infinitivstamm + -ssi, -ssi, -sse … gebildet. Steht nach Auslösern in der Vergangenheit und im Konditional sowie in irrealen Bedingungen.',
   related: ['b2-periodo-ipotetico', 'b2-congiuntivo-passato-trapassato', 'b1-congiuntivo-presente'],
   sections: [
     {
       heading: 'Bildung',
-      body: 'Nimm die **3. Person Plural Indefinido**, streiche **-ron** und hänge **-ra** oder **-se** an (beide Formen sind gleichwertig; *-ra* ist häufiger). *nosotros* bekommt eine Tilde.\n- hablaron → *hablara / hablase* · comieron → *comiera* · vivieron → *viviera*\n- Alle Unregelmäßigkeiten des Indefinido bleiben: tuvieron → *tuviera*, fueron → *fuera* (ser/ir), dijeron → *dijera*, pidieron → *pidiera*, durmieron → *durmiera*, leyeron → *leyera*, hicieron → *hiciera*.',
-      table: { head: ['', 'hablar', 'tener', 'ser / ir'], rows: P.map((p, i) => [p, ['hablara', 'hablaras', 'hablara', 'habláramos', 'hablarais', 'hablaran'][i], ['tuviera', 'tuvieras', 'tuviera', 'tuviéramos', 'tuvierais', 'tuvieran'][i], ['fuera', 'fueras', 'fuera', 'fuéramos', 'fuerais', 'fueran'][i]]) },
+      body: "Streiche vom Infinitiv **-re** und hänge **-ssi, -ssi, -sse, -ssimo, -ste, -ssero** an. Der Vokal der Konjugation bleibt: *parla-ssi, vede-ssi, dormi-ssi*. Betonung: *parlàssimo*, *parlàssero* (drittletzte Silbe).\n- Regelmäßig sind auch *avere → avessi*, *potere → potessi*, *andare → andassi*, *venire → venissi*, *sapere → sapessi*, *capire → capissi* (ohne -isc-).\n- **Unregelmäßig** sind nur wenige: essere → *fossi*, dare → *dessi*, stare → *stessi*.\n- **Alter, langer Stamm** (wie im Imperfetto): fare → *facessi*, dire → *dicessi*, bere → *bevessi*, tradurre → *traducessi*, proporre → *proponessi*.\n- *io* und *tu* sind gleich – deshalb steht das Pronomen oft dabei: *Voleva che **tu** venissi.*",
+      table: { head: ['', 'parlare', 'avere', 'essere'], rows: P.map((p, i) => [p, ['parlassi', 'parlassi', 'parlasse', 'parlassimo', 'parlaste', 'parlassero'][i], ['avessi', 'avessi', 'avesse', 'avessimo', 'aveste', 'avessero'][i], ['fossi', 'fossi', 'fosse', 'fossimo', 'foste', 'fossero'][i]]) },
     },
     {
       heading: 'Wann?',
-      body: '1. **Zeitenfolge:** Steht der Auslöser in einer Vergangenheitszeit oder im Konditional, folgt Subjuntivo imperfecto: *Quiero que vengas → Quería / Quise / Querría que vinieras.* · *Me pidió que lo ayudara.*\n2. **Irreale Bedingung (Gegenwart):** *Si tuviera tiempo, viajaría más.*\n3. **como si** (als ob) – immer Subj. Imperfecto/Pluscuamperfecto: *Habla como si fuera el jefe.*\n4. **Höflichkeit:** *Quisiera hablar con usted.*\n5. **ojalá + imperfecto**: unwahrscheinlicher Wunsch: *Ojalá tuviera más tiempo* (habe ich aber nicht).',
+      body: "1. **Zeitenfolge:** Steht der Auslöser in einer Vergangenheitszeit oder im Konditional, folgt der Congiuntivo imperfetto: *Voglio che tu venga → Volevo / Vorrei che tu venissi.* · *Pensavo che fosse a casa.*\n2. **Irreale Bedingung (Gegenwart):** *Se avessi tempo, viaggerei di più.*\n3. **come se** (als ob) – immer Congiuntivo imperfetto/trapassato: *Parla come se fosse il capo.*\n4. **Vorschlag:** *E se andassimo al cinema?* (Und wenn wir ins Kino gingen?)\n5. **magari + imperfetto**: Wunsch, der kaum erfüllbar ist: *Magari avessi più tempo!* (habe ich aber nicht).",
       examples: [
-        { it: 'Mis padres querían que estudiara Derecho.', de: 'Meine Eltern wollten, dass ich Jura studiere.' },
-        { it: 'Me sorprendió que no hubiera nadie.', de: 'Es überraschte mich, dass niemand da war.' },
-        { it: 'Si fuera rico, no trabajaría.', de: 'Wenn ich reich wäre, würde ich nicht arbeiten.' },
+        { it: 'I miei genitori volevano che studiassi Giurisprudenza.', de: 'Meine Eltern wollten, dass ich Jura studiere.' },
+        { it: 'Mi ha sorpreso che non ci fosse nessuno.', de: 'Es überraschte mich, dass niemand da war.' },
+        { it: 'Se fossi ricco, non lavorerei.', de: 'Wenn ich reich wäre, würde ich nicht arbeiten.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-si-1', 'Mi madre quería que yo ___ (estudiar) medicina.', [['estudiara', 'estudiase']]),
-    gap('g-b2-si-2', 'Le pedí que me ___ (decir) la verdad.', [['dijera', 'dijese']]),
-    gap('g-b2-si-3', 'Si ___ (tener, yo) más tiempo, aprendería japonés.', [['tuviera', 'tuviese']]),
-    gap('g-b2-si-4', 'Habla como si lo ___ (saber) todo.', [['supiera', 'supiese']]),
-    gap('g-b2-si-5', 'Fue una pena que no ___ (poder, vosotros) venir.', [['pudierais', 'pudieseis']]),
-    gap('g-b2-si-6', 'Ojalá ___ (ser) verano todo el año.', [['fuera', 'fuese']]),
-    ch('g-b2-si-7', 'Me gustaría que ___ más a menudo.', ['vienes', 'vengas', 'vinieras', 'vendrías'], 2, 'Konditional im Hauptsatz → Subj. imperfecto'),
-    tr('g-b2-si-8', 'Er bat mich, das Fenster zu schließen.', ['Me pidió que cerrara la ventana', 'Me pidió que cerrase la ventana']),
+    gap('g-b2-si-1', 'Mia madre voleva che io ___ (studiare) medicina.', [['studiassi']]),
+    gap('g-b2-si-2', 'Speravo che Marco mi ___ (dire) la verità.', [['dicesse']]),
+    gap('g-b2-si-3', 'Se ___ (avere, io) più tempo, imparerei il giapponese.', [['avessi']]),
+    gap('g-b2-si-4', 'Lui parla come se ___ (sapere) tutto.', [['sapesse']]),
+    gap('g-b2-si-5', 'Era un peccato che voi non ___ (potere) venire.', [['poteste']]),
+    gap('g-b2-si-6', "Magari ___ (essere) estate tutto l'anno!", [['fosse']]),
+    ch('g-b2-si-7', 'Mi piacerebbe che tu ___ più spesso.', ['vieni', 'venga', 'venissi', 'verresti'], 2, 'Konditional im Hauptsatz → Congiuntivo imperfetto'),
+    tr('g-b2-si-8', 'Ich dachte, dass er müde wäre.', ['Pensavo che (lui) fosse stanco', 'Credevo che (lui) fosse stanco', 'Ho pensato che (lui) fosse stanco']),
   ],
 };
 
 export const subjPerf: GrammarTopic = {
-  id: 'b2-congiuntivo-passato-trapassato', level: 'B2', title: 'Subjuntivo perfecto & pluscuamperfecto',
-  summary: 'haya + Partizip und hubiera + Partizip: abgeschlossene Handlungen im Subjuntivo – Bewertung, Zweifel und irreale Vergangenheit.',
+  id: 'b2-congiuntivo-passato-trapassato', level: 'B2', title: 'Congiuntivo passato & trapassato',
+  summary: 'abbia/sia + Partizip und avessi/fossi + Partizip: abgeschlossene Handlungen im Congiuntivo – Bewertung, Zweifel und irreale Vergangenheit.',
   related: ['b2-congiuntivo-imperfetto', 'b2-periodo-ipotetico', 'b1-trapassato-prossimo'],
   sections: [
     {
-      heading: 'Subjuntivo perfecto: haya + Partizip',
-      body: '**haya, hayas, haya, hayamos, hayáis, hayan + Partizip.** Für bereits abgeschlossene Handlungen, wenn der Auslöser im Präsens/Futur steht:\n- *Me alegro de que hayas aprobado.* (du hast bestanden)\n- *No creo que haya llegado todavía.*\n- Zukunft, die dann abgeschlossen ist: *Cuando hayas terminado, avísame.*',
+      heading: 'Congiuntivo passato: abbia / sia + Partizip',
+      body: '**abbia, abbia, abbia, abbiamo, abbiate, abbiano** bzw. **sia, sia, sia, siamo, siate, siano + Partizip.** Für bereits abgeschlossene Handlungen, wenn der Auslöser im Präsens/Futur steht:\n- *Sono contento che tu abbia superato l\'esame.* (du hast bestanden)\n- *Non credo che siano già arrivati.* (mit **essere** Partizip angleichen)\n- Zukunft, die dann abgeschlossen ist: *Aspetto finché non abbia finito.* – nach *quando, appena, dopo che* dagegen Indikativ (Futuro anteriore): *Ti chiamo appena avrò finito.*',
     },
     {
-      heading: 'Subjuntivo pluscuamperfecto: hubiera + Partizip',
-      body: '**hubiera (hubiese), hubieras, hubiera, hubiéramos, hubierais, hubieran + Partizip.**\n- Vorzeitigkeit nach Vergangenheitsauslöser: *Me molestó que no me hubieras llamado.*\n- **Irreale Vergangenheit:** *Si hubiera estudiado, habría aprobado.* (hat er aber nicht)\n- **Bedauern:** *Ojalá no lo hubiera dicho.* · **como si** + Vorzeitigkeit: *Me miró como si hubiera visto un fantasma.*',
+      heading: 'Congiuntivo trapassato: avessi / fossi + Partizip',
+      body: "**avessi, avessi, avesse, avessimo, aveste, avessero** bzw. **fossi, fossi, fosse, fossimo, foste, fossero + Partizip.**\n- Vorzeitigkeit nach Vergangenheitsauslöser: *Mi dispiaceva che non mi avessi chiamato.*\n- **Irreale Vergangenheit:** *Se avesse studiato, avrebbe superato l'esame.* (hat er aber nicht)\n- **Bedauern:** *Magari non l'avessi detto!* · **come se** + Vorzeitigkeit: *Mi guardò come se avesse visto un fantasma.*",
       table: { head: ['Auslöser', 'gleichzeitig / später', 'vorher (abgeschlossen)'], rows: [
-        ['Präsens / Futur / Imperativ', 'Subj. presente (venga)', 'Subj. perfecto (haya venido)'],
-        ['Vergangenheit / Konditional', 'Subj. imperfecto (viniera)', 'Subj. pluscuamperfecto (hubiera venido)'],
+        ['Präsens / Futur / Imperativ', 'Cong. presente (venga)', 'Cong. passato (sia venuto)'],
+        ['Vergangenheit / Konditional', 'Cong. imperfetto (venisse)', 'Cong. trapassato (fosse venuto)'],
       ] },
       examples: [
-        { it: 'Espero que hayáis disfrutado del viaje.', de: 'Ich hoffe, ihr habt die Reise genossen.' },
-        { it: 'Si me lo hubieras dicho antes, te habría ayudado.', de: 'Wenn du es mir früher gesagt hättest, hätte ich dir geholfen.' },
+        { it: 'Spero che vi siate goduti il viaggio.', de: 'Ich hoffe, ihr habt die Reise genossen.' },
+        { it: "Se me l'avessi detto prima, ti avrei aiutato.", de: 'Wenn du es mir früher gesagt hättest, hätte ich dir geholfen.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-sp-1', 'Me alegro de que ___ ___ (venir, tú).', [['hayas'], ['venido']]),
-    gap('g-b2-sp-2', 'No creo que ella ___ ___ (terminar) ya.', [['haya'], ['terminado']]),
-    gap('g-b2-sp-3', 'Si ___ ___ (salir, nosotros) antes, no habríamos perdido el tren.', [['hubiéramos', 'hubiésemos'], ['salido']]),
-    gap('g-b2-sp-4', 'Ojalá no ___ ___ (decir, yo) eso ayer.', [['hubiera', 'hubiese'], ['dicho']]),
-    gap('g-b2-sp-5', 'Cuando ___ ___ (leer, tú) el informe, dime qué opinas.', [['hayas'], ['leído']]),
-    ch('g-b2-sp-6', 'Me extrañó que no me ___.', ['hayas llamado', 'hubieras llamado', 'has llamado', 'habías llamado'], 1),
-    tr('g-b2-sp-7', 'Wenn ich das gewusst hätte, wäre ich nicht gekommen.', ['Si lo hubiera sabido, no habría venido', 'Si lo hubiera sabido, no hubiera venido', 'Si hubiera sabido eso, no habría venido', 'Si lo hubiese sabido, no habría venido']),
+    gap('g-b2-sp-1', 'Lucia, sono felice che tu ___ ___ (venire).', [['sia'], ['venuta']]),
+    gap('g-b2-sp-2', 'Non credo che lei ___ già ___ (finire).', [['abbia'], ['finito']]),
+    gap('g-b2-sp-3', 'Se ___ ___ (uscire, noi) prima, non avremmo perso il treno.', [['fossimo'], ['usciti', 'uscite']]),
+    gap('g-b2-sp-4', 'Magari non ___ ___ (dire, io) quella cosa ieri!', [['avessi'], ['detto']]),
+    gap('g-b2-sp-5', 'È possibile che tu non ___ ancora ___ (leggere) la relazione?', [['abbia'], ['letto']]),
+    ch('g-b2-sp-6', 'Mi sembrava strano che non mi ___ il giorno prima.', ['abbia chiamato', 'avesse chiamato', 'ha chiamato', 'avrebbe chiamato'], 1, 'Auslöser in der Vergangenheit + Vorzeitigkeit → Congiuntivo trapassato'),
+    tr('g-b2-sp-7', 'Wenn ich das gewusst hätte, wäre ich nicht gekommen.', ["Se l'avessi saputo, non sarei venuto", "Se l'avessi saputo, non sarei venuta", 'Se lo avessi saputo, non sarei venuto', 'Se lo avessi saputo, non sarei venuta', 'Se avessi saputo questo, non sarei venuto', 'Se avessi saputo questo, non sarei venuta', "Se l'avessi saputo, non venivo", 'Se lo sapevo, non venivo']),
   ],
 };
 
@@ -75,86 +75,86 @@ export const subordinadas: GrammarTopic = {
   sections: [
     {
       heading: 'Übersicht',
-      body: '- **Zweck** (immer Subj.): *para que, a fin de que, con el objetivo de que*\n- **Zeit** (Zukunft → Subj., sonst Ind.): *cuando, en cuanto, tan pronto como, hasta que, mientras, una vez que* · immer Subj.: *antes de que*\n- **Bedingung** (Subj.): *siempre que / siempre y cuando* (sofern), *con tal de que, a no ser que, a menos que, en caso de que, salvo que*\n- **Konzession:** *aunque, a pesar de que, por mucho que* – Ind. = Tatsache, Subj. = Möglichkeit oder bekannte Info, die man abwertet\n- **Folge** (Ind.): *así que, de modo que, por lo tanto* · **Art und Weise** *de modo que* + Subj. = Absicht („so dass“)\n- **sin que** (immer Subj.): *Salió sin que nadie lo viera.*',
+      body: "- **Zweck** (immer Cong.): *affinché, perché* (= damit), *in modo che*\n- **Zeit** (Indikativ, auch bei Zukunft – dann Futur!): *quando, appena, dopo che, mentre, una volta che, finché* · immer Cong.: *prima che*\n- **Bedingung** (Cong.): *purché, a patto che, a condizione che* (sofern), *a meno che (non), nel caso (in cui), qualora*\n- **Konzession** (Cong.): *benché, sebbene, nonostante, malgrado, per quanto* · **aber:** *anche se* + **Indikativ** (Tatsache)\n- **Folge** (Ind.): *così, quindi, cosicché, tanto che* · **in modo che** + Cong. = Absicht („so dass, damit“)\n- **senza che** (immer Cong.): *È uscito senza che nessuno lo vedesse.*",
     },
     {
       heading: 'Zeitenfolge',
-      body: 'In der Vergangenheit wandert der Subjuntivo ins Imperfecto: *Te lo explico para que lo entiendas → Te lo expliqué para que lo entendieras.* · *Me iré antes de que llegue → Me fui antes de que llegara.*',
+      body: "In der Vergangenheit wandert der Congiuntivo ins Imperfetto: *Te lo spiego perché tu capisca → Te l'ho spiegato perché tu capissi.* · *Me ne vado prima che arrivi → Me ne sono andato prima che arrivasse.*\n\nBei **gleichem Subjekt** steht der Infinitiv: *per capire, prima di uscire, senza parlare.*",
       examples: [
-        { it: 'Te presto el coche siempre que me lo devuelvas mañana.', de: 'Ich leihe dir das Auto, sofern du es mir morgen zurückgibst.' },
-        { it: 'Por mucho que insistas, no voy a cambiar de opinión.', de: 'Egal wie sehr du darauf bestehst, ich ändere meine Meinung nicht.' },
-        { it: 'Lo hicimos sin que nadie se diera cuenta.', de: 'Wir taten es, ohne dass jemand es merkte.' },
+        { it: 'Ti presto la macchina purché tu me la restituisca domani.', de: 'Ich leihe dir das Auto, sofern du es mir morgen zurückgibst.' },
+        { it: 'Per quanto tu insista, non cambierò idea.', de: 'Egal wie sehr du darauf bestehst, ich ändere meine Meinung nicht.' },
+        { it: "L'abbiamo fatto senza che nessuno se ne accorgesse.", de: 'Wir taten es, ohne dass jemand es merkte.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-sub-1', 'Te dejo mis apuntes para que ___ (estudiar, tú).', [['estudies']]),
-    gap('g-b2-sub-2', 'Le di mis apuntes para que ___ (estudiar, él).', [['estudiara', 'estudiase']]),
-    gap('g-b2-sub-3', 'Iremos a la playa a no ser que ___ (llover).', [['llueva']]),
-    gap('g-b2-sub-4', 'En cuanto ___ (saber, yo) algo, te escribo.', [['sepa']]),
-    gap('g-b2-sub-5', 'Salimos de casa sin que los niños se ___ (despertar).', [['despertaran', 'despertasen']]),
-    gap('g-b2-sub-6', 'En caso de que ___ (necesitar, usted) ayuda, llame a este número.', [['necesite']]),
-    ch('g-b2-sub-7', 'Aunque ___ cansado, terminó el trabajo. (Tatsache: er war müde)', ['estuviera', 'estaba', 'esté', 'estará'], 1),
-    tr('g-b2-sub-8', 'Ruf mich an, sobald du ankommst.', ['Llámame en cuanto llegues', 'Llámame tan pronto como llegues', 'Llámame cuando llegues']),
+    gap('g-b2-sub-1', 'Ti lascio i miei appunti perché tu ___ (studiare).', [['studi']], 'perché = damit'),
+    gap('g-b2-sub-2', 'Gli ho dato i miei appunti perché ___ (studiare, lui).', [['studiasse']], 'perché = damit'),
+    gap('g-b2-sub-3', 'Andremo in spiaggia a meno che non ___ (piovere).', [['piova']]),
+    gap('g-b2-sub-4', 'Benché ___ (essere) tardi, i bambini sono ancora svegli.', [['sia']]),
+    gap('g-b2-sub-5', 'Siamo usciti di casa senza che i bambini si ___ (svegliare).', [['svegliassero']]),
+    gap('g-b2-sub-6', 'Nel caso in cui Lei ___ (avere) bisogno di aiuto, chiami questo numero.', [['abbia', 'avesse']]),
+    ch('g-b2-sub-7', 'Anche se ___ stanco, ha finito il lavoro. (Tatsache: er war müde)', ['fosse', 'era', 'sia', 'sarà'], 1, 'anche se + Tatsache → Indikativ'),
+    tr('g-b2-sub-8', 'Ruf mich an, bevor er ankommt.', ['Chiamami prima che (lui) arrivi', 'Telefonami prima che (lui) arrivi', 'Chiamami prima che venga', 'Telefonami prima che venga']),
   ],
 };
 
 export const pasiva: GrammarTopic = {
-  id: 'b2-passivo', level: 'B2', title: 'Passiv: ser + Partizip, pasiva refleja, unpersönliche Sätze',
-  summary: 'Drei Wege, den Handelnden in den Hintergrund zu rücken – und wann welcher natürlich klingt.',
+  id: 'b2-passivo', level: 'B2', title: 'Passiv: essere, venire, andare + Partizip und si passivante',
+  summary: 'Vier Wege, den Handelnden in den Hintergrund zu rücken – und wann welcher natürlich klingt.',
   related: ['b1-si-impersonale', 'c1-nominalizzazione'],
   sections: [
     {
       heading: 'Die Formen',
-      body: '- **Vorgangspassiv: ser + Partizip (+ por)** – Partizip passt sich an: *La catedral fue construida en el siglo XIII.* Klingt formell (Presse, Geschichte, Wissenschaft).\n- **Zustandspassiv: estar + Partizip** – Ergebnis: *La tienda está cerrada.*\n- **pasiva refleja: se + 3. Person** (Verb nach dem Subjekt): *Se construyeron muchos puentes.* – im Alltag die häufigste Form, **ohne** Agens.\n- **se impersonal** (mit Personen-OD + a, immer Singular): *Se detuvo a los sospechosos.*\n- **3. Person Plural**: *Me han robado la bici.*',
+      body: "- **essere + Partizip (+ da)** – in allen Zeiten möglich, Partizip passt sich an: *Il duomo è stato costruito nel XIII secolo.* Kann Vorgang oder Zustand sein: *La porta è chiusa.*\n- **venire + Partizip (+ da)** – nur in **einfachen** Zeiten, betont immer den **Vorgang**: *La porta viene chiusa alle otto.*\n- **andare + Partizip** – **Notwendigkeit** („muss … werden“), ohne Agens: *Il modulo va compilato in stampatello.*\n- **si passivante: si + 3. Person** – das Verb richtet sich nach der Sache: *Si costruì un ponte.* · *Si costruirono molti ponti.* – im Alltag sehr häufig, **ohne** Agens.\n- **3. Person Plural**: *Mi hanno rubato la bici.*",
     },
     {
       heading: 'Stilregeln',
-      body: '- Mit Agens (*por …*) nur **ser**-Passiv: *El cuadro fue pintado por Goya.*\n- Im Spanischen wird das Passiv viel seltener genutzt als im Deutschen – oft klingt Aktiv oder *se* natürlicher.\n- Objektvoranstellung + Pronomen (Topikalisierung) ist eine Alternative: *Este libro lo escribió mi abuelo.*',
+      body: "- Der Handelnde steht mit **da** (verschmilzt mit dem Artikel): *Il quadro è stato dipinto **da** Raffaello.* · *L'accordo è stato firmato **dal** ministro.*\n- *si passivante* in zusammengesetzten Zeiten: immer **essere**, Partizip angeglichen: *Si sono venduti molti biglietti.*\n- Oft klingt das Aktiv oder *si* natürlicher als das Passiv. Eine Alternative ist die Voranstellung des Objekts mit Pronomen: *Questo libro l'ha scritto mio nonno.*",
       examples: [
-        { it: 'El acuerdo fue firmado por ambos gobiernos.', de: 'Das Abkommen wurde von beiden Regierungen unterzeichnet.' },
-        { it: 'Se venden entradas en la taquilla.', de: 'Eintrittskarten werden an der Kasse verkauft.' },
-        { it: 'La puerta está abierta.', de: 'Die Tür ist offen.' },
+        { it: "L'accordo è stato firmato da entrambi i governi.", de: 'Das Abkommen wurde von beiden Regierungen unterzeichnet.' },
+        { it: 'I biglietti si vendono alla cassa.', de: 'Eintrittskarten werden an der Kasse verkauft.' },
+        { it: 'Questi pomodori vanno lavati bene.', de: 'Diese Tomaten müssen gut gewaschen werden.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-pa-1', 'El Quijote ___ ___ (escribir) por Cervantes.', [['fue'], ['escrito']]),
-    gap('g-b2-pa-2', 'Las ventanas ___ ___ (abrir) por el portero a las ocho.', [['fueron', 'son'], ['abiertas']]),
-    gap('g-b2-pa-3', 'En esta tienda ___ ___ (reparar) bicicletas.', [['se'], ['reparan']]),
-    gap('g-b2-pa-4', 'El museo ya ___ ___ (cerrar) cuando llegamos. (Zustand)', [['estaba'], ['cerrado']]),
-    ch('g-b2-pa-5', 'Welcher Satz ist korrekt?', ['Se buscan camareros.', 'Se busca camareros con experiencia por el jefe.', 'Se buscan a los camareros.', 'Son buscado camareros.'], 0),
-    ch('g-b2-pa-6', 'Was klingt im Alltag am natürlichsten? „Mir wurde das Fahrrad gestohlen.“', ['La bici me fue robada.', 'Me han robado la bici.', 'Se fue robada la bici.', 'La bici está robada por alguien.'], 1),
-    tr('g-b2-pa-7', 'Das Haus wurde 1920 gebaut.', ['La casa fue construida en 1920', 'La casa se construyó en 1920']),
+    gap('g-b2-pa-1', "«I promessi sposi» ___ ___ ___ (scrivere) da Alessandro Manzoni.", [['sono'], ['stati'], ['scritti']], 'Passato prossimo, Passiv'),
+    gap('g-b2-pa-2', 'Ogni mattina le finestre ___ ___ (aprire) dal custode alle otto.', [['vengono', 'sono'], ['aperte']]),
+    gap('g-b2-pa-3', 'In questo negozio ___ ___ (riparare) biciclette.', [['si'], ['riparano']], 'si passivante'),
+    gap('g-b2-pa-4', 'Il modulo ___ ___ (compilare) in ogni sua parte. (muss ausgefüllt werden)', [['va'], ['compilato']]),
+    ch('g-b2-pa-5', 'Welcher Satz ist korrekt?', ['Si cercano camerieri.', 'Si cercano camerieri dal capo.', 'Si cerca i camerieri.', 'Sono cercato camerieri.'], 0),
+    ch('g-b2-pa-6', 'Was klingt im Alltag am natürlichsten? „Mir wurde das Fahrrad gestohlen.“', ['La bici mi venne stata rubata.', 'Mi hanno rubato la bici.', 'Sono stato rubato la bici.', 'La bici va rubata da qualcuno.'], 1),
+    tr('g-b2-pa-7', 'Das Haus wurde 1920 gebaut.', ['La casa è stata costruita nel 1920', 'La casa fu costruita nel 1920', 'La casa venne costruita nel 1920']),
   ],
 };
 
 export const futPerf: GrammarTopic = {
-  id: 'b2-futuro-anteriore', level: 'B2', title: 'Futuro perfecto & condicional perfecto',
-  summary: 'habré hecho / habría hecho: Abgeschlossenes in der Zukunft, Vermutungen über die Vergangenheit und irreale Folgen.',
+  id: 'b2-futuro-anteriore', level: 'B2', title: 'Futuro anteriore & Condizionale passato',
+  summary: 'avrò fatto / avrei fatto: Abgeschlossenes in der Zukunft, Vermutungen über die Vergangenheit, irreale Folgen und die Zukunft in der Vergangenheit.',
   related: ['b1-futuro-semplice', 'b1-condizionale', 'b2-periodo-ipotetico'],
   sections: [
     {
-      heading: 'Futuro perfecto: habré + Partizip',
-      body: '- **Abgeschlossen bis zu einem Zeitpunkt in der Zukunft:** *Para el viernes habré terminado el informe.*\n- **Vermutung über die nahe Vergangenheit** (≈ Perfecto): *—No contesta. —Se habrá dormido.* (er ist wohl eingeschlafen)',
+      heading: 'Futuro anteriore: avrò / sarò + Partizip',
+      body: "- **Abgeschlossen bis zu einem Zeitpunkt in der Zukunft:** *Entro venerdì avrò finito la relazione.*\n- **Vorzeitigkeit nach quando, appena, dopo che:** *Quando avrò finito, ti chiamerò.* (Wenn ich fertig bin …)\n- **Vermutung über Vergangenes:** *—Non risponde. —Si sarà addormentato.* (er ist wohl eingeschlafen)",
     },
     {
-      heading: 'Condicional perfecto: habría + Partizip',
-      body: '- **Irreale Folge in der Vergangenheit:** *Si hubieras venido, te habrías divertido.*\n- **Vermutung über weiter zurückliegende Vergangenheit** (≈ Pluscuamperfecto): *Cuando llegué, ya se habrían ido.*\n- **Vorwurf / Bedauern:** *Yo no lo habría hecho así.* · *Me habría gustado verte.*\n\nVermutungs-Schema: Präsens → **Futuro** (estará) · Perfecto → **Futuro perfecto** (habrá estado) · Indefinido/Imperfecto → **Condicional** (estaría) · Pluscuamperfecto → **Condicional perfecto** (habría estado).',
+      heading: 'Condizionale passato: avrei / sarei + Partizip',
+      body: "- **Irreale Folge in der Vergangenheit:** *Se fossi venuto, ti saresti divertito.*\n- **Zukunft in der Vergangenheit:** Anders als im Deutschen („er sagte, er würde kommen“) steht der Condizionale **passato**: *Ha detto che **sarebbe venuto**.*\n- **Nicht erfüllter Wunsch, Vorwurf, Bedauern:** *Io non l'avrei fatto così.* · *Mi sarebbe piaciuto vederti.*\n\nMit **essere** gleicht sich das Partizip an: *Saremmo partiti prima.* Reflexive Verben und *piacere* bilden die Zeit immer mit *essere*.",
       examples: [
-        { it: 'Dentro de un año habremos ahorrado lo suficiente.', de: 'In einem Jahr werden wir genug gespart haben.' },
-        { it: 'Habrá perdido el tren.', de: 'Er hat wohl den Zug verpasst.' },
-        { it: 'Me habría encantado conocerla.', de: 'Ich hätte sie sehr gern kennengelernt.' },
+        { it: 'Tra un anno avremo risparmiato abbastanza.', de: 'In einem Jahr werden wir genug gespart haben.' },
+        { it: 'Avrà perso il treno.', de: 'Er hat wohl den Zug verpasst.' },
+        { it: 'Mi sarebbe piaciuto molto conoscerla.', de: 'Ich hätte sie sehr gern kennengelernt.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-fp-1', 'A las diez ya ___ ___ (cenar, nosotros).', [['habremos'], ['cenado']]),
-    gap('g-b2-fp-2', 'Ana no ha venido; se ___ ___ (olvidar). (Vermutung)', [['habrá'], ['olvidado']]),
-    gap('g-b2-fp-3', 'Si me hubieras avisado, te ___ ___ (esperar, yo).', [['habría', 'hubiera'], ['esperado']]),
-    gap('g-b2-fp-4', 'Me ___ ___ (gustar) ir, pero estaba enfermo.', [['habría', 'hubiera'], ['gustado']]),
-    ch('g-b2-fp-5', '„Er war wohl schon gegangen.“', ['Ya se habrá ido.', 'Ya se habría ido.', 'Ya se iría.', 'Ya se va.'], 1),
-    tr('g-b2-fp-6', 'Bis Juni werde ich mein Studium abgeschlossen haben.', ['Para junio habré terminado la carrera', 'Para junio habré terminado mis estudios', 'En junio habré terminado la carrera']),
+    gap('g-b2-fp-1', 'Alle dieci ___ già ___ (cenare, noi).', [['avremo'], ['cenato']]),
+    gap('g-b2-fp-2', 'Anna non è venuta; se ne ___ ___ (dimenticare). (Vermutung)', [['sarà'], ['dimenticata']]),
+    gap('g-b2-fp-3', 'Se mi avessi avvisato, ti ___ ___ (aspettare, io).', [['avrei'], ['aspettato', 'aspettata']]),
+    gap('g-b2-fp-4', 'Mi ___ ___ (piacere) andarci, ma ero malato.', [['sarebbe'], ['piaciuto']]),
+    ch('g-b2-fp-5', '„Er hat gesagt, dass er am nächsten Tag kommen würde.“', ['Ha detto che verrà il giorno dopo.', 'Ha detto che sarebbe venuto il giorno dopo.', 'Ha detto che venisse il giorno dopo.', 'Ha detto che sarà venuto il giorno dopo.'], 1, 'Zukunft in der Vergangenheit → Condizionale passato'),
+    tr('g-b2-fp-6', 'Bis Juni werde ich mein Studium abgeschlossen haben.', ["Entro giugno avrò finito l'università", 'Entro giugno avrò finito gli studi', 'Entro giugno avrò terminato gli studi', 'Entro giugno avrò concluso gli studi', "Entro giugno avrò terminato l'università", 'Entro giugno mi sarò laureato', 'Entro giugno mi sarò laureata', 'Per giugno avrò finito gli studi']),
   ],
 };
 
@@ -165,82 +165,82 @@ export const conectoresB2: GrammarTopic = {
   sections: [
     {
       heading: 'Nach Funktion',
-      body: '- **Einleiten:** en primer lugar, para empezar, cabe destacar que, en cuanto a, con respecto a\n- **Ergänzen:** además, asimismo, también, es más, por otra parte, incluso\n- **Gegensatz:** sin embargo, no obstante, en cambio, por el contrario, aun así, ahora bien\n- **Konzession:** aunque, a pesar de (que), si bien, pese a (que)\n- **Grund:** ya que, puesto que, dado que, debido a (que), a causa de\n- **Folge:** por (lo) tanto, por consiguiente, así pues, de ahí que (+ Subj.), en consecuencia\n- **Beispiel / Präzisierung:** por ejemplo, es decir, o sea, en otras palabras, concretamente\n- **Abschluss:** en conclusión, en resumen, para terminar, en definitiva, por último',
+      body: "- **Einleiten:** in primo luogo, innanzitutto, per cominciare, va detto che, per quanto riguarda, quanto a, riguardo a\n- **Ergänzen:** inoltre, anche, per di più, anzi, d'altra parte, perfino\n- **Gegensatz:** tuttavia, però, invece, al contrario, eppure, ciononostante, mentre\n- **Konzession:** anche se, benché, sebbene, nonostante, malgrado\n- **Grund:** dato che, poiché, visto che, siccome, a causa di, per via di\n- **Folge:** quindi, perciò, pertanto, dunque, di conseguenza, per questo\n- **Beispiel / Präzisierung:** per esempio, cioè, vale a dire, ossia, in altre parole, in particolare\n- **Abschluss:** in conclusione, insomma, in sintesi, per concludere, in definitiva, infine",
     },
     {
       heading: 'Achtung',
-      body: '- *de ahí que* verlangt **Subjuntivo**: *Hay mucho paro; de ahí que tantos jóvenes emigren.*\n- *ya que / puesto que* stehen oft am Satzanfang (wie *como*), *porque* nicht.\n- *sin embargo* / *no obstante* zwischen Satzzeichen: *…; sin embargo, …*',
+      body: "- *benché / sebbene / nonostante* verlangen den **Congiuntivo**, *anche se* den **Indikativ**: *Sebbene **sia** caro, lo compro.* · *Anche se **è** caro, lo compro.*\n- *siccome* steht nur **vor** dem Hauptsatz, *dato che / poiché / visto che* vorne oder hinten, kausales *perché* normalerweise dahinter.\n- *infatti* begründet oder bestätigt („nämlich“, „tatsächlich“), *invece* stellt gegenüber („dagegen“, „stattdessen“).\n- *tuttavia* / *però* zwischen Satzzeichen: *…; tuttavia, …*",
       examples: [
-        { it: 'El proyecto es caro; no obstante, merece la pena.', de: 'Das Projekt ist teuer; dennoch lohnt es sich.' },
-        { it: 'Dado que no hubo quórum, se aplazó la votación.', de: 'Da keine Beschlussfähigkeit bestand, wurde die Abstimmung vertagt.' },
+        { it: 'Il progetto è costoso; tuttavia, ne vale la pena.', de: 'Das Projekt ist teuer; dennoch lohnt es sich.' },
+        { it: 'Dato che mancava il numero legale, la votazione è stata rinviata.', de: 'Da keine Beschlussfähigkeit bestand, wurde die Abstimmung vertagt.' },
       ],
     },
   ],
   exercises: [
-    ch('g-b2-cn-1', 'Es un buen candidato; ___, le falta experiencia.', ['por lo tanto', 'sin embargo', 'ya que', 'además'], 1),
-    ch('g-b2-cn-2', '___ no hay presupuesto, cancelaremos el viaje.', ['Puesto que', 'No obstante', 'Es decir', 'En cambio'], 0),
-    gap('g-b2-cn-3', 'Los precios han subido; de ahí que la gente ___ (consumir) menos.', [['consuma']]),
-    ch('g-b2-cn-4', 'Welcher Konnektor leitet eine Schlussfolgerung ein?', ['asimismo', 'por consiguiente', 'si bien', 'en cuanto a'], 1),
-    mt('g-b2-cn-5', 'Ordne Funktion und Konnektor zu.', [['Ergänzung', 'asimismo'], ['Gegensatz', 'en cambio'], ['Grund', 'dado que'], ['Abschluss', 'en definitiva']]),
-    tr('g-b2-cn-6', 'Mit anderen Worten: Wir brauchen mehr Zeit.', ['En otras palabras, necesitamos más tiempo', 'Es decir, necesitamos más tiempo', 'O sea, necesitamos más tiempo']),
+    ch('g-b2-cn-1', "È un buon candidato; ___, gli manca l'esperienza.", ['pertanto', 'tuttavia', 'visto che', 'cioè'], 1),
+    ch('g-b2-cn-2', '___ non ci sono soldi, annulleremo il viaggio.', ['Visto che', 'Ciononostante', 'Vale a dire', 'Invece'], 0),
+    gap('g-b2-cn-3', 'Sebbene i prezzi ___ (essere) alti, la gente continua a comprare.', [['siano']], 'sebbene + Congiuntivo'),
+    ch('g-b2-cn-4', 'Welcher Konnektor leitet eine Schlussfolgerung ein?', ['inoltre', 'di conseguenza', 'benché', 'quanto a'], 1),
+    mt('g-b2-cn-5', 'Ordne Funktion und Konnektor zu.', [['Ergänzung', 'inoltre'], ['Gegensatz', 'invece'], ['Grund', 'dato che'], ['Abschluss', 'in conclusione']]),
+    tr('g-b2-cn-6', 'Mit anderen Worten: Wir brauchen mehr Zeit.', ['In altre parole, abbiamo bisogno di più tempo', 'In altre parole, ci serve più tempo', 'In altri termini, abbiamo bisogno di più tempo', 'In altri termini, ci serve più tempo', 'Cioè, abbiamo bisogno di più tempo', 'Vale a dire, abbiamo bisogno di più tempo']),
   ],
 };
 
 export const serEstarAv: GrammarTopic = {
-  id: 'b2-aggettivi-posizione', level: 'B2', title: 'ser/estar mit Adjektiven – Bedeutungswechsel',
-  summary: 'Viele Adjektive ändern mit ser oder estar ihre Bedeutung – und manche Ausdrücke gibt es nur mit einem der beiden.',
-  related: ['a2-essere-stare-avere', 'b2-verbi-cambiamento'],
+  id: 'b2-aggettivi-posizione', level: 'B2', title: 'Adjektive: Stellung und Bedeutungswechsel',
+  summary: 'Die meisten Adjektive stehen hinter dem Nomen. Einige können davor stehen – und bedeuten dann etwas anderes: un grande uomo ist nicht un uomo grande.',
+  related: ['a2-comparativi', 'b2-verbi-cambiamento'],
   sections: [
     {
       heading: 'Bedeutungswechsel',
-      body: 'Faustregel: **ser** = Wesen, Eigenschaft · **estar** = Zustand, Ergebnis, subjektiver Eindruck.',
-      table: { head: ['Adjektiv', 'mit ser', 'mit estar'], rows: [
-        ['listo', 'klug', 'fertig, bereit'], ['malo', 'schlecht, böse', 'krank'], ['bueno', 'gut (Qualität)', 'lecker / attraktiv (ugs.)'], ['rico', 'reich', 'lecker'],
-        ['aburrido', 'langweilig', 'gelangweilt'], ['atento', 'aufmerksam, höflich', 'aufmerksam (gerade)'], ['despierto', 'aufgeweckt', 'wach'], ['vivo', 'lebhaft, schlau', 'lebendig'],
-        ['orgulloso', 'hochmütig', 'stolz (auf etwas)'], ['verde', 'grün', 'unreif'], ['delicado', 'heikel, empfindlich', 'gesundheitlich angeschlagen'], ['negro', 'schwarz', 'wütend (ugs.)'],
+      body: 'Faustregel: **hinter** dem Nomen = wörtlich, unterscheidend, betont · **vor** dem Nomen = übertragen, wertend, selbstverständlich.',
+      table: { head: ['Adjektiv', 'vor dem Nomen', 'hinter dem Nomen'], rows: [
+        ['grande', 'bedeutend: un grande uomo', 'groß (Körper): un uomo grande'], ['vecchio', 'langjährig: un vecchio amico', 'alt an Jahren: un amico vecchio'], ['povero', 'bedauernswert: un pover\'uomo', 'mittellos: un uomo povero'], ['caro', 'lieb: un caro amico', 'teuer: un vestito caro'],
+        ['diverso', 'mehrere (Pl.): diversi libri', 'verschieden: libri diversi'], ['certo', 'gewisse: certe notizie', 'sicher: notizie certe'], ['nuovo', 'neu, weiterer: una nuova macchina', 'fabrikneu: una macchina nuova'], ['unico', 'einzig: l\'unico libro', 'einzigartig: un libro unico'],
+        ['semplice', 'bloß: un semplice impiegato', 'schlicht: un impiegato semplice'], ['solo', 'einzig: una sola persona', 'allein: una persona sola'], ['numeroso', 'zahlreiche: numerose famiglie', 'kinderreich: famiglie numerose'], ['vero', 'echt, richtig: un vero amico', 'wahr: una storia vera'],
       ] },
     },
     {
-      heading: 'Feste Verbindungen',
-      body: '- **ser:** ser consciente de, ser capaz de, ser de + Material/Herkunft, ser + Ereignis-Ort (*La fiesta es en mi casa*)\n- **estar:** estar de acuerdo, estar de vacaciones, estar de buen/mal humor, estar a punto de, estar por + Inf. (kurz davor sein), estar harto de, estar hecho polvo\n- **estar + Partizip** = Ergebnis (*está roto*), **ser + Partizip** = Passiv (*fue roto*)',
+      heading: 'Feste Regeln und Kurzformen',
+      body: "- **Immer hinten:** Farben, Nationalität, Form, Material, Partizipien, Adjektive mit *molto* o. Ä.: *una giacca rossa, il cinema italiano, un tavolo rotondo, una casa molto bella*\n- **Meist vorn** (kurz, wertend): *bello, brutto, buono, bravo, lungo* … – betont auch hinten.\n- **bello** vor dem Nomen wie *quello*: *un bel libro, un bell'albero, un bello specchio, bei libri, begli occhi*\n- **buono** vor dem Nomen wie *un*: *un buon amico, un buono studente, una buona idea, una buon'amica*\n- **grande** wird vor Konsonant gern zu **gran**: *un gran caldo, una gran confusione*; vor Vokal auch *grand'*: *un grand'uomo*",
       examples: [
-        { it: 'Este niño es muy listo, pero todavía no está listo para el examen.', de: 'Dieses Kind ist sehr klug, aber noch nicht bereit für die Prüfung.' },
-        { it: 'Las fresas todavía están verdes.', de: 'Die Erdbeeren sind noch unreif.' },
+        { it: 'Garibaldi fu un grande uomo, ma non un uomo grande.', de: 'Garibaldi war ein bedeutender Mann, aber kein großer Mann.' },
+        { it: "L'ho letto in diversi libri.", de: 'Ich habe es in mehreren Büchern gelesen.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-se-1', '¿___ (vosotros) listos? Nos vamos en cinco minutos. (fertig)', [['Estáis']]),
-    gap('g-b2-se-2', 'La película ___ aburridísima; todos ___ aburridos.', [['era', 'es', 'fue'], ['estaban', 'están', 'estábamos']]),
-    gap('g-b2-se-3', 'No fue a trabajar porque ___ malo. (krank)', [['estaba', 'está']]),
-    gap('g-b2-se-4', 'Esta paella ___ riquísima.', [['está']]),
-    ch('g-b2-se-5', '„Er ist sich des Problems bewusst.“', ['Está consciente del problema.', 'Es consciente del problema.', 'Hay consciente del problema.', 'Tiene consciente del problema.'], 1),
-    ch('g-b2-se-6', 'La conferencia ___ en el aula 3.', ['está', 'es', 'hay', 'tiene'], 1, 'Ereignis-Ort → ser'),
-    tr('g-b2-se-7', 'Ich habe es satt zu warten.', ['Estoy harto de esperar', 'Estoy harta de esperar']),
+    gap('g-b2-se-1', 'Ho una sorella con due ___ (bello) occhi verdi.', [['begli']], 'wie quegli occhi'),
+    gap('g-b2-se-2', 'Paolo è un ___ (buono) amico e anche un ___ (buono) studente.', [['buon'], ['buono']], 'buono verhält sich wie un / uno'),
+    gap('g-b2-se-3', 'Io e Carla andavamo a scuola insieme: è una ___ amica. (langjährig)', [['vecchia']]),
+    gap('g-b2-se-4', "Che ___ (bello) albero! L'avete piantato voi?", [["bell'"]], 'wie quell\'albero'),
+    ch('g-b2-se-5', '„Leonardo war ein bedeutender Mann.“', ['Leonardo era un uomo grande.', 'Leonardo era un grande uomo.', 'Leonardo era un uomo grosso.', 'Leonardo era un uomo alto.'], 1),
+    ch('g-b2-se-6', "Ho visto quel film ___.", ['diverse volte', 'volte diverse', 'diverso volte', 'volte diverso'], 0, 'diverso vor dem Nomen = mehrere → „mehrmals“'),
+    tr('g-b2-se-7', 'Ich habe ein teures Kleid gekauft.', ['Ho comprato un vestito caro', 'Mi sono comprata un vestito caro', 'Ho comprato un abito caro', 'Mi sono comprato un vestito caro', 'Ho comprato un vestito costoso', 'Ho comprato un abito costoso']),
   ],
 };
 
 export const cambio: GrammarTopic = {
-  id: 'b2-verbi-cambiamento', level: 'B2', title: 'Verben der Veränderung: ponerse, volverse, hacerse, quedarse, convertirse',
-  summary: 'Das deutsche „werden“ hat im Spanischen viele Entsprechungen – je nach Dauer, Absicht und Art der Veränderung.',
+  id: 'b2-verbi-cambiamento', level: 'B2', title: 'Verben der Veränderung: diventare, farsi, rendere, rimanere, trasformarsi',
+  summary: 'Das deutsche „werden“ hat im Italienischen viele Entsprechungen – je nach Art der Veränderung und danach, wer sie auslöst.',
   related: ['b2-aggettivi-posizione'],
   sections: [
     {
       heading: 'Die Verben',
-      body: '- **ponerse + Adjektiv**: plötzliche, vorübergehende Veränderung (Stimmung, Aussehen): *Se puso rojo / nervioso / triste.*\n- **volverse + Adjektiv**: tiefgreifende, oft negative Charakteränderung: *Se ha vuelto muy egoísta.*\n- **hacerse + Nomen/Adjektiv**: bewusst, durch eigene Anstrengung oder schrittweise: *Se hizo médico / rico / famoso. · Se hace tarde.*\n- **llegar a ser**: nach langem Weg: *Llegó a ser presidente.*\n- **convertirse en + Nomen**: Umwandlung: *La ciudad se convirtió en un centro turístico.*\n- **quedarse + Adjektiv**: Ergebnis eines Ereignisses (oft Verlust): *Se quedó ciego / viudo / sin trabajo / sorprendido.*',
+      body: "- **diventare + Adjektiv/Nomen**: das Allroundverb, mit *essere*: *È diventato rosso / famoso / medico.*\n- **farsi + Adjektiv**: allmählich, oft Tageszeit, Wetter, Lage: *Si fa tardi. · Si è fatto buio. · La situazione si fa seria.* Mit Beruf/Stand: *farsi prete* (Priester werden)\n- **rendere + Objekt + Adjektiv**: jemanden/etwas **zu etwas machen**: *La notizia mi ha reso felice.* (nicht: *diventare* – das hat kein Objekt)\n- **trasformarsi in / trasformare in + Nomen**: Umwandlung: *La città si è trasformata in un centro turistico.*\n- **rimanere / restare + Adjektiv**: Ergebnis eines Ereignisses (oft Verlust oder Überraschung): *È rimasto cieco / vedovo / senza lavoro / sorpreso.*\n- **ridursi a / ridursi male**: Verschlechterung: *Si è ridotto a chiedere soldi a tutti.*\n- **Eigene Verben:** *arrossire* (rot werden), *impallidire* (blass), *invecchiare* (alt), *ingrassare* (dick), *dimagrire* (dünn), *impazzire* (verrückt), *arrabbiarsi* (wütend), *ammalarsi* (krank), *guarire* (gesund)",
       examples: [
-        { it: 'Cuando oyó la noticia, se puso pálido.', de: 'Als er die Nachricht hörte, wurde er blass.' },
-        { it: 'Con los años se ha vuelto más tranquilo.', de: 'Mit den Jahren ist er ruhiger geworden.' },
-        { it: 'Se quedó sin palabras.', de: 'Ihr fehlten die Worte.' },
+        { it: 'Quando ha sentito la notizia, è impallidito.', de: 'Als er die Nachricht hörte, wurde er blass.' },
+        { it: 'Con gli anni è diventato più tranquillo.', de: 'Mit den Jahren ist er ruhiger geworden.' },
+        { it: 'È rimasta senza parole.', de: 'Ihr fehlten die Worte.' },
       ],
     },
   ],
   exercises: [
-    gap('g-b2-vc-1', 'Cuando la vio, se ___ (poner, él) muy nervioso.', [['puso']]),
-    gap('g-b2-vc-2', 'Después de tantos años de esfuerzo, se ___ (hacer) abogada.', [['hizo']]),
-    gap('g-b2-vc-3', 'El pueblo se ___ (convertir) en un destino de moda.', [['convirtió', 'ha convertido']]),
-    gap('g-b2-vc-4', 'Tras el accidente se ___ (quedar) sin trabajo.', [['quedó']]),
-    ch('g-b2-vc-5', '„Seit er berühmt ist, ist er arrogant geworden.“', ['Desde que es famoso, se ha puesto arrogante.', 'Desde que es famoso, se ha vuelto arrogante.', 'Desde que es famoso, se ha quedado arrogante.', 'Desde que es famoso, ha convertido arrogante.'], 1),
-    tr('g-b2-vc-6', 'Es wird spät.', ['Se hace tarde', 'Se está haciendo tarde']),
+    gap('g-b2-vc-1', "Quando l'ha vista, lui è ___ (diventare) molto nervoso.", [['diventato']]),
+    gap('g-b2-vc-2', 'Dopo tanti anni di sacrifici, Giulia ___ ___ (diventare) avvocata.', [['è'], ['diventata']]),
+    gap('g-b2-vc-3', 'Il paese si è ___ (trasformare) in una meta alla moda.', [['trasformato']]),
+    gap('g-b2-vc-4', "Dopo l'incidente è ___ (rimanere, lui) senza lavoro.", [['rimasto']]),
+    ch('g-b2-vc-5', '„Der Erfolg hat ihn arrogant gemacht.“', ["Il successo l'ha diventato arrogante.", "Il successo l'ha reso arrogante.", "Il successo l'ha rimasto arrogante.", "Il successo si è fatto arrogante."], 1, 'jemanden + Adjektiv + machen → rendere'),
+    tr('g-b2-vc-6', 'Es wird spät.', ['Si fa tardi', 'Si sta facendo tardi']),
   ],
 };

@@ -72,7 +72,7 @@ const slipsFor = (input: string, answers: string[], _st?: unknown): Slip[] => {
   const iss = styleIssues(input, answers);
   const cand = cands.find((x) => norm(x, false) === norm(input, false));
   if (cand && iss.includes('case')) out.push({ wrote: input.trim(), correct: cand, note: tr('Groß-/Kleinschreibung') });
-  if (cand && iss.includes('punct')) out.push({ wrote: input.trim(), correct: cand, note: tr('Satzzeichen (¿ ¡ ? !)') });
+  if (cand && iss.includes('punct')) out.push({ wrote: input.trim(), correct: cand, note: tr('Satzzeichen (? ! .)') });
   return out;
 };
 
@@ -284,7 +284,7 @@ function Translate({ ex, locked, onSubmit }: { ex: Extract<Exercise, { type: 'tr
   const check = () => onSubmit(checkText(v, ex.answers, strict), shownAnswer(ex.answers), ex.direction === 'de-it' ? slipsFor(v, ex.answers, st) : []);
   return (
     <>
-      <h3 className="prompt">{ex.direction === 'de-it' ? t('Übersetze ins Spanische') : t('Übersetze ins Deutsche')}</h3>
+      <h3 className="prompt">{ex.direction === 'de-it' ? t('Übersetze ins Italienische') : t('Übersetze ins Deutsche')}</h3>
       <p className="source">{ex.prompt}</p>
       {ex.direction === 'it-de' && <SrcSpeak text={ex.prompt} />}
       <div className="inrow">
@@ -317,7 +317,7 @@ function AccentBar() {
   };
   return (
     <div className="accents" aria-label={t('Sonderzeichen')}>
-      {['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'].map((c) => (
+      {['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => (
         <button key={c} type="button" className="chip" {...keepFocus(() => insert(c))}>{c}</button>
       ))}
     </div>

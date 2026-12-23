@@ -24,7 +24,7 @@ export function LookupPanel({ grammarIds = [], onClose }: { grammarIds?: string[
         <b>📖 {t('Grammatik')}</b>
         <button className="icon-btn" onClick={onClose} aria-label={t('Schließen')}>✕</button>
       </div>
-      <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Nachschlagen: z. B. subjuntivo, por para, tener …')} />
+      <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Nachschlagen: z. B. congiuntivo, di da, andare …')} />
       {q ? (
         <div className="lk-hits">
           {hits.length === 0 && <p className="muted">{t('Nichts gefunden.')}</p>}

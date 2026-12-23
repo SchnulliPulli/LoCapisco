@@ -2,8 +2,8 @@
  * Importiert eine Kurs-Vokabelliste (Textexport) nach src/content/vocab/<out>.json
  * Aufruf: npx tsx scripts/import-vocab.ts <Vokabeln.txt> <ausgabe-name> [level]
  *
- * Format der Quelle: abwechselnd „U<n> <spanisch>“ / „<deutsch>“; Seitenfüße wie
- * „ELE.O_A1_U1_Persönliche Daten 2“ benennen das Thema der soeben beendeten Seite.
+ * Format der Quelle: abwechselnd „U<n> <italienisch>“ / „<deutsch>“; Seitenfüße wie
+ * „KURS_A1_U1_Persönliche Daten 2“ benennen das Thema der soeben beendeten Seite.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -12,13 +12,13 @@ if (!src) { console.error('Usage: import-vocab.ts <datei> [name] [level]'); proc
 
 interface Raw { unit: number; it: string[]; de: string[]; topic?: string }
 const lines = readFileSync(src, 'utf8').split(/\r?\n/).map((l) => l.trim());
-const footer = /^ELE\.O_[A-Z0-9]+_U(\d+)_(.+?)\s*\d*\s*$/;
+const footer = /^[A-Z.]+_[A-Z0-9]+_U(\d+)_(.+?)\s*\d*\s*$/;
 const header = /^U(\d+)_(.+?)\s*\d*\s*$/; // erste Zeile der Datei
 const unitLine = /^U(\d+)\s+(.*)$/;
 
 const items: Raw[] = [];
 let cur: Raw | null = null;
-let lead = true; // Anfang der Datei: Einträge ohne U-Präfix, abwechselnd es/de
+let lead = true; // Anfang der Datei: Einträge ohne U-Präfix, abwechselnd it/de
 let leadUnit = 1;
 let leadToggle = 0;
 
@@ -45,18 +45,15 @@ for (const line of lines) {
   }
   cur?.de.push(line);
 }
-// Die ersten Einträge ohne Präfix: Thema aus Position (bis „zumo“ = Essen und trinken)
-const zumo = items.findIndex((i) => i.it[0] === 'zumo');
-items.slice(0, zumo + 1).forEach((i) => (i.topic = 'Essen und trinken'));
 
 // Mehrzeilige Einträge normalisieren
 const norm = items.map((i) => {
   let ita = i.it.join(' '); let de = i.de.slice();
-  if (de.length >= 2 && de[0].startsWith('(')) { ita += ' ' + de.shift(); } // Fortsetzung der es-Zeile
+  if (de.length >= 2 && de[0].startsWith('(')) { ita += ' ' + de.shift(); } // Fortsetzung der it-Zeile
   return { unit: i.unit, topic: i.topic ?? 'Verschiedenes', it: ita.replace(/\s+/g, ' ').trim(), de: de.join(' / ').replace(/\s+/g, ' ').trim() };
 }).filter((i) => i.it && i.de);
 
-// Duplikate (gleiches es+de) zusammenführen, Einheiten sammeln
+// Duplikate (gleiches it+de) zusammenführen, Einheiten sammeln
 const map = new Map<string, { it: string; de: string; units: number[]; topic: string }>();
 for (const i of norm) {
   const k = (i.it + '|' + i.de).toLowerCase();

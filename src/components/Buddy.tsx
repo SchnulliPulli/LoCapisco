@@ -86,7 +86,7 @@ export function JokeBubble({ size = 118, onClose }: { size?: number; onClose?: (
           {joke.note && <p className="b-note">💡 {joke.note}</p>}
         </>}
         <div className="b-actions">
-          {stage === 'setup' && <button type="button" className="b-btn hot" onClick={reveal}>🥁 ¿Y…?</button>}
+          {stage === 'setup' && <button type="button" className="b-btn hot" onClick={reveal}>🥁 E poi…?</button>}
           <button type="button" className="b-btn" onClick={() => buddySay(stage === 'punch' ? `${joke.setup} ${joke.punch}` : joke.setup, settings)} aria-label={tr('Vorlesen')}>🔊</button>
           <button type="button" className={`b-btn ${de ? 'on' : ''}`} onClick={() => setDe(!de)}>DE</button>
           {stage === 'punch' && <button type="button" className="b-btn" onClick={() => setJoke(randomJoke(settings.jokes))}>{tr('😂 Noch einer!')}</button>}

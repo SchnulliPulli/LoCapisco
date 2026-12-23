@@ -5,13 +5,13 @@ import { useT } from '../store';
 
 const EMOJI: Record<ImmTheme, string[]> = {
   grammar: ['✏️', '📖', '🧩', '💡', '✨', '🔤'],
-  vocab: ['🃏', '🍊', '🌮', '🧠', '⭐', '🎈'],
+  vocab: ['🃏', '🍋', '🍕', '🧠', '⭐', '🎈'],
   verbs: ['🔁', '⚡', '🔥', '🎯', '🧩', '✨'],
   game: ['🎮', '🕹️', '🏆', '⭐', '🎲', '🎉'],
   listen: ['🎧', '🎵', '🔊', '🎶', '👂', '✨'],
   read: ['📰', '📚', '🔖', '☕', '🗺️', '✨'],
   speak: ['🎤', '💬', '🗣️', '🎶', '⭐', '✨'],
-  general: ['⭐', '🌟', '🐾', '🌮', '🎈', '✨'],
+  general: ['⭐', '🌟', '🐾', '🍝', '🎈', '✨'],
 };
 
 /** Weich schwebende Emojis hinter den Aufgaben (nur im „verspielten“ Stil) */

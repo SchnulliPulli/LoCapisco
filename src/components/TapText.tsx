@@ -7,7 +7,7 @@ import { SpeakButton } from './SpeakButton';
 const WORD = /([A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*)/;
 
 /**
- * Spanischer Text, dessen Wörter man antippen kann: zeigt sofort Übersetzung, Grundform und Zeit.
+ * Italienischer Text, dessen Wörter man antippen kann: zeigt sofort Übersetzung, Grundform und Zeit.
  * Nur für Texte außerhalb von Aufgaben (Gina, Lesen, Beispielsätze). `*wort*` wird fett gesetzt, `gloss` = eigenes Glossar.
  */
 export function TapText({ text, gloss, onOpenChange }: { text: string; gloss?: Record<string, string>; onOpenChange?: (open: boolean) => void }) {

@@ -8,7 +8,7 @@ import { actions, useProgress } from '../store';
 
 const Todo = ({ v, label }: { v: string; label: string }) => (v ? <>{v}</> : <span className="todo">[{label} – bitte ergänzen]</span>);
 
-/** Zeigt, welche spanischen Stimmen dieser Browser hat und ob sie lokal laufen */
+/** Zeigt, welche italienischen Stimmen dieser Browser hat und ob sie lokal laufen */
 function VoiceList() {
   const [voices, setVoices] = useState(italianVoices());
   useEffect(() => {
@@ -18,7 +18,7 @@ function VoiceList() {
     return () => window.speechSynthesis.removeEventListener('voiceschanged', f);
   }, []);
   if (!ttsSupported()) return <p className="muted small">Dein Browser bietet keine Sprachausgabe an.</p>;
-  if (!voices.length) return <p className="muted small">Dein Browser meldet (noch) keine spanische Stimme.</p>;
+  if (!voices.length) return <p className="muted small">Dein Browser meldet (noch) keine italienische Stimme.</p>;
   return (
     <ul className="small">{voices.map((v) => <li key={v.voiceURI}>{v.name} ({v.lang}) – {v.localService ? '✓ läuft auf deinem Gerät' : '☁︎ Online-Stimme: Text wird an den Anbieter übertragen'}</li>)}</ul>
   );
@@ -81,8 +81,8 @@ export default function Privacy() {
 
       </details>
       <details className="fold"><summary><h2>5. Sprachausgabe & Lernpartnerin Gina 🔊</h2></summary>
-      <p>Vorlesen und Ginas Stimme nutzen die Sprachausgabe deines Browsers bzw. Betriebssystems. Viele Stimmen laufen vollständig auf deinem Gerät. Manche Browser bieten zusätzlich <b>Online-Stimmen</b> an (z. B. „Google español“ in Chrome oder „Online (Natural)“-Stimmen in Edge); dabei wird der vorzulesende Text an den Anbieter übertragen. Das sind in der Regel nur Lerninhalte – falls du deinen Namen eingetragen hast, kann aber auch Ginas Begrüßung mit deinem Namen dabei sein.</p>
-      <p>Mit der Einstellung <b>„Nur Stimmen auf dem Gerät“</b> verwendet die App ausschließlich lokale Stimmen; gibt es keine, bleibt sie stumm. Diese spanischen Stimmen meldet dein Browser:</p>
+      <p>Vorlesen und Ginas Stimme nutzen die Sprachausgabe deines Browsers bzw. Betriebssystems. Viele Stimmen laufen vollständig auf deinem Gerät. Manche Browser bieten zusätzlich <b>Online-Stimmen</b> an (z. B. „Google italiano“ in Chrome oder „Online (Natural)“-Stimmen in Edge); dabei wird der vorzulesende Text an den Anbieter übertragen. Das sind in der Regel nur Lerninhalte – falls du deinen Namen eingetragen hast, kann aber auch Ginas Begrüßung mit deinem Namen dabei sein.</p>
+      <p>Mit der Einstellung <b>„Nur Stimmen auf dem Gerät“</b> verwendet die App ausschließlich lokale Stimmen; gibt es keine, bleibt sie stumm. Diese italienischen Stimmen meldet dein Browser:</p>
       <VoiceList />
       <p>Ginas 3D-Figur, Töne und Animationen werden komplett in deinem Browser berechnet.</p>
 

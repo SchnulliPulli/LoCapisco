@@ -1,12 +1,12 @@
 import type { Settings } from '../types';
 import { genderForms } from './quiz';
 
-/** „el/la casero/-a“ → „el casero. la casera“ */
-export const spokenForms = (s: string) => { const f = genderForms(s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); return f ? (f.length > 2 ? f.slice(1, 3) : f).join('. ') : s; };
+/** „il/la collega“ → „il collega. la collega“, „rosso/-a“ → „rosso. rossa“ */
+export const spokenForms = (s: string) => { const f = genderForms(s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); return f ? f.slice(0, 2).join('. ') : s; };
 
-/** Entfernt Lernhinweise („(e>ie)“, „, -a“, „, el“) für die Sprachausgabe */
+/** Entfernt Lernhinweise („(-isco)“, „(f.)“) für die Sprachausgabe */
 export const ttsText = (s: string) =>
-  spokenForms(s).replace(/\([^)]*\)/g, ' ').replace(/,\s*-\w+/g, '').replace(/,\s*(el|la|los|las)\b/g, '').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
+  spokenForms(s).replace(/\([^)]*\)/g, ' ').replace(/\s*\/\s*/g, '. ').replace(/\s+/g, ' ').trim();
 
 /** Stimme wählen; mit `localOnly` nur Stimmen, die auf dem Gerät erzeugt werden (keine Übertragung). null = keine erlaubte Stimme. */
 let preferred = '';
@@ -19,7 +19,7 @@ export function pickVoice(lang: string, localOnly: boolean): SpeechSynthesisVoic
   if (pv) return pv;
   return voices.find((x) => x.lang.replace('_', '-') === lang && x.localService) ?? voices.find((x) => x.lang.replace('_', '-') === lang) ?? voices.find((x) => x.localService) ?? voices[0];
 }
-/** Spanische Stimmen mit Angabe, ob sie lokal laufen */
+/** Italienische Stimmen mit Angabe, ob sie lokal laufen */
 export const italianVoices = () => (ttsSupported() ? window.speechSynthesis.getVoices().filter((x) => x.lang.startsWith('it')) : []);
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 

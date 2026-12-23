@@ -81,7 +81,7 @@ export default function Translator() {
   const setModel = (m: AiModel) => { const c = { ...ai, model: m }; saveAi(c); setAi(c); };
   const swap = () => { const out = res?.translation ?? quick; if (out) { setText(out); setDir(to === 'it' ? 'it-de' : 'de-it'); } else setDir(from === 'it' ? 'de-it' : 'it-de'); };
   const main = res?.translation ?? quick;
-  const flag = (l: Lang) => (l === 'it' ? '🇪🇸 Español' : '🇩🇪 Deutsch');
+  const flag = (l: Lang) => (l === 'it' ? '🇮🇹 Italiano' : '🇩🇪 Deutsch');
 
   return (
     <>
@@ -97,15 +97,15 @@ export default function Translator() {
       </div>
 
       <div className="card tr-box">
-        <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === 'it' ? 'Escribe aquí…' : t('Text eingeben …')}
+        <textarea ref={ta} className="input" rows={4} value={text} placeholder={from === 'it' ? 'Scrivi qui…' : t('Text eingeben …')}
           lang={from} spellCheck autoCapitalize="sentences"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void go(); }} />
-        {from === 'it' && <div className="accents row">{['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
+        {from === 'it' && <div className="accents row">{['à', 'è', 'é', 'ì', 'ò', 'ù'].map((c) => <button key={c} type="button" className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => setText(text + c)}>{c}</button>)}</div>}
         <details className="tr-opts">
           <summary>{t('Ton, Region & Situation')}</summary>
-          <div className="tabs">{([['neutral', t('Neutral')], ['formal', t('Formell (usted)')], ['casual', t('Locker (tú)')]] as [Tone, string][]).map(([k, l]) => <button key={k} className={tone === k ? 'on' : ''} onClick={() => setTone(k)}>{l}</button>)}</div>
-          <div className="tabs">{([['it-IT', '🇪🇸 España'], ['es-MX', '🇲🇽 Latinoamérica'], ['es-AR', '🇦🇷 Río de la Plata']] as [Region, string][]).map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}</div>
+          <div className="tabs">{([['neutral', t('Neutral')], ['formal', t('Formell (Lei)')], ['casual', t('Locker (tu)')]] as [Tone, string][]).map(([k, l]) => <button key={k} className={tone === k ? 'on' : ''} onClick={() => setTone(k)}>{l}</button>)}</div>
+          <div className="tabs">{([['it-IT', '🇮🇹 Italia'], ['it-CH', '🇨🇭 Svizzera']] as [Region, string][]).map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} onClick={() => setRegion(k)}>{l}</button>)}</div>
           <input className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} placeholder={t('Situation, z. B. „E-Mail an die Vermieterin“ oder „Chat mit Freunden“')} />
         </details>
         <div className="row">
@@ -189,7 +189,7 @@ function AiDetails({ r, to }: { r: AiResult; to: Lang }) {
     <>
       {r.correction.corrected && (
         <div className="card tr-fix">
-          <p className="eyebrow">✍️ {t('Dein Spanisch – korrigiert')}</p>
+          <p className="eyebrow">✍️ {t('Dein Italienisch – korrigiert')}</p>
           <p className="tr-main" lang="it">{r.correction.corrected}</p>
           <ul>{r.correction.explanations.map((x, i) => <li key={i}>{x}</li>)}</ul>
         </div>

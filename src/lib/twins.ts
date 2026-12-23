@@ -3,8 +3,8 @@ import { VOCAB } from '../content/vocab';
 import type { ProgressState, SrsCard, VocabItem } from '../types';
 import { isDue } from './srs';
 
-const norm = (t: string) => t.toLowerCase().normalize('NFC').replace(/[¡!¿?.]/g, '').replace(/\s+/g, ' ').trim();
-/** gleiche spanische Form – darf in einer Runde nur einmal vorkommen */
+const norm = (t: string) => t.toLowerCase().normalize('NFC').replace(/[!?.]/g, '').replace(/\s+/g, ' ').trim();
+/** gleiche italienische Form – darf in einer Runde nur einmal vorkommen */
 export const itKey = (v: VocabItem) => norm(v.it);
 /** gleiches Wort mit gleicher Übersetzung – teilt sich den Lernstand */
 export const wordKey = (v: VocabItem) => `${norm(v.it)}|${norm(v.de)}`;

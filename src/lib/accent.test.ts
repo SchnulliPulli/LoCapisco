@@ -1,24 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { accentSlips, attach, pluralize, stressClass, syllables, withStressAt } from './accent';
+import { accentSlips, pluralize, stressClass, syllables, tildeReason } from './accent';
 
 describe('Akzent-Engine', () => {
-  it('Pronomen anhängen setzt die Tilde', () => {
-    const cases: [string[], string][] = [[['di', 'me', 'lo'], 'dímelo'], [['levanta', 'te'], 'levántate'], [['levantemos', 'nos'], 'levantémonos'], [['levantad', 'os'], 'levantaos'],
-      [['vestid', 'os'], 'vestíos'], [['levante', 'se'], 'levántese'], [['ve', 'te'], 'vete'], [['pon', 'lo'], 'ponlo'], [['diciendo', 'lo'], 'diciéndolo'], [['dé', 'me'], 'deme'], [['cuida', 'te'], 'cuídate'], [['compra', 'se', 'lo'], 'cómpraselo'], [['id', 'os'], 'idos']];
-    for (const [[f, ...p], r] of cases) expect(attach(f, ...p)).toBe(r);
-  });
-  it('Plural behält die Betonung', () => {
-    for (const [a, b] of [['canción', 'canciones'], ['joven', 'jóvenes'], ['lápiz', 'lápices'], ['crisis', 'crisis'], ['examen', 'exámenes'], ['carácter', 'caracteres'], ['inglés', 'ingleses'], ['país', 'países']]) expect(pluralize(a)).toBe(b);
+  it('Mehrzahl', () => {
+    for (const [a, b] of [['libro', 'libri'], ['amica', 'amiche'], ['amico', 'amici'], ['lago', 'laghi'], ['città', 'città'], ['bar', 'bar'], ['problema', 'problemi'], ['arancia', 'arance'], ['studio', 'studi'], ['uomo', 'uomini'], ['crisi', 'crisi'], ['psicologo', 'psicologi']]) expect(pluralize(a)).toBe(b);
   });
   it('Silben & Betonungsklassen', () => {
-    expect(syllables('teléfono').join('·')).toBe('te·lé·fo·no');
-    expect(syllables('aéreo').join('·')).toBe('a·é·re·o');
-    expect(syllables('guitarra').join('·')).toBe('gui·ta·rra');
-    expect(stressClass('árbol')).toBe('llana'); expect(stressClass('canción')).toBe('aguda'); expect(stressClass('música')).toBe('esdrújula');
-    expect(withStressAt('pais', 2)).toBe('país');
+    for (const [w, s] of [['spaghetti', 'spa·ghet·ti'], ['famiglia', 'fa·mi·glia'], ['acqua', 'ac·qua'], ['montagna', 'mon·ta·gna'], ['perché', 'per·ché'], ['maestro', 'ma·e·stro'], ['ciao', 'ciao']]) expect(syllables(w).join('·')).toBe(s);
+    expect(stressClass('città')).toBe('tronca'); expect(stressClass('casa')).toBe('piana'); expect(stressClass('più')).toBe('monosillabo');
   });
   it('erkennt reine Akzentfehler', () => {
-    expect(accentSlips('Esta en casa', 'Está en casa')).toEqual([{ wrote: 'esta', correct: 'está' }]);
-    expect(accentSlips('Está en casa', 'Está en casa')).toEqual([]);
+    expect(accentSlips('E tardi', 'È tardi')).toEqual([{ wrote: 'e', correct: 'è' }]);
+    expect(accentSlips("perche' no", 'perché no')).toEqual([{ wrote: "perche'", correct: 'perché' }]);
+    expect(accentSlips('È tardi', 'È tardi')).toEqual([]);
+  });
+  it('begründet den Akzent', () => {
+    expect(tildeReason('è')).toContain('è = ist'); expect(tildeReason("po'")).toContain('poco'); expect(tildeReason('perché')).toContain('é');
   });
 });

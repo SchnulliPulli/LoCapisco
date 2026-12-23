@@ -12,12 +12,12 @@ createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictM
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   const hadCtrl = !!navigator.serviceWorker.controller;
   let reloading = false;
-  const ita = () => (document.documentElement.lang || '').startsWith('it') || localStorage.getItem('locapisco:v1')?.includes('"uiLang":"es"');
+  const ita = () => (document.documentElement.lang || '').startsWith('it') || localStorage.getItem('locapisco:v1')?.includes('"uiLang":"it"');
   // Neue Version übernommen: kurzer Hinweis, dann einmal neu laden (nicht mitten in einer Übung/einem Spiel)
   const announce = () => {
     const box = document.createElement('div');
     box.className = 'upd-pop'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
-    box.innerHTML = `<span class="upd-ico" aria-hidden="true">✨</span><span><b>${ita() ? 'Nueva versión cargada' : 'Neue Version geladen'}</b><small>${ita() ? 'La app se recarga…' : 'Die App lädt kurz neu …'}</small></span>`;
+    box.innerHTML = `<span class="upd-ico" aria-hidden="true">✨</span><span><b>${ita() ? 'Nuova versione caricata' : 'Neue Version geladen'}</b><small>${ita() ? 'L’app si ricarica…' : 'Die App lädt kurz neu …'}</small></span>`;
     document.body.appendChild(box);
     window.setTimeout(() => location.reload(), 1600);
   };

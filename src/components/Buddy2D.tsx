@@ -3,11 +3,11 @@ import type { Mood } from './Buddy';
 
 export type BuddyKind = 'gina' | 'ajo' | 'pipo' | 'mochi' | 'bambu';
 export const BUDDY_KINDS: { id: BuddyKind; name: string; blurb: string }[] = [
-  { id: 'gina', name: 'Gina', blurb: 'Iberischer Luchs (3D)' },
+  { id: 'gina', name: 'Gina', blurb: 'Alpenluchs (3D)' },
   { id: 'ajo', name: 'Ajo', blurb: 'Kleiner Axolotl' },
   { id: 'pipo', name: 'Pipo', blurb: 'Flauschiges Küken' },
   { id: 'mochi', name: 'Mochi', blurb: 'Weiches Reiskuchen-Wesen' },
-  { id: 'bambu', name: 'Bambú', blurb: 'Pandababy' },
+  { id: 'bambu', name: 'Bambù', blurb: 'Pandababy' },
 ];
 
 const INK = '#3a2b2b';

@@ -10,7 +10,7 @@ import { stripAccents } from './normalize';
 import type { Lang } from './translate';
 
 const clean = (s: string) => s.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-const base = (s: string) => stripAccents(clean(s).toLowerCase()).replace(/,.*$/, '').replace(/^(el\/la|el|la|los|las) /, '').replace(/\/-a$|\/-as$/, '').trim();
+const base = (s: string) => stripAccents(clean(s).toLowerCase()).split(/ \/ /)[0].replace(/^(il\/la|lo\/la|i\/le|gli\/le) |^(il |lo |la |l'|i |gli |le )/, '').replace(/\/-[a-z]+/g, '').trim();
 const key = (s: string) => stripAccents(s.toLowerCase());
 
 export interface VerbHit { inf: string; de: string; tense: string; mood: string; person: string; irregular: boolean }
@@ -28,7 +28,7 @@ function buildIt() {
   }
 }
 
-/** Alle Verbformen der 66 Trainer-Verben + aller Verben aus dem Wortschatz (regelmäßig gebildet) */
+/** Alle Verbformen der Trainer-Verben + aller Verben aus dem Wortschatz (regelmäßig gebildet) */
 function buildVerbs() {
   verbIndex = new Map();
   const seen = new Set<string>();
@@ -36,19 +36,19 @@ function buildVerbs() {
   VERBS.forEach((v) => seen.add(v.inf));
   for (const it of VOCAB) {
     const ita = clean(it.it).toLowerCase();
-    // Wendungen wie „echar de menos“: das Verb am Anfang ebenfalls aufnehmen
-    const multi = ita.includes(' ') && /^[a-zñáéíóú]+(ar|er|ir)(se)? /.test(ita);
+    // Wendungen wie „fare finta“: das Verb am Anfang ebenfalls aufnehmen
+    const multi = ita.includes(' ') && /^[a-zàèéìòù]+([aei]re|rre|rsi|rsene|rsela|rcela) /.test(ita);
     const inf = multi ? ita.split(' ')[0] : ita;
     if (multi) { if (!seen.has(inf)) { const v = makeVerb(inf); if (v) { seen.add(inf); list.push({ v, de: `(in: ${ita})` }); } } continue; }
-    if (seen.has(inf) || !/^[a-zñáéíóú]+(ar|er|ir)(se)?$/.test(inf)) continue;
-    // nur echte Verben (deutsche Übersetzung endet auf -en/-ern/-eln), nicht Adjektive wie „familiar“
+    if (seen.has(inf) || !/^[a-zàèéìòù]+([aei]re|rre|rsi|rsene|rsela|rcela)$/.test(inf)) continue;
+    // nur echte Verben (deutsche Übersetzung endet auf -en/-ern/-eln), nicht Adjektive wie „militare“
     if (it.pos && it.pos !== 'v') continue;
     if (!/(en|ern|eln|n)$/.test(clean(it.de).split(/[;,/]/)[0].trim())) continue;
     const v = makeVerb(inf);
     if (v) { seen.add(inf); list.push({ v, de: clean(it.de) }); }
   }
   for (const { v, de } of list) {
-    const irregular = v.group === 'irregular' || v.group === 'stem';
+    const irregular = v.group === 'irregular';
     for (const t of TENSES) {
       let forms: string[][];
       try { forms = t.forms(v); } catch { continue; }
@@ -62,23 +62,23 @@ function buildVerbs() {
   }
 }
 
-const TOKEN = /[A-Za-zÀ-ÿñÑ]+(?:[-'][A-Za-zÀ-ÿñÑ]+)*/g;
-const STOP_IT = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'y', 'o', 'de', 'del', 'a', 'al', 'en', 'que', 'por', 'para', 'con', 'sin', 'me', 'te', 'se', 'nos', 'os', 'lo', 'le', 'les', 'mi', 'tu', 'su', 'no', 'si', 'ya', 'muy', 'mas', 'pero']);
+const TOKEN = /[A-Za-zÀ-ÿ]+(?:-[A-Za-zÀ-ÿ]+)*/g;
+const STOP_IT = new Set('il lo la l i gli le un uno una e ed o di a da in con su per tra fra del dello della dell dei degli delle al allo alla all ai agli alle dal dallo dalla dall dai dagli dalle nel nello nella nell nei negli nelle sul sullo sulla sull sui sugli sulle che non mi ti si ci vi ne me te se ce ve li mio tuo suo c d gia molto piu ma'.split(' '));
 
-/** Spanischen Text Wort für Wort (und als 2–4-Wort-Wendungen) nachschlagen */
+/** Italienischen Text Wort für Wort (und als 2–4-Wort-Wendungen) nachschlagen */
 export function analyzeIt(text: string): WordInfo[] {
   if (!itIndex) buildIt();
   if (!verbIndex) buildVerbs();
   const words = text.match(TOKEN) ?? [];
   const out: WordInfo[] = [];
   const used = new Set<number>();
-  // Wendungen zuerst (z. B. „echar de menos“, „tener en cuenta“)
+  // Wendungen zuerst (z. B. „fare finta di“, „tenere conto di“)
   for (let n = 4; n >= 2; n--) {
     for (let i = 0; i + n <= words.length; i++) {
       if ([...Array(n).keys()].some((k) => used.has(i + k))) continue;
       const phrase = words.slice(i, i + n).join(' ');
       let hits = itIndex!.get(key(phrase)) ?? [];
-      // konjugierte Wendung: „echas de menos“ → „echar de menos“
+      // konjugierte Wendung: „fai finta“ → „fare finta“
       if (!hits.length) for (const h of verbIndex!.get(key(words[i])) ?? []) {
         const alt = itIndex!.get(key([h.inf, ...words.slice(i + 1, i + n)].join(' ')));
         if (alt?.length) { hits = alt; break; }
@@ -100,9 +100,9 @@ export function analyzeIt(text: string): WordInfo[] {
   return out.sort((a, b) => pos(a.word) - pos(b.word));
 }
 
-/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → ES) */
-const STOP_DE = new Set(['ich', 'du', 'er', 'sie', 'it', 'wir', 'ihr', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'und', 'oder', 'aber', 'nicht', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine', 'sein', 'seine', 'ihre', 'sehr', 'auch', 'noch', 'schon', 'mit', 'von', 'zu', 'auf', 'aus', 'bei', 'nach', 'für', 'fur', 'ist', 'bin', 'bist', 'sind', 'hat', 'habe', 'hast', 'war', 'wie', 'was', 'dass', 'wenn', 'man']);
-/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → ES); einfache Stammbildung für gebeugte Formen */
+/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → IT) */
+const STOP_DE = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'und', 'oder', 'aber', 'nicht', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine', 'sein', 'seine', 'ihre', 'sehr', 'auch', 'noch', 'schon', 'mit', 'von', 'zu', 'auf', 'aus', 'bei', 'nach', 'für', 'fur', 'ist', 'bin', 'bist', 'sind', 'hat', 'habe', 'hast', 'war', 'wie', 'was', 'dass', 'wenn', 'man']);
+/** Deutsche Wörter im Wortschatz suchen (für die Richtung DE → IT); einfache Stammbildung für gebeugte Formen */
 export function analyzeDe(text: string): WordInfo[] {
   const words = (text.match(TOKEN) ?? []).filter((w) => w.length > 2 && !STOP_DE.has(key(w)));
   const out: WordInfo[] = [];

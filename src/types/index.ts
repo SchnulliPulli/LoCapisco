@@ -4,20 +4,20 @@ export type Level = (typeof LEVELS)[number];
 export const LEVEL_INFO: Record<Level, { name: string; desc: string }> = {
   A1: { name: 'Einsteiger', desc: 'Vertraute Alltagsausdrücke und einfache Sätze' },
   A2: { name: 'Grundlagen', desc: 'Routineaufgaben, einfache Beschreibungen, Vergangenheit' },
-  B1: { name: 'Mittelstufe', desc: 'Meinungen, Erfahrungen, Pläne – Subjuntivo beginnt' },
+  B1: { name: 'Mittelstufe', desc: 'Meinungen, Erfahrungen, Pläne – Congiuntivo beginnt' },
   B2: { name: 'Gehobene Mittelstufe', desc: 'Komplexe Texte, Argumentation, spontane Gespräche' },
   C1: { name: 'Fortgeschritten', desc: 'Anspruchsvolle Texte, Register, Nuancen, Implizites' },
   C2: { name: 'Exzellenz', desc: 'Mühelose Beherrschung, Idiomatik, Stilistik, Varietäten' },
 };
 
-/** Fertigkeiten – entsprechen dem GER und den DELE/SIELE-Prüfungsteilen */
+/** Fertigkeiten – entsprechen dem GER und den CILS/CELI/PLIDA-Prüfungsteilen */
 export type Skill = 'grammar' | 'vocab' | 'listening' | 'reading' | 'speaking' | 'writing';
 
 // ---------- Übungen ----------
 interface ExBase {
   id: string;
   explanation?: string; // wird nach der Antwort angezeigt (Deutsch)
-  tags?: string[]; // z. B. ['subjuntivo','dudas']
+  tags?: string[]; // z. B. ['congiuntivo','dubbio']
 }
 export interface ChoiceEx extends ExBase {
   type: 'choice';
@@ -119,7 +119,7 @@ export interface VocabItem {
   marked?: string;
   /** Kurs-Einheiten, in denen das Wort vorkommt (z. B. [1, 5]) */
   units?: number[];
-  region?: string; // z. B. 'MX', 'AR', 'ES'
+  region?: string; // z. B. 'CH', 'Toscana', 'Sud'
   register?: 'neutral' | 'coloquial' | 'formal' | 'vulgar';
 }
 
@@ -138,7 +138,7 @@ export interface WritingTask {
   level: Level;
   title: string;
   prompt: string;
-  type: 'email' | 'ensayo' | 'carta formal' | 'reseña' | 'informe' | 'narración' | 'opinión';
+  type: 'email' | 'saggio' | 'lettera formale' | 'recensione' | 'relazione' | 'narrazione' | 'opinione';
   minWords: number;
   maxWords: number;
   checklist: string[];
@@ -171,7 +171,7 @@ export interface WritingEntry {
   at: number;
 }
 export interface Settings {
-  dialect: 'it-IT' | 'es-MX' | 'es-AR';
+  dialect: 'it-IT' | 'it-CH';
   lastReviewAt?: number; // letzte Wiederholungsrunde
   skipSpeak?: boolean; // Sprechaufgaben automatisch auslassen
   strictness?: 'auto' | 'strict'; // Bewertungsstrenge bei Texteingaben
@@ -188,7 +188,7 @@ export interface Settings {
   strictAccents: boolean;
   showDe: boolean;
   theme: 'auto' | 'light' | 'dark';
-  /** Niveau des laufenden Spanischkurses – vom Nutzer gewählt */
+  /** Niveau des laufenden Italienischkurses – vom Nutzer gewählt */
   courseLevel: Level | null;
   /** Freitext, z. B. „VHS B1.2, Dienstag“ */
   courseName: string;

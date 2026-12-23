@@ -60,7 +60,7 @@ export default function Vocab() {
         </div>
       )}
       <div className="row">
-        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder={tr('Suchen (Spanisch oder Deutsch)…')} value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
+        <input className="input" style={{ flex: 2, minWidth: 140 }} placeholder={tr('Suchen (Italienisch oder Deutsch)…')} value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
         <select className="input" style={{ flex: 1, minWidth: 140 }} aria-label={tr('Thema')} value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60); }}>
           <option value="all">{tr('Alle Themen (')}{base.length})</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -112,7 +112,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   const p = useProgress();
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
-  const [rev, setRev] = useState(false); // Richtung DE → ES
+  const [rev, setRev] = useState(false); // Richtung DE → IT
   const id = ids[i];
   if (!id) { return <div className="card center"><h2>{tr('Fertig! 🎉')}</h2><button className="btn primary" onClick={onDone}>{tr('Zurück')}</button></div>; }
   const v = vocabById(id)!;
@@ -123,7 +123,7 @@ function Review({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   };
   return (
     <>
-      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → ES' : 'ES → DE'}</button> <button className="chip" onClick={onDone}>{tr('Abbrechen')}</button></p>
+      <p className="muted">{i + 1}/{ids.length} <button className="chip" onClick={() => setRev(!rev)}>{rev ? 'DE → IT' : 'IT → DE'}</button> <button className="chip" onClick={onDone}>{tr('Abbrechen')}</button></p>
       <div className="card flash" onClick={() => setFlip(true)}>
         <p className="big">{rev ? v.de : v.it}</p>
         {!rev && <SpeakButton text={v.it} />}

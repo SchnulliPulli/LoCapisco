@@ -8,54 +8,54 @@ export const epist: GrammarTopic = {
   sections: [
     {
       heading: 'Skala der Gewissheit',
-      body: '- **Sicher:** sin duda, a todas luces, es indudable que, consta que, está demostrado que\n- **Sehr wahrscheinlich:** con toda probabilidad, todo apunta a que, es de suponer que, debe de + Inf.\n- **Möglich:** puede (ser) que + Subj., es posible que, cabe la posibilidad de que, no es descartable que\n- **Unwahrscheinlich:** es poco probable que, difícilmente + Ind., dudo mucho que\n- **Ausgeschlossen:** de ningún modo, es impensable que\n\n**deber + Inf.** = Pflicht · **deber de + Inf.** = Vermutung (*Deben de ser las ocho*). Im Alltag vermischt, im gepflegten Stil getrennt.\n\n**Zeiten als Vermutung**: *Serán las ocho. · Habrá salido. · Tendría unos 30 años.*',
+      body: "- **Sicher:** senza dubbio, è certo che, è accertato che, è dimostrato che (+ Ind.)\n- **Sehr wahrscheinlich:** con ogni probabilità, tutto lascia pensare che (+ Cong.), è da supporre che, dovere + Inf.\n- **Möglich:** può darsi che + Cong., è possibile che + Cong., non è escluso che + Cong., forse + Ind.\n- **Unwahrscheinlich:** è poco probabile che + Cong., difficilmente + Ind., dubito che + Cong.\n- **Ausgeschlossen:** in nessun modo, è impensabile che + Cong.\n\n**dovere + Inf.** hat zwei Bedeutungen: Pflicht (*Devo partire*) und Vermutung (*Devono essere le otto*). Der Zusammenhang entscheidet.\n\n**Zeiten als Vermutung**: *Saranno le otto.* (Gegenwart: Futuro semplice) · *Sarà uscito. / Avrà avuto trent'anni.* (Vergangenheit: Futuro anteriore)",
     },
     {
       heading: 'Hedging (Abschwächung)',
-      body: '- Konditional: *Cabría pensar que … · Se diría que …* · Unpersönliches: *Se ha sugerido que …*\n- Einschränkende Adverbien: *en cierta medida, hasta cierto punto, aparentemente, presuntamente* (Presse/Recht!)\n- Meta-Kommentar: *si no me equivoco, a mi modo de ver, por lo que sé, que yo sepa* (+ Subj.)\n- Verben: *parecer, apuntar a, sugerir, indicar*',
+      body: "- Konditional: *Si potrebbe pensare che … · Si direbbe che …* · Unpersönliches: *È stato ipotizzato che …*\n- **Condizionale der Distanzierung** (Presse): *Il ministro **si sarebbe dimesso*** = soll zurückgetreten sein (unbestätigt).\n- Einschränkende Adverbien: *in una certa misura, fino a un certo punto, apparentemente, presumibilmente*\n- Meta-Kommentar: *se non sbaglio, a mio avviso, per quanto ne so, che io sappia* (+ Cong.)\n- Verben: *sembrare, suggerire, indicare, lasciare supporre*",
       examples: [
-        { it: 'Todo parece indicar que la crisis remitirá.', de: 'Alles deutet darauf hin, dass die Krise abklingen wird.' },
-        { it: 'Que yo sepa, nadie ha protestado.', de: 'Soweit ich weiß, hat niemand protestiert.' },
-        { it: 'El presunto autor del robo fue detenido.', de: 'Der mutmaßliche Täter des Diebstahls wurde festgenommen.' },
+        { it: 'Tutto lascia pensare che la crisi stia per finire.', de: 'Alles deutet darauf hin, dass die Krise bald zu Ende geht.' },
+        { it: 'Che io sappia, nessuno ha protestato.', de: 'Soweit ich weiß, hat niemand protestiert.' },
+        { it: 'Il presunto autore del furto è stato arrestato.', de: 'Der mutmaßliche Täter des Diebstahls wurde festgenommen.' },
       ],
     },
   ],
   exercises: [
-    gap('g-c2-ep-1', 'Que yo ___ (saber), la reunión sigue en pie.', [['sepa']]),
-    gap('g-c2-ep-2', 'Puede que ___ (tener, ellos) razón.', [['tengan']]),
-    gap('g-c2-ep-3', 'No contestan; ___ ___ salido. (Vermutung, futuro perfecto)', [['habrán'], ['salido']]),
-    gap('g-c2-ep-4', 'Deben ___ ser las once.', [['de']]),
-    ch('g-c2-ep-5', 'Welche Formulierung ist am vorsichtigsten?', ['Es evidente que el método falla.', 'Está demostrado que el método falla.', 'Cabría pensar que el método presenta ciertas limitaciones.', 'Sin duda el método falla.'], 2),
-    mt('g-c2-ep-6', 'Ordne nach Gewissheit.', [['sicher', 'a todas luces'], ['wahrscheinlich', 'todo apunta a que'], ['möglich', 'no es descartable que'], ['unwahrscheinlich', 'dudo mucho que']]),
-    tr('g-c2-ep-7', 'Er dürfte etwa fünfzig gewesen sein.', ['Tendría unos cincuenta años', 'Debía de tener unos cincuenta años', 'Tendría unos 50 años']),
+    gap('g-c2-ep-1', 'Che io ___ (sapere), la riunione è confermata.', [['sappia']]),
+    gap('g-c2-ep-2', 'Può darsi che ___ (avere, loro) ragione.', [['abbiano']]),
+    gap('g-c2-ep-3', 'Non rispondono: ___ ___ (uscire). (Vermutung, Futuro anteriore)', [['saranno'], ['usciti', 'uscite']]),
+    gap('g-c2-ep-4', "Non ho l'orologio, ma ___ (dovere) essere le undici.", [['devono', 'dovrebbero']]),
+    ch('g-c2-ep-5', 'Welche Formulierung ist am vorsichtigsten?', ['È evidente che il metodo non funziona.', 'È dimostrato che il metodo non funziona.', 'Si potrebbe pensare che il metodo presenti alcuni limiti.', 'Senza dubbio il metodo non funziona.'], 2),
+    mt('g-c2-ep-6', 'Ordne nach Gewissheit.', [['sicher', 'senza ombra di dubbio'], ['wahrscheinlich', 'con ogni probabilità'], ['möglich', 'non è escluso che'], ['unwahrscheinlich', 'dubito fortemente che']]),
+    tr('g-c2-ep-7', 'Er dürfte etwa fünfzig gewesen sein.', ["Avrà avuto circa cinquant'anni", "Avrà avuto una cinquantina d'anni", "Avrà avuto più o meno cinquant'anni", "Avrà avuto sui cinquant'anni", "Doveva avere circa cinquant'anni", "Doveva avere una cinquantina d'anni", "Doveva avere più o meno cinquant'anni", "Doveva avere sui cinquant'anni", 'Doveva essere sulla cinquantina', 'Sarà stato sulla cinquantina']),
   ],
 };
 
 export const literario: GrammarTopic = {
   id: 'c2-stile-letterario', level: 'C2', title: 'Literarischer Stil & Tempora in der Erzählung',
-  summary: 'Erzähltempora (presente histórico, imperfecto narrativo, -ra als Plusquamperfekt), erlebte Rede und Stilmittel.',
+  summary: 'Erzähltempora (Passato remoto, presente storico, imperfetto narrativo, Trapassato remoto), erlebte Rede und Stilmittel.',
   related: ['c1-gerundio-participio', 'c2-retorica', 'b1-passato-remoto'],
   sections: [
     {
       heading: 'Erzähltempora',
-      body: '- **presente histórico**: macht Vergangenes lebendig: *En 1492 Colón llega a América.*\n- **imperfecto narrativo / de ruptura**: punktuelles Ereignis im Imperfekt, dramatisch oder journalistisch: *A las tres de la mañana, estallaba la bomba.*\n- **-ra mit Wert eines Pluscuamperfecto indicativo** (gehoben, Presse): *el que fuera presidente* = *que había sido presidente*.\n- **futuro de anticipación**: *Años más tarde, recordaría aquella tarde.*\n- **Pretérito anterior** (*hubo terminado*) – nur noch literarisch: *Apenas hubo terminado, salió.*',
+      body: "- **Passato remoto**: das Grundtempus der literarischen Erzählung, das Imperfetto malt den Hintergrund: *Pioveva. Lei aprì la porta e uscì.*\n- **presente storico**: macht Vergangenes lebendig: *Nel 1492 Colombo arriva in America.*\n- **imperfetto narrativo**: punktuelles Ereignis im Imperfetto, dramatisch oder journalistisch: *Alle tre del mattino esplodeva la bomba.*\n- **Zukunft in der Vergangenheit = Condizionale passato**: *Anni dopo **avrebbe ricordato** quel pomeriggio.* · in Biografien auch **futuro storico**: *Dieci anni dopo **scriverà** il suo capolavoro.*\n- **Trapassato remoto** (*ebbe finito, fu uscito*) – nur noch literarisch, nach *appena, dopo che, quando*: *Appena ebbe finito, uscì.*\n- **il fu + Name** = der verstorbene: *Il fu Mattia Pascal* (Roman von Pirandello, 1904).",
     },
     {
       heading: 'Stimme und Stilmittel',
-      body: '- **estilo indirecto libre** (erlebte Rede): Gedanken der Figur ohne Redeeinleitung, mit Zeitverschiebung: *Mañana se lo diría. ¿Cómo no se había dado cuenta antes?*\n- **Stilmittel:** metáfora, símil (*como*), hipérbole, personificación, anáfora, hipérbaton (*Del salón en el ángulo oscuro*), elipsis, sinestesia (*un grito amarillo*), oxímoron (*silencio atronador*).\n- **Adjektivstellung:** vorangestellt = subjektiv/poetisch (*la blanca nieve* – epíteto), nachgestellt = unterscheidend.',
+      body: "- **discorso indiretto libero** (erlebte Rede): Gedanken der Figur ohne Redeeinleitung, mit Zeitverschiebung: *Domani glielo avrebbe detto. Come aveva fatto a non accorgersene prima?*\n- **Stilmittel:** metafora, similitudine (*come*), iperbole, personificazione, anafora, iperbato (*O belle a gli occhi miei tende latine*, Tasso), ellissi, sinestesia (*un urlo giallo*), ossimoro (*silenzio assordante*).\n- **Adjektivstellung:** vorangestellt = subjektiv/poetisch (*la bianca neve* – epiteto), nachgestellt = unterscheidend (*la camicia bianca*).",
       examples: [
-        { it: 'La que fuera su casa es hoy un museo.', de: 'Das Haus, das einst ihres gewesen war, ist heute ein Museum.' },
-        { it: 'Muchos años después, frente al espejo, recordaría aquella tarde.', de: 'Viele Jahre später, vor dem Spiegel, sollte er sich an jenen Nachmittag erinnern.' },
+        { it: 'Quella che era stata la sua casa è oggi un museo.', de: 'Das Haus, das einst ihres gewesen war, ist heute ein Museum.' },
+        { it: 'Molti anni dopo, davanti allo specchio, avrebbe ricordato quel pomeriggio.', de: 'Viele Jahre später, vor dem Spiegel, sollte er sich an jenen Nachmittag erinnern.' },
       ],
     },
   ],
   exercises: [
-    ch('g-c2-li-1', '„el que fuera ministro“ bedeutet …', ['der Minister werden könnte', 'der Minister gewesen war', 'falls er Minister wäre', 'der Minister sein wird'], 1),
-    ch('g-c2-li-2', '„un silencio ensordecedor“ ist ein …', ['Oxymoron', 'Símil', 'Hipérbaton', 'Anáfora'], 0),
-    ch('g-c2-li-3', 'Welche Zeit ist „Apenas hubo salido, empezó a llover“?', ['Pluscuamperfecto', 'Pretérito anterior', 'Futuro perfecto', 'Condicional compuesto'], 1),
-    gap('g-c2-li-4', 'Años después, ella ___ (descubrir, futuro de anticipación / Konditional) la verdad.', [['descubriría']]),
-    mt('g-c2-li-5', 'Stilmittel zuordnen.', [['„Sus ojos eran dos luceros“', 'metáfora'], ['„Blanco como la nieve“', 'símil'], ['„Te lo he dicho mil veces“', 'hipérbole'], ['„El viento susurraba“', 'personificación']]),
-    tr('g-c2-li-6', 'Morgen würde sie es ihm sagen. (erlebte Rede)', ['Mañana se lo diría', 'Se lo diría mañana']),
+    ch('g-c2-li-1', '„Il fu Mattia Pascal“ (Pirandello) – „il fu“ bedeutet hier …', ['der zukünftige', 'der verstorbene', 'der berühmte', 'der angebliche'], 1),
+    ch('g-c2-li-2', '„un silenzio assordante“ ist ein …', ['Oxymoron (ossimoro)', 'Vergleich (similitudine)', 'Hyperbaton (iperbato)', 'Anapher (anafora)'], 0),
+    ch('g-c2-li-3', 'Welche Zeit ist „fu uscito“ in „Appena fu uscito, cominciò a piovere“?', ['Trapassato prossimo', 'Trapassato remoto', 'Futuro anteriore', 'Condizionale passato'], 1),
+    gap('g-c2-li-4', 'Anni dopo, lei ___ (scoprire, Zukunft in der Vergangenheit: Condizionale passato) la verità.', [['avrebbe scoperto']]),
+    mt('g-c2-li-5', 'Stilmittel zuordnen.', [['„I suoi occhi erano due stelle“', 'metafora'], ['„Bianco come la neve“', 'similitudine'], ["„Te l'ho detto mille volte“", 'iperbole'], ['„Il vento sussurrava“', 'personificazione']]),
+    tr('g-c2-li-6', 'Morgen würde sie es ihm sagen. (erlebte Rede)', ['Domani glielo avrebbe detto', "Domani gliel'avrebbe detto", 'Glielo avrebbe detto domani', "Gliel'avrebbe detto domani", "L'indomani glielo avrebbe detto", "L'indomani gliel'avrebbe detto"]),
   ],
 };
 
@@ -66,27 +66,27 @@ export const modismos: GrammarTopic = {
   sections: [
     {
       heading: 'Häufige Redewendungen',
-      body: 'Redewendungen sind feste Einheiten: Wörter nicht austauschen, aber Verb und Pronomen konjugieren (*me tomó el pelo, metiste la pata*).',
+      body: "Redewendungen sind feste Einheiten: Wörter nicht austauschen, aber Verb und Pronomen konjugieren (*mi ha preso in giro, hai fatto una gaffe*).",
       table: { head: ['Wendung', 'Bedeutung'], rows: [
-        ['tomar el pelo a alguien', 'jdn. auf den Arm nehmen'], ['meter la pata', 'ins Fettnäpfchen treten'], ['estar en las nubes', 'geistesabwesend sein'], ['costar un ojo de la cara', 'ein Vermögen kosten'],
-        ['no tener pelos en la lengua', 'kein Blatt vor den Mund nehmen'], ['ponerse las pilas', 'sich ranhalten'], ['dar gato por liebre', 'jdn. übers Ohr hauen'], ['tirar la toalla', 'aufgeben'],
-        ['ser pan comido', 'ein Kinderspiel sein'], ['echar leña al fuego', 'Öl ins Feuer gießen'], ['estar hasta las narices', 'die Nase voll haben'], ['hacer la vista gorda', 'ein Auge zudrücken'],
-        ['llover a cántaros', 'in Strömen regnen'], ['quedarse de piedra', 'wie versteinert sein'], ['buscarle tres pies al gato', 'ein Haar in der Suppe suchen'], ['no dar pie con bola', 'nichts richtig machen'],
+        ['prendere in giro qualcuno', 'jdn. auf den Arm nehmen'], ['fare una gaffe', 'ins Fettnäpfchen treten'], ['avere la testa fra le nuvole', 'geistesabwesend sein'], ['costare un occhio della testa', 'ein Vermögen kosten'],
+        ['non avere peli sulla lingua', 'kein Blatt vor den Mund nehmen'], ['darsi una mossa', 'sich ranhalten'], ['vendere lucciole per lanterne', 'jdm. ein X für ein U vormachen'], ['gettare la spugna', 'das Handtuch werfen, aufgeben'],
+        ['essere un gioco da ragazzi', 'ein Kinderspiel sein'], ['gettare benzina sul fuoco', 'Öl ins Feuer gießen'], ['averne fin sopra i capelli', 'die Nase voll haben'], ['chiudere un occhio', 'ein Auge zudrücken'],
+        ['piovere a catinelle', 'in Strömen regnen'], ['rimanere di sasso', 'wie versteinert sein'], ["cercare il pelo nell'uovo", 'ein Haar in der Suppe suchen'], ['non combinarne una giusta', 'nichts richtig machen'],
       ] },
     },
     {
       heading: 'Sprichwörter & Struktur',
-      body: '- *Más vale tarde que nunca.* · *A caballo regalado no le mires el diente.* · *Quien mucho abarca, poco aprieta.* · *En boca cerrada no entran moscas.* · *Dime con quién andas y te diré quién eres.* · *No hay mal que por bien no venga.*\n- Sprichwörter werden oft **nur angedeutet**: *Ya sabes, a caballo regalado…*\n- Viele Wendungen sind **fest im Pronomen**: *pasarlo bien, dársele bien algo a alguien, tenerla tomada con alguien, arreglárselas*.\n- Register beachten: *estar hasta las narices* (ugs.) vs. *estar harto* (neutral).',
+      body: "- *Meglio tardi che mai.* · *A caval donato non si guarda in bocca.* · *Chi troppo vuole nulla stringe.* · *Chi dorme non piglia pesci.* · *Dimmi con chi vai e ti dirò chi sei.* · *Non tutti i mali vengono per nuocere.*\n- Sprichwörter werden oft **nur angedeutet**: *Sai com'è, a caval donato…*\n- Viele Wendungen sind **fest im Pronomen**: *farcela, cavarsela, prendersela con qualcuno, avercela con qualcuno, svignarsela*. Das Pronomen *la* bleibt unverändert: *me la cavo, te la cavi …*\n- Register beachten: *averne le scatole piene* (ugs., derb) vs. *essere stufo* (ugs.-neutral) vs. *essere stanco di qualcosa* (neutral).",
     },
   ],
   exercises: [
-    ch('g-c2-mo-1', '„No te creas nada, te está tomando ___.“', ['la mano', 'el pelo', 'la pata', 'el ojo'], 1),
-    ch('g-c2-mo-2', '„Ese examen fue pan ___.“', ['duro', 'comido', 'caliente', 'tostado'], 1),
-    ch('g-c2-mo-3', '„Meter la pata“ heißt …', ['sich beeilen', 'einen Fehler machen', 'tanzen', 'sich verlaufen'], 1),
-    gap('g-c2-mo-4', 'Más vale tarde que ___.', [['nunca']]),
-    gap('g-c2-mo-5', 'No hay mal que por bien no ___.', [['venga']]),
-    mt('g-c2-mo-6', 'Wendung → Bedeutung', [['tirar la toalla', 'aufgeben'], ['hacer la vista gorda', 'ein Auge zudrücken'], ['echar leña al fuego', 'Öl ins Feuer gießen'], ['estar en las nubes', 'geistesabwesend sein']]),
-    tr('g-c2-mo-7', 'Es regnet in Strömen.', ['Llueve a cántaros', 'Está lloviendo a cántaros']),
+    ch('g-c2-mo-1', '„Non credergli, ti sta prendendo in ___.“', ['mano', 'giro', 'testa', 'bocca'], 1),
+    ch('g-c2-mo-2', "„Quell'esame è stato un gioco da ___.“", ['signori', 'ragazzi', 'uomini', 'campioni'], 1),
+    ch('g-c2-mo-3', '„Fare una gaffe“ heißt …', ['sich beeilen', 'ins Fettnäpfchen treten', 'tanzen', 'sich verlaufen'], 1),
+    gap('g-c2-mo-4', 'Meglio tardi che ___.', [['mai']]),
+    gap('g-c2-mo-5', 'Non tutti i mali ___ per nuocere.', [['vengono']]),
+    mt('g-c2-mo-6', 'Wendung → Bedeutung', [['gettare la spugna', 'aufgeben'], ['chiudere un occhio', 'ein Auge zudrücken'], ['gettare benzina sul fuoco', 'Öl ins Feuer gießen'], ['avere la testa fra le nuvole', 'geistesabwesend sein']]),
+    tr('g-c2-mo-7', 'Es regnet in Strömen.', ['Piove a catinelle', 'Sta piovendo a catinelle', 'Piove a dirotto', 'Sta piovendo a dirotto', 'Diluvia', 'Sta diluviando']),
   ],
 };
 
@@ -97,24 +97,24 @@ export const ironia: GrammarTopic = {
   sections: [
     {
       heading: 'Ironie und Implikatur',
-      body: '- **Ironie** durch Übertreibung oder Gegenteil, oft mit Markern: *¡Qué bien, otra reunión! · ¡Menudo día llevo! · Pues sí que estamos buenos.* · *menudo / vaya + Nomen* sind fast immer ironisch-negativ.\n- **Implikatur**: *—¿Vienes a la fiesta? —Mañana tengo examen.* (= nein).\n- **Litotes** (Untertreibung durch Verneinung): *No está nada mal* (= sehr gut). *No es precisamente barato* (= teuer).',
+      body: "- **Ironie** durch Übertreibung oder Gegenteil, oft mit Markern: *Che bello, un'altra riunione! · Andiamo bene! · Ci mancava solo questa!* · ***bello* + Nomen** ist im Ausruf oft ironisch: *Bell'amico che sei! · Bella roba! · Un bel guaio.*\n- **Implikatur**: *— Vieni alla festa? — Domani ho un esame.* (= nein).\n- **Litotes** (Untertreibung durch Verneinung): *Non è niente male* (= sehr gut). *Non è proprio economico* (= teuer).",
     },
     {
       heading: 'Höflichkeit und Diskursmarker',
-      body: '- **Abschwächung**: Imperfecto de cortesía (*Venía a preguntar …*), Diminutiv (*un momentito*), *¿te importaría …?*, *si no es mucha molestia*.\n- **Zustimmung abschwächen / widersprechen**: *Ya, pero … · Sí, bueno … · Hombre, tanto como eso …*\n- **Diskursmarker**: *pues* (Reaktion), *bueno* (Übergang/Einschränkung), *vamos* (Präzisierung: *Es caro, vamos, carísimo*), *o sea*, *en fin* (Resignation/Abschluss), *anda* (Überraschung), *mira* (Aufmerksamkeit), *venga* (Aufforderung/Abschluss).',
+      body: "- **Abschwächung**: Imperfetto di cortesia (*Volevo chiederLe …*), Diminutiv (*un attimino, un momentino*), *Le dispiacerebbe …?*, *se non è troppo disturbo*.\n- **Zustimmung abschwächen / widersprechen**: *Sì, però … · Beh, insomma … · Beh, genio è una parola grossa …*\n- **Diskursmarker**: *beh* (Zögern/Einschränkung), *allora* (Auftakt), *cioè* (Präzisierung: *È caro, cioè, carissimo*), *anzi* (Korrektur/Steigerung), *insomma* (Fazit oder „so lala“), *vabbè* (Resignation/Abschluss), *ma dai* (Überraschung), *guarda* (Aufmerksamkeit), *dai* (Aufforderung/Abschluss), *magari* („schön wär’s!“).",
       examples: [
-        { it: '¡Vaya, qué puntual! (bei einer Stunde Verspätung)', de: 'Na, wie pünktlich! (ironisch)' },
-        { it: 'Hombre, tanto como genial… no sé.', de: 'Naja, gleich genial … ich weiß nicht.' },
+        { it: 'Complimenti per la puntualità! (bei einer Stunde Verspätung)', de: 'Na, wie pünktlich! (ironisch)' },
+        { it: 'Beh, geniale è una parola grossa… non saprei.', de: 'Naja, gleich genial … ich weiß nicht.' },
       ],
     },
   ],
   exercises: [
-    ch('g-c2-ir-1', '„No es precisamente un genio.“ bedeutet …', ['Er ist sehr klug.', 'Er ist nicht besonders klug.', 'Er ist genau ein Genie.', 'Er ist kein Mensch.'], 1),
-    ch('g-c2-ir-2', '—¿Te ayudo con la mudanza? —Pues no me vendría nada mal. Bedeutung:', ['Nein danke.', 'Ja, gern.', 'Vielleicht später.', 'Das ist schlecht.'], 1),
-    ch('g-c2-ir-3', 'Welcher Ausruf ist (meist) ironisch?', ['¡Muchas gracias!', '¡Menudo regalito!', '¡Qué alegría verte!', '¡Enhorabuena!'], 1),
-    ch('g-c2-ir-4', '„Venía a preguntarle si …“ – das Imperfecto ist …', ['Vergangenheit', 'Höflichkeit', 'Ironie', 'Befehl'], 1),
-    mt('g-c2-ir-5', 'Diskursmarker → Funktion', [['vamos', 'Präzisierung'], ['en fin', 'Resignation'], ['anda', 'Überraschung'], ['hombre, …', 'Widerspruch abschwächen']]),
-    gap('g-c2-ir-6', 'No está ___ mal este vino. (Litotes = sehr gut)', [['nada']]),
+    ch('g-c2-ir-1', '„Non è esattamente un genio.“ bedeutet …', ['Er ist sehr klug.', 'Er ist nicht besonders klug.', 'Er ist genau ein Genie.', 'Er ist kein Mensch.'], 1),
+    ch('g-c2-ir-2', '— Ti aiuto con il trasloco? — Guarda, non mi dispiacerebbe affatto. Bedeutung:', ['Nein danke.', 'Ja, gern.', 'Vielleicht später.', 'Das ist schlecht.'], 1),
+    ch('g-c2-ir-3', 'Welcher Ausruf ist (meist) ironisch?', ['Grazie mille!', "Bell'amico che sei!", 'Che gioia vederti!', 'Congratulazioni!'], 1),
+    ch('g-c2-ir-4', '„Volevo chiederLe se …“ – das Imperfetto ist hier Ausdruck von …', ['Vergangenheit', 'Höflichkeit', 'Ironie', 'Befehl'], 1),
+    mt('g-c2-ir-5', 'Diskursmarker → Funktion', [['cioè', 'Präzisierung'], ['vabbè', 'Resignation'], ['ma dai', 'Überraschung'], ['beh, …', 'Widerspruch abschwächen']]),
+    gap('g-c2-ir-6', 'Questo vino non è ___ male. (Litotes = sehr gut)', [['niente', 'affatto', 'mica', 'per niente']]),
   ],
 };
 
@@ -125,23 +125,23 @@ export const retorica: GrammarTopic = {
   sections: [
     {
       heading: 'Argumentationsschritte',
-      body: '- **These:** *Sostengo que … · Mi tesis es que … · Parto de la premisa de que …*\n- **Konzession + Widerlegung** (stärkstes Muster): *Es cierto que …; ahora bien, … · Nadie niega que + Subj.; sin embargo, … · Si bien …, no es menos cierto que …*\n- **Argument durch Autorität/Daten:** *Según datos del INE … · Como señala …*\n- **Reductio ad absurdum:** *Si siguiéramos esa lógica, tendríamos que …*\n- **Rhetorische Frage:** *¿Acaso no merecemos …?*\n- **Steigerung:** *no solo … sino (también/además) … · es más, … · por no hablar de …*\n- **Schluss:** *En definitiva, … · Todo ello lleva a concluir que …*',
+      body: "- **These:** *Sostengo che … · La mia tesi è che … · Parto dal presupposto che …*\n- **Konzession + Widerlegung** (stärkstes Muster): *È vero che …; tuttavia, … · Nessuno nega che + Cong.; eppure … · Se è vero che …, è altrettanto vero che …*\n- **Argument durch Autorität/Daten:** *Secondo i dati ISTAT … · Come sottolinea …*\n- **Reductio ad absurdum:** *Se seguissimo questa logica, dovremmo …*\n- **Rhetorische Frage:** *Non meritiamo forse …?*\n- **Steigerung:** *non solo … ma anche … · anzi, … · per di più … · per non parlare di …*\n- **Schluss:** *In definitiva, … · Tutto ciò porta a concludere che …*",
     },
     {
       heading: 'Stilmittel der Rede',
-      body: 'Anapher (*Queremos … queremos … queremos …*), Trikolon (drei Glieder), Antithese (*no es un gasto, es una inversión*), Chiasmus (*comer para vivir, no vivir para comer*), Apelación al público (*Piensen ustedes …*).',
+      body: "Anapher (*Vogliamo … vogliamo … vogliamo …*), Trikolon (drei Glieder), Antithese (*non è una spesa, è un investimento*), Chiasmus (*mangiare per vivere, non vivere per mangiare*), Appell ans Publikum (*Pensate a …*).",
       examples: [
-        { it: 'Nadie niega que la tecnología tenga ventajas; ahora bien, sus riesgos son evidentes.', de: 'Niemand bestreitet, dass die Technik Vorteile hat; allerdings sind ihre Risiken offensichtlich.' },
-        { it: 'No es un gasto, es una inversión.', de: 'Das ist keine Ausgabe, das ist eine Investition.' },
+        { it: 'Nessuno nega che la tecnologia abbia dei vantaggi; tuttavia, i rischi sono evidenti.', de: 'Niemand bestreitet, dass die Technik Vorteile hat; allerdings sind die Risiken offensichtlich.' },
+        { it: 'Non è una spesa, è un investimento.', de: 'Das ist keine Ausgabe, das ist eine Investition.' },
       ],
     },
   ],
   exercises: [
-    gap('g-c2-re-1', 'Nadie niega que la medida ___ (ser) necesaria; ahora bien, llega tarde.', [['sea']]),
-    gap('g-c2-re-2', 'No solo es caro, ___ también ineficaz.', [['sino']]),
-    ch('g-c2-re-3', 'Welche Struktur leitet eine Widerlegung nach einer Konzession ein?', ['Por ejemplo', 'Ahora bien', 'En primer lugar', 'Es decir'], 1),
-    ch('g-c2-re-4', '„Comer para vivir, no vivir para comer“ ist ein …', ['Chiasmus', 'Trikolon', 'Euphemismus', 'Oxymoron'], 0),
-    mt('g-c2-re-5', 'Schritt → Formulierung', [['These', 'Sostengo que'], ['Konzession', 'Es cierto que'], ['Steigerung', 'es más'], ['Schluss', 'En definitiva']]),
-    tr('g-c2-re-6', 'Wenn wir dieser Logik folgten, müssten wir alle Schulen schließen.', ['Si siguiéramos esa lógica, tendríamos que cerrar todos los colegios', 'Si siguiéramos esta lógica, tendríamos que cerrar todas las escuelas', 'Si siguiéramos esa lógica, tendríamos que cerrar todas las escuelas']),
+    gap('g-c2-re-1', 'Nessuno nega che il provvedimento ___ (essere) necessario; tuttavia, arriva tardi.', [['sia']]),
+    gap('g-c2-re-2', 'Non solo è costoso, ___ è anche inefficace.', [['ma']]),
+    ch('g-c2-re-3', 'Welche Struktur leitet eine Widerlegung nach einer Konzession ein?', ['Per esempio', 'Tuttavia', 'In primo luogo', 'Vale a dire'], 1),
+    ch('g-c2-re-4', '„Mangiare per vivere, non vivere per mangiare“ ist ein …', ['Chiasmus', 'Trikolon', 'Euphemismus', 'Oxymoron'], 0),
+    mt('g-c2-re-5', 'Schritt → Formulierung', [['These', 'Sostengo che'], ['Konzession', 'È vero che'], ['Steigerung', 'per di più'], ['Schluss', 'In definitiva']]),
+    tr('g-c2-re-6', 'Wenn wir dieser Logik folgten, müssten wir alle Schulen schließen.', ['Se seguissimo questa logica, dovremmo chiudere tutte le scuole', 'Se seguissimo quella logica, dovremmo chiudere tutte le scuole', 'Seguendo questa logica, dovremmo chiudere tutte le scuole', 'Se seguissimo tale logica, dovremmo chiudere tutte le scuole']),
   ],
 };

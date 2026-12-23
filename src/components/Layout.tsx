@@ -103,7 +103,7 @@ export function Layout() {
       {focus && <ImmersiveBar />}
       <aside className="side">
         <div className="side-head">
-          <NavLink to="/" className="brand" title="¡LoCapisco!">{mini ? <>¡L<b>E</b>!</> : <>¡Lo<b>Entiendo</b>!</>}</NavLink>
+          <NavLink to="/" className="brand" title="LoCapisco!">{mini ? <>L<b>C</b><i>!</i></> : <>Lo<b>Capisco</b><i>!</i></>}</NavLink>
           <button type="button" className="side-toggle" onClick={toggleSide} aria-expanded={!mini} aria-label={mini ? t('Navigation ausklappen') : t('Navigation einklappen')} title={mini ? t('Navigation ausklappen') : t('Navigation einklappen')}>{mini ? '»' : '«'}</button>
         </div>
         <nav aria-label={t('Hauptnavigation')} className="side-nav">
@@ -144,7 +144,7 @@ export function Layout() {
       )}
       <div className="main">
         <header className="top">
-          <NavLink to="/" className="brand mobile-brand">¡Lo<b>Entiendo</b>!</NavLink>
+          <NavLink to="/" className="brand mobile-brand">Lo<b>Capisco</b><i>!</i></NavLink>
           <div className="stat-pills">
             <NavLink to="/nachschlagen" className="spill search-pill" title={t('Grammatik nachschlagen')} aria-label={t('Nachschlagen')}>🔍</NavLink>
             <span className={`spill fire ${p.streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {p.streak}</span>

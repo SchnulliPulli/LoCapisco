@@ -7,7 +7,7 @@ import { actions, strictAccentsFor, useLevel, useProgress } from '../store';
 import type { Level, WritingTask } from '../types';
 import { locale, tr } from '../lib/i18n';
 
-const FREE: WritingTask = { id: 'libre', level: 'A1', title: 'Freies Schreiben', prompt: 'Schreib, was du willst: Tagebuch, Hausaufgabe aus dem Kurs, eine Nachricht … Der Textprüfer hilft dir bei Akzenten und Zeichensetzung.', type: 'narración', minWords: 1, maxWords: 2000, checklist: ['Ich habe den Text einmal laut gelesen.', 'Alle Fragen haben ¿…? und Ausrufe ¡…!', 'Ich habe Konnektoren benutzt.'] };
+const FREE: WritingTask = { id: 'libero', level: 'A1', title: 'Freies Schreiben', prompt: 'Schreib, was du willst: Tagebuch, Hausaufgabe aus dem Kurs, eine Nachricht … Der Textprüfer hilft dir bei Akzenten und Zeichensetzung.', type: 'narrazione', minWords: 1, maxWords: 2000, checklist: ['Ich habe den Text einmal laut gelesen.', 'Alle Akzente (è, perché, città) und Apostrophe (l\'amico, un\'amica) sitzen.', 'Ich habe Konnektoren benutzt.'] };
 const draftKey = (id: string) => `locapisco:draft:${id}`;
 const KIND: Record<Issue['kind'], string> = { akzent: 'Akzent', rechtschreibung: 'Rechtschreibung', zeichen: 'Zeichensetzung', stil: 'Stil' };
 
@@ -19,7 +19,7 @@ export default function Writing() {
   return (
     <>
       <h1>{tr('Schreiben')}</h1>
-      <p className="lead">{tr('Aufgaben im Prüfungsformat oder frei – mit Textprüfer für Akzente, Zeichensetzung und Stil.')} {strictAccentsFor(p) ? 'Ab B1 zählt jede Tilde.' : ''}</p>
+      <p className="lead">{tr('Aufgaben im Prüfungsformat oder frei – mit Textprüfer für Akzente, Zeichensetzung und Stil.')} {strictAccentsFor(p) ? 'Ab B1 zählt jeder Akzent.' : ''}</p>
       <button className="card row-item" onClick={() => setTask(FREE)}><span className="badge alt">{tr('frei')}</span><div><b>{tr('✍️ Freies Schreiben')}</b><div className="muted">{tr('Eigener Text, Hausaufgabe, Tagebuch – Entwurf wird automatisch gespeichert')}</div></div><span>›</span></button>
       <LevelTabs all value={lvl} onChange={setLvl} />
       <div className="list">{WRITING_TASKS.filter((t) => lvl === 'all' || t.level === lvl).map((t) => (
@@ -27,7 +27,7 @@ export default function Writing() {
           <span className="badge">{t.level}</span><div><b>{tr(t.title)}</b><div className="muted">{t.type} · {t.minWords}–{t.maxWords} {tr('Wörter')}{localStorage.getItem(draftKey(t.id)) ? ` · ${tr('Entwurf vorhanden')}` : ''}</div></div><span>›</span></button>
       ))}</div>
       {p.writing.length > 0 && (<><h2>{tr('Meine Texte')}</h2><div className="list">{p.writing.map((e) => (
-        <details key={e.id} className="card"><summary>{e.taskId === 'libre' ? tr('Freier Text') : WRITING_TASKS.find((t) => t.id === e.taskId)?.title ?? e.taskId} · {e.words} {tr('Wörter ·')} {new Date(e.at).toLocaleDateString(locale())}</summary>
+        <details key={e.id} className="card"><summary>{e.taskId === 'libero' ? tr('Freier Text') : WRITING_TASKS.find((t) => t.id === e.taskId)?.title ?? e.taskId} · {e.words} {tr('Wörter ·')} {new Date(e.at).toLocaleDateString(locale())}</summary>
           <p style={{ whiteSpace: 'pre-wrap' }}>{e.text}</p><button className="chip" onClick={() => actions.deleteWriting(e.id)}>{tr('Löschen')}</button></details>
       ))}</div></>)}
     </>
@@ -48,7 +48,7 @@ function Editor({ task, onBack }: { task: WritingTask; onBack: () => void }) {
 
   const w = countWords(text);
   const ok = w >= task.minWords && w <= task.maxWords;
-  const stats = useMemo(() => textStats(text, task.id === 'libre' ? level : task.level), [text, task, level]);
+  const stats = useMemo(() => textStats(text, task.id === 'libero' ? level : task.level), [text, task, level]);
   const edit = (t: string) => { setText(t); setSaved(false); if (issues) setIssues(null); };
   const run = () => setIssues(checkText(text));
   const fixOne = (is: Issue) => { const t = applyFix(text, is); setText(t); setSaved(false); setIssues(checkText(t)); };
@@ -58,16 +58,16 @@ function Editor({ task, onBack }: { task: WritingTask; onBack: () => void }) {
   return (
     <>
       <p><button className="chip" onClick={onBack}>{tr('← Aufgaben')}</button></p>
-      <h1>{tr(task.title)} {task.id !== 'libre' && <><span className="badge">{task.level}</span> <span className="badge alt">{task.type}</span></>}</h1>
+      <h1>{tr(task.title)} {task.id !== 'libero' && <><span className="badge">{task.level}</span> <span className="badge alt">{task.type}</span></>}</h1>
       <div className="card"><p className="lead">{tr(task.prompt)}</p>
         {task.usefulPhrases && <p className="muted">{tr('Nützlich:')} {task.usefulPhrases.join(' · ')}</p>}
-        {task.id !== 'libre' && <div className="row">{exam === null
+        {task.id !== 'libero' && <div className="row">{exam === null
           ? <button className="chip" onClick={() => setExam(examMin * 60)}>{tr('⏱ Prüfungsmodus (')}{examMin} Min.)</button>
           : <span className={`hud-pill ${exam < 120 ? 'warn' : ''}`}>{exam > 0 ? `⏱ ${Math.floor(exam / 60)}:${String(exam % 60).padStart(2, '0')}` : '⏰ Zeit ist um!'}</span>}
           {exam !== null && <button className="chip" onClick={() => setExam(null)}>{tr('Timer aus')}</button>}</div>}</div>
-      <textarea className="input editor" rows={12} value={text} spellCheck={false} lang="it" readOnly={exam === 0} onChange={(e) => edit(e.target.value)} placeholder={tr('Escribe aquí… (wird automatisch als Entwurf gespeichert)')} />
-      <div className="char-bar">{'áéíóúñü¿¡'.split('').map((c) => <button key={c} className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => { const ta = document.querySelector<HTMLTextAreaElement>('textarea.editor'); if (!ta) return; const s = ta.selectionStart, e2 = ta.selectionEnd; edit(text.slice(0, s) + c + text.slice(e2)); requestAnimationFrame(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = s + 1; }); }}>{c}</button>)}</div>
-      <p className={ok ? 'ok-text' : 'muted'}>{w} {tr('Wörter')}{task.id !== 'libre' && ` (Ziel ${task.minWords}–${task.maxWords})`} · {stats.sentences} {tr('Sätze · Ø')} {stats.avgLen} {tr('Wörter/Satz · Wortvielfalt')} {stats.variety} %</p>
+      <textarea className="input editor" rows={12} value={text} spellCheck={false} lang="it" readOnly={exam === 0} onChange={(e) => edit(e.target.value)} placeholder={tr('Scrivi qui … (wird automatisch als Entwurf gespeichert)')} />
+      <div className="char-bar">{'àèéìòùÈ'.split('').map((c) => <button key={c} className="chip" onMouseDown={(e) => e.preventDefault()} onClick={() => { const ta = document.querySelector<HTMLTextAreaElement>('textarea.editor'); if (!ta) return; const s = ta.selectionStart, e2 = ta.selectionEnd; edit(text.slice(0, s) + c + text.slice(e2)); requestAnimationFrame(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = s + 1; }); }}>{c}</button>)}</div>
+      <p className={ok ? 'ok-text' : 'muted'}>{w} {tr('Wörter')}{task.id !== 'libero' && ` (Ziel ${task.minWords}–${task.maxWords})`} · {stats.sentences} {tr('Sätze · Ø')} {stats.avgLen} {tr('Wörter/Satz · Wortvielfalt')} {stats.variety} %</p>
 
       <div className="row"><button className="btn primary" disabled={w < 1} onClick={run}>{tr('🔍 Text prüfen')}</button>
         {issues && sure > 0 && <button className="btn" onClick={fixAll}>{tr('Alle')} {sure} {tr('sicheren Korrekturen übernehmen')}</button>}</div>

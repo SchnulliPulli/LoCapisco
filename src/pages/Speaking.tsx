@@ -20,7 +20,7 @@ const MONOLOGS: Record<Level, string[]> = {
   B1: ['Erzähle von einer Reise und gib eine Empfehlung.', 'Sprich über deine Zukunftspläne.', 'Was würdest du ändern, wenn du Bürgermeister/in wärst?', 'Erzähle von einem Missverständnis, das du erlebt hast.'],
   B2: ['Diskutiere Vor- und Nachteile von Homeoffice.', 'Nimm Stellung zu: „Soziale Medien schaden Jugendlichen.“', 'Sollte der Tourismus in Städten begrenzt werden?', 'Beschreibe ein Problem in deiner Stadt und schlage Lösungen vor.'],
   C1: ['Analysiere die Rolle der Sprache für nationale Identität.', 'Halte ein Kurzreferat zu einem Thema deiner Wahl (3 Min.).', 'Wie verändert künstliche Intelligenz die Arbeitswelt?', 'Vergleiche zwei Bildungssysteme, die du kennst.'],
-  C2: ['Verteidige eine unpopuläre These mit rhetorischen Mitteln.', 'Fasse ein komplexes Thema für ein Fachpublikum zusammen und beantworte fiktive Einwände.', 'Halte eine Laudatio auf eine Person, die du bewunderst.', 'Improvisiere: Du musst eine Rede halten, deren Thema du erst jetzt erfährst – „el silencio“.'],
+  C2: ['Verteidige eine unpopuläre These mit rhetorischen Mitteln.', 'Fasse ein komplexes Thema für ein Fachpublikum zusammen und beantworte fiktive Einwände.', 'Halte eine Laudatio auf eine Person, die du bewunderst.', 'Improvisiere: Du musst eine Rede halten, deren Thema du erst jetzt erfährst – „il silenzio“.'],
 };
 
 export default function Speaking() {
@@ -97,18 +97,18 @@ function Monolog({ level }: { level: Level }) {
 
 // Traditionelle Zungenbrecher (Volksgut)
 const TONGUE: { it: string; de: string; focus: string }[] = [
-  { it: 'Tres tristes tigres tragaban trigo en un trigal.', de: 'Drei traurige Tiger schluckten Weizen in einem Weizenfeld.', focus: 'tr' },
-  { it: 'Erre con erre cigarro, erre con erre barril, rápido ruedan los carros cargados de azúcar del ferrocarril.', de: 'R mit R …', focus: 'r / rr' },
-  { it: 'Pablito clavó un clavito. ¿Qué clavito clavó Pablito?', de: 'Pablito schlug einen kleinen Nagel ein …', focus: 'cl / Betonung' },
-  { it: 'El perro de San Roque no tiene rabo porque Ramón Rodríguez se lo ha cortado.', de: 'Der Hund von San Roque hat keinen Schwanz …', focus: 'rr' },
-  { it: 'Como poco coco como, poco coco compro.', de: 'Da ich wenig Kokos esse, kaufe ich wenig Kokos.', focus: 'c / o' },
-  { it: 'Pepe Pecas pica papas con un pico.', de: 'Pepe Pecas hackt Kartoffeln mit einer Hacke.', focus: 'p' },
-  { it: 'Compadre, cómprame un coco. Compadre, coco no compro, que el que poco coco come, poco coco compra.', de: 'Gevatter, kauf mir eine Kokosnuss …', focus: 'c' },
-  { it: 'El cielo está enladrillado, ¿quién lo desenladrillará? El desenladrillador que lo desenladrille buen desenladrillador será.', de: 'Der Himmel ist mit Ziegeln gepflastert …', focus: 'lange Wörter' },
-  { it: 'Si yo como como como, y tú comes como comes, ¿cómo comes como como? Si yo como como como.', de: 'Wenn ich esse, wie ich esse …', focus: 'como / cómo' },
-  { it: 'Treinta y tres tramos de troncos trozaron tres tristes trozadores.', de: 'Dreiunddreißig Stammstücke …', focus: 'tr' },
-  { it: 'Busca el bosque Francisco, un vasco bizco muy brusco.', de: 'Francisco sucht den Wald, ein sehr schroffer, schielender Baske.', focus: 'b / v / s' },
-  { it: 'Juan junta juncos junto a la zanja.', de: 'Juan sammelt Binsen neben dem Graben.', focus: 'j' },
+  { it: 'Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando.', de: 'Dreiunddreißig Trientiner kamen nach Trient, alle dreiunddreißig im Trippelschritt.', focus: 'tr' },
+  { it: 'Sopra la panca la capra campa, sotto la panca la capra crepa.', de: 'Auf der Bank lebt die Ziege, unter der Bank krepiert die Ziege.', focus: 'p / c' },
+  { it: 'Tre tigri contro tre tigri.', de: 'Drei Tiger gegen drei Tiger.', focus: 'tr / gr' },
+  { it: 'Apelle, figlio di Apollo, fece una palla di pelle di pollo. Tutti i pesci vennero a galla per vedere la palla di pelle di pollo fatta da Apelle, figlio di Apollo.', de: 'Apelles, der Sohn Apollos, machte einen Ball aus Hühnerhaut …', focus: 'pp / ll' },
+  { it: 'Sul tagliere l\'aglio taglia, non tagliare la tovaglia: la tovaglia non è aglio, se la tagli fai uno sbaglio.', de: 'Schneide den Knoblauch auf dem Brett, nicht das Tischtuch …', focus: 'gli' },
+  { it: 'Chi ama chiama chi ama, chiamami tu che chi ami chiami.', de: 'Wer liebt, ruft den, den er liebt – ruf du mich, der du rufst, wen du liebst.', focus: 'chi / k' },
+  { it: 'Pisa pesa e pesta il pepe al papa, il papa pesa e pesta il pepe a Pisa.', de: 'Pisa wiegt und zerstößt dem Papst den Pfeffer …', focus: 'p / s' },
+  { it: 'Li vuoi quei kiwi? E se non vuoi quei kiwi, che kiwi vuoi?', de: 'Willst du diese Kiwis? Und wenn nicht, welche Kiwis willst du dann?', focus: 'quei / vuoi' },
+  { it: 'Un limone, mezzo limone; due limoni, mezzo limone; tre limoni, mezzo limone.', de: 'Eine Zitrone, eine halbe Zitrone; zwei Zitronen, eine halbe Zitrone …', focus: 'mezzo (zz)' },
+  { it: 'In un pozzo poco cupo si specchiò una volta un lupo, che nel poco cupo pozzo andò a sbattere di cozzo.', de: 'In einem wenig finsteren Brunnen spiegelte sich einst ein Wolf …', focus: 'zz / Endbetonung' },
+  { it: 'Stiamo bocconi cogliendo cotoni, stiamo sedendo cotoni cogliendo.', de: 'Wir pflücken Baumwolle auf dem Bauch liegend, wir pflücken Baumwolle im Sitzen.', focus: 'cc / gli' },
+  { it: 'Se l\'arcivescovo di Costantinopoli si disarcivescoviscostantinopolizzasse, vi disarcivescoviscostantinopolizzereste voi?', de: 'Wenn der Erzbischof von Konstantinopel sein Amt niederlegte, würdet ihr es auch tun?', focus: 'lange Wörter' },
 ];
 function Tongue() {
   const { settings } = useProgress();
@@ -132,7 +132,7 @@ function Tongue() {
   };
   return (
     <div className="card center">
-      <p className="muted">{tr('Trabalenguas')} {i % TONGUE.length + 1}/{TONGUE.length} {tr('· Fokus:')} {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
+      <p className="muted">{tr('Scioglilingua')} {i % TONGUE.length + 1}/{TONGUE.length} {tr('· Fokus:')} {t.focus}{best[i % TONGUE.length] ? ` · Bestwert ${best[i % TONGUE.length]} %` : ''}</p>
       <p className="tongue">{hits ? hits.map((h, k) => <span key={k} className={h.ok ? 'ok-text' : 'bad-text'}>{h.word} </span>) : t.it}</p>
       <p className="muted small">{tr(t.de)}</p>
       <div className="row center">

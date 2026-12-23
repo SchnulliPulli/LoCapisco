@@ -48,7 +48,7 @@ export function Tour({ onDone }: { onDone: () => void }) {
   if (step.extra === 'lang') extra = (
     <div className="seg tour-seg">
       <button type="button" className={p.settings.uiLang === 'de' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'de' })}>🇩🇪 Deutsch</button>
-      <button type="button" className={p.settings.uiLang === 'it' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'it' })}>🇪🇸 Español</button>
+      <button type="button" className={p.settings.uiLang === 'it' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'it' })}>🇮🇹 Italiano</button>
     </div>
   );
   if (step.extra === 'level') extra = (
