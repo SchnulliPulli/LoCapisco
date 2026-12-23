@@ -1917,3 +1917,5 @@ h1 .h1-ico,h1 .badge{-webkit-text-fill-color:currentColor}
 .xm-sets{justify-content:center;margin:.4rem 0 0}
 .xm-topic{display:inline-block;padding:.35rem 0;font-weight:600;color:var(--info)}.back-exam{margin:0 0 .4rem}
 .xm-sug{min-width:0}.xm-sug>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.card.hero .hero-link,[data-look=aurora] .card.hero .hero-link{color:#fff}
