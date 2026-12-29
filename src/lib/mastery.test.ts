@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isFading, retrievability, strength, targetHardness, topicOfExercise, updateMastery } from './mastery';
+import { isFading, retrievability, strength, targetHardness, updateMastery } from './mastery';
+import { topicOfExercise } from './topics';
 import { LESSONS } from '@lang/content/lessons';
 
 const DAY = 86_400_000;

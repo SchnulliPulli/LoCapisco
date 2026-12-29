@@ -50,7 +50,8 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
     LEVELS.forEach((level, li) => {
       const bandTop = y - 52;
       items.push({ kind: 'sign', level, y, x: mid }); y += 118 * f;
-      unitsOf(p, level).forEach((u, i) => {
+      const us = unitsOf(p, level);
+      us.forEach((u, i) => {
         const x = mid + amp * Math.sin(i * 1.15 + li * 0.7 + 0.8);
         if (level === cur.level && u.unit.n === cur.unit) curIdx = items.length;
         items.push({ kind: 'unit', u, x, y, idx: k++ }); y += 104 * f;
@@ -59,7 +60,7 @@ export function RoadMap({ onSelect, onChest }: { onSelect: (u: UnitPlan) => void
           items.push({ kind: 'fix', key: fx.key, title: fx.title, to: fx.to, x: mid + amp * Math.sin((i + 0.5) * 1.15 + li * 0.7 + 0.8), y: y - 18 * f });
           y += 62 * f;
         }
-        if (u.unit.n % 2 === 0 && i < unitsOf(p, level).length - 1) {
+        if (u.unit.n % 2 === 0 && i < us.length - 1) {
           items.push({ kind: 'review', level, upto: u.unit.n, x: mid + amp * Math.sin((i + 0.5) * 1.15 + li * 0.7 + 0.8), y: y - 20 * f });
           y += 34 * f;
         }

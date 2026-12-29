@@ -9,7 +9,7 @@ import { speak, l2Voices, ttsSupported, setPreferredVoice } from '../lib/speech'
 import { LEVELS, LEVEL_INFO, type Settings } from '../types';
 import { tr } from '../lib/i18n';
 
-/** Aufklappbarer Abschnitt: am PC offen, am Handy zugeklappt (außer `open`) */
+/** Aufklappbarer Abschnitt: am PC offen und zweispaltig, am Handy zugeklappt (außer `open`) */
 function Sec({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   const [o, setO] = useState(() => !!open || window.matchMedia('(min-width: 761px)').matches);
   return (
@@ -29,20 +29,22 @@ export default function Settings() {
     <>
       <h1>{tr('Einstellungen')}</h1>
       <div className="card lang-card">
+        <div className="lang-col">
         <b>🎒 {tr('Dein Kurs')}</b>
         <CourseSwitch />
         <small className="muted">{tr('Jeder Kurs hat eigenen Fortschritt, eigenes Niveau und eigene Einstellungen.')}</small>
         <label className="check"><input type="checkbox" checked={joint} onChange={(e) => setJoint(e.target.checked)} /> {tr('Tagesziel und Serie für beide Kurse gemeinsam zählen')}</label>
-      </div>
-      <div className="card lang-card">
+        </div>
+        <div className="lang-col">
         <b>🌍 Sprache der App · {L.uiLangLabel}</b>
         <div className="seg">
           <button type="button" className={s.uiLang === 'de' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: 'de' })}>🇩🇪 Deutsch</button>
           <button type="button" className={s.uiLang === '@l2@' ? 'on' : ''} onClick={() => actions.setSettings({ uiLang: '@l2@' })}>{L.flag} {L.selfName}</button>
         </div>
         <small className="muted">{tr('Menüs, Aufgabenstellungen und Rückmeldungen auf @Sprache@ – volle Immersion. Grammatik-Erklärungen und Übersetzungsaufgaben bleiben auf Deutsch.')}</small>
+        </div>
       </div>
-      <div className="row" style={{ marginTop: '.5rem' }}><button type="button" className="btn" onClick={() => { actions.setSettings({ tourDone: false }); window.scrollTo(0, 0); }}>🧭 {tr('App-Tour erneut starten')}</button></div>
+      <div className="set-cols">
       <Sec title={tr('Darstellung')} open>
         <div className="card form">
           <label>{tr('Stil')}
@@ -55,6 +57,9 @@ export default function Settings() {
               <option value="aurora">{tr('Aurora – modern, Glas & Farbverläufe')}</option>
               <option value="classic">{tr('Klassisch')}</option>
             </select></label>
+          <label>{tr('Helligkeit')}
+            <select value={s.theme} onChange={(e) => { actions.setSettings({ theme: e.target.value as typeof s.theme }); }}>
+              <option value="auto">{tr('Automatisch')}</option><option value="light">{tr('Hell')}</option><option value="dark">{tr('Dunkel')}</option></select></label>
           <label>{tr('Dein Name (für @Buddy@ und den Lernnachweis)')}
             <input className="input" maxLength={40} placeholder={tr('z. B. Alex')} value={s.learnerName} onChange={(e) => actions.setSettings({ learnerName: e.target.value })} /></label>
           <label>{tr('@Buddy@s Witze')}
@@ -117,25 +122,21 @@ export default function Settings() {
             </select></label>
           <label className="check"><input type="checkbox" checked={b1plus || s.strictAccents} disabled={b1plus} onChange={(e) => actions.setSettings({ strictAccents: e.target.checked })} /> {tr('Akzente streng bewerten')}{b1plus ? ' – ab B1 immer aktiv' : ' (ab B1 automatisch)'}</label>
           <label className="check"><input type="checkbox" checked={s.showDe} onChange={(e) => actions.setSettings({ showDe: e.target.checked })} /> {tr('Deutsche Übersetzungen im Wortschatz zeigen')}</label>
-          <label>{tr('Design')}
-            <select value={s.theme} onChange={(e) => { actions.setSettings({ theme: e.target.value as typeof s.theme }); }}>
-              <option value="auto">{tr('Automatisch')}</option><option value="light">{tr('Hell')}</option><option value="dark">{tr('Dunkel')}</option></select></label>
         </div>
       </Sec>
-      <Sec title={tr('Datenschutz')}>
+      <Sec title={tr('Datenschutz & Daten')}>
         <div className="card form">
           <label className="check"><input type="checkbox" checked={s.localVoices} onChange={(e) => actions.setSettings({ localVoices: e.target.checked })} /> {tr('Nur Stimmen auf dem Gerät verwenden (keine Online-Stimmen, kein Text verlässt das Gerät)')}</label>
           <label className="check"><input type="checkbox" checked={s.micConsent} onChange={(e) => actions.setSettings({ micConsent: e.target.checked })} /> {tr('Einwilligung Spracherkennung (Audio wird zur Erkennung an den Browser-Anbieter gesendet)')}</label>
           <p className="muted">{tr('Keine Cookies, kein Tracking, kein Konto – dein Lernstand bleibt auf deinem Gerät.')} <Link to="/datenschutz">{tr('Datenschutzhinweise lesen')}</Link></p>
+          <div className="row">
+            <Link className="btn primary" to="/sync">💾 {tr('Sync & Backup')}</Link>
+            <button type="button" className="btn" onClick={() => { actions.setSettings({ tourDone: false }); window.scrollTo(0, 0); }}>🧭 {tr('App-Tour erneut starten')}</button>
+            <button type="button" className="btn danger" onClick={() => confirm('Wirklich allen Fortschritt löschen?') && actions.reset()}>{tr('Alles zurücksetzen')}</button>
+          </div>
         </div>
       </Sec>
-      <Sec title={tr('Daten')}>
-        <div className="card row">
-          <Link className="btn primary" to="/sync">💾 Datensicherung &amp; Sync</Link>
-          <button className="btn danger" onClick={() => confirm('Wirklich allen Fortschritt löschen?') && actions.reset()}>{tr('Alles zurücksetzen')}</button>
-        </div>
-      </Sec>
-      <p className="muted">Export/Import, lokaler Ordner, NAS (WebDAV) und Google Drive findest du unter „Datensicherung &amp; Sync“.</p>
+      </div>
     </>
   );
 }

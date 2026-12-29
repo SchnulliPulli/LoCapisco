@@ -5,7 +5,8 @@ import { grammarById } from '@lang/content/grammar';
 import { LESSONS } from '@lang/content/lessons';
 import { LEVELS, type Level, type ProgressState, type Skill, type SrsCard } from '../types';
 import { levelOf } from '../store';
-import { strengths, topicTitle } from './mastery';
+import { strengths } from './mastery';
+import { topicTitle } from './topics';
 import { todayKey } from './xp';
 import { tr } from './i18n';
 

@@ -20,7 +20,7 @@ export const L: LangConfig = {
     jokeNext: 'E poi…?', tellJoke: mark('😂 Gina, raccontami una barzelletta'), letsTalk: 'Parliamo!', goal: mark('{n} XP heute – fantastico!'), writeHere: 'Scrivi qui…',
     voiceTest: 'Ciao, come stai? Che bello vederti!', updated: ['Nuova versione caricata', 'L’app si ricarica…'],
   },
-  tour: { hello: mark('Ciao! Ich bin Gina 🐾'), games: mark('18 Lernspiele – vom 60-Sekunden-Wortblitz bis zum großen Treppenspiel. Perfekt für zwischendurch.') },
+  tour: { hello: mark('Ciao! Ich bin Gina 🐾') },
   ui: {
     verbHint: mark('“ ist kein italienischer Infinitiv (-are, -ere, -ire).'), verbSearch: mark('Verb (z. B. avere, camminare) oder deutsches Wort'),
     lookup: mark('Nachschlagen: z. B. congiuntivo, di da, andare …'), search: mark('🔍 Suche: z. B. congiuntivo, di da, Akzent, avere …'),

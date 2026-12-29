@@ -1,5 +1,5 @@
 import { L } from '@lang/config';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Conjugator } from '../components/Conjugator';
 import { GrammarBody } from '../components/GrammarBody';
@@ -32,11 +32,11 @@ export default function Reference() {
     }
   }, [qs]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = (t: Tab, extra: Record<string, string> = {}) => setSp({ tab: t, ...extra });
-  const hits = lookup(q);
+  const hits = useMemo(() => lookup(q), [q]);
   const toggle = (id: string) => setOpen(open === id ? null : id);
   return (
     <>
-      <h1>{tr('Nachschlagen')}</h1>
+      <h1>{tr(tab === 'konj' ? 'Konjugator' : 'Nachschlagen')}</h1>
       <input className="input search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr(L.ui.search)} />
       {q ? (
         <div className="list compact-list">
@@ -51,11 +51,6 @@ export default function Reference() {
         </div>
       ) : (
         <>
-          <div className="tabs">
-            <button className={tab === 'spick' ? 'on' : ''} onClick={() => go('spick')}>{tr('📋 Spickzettel')}</button>
-            <button className={tab === 'konj' ? 'on' : ''} onClick={() => go('konj')}>{tr('🔁 Konjugator')}</button>
-            <button className={tab === 'themen' ? 'on' : ''} onClick={() => go('themen')}>{tr('📖 Alle Themen A1–C2')}</button>
-          </div>
           {tab === 'konj' && <Conjugator key={verb} initial={verb} />}
           {tab === 'spick' && AREAS.map((a) => {
             const items = SHEETS.filter((s) => s.area === a);
@@ -71,6 +66,7 @@ export default function Reference() {
               </section>
             );
           })}
+          {tab === 'spick' && <button type="button" className="btn wide" onClick={() => go('themen')}>{tr('📖 Alle Themen A1–C2')}</button>}
           {tab === 'themen' && (
             <>
               <div className="tabs small-tabs"><button className={lvl === 'all' ? 'on' : ''} onClick={() => setLvl('all')}>{tr('Alle')}</button>{LEVELS.map((l) => <button key={l} className={lvl === l ? 'on' : ''} onClick={() => setLvl(l)}>{l}</button>)}</div>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { migrate } from '@/store';
-import { dueTopics, mergeTopic, noteTopics, practisedTopic, settled } from '@/lib/examTopics';
+import { dueTopics } from '@/lib/topics';
+import { mergeTopic, noteTopics, practisedTopic, settled } from '@/lib/examTopics';
 import { planRound, ROUND_MINS, roundMinutes } from '@/lib/runde';
 import { openGrammar } from '@/lib/weg';
 

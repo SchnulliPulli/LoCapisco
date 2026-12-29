@@ -138,7 +138,7 @@ export default function Buddy3D({ mood, size, onLost }: { mood: Mood; size: numb
       const r = el.getBoundingClientRect();
       look = { x: Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 400)), y: Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400)) };
     };
-    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointermove', onMove, { passive: true });
     let trick: Trick | null = null, trickAt = 0, nextTrick = performance.now() + 3500 + Math.random() * 3000;
     const startTrick = (now: number, tr?: Trick) => { trick = tr ?? TRICKS[Math.floor(Math.random() * TRICKS.length)]; trickAt = now; };
     const onTap = () => { const now = performance.now(); moodRef.current = 'happy'; moodAt.current = now; startTrick(now); };
@@ -147,7 +147,7 @@ export default function Buddy3D({ mood, size, onLost }: { mood: Mood; size: numb
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = true;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(el);
-    let nextBlink = performance.now() + 2000, raf = 0, mouthOpen = 0;
+    let nextBlink = performance.now() + 2000, raf = 0, mouthOpen = 0, odd = false;
     const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
     const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
@@ -231,7 +231,9 @@ export default function Buddy3D({ mood, size, onLost }: { mood: Mood; size: numb
       tongue.visible = mouthOpen > 0.4;
       smile.visible = !mouth.visible || mouthOpen < 0.5;
       smile.scale.y = m === 'sad' ? -1 : 1;
-      renderer.render(scene, camera);
+      // In Ruhe reichen 30 Bilder pro Sekunde (schont den Akku); bei Bewegung und Sprache volle Rate
+      odd = !odd;
+      if (odd || trick || talk || since < 3 || m === 'laugh') renderer.render(scene, camera);
     };
     raf = requestAnimationFrame(loop);
     return () => {

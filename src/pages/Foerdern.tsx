@@ -6,7 +6,8 @@ import { Result } from '../components/Result';
 import { GUIDE } from '@lang/content/guide';
 import { grammarById } from '@lang/content/grammar';
 import { lessonById } from '@lang/content/lessons';
-import { retrievability, strength, topicHref, topicTitle } from '../lib/mastery';
+import { retrievability, strength, topicHref } from '../lib/mastery';
+import { topicTitle } from '../lib/topics';
 import { drawSet, fullPool } from '../lib/pool';
 import { actions, getState, useProgress, useT } from '../store';
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { strengths, topicTitle } from '../lib/mastery';
+import { strengths } from '../lib/mastery';
+import { topicTitle } from '../lib/topics';
 import { useProgress, useT } from '../store';
 
 /** Kompetenzmodell sichtbar machen: Sicherheit je Thema, verblassende Themen, Auffrischen mit einem Klick */

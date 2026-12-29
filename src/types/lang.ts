@@ -25,7 +25,7 @@ export interface LangConfig {
     jokeNext: string; tellJoke: string; letsTalk: ReactNode; goal: string; writeHere: string; voiceTest: string;
     updated: [string, string];
   };
-  tour: { hello: string; games: string };
+  tour: { hello: string };
   ui: {
     verbHint: string; verbSearch: string; lookup: string; search: string; punct: string; strictAuto: string; accentHint: string; articleHint: ReactNode;
     accentRule: string; formal: string; casual: string; irregular: string; subjunctiveAll: string; reflexiveNote: string; negWith: string; listening: string; writePlaceholder: string;

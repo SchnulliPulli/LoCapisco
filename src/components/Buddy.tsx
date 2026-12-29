@@ -5,13 +5,16 @@ import { sfx } from '../lib/sfx';
 import { buddySay, buddyStop } from '../lib/voice';
 import { useProgress } from '../store';
 import { tr } from '../lib/i18n';
+import { idle } from '../lib/idle';
 
 export type Mood = 'idle' | 'happy' | 'cheer' | 'sad' | 'think' | 'wow' | 'laugh';
-const Buddy3D = lazy(() => import('./Buddy3D'));
+const Buddy3D = lazy(() => idle().then(() => import('./Buddy3D')));
 import Buddy2D from './Buddy2D';
 import { TapText } from './TapText';
 
-const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+let gl: boolean | undefined;
+/** WebGL einmal prüfen, erst wenn die Figur gebraucht wird; den Probe-Kontext gleich wieder freigeben */
+const webgl = () => (gl ??= (() => { try { const c = document.createElement('canvas'); const x = c.getContext('webgl2') || c.getContext('webgl'); x?.getExtension('WEBGL_lose_context')?.loseContext(); return !!x; } catch { return false; } })());
 const FACE: Record<Mood, string> = { idle: '🙂', happy: '😄', cheer: '🤩', sad: '🥺', think: '🤔', wow: '😮', laugh: '😹' };
 function Fallback({ mood, size }: { mood: Mood; size: number }) {
   return <div className="buddy-fallback" style={{ width: size, height: size, fontSize: size * 0.45 }} aria-hidden><span>🐱</span><small>{FACE[mood]}</small></div>;
@@ -29,7 +32,7 @@ export function Buddy({ mood = 'idle', size = 120 }: { mood?: Mood; size?: numbe
   if (kind !== '@buddy@') return <span className="lola-here" data-lola style={{ display: 'contents' }}><Buddy2D kind={kind} mood={mood} size={size} /></span>;
   const fb = <Fallback mood={mood} size={size} />;
   // data-lola: BuddyPeek erkennt daran, dass @Buddy@ schon auf der Seite steht
-  return <span className="lola-here" data-lola style={{ display: 'contents' }}>{!webgl || lost ? fb : <Guard fallback={fb}><Suspense fallback={fb}><Buddy3D mood={mood} size={size} onLost={() => setLost(true)} /></Suspense></Guard>}</span>;
+  return <span className="lola-here" data-lola style={{ display: 'contents' }}>{!webgl() || lost ? fb : <Guard fallback={fb}><Suspense fallback={fb}><Buddy3D mood={mood} size={size} onLost={() => setLost(true)} /></Suspense></Guard>}</span>;
 }
 
 export interface Line { l2: string; de: string }

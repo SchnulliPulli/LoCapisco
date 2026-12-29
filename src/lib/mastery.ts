@@ -4,33 +4,10 @@
  *  - die Stabilität s (wie lange das Wissen hält, wächst bei Erfolg nach Abständen, schrumpft bei Fehlern)
  * aktualisiert. Aus s folgt die Abrufwahrscheinlichkeit R = 0,9^(Tage / s) – das Vergessen. Stärke = m · R.
  */
-import { GRAMMAR } from '@lang/content/grammar';
-import { LESSONS } from '@lang/content/lessons';
 import type { Exercise, Mastery, ProgressState } from '../types';
 
 const DAY = 86_400_000;
 export type Res = 'correct' | 'almost' | 'wrong';
-
-let index: Map<string, string> | null = null;
-let kinds: Map<string, string> | null = null;
-/** Aufgaben-ID → Thema-Schlüssel (lesson:<id> | grammar:<id>) */
-export function topicOfExercise(exId: string): string | null {
-  if (!index) {
-    index = new Map();
-    for (const l of LESSONS) { for (const e of l.exercises) index.set(e.id, `lesson:${l.id}`); }
-    for (const g of GRAMMAR) { for (const e of g.exercises) index.set(e.id, `grammar:${g.id}`); }
-  }
-  const hit = index.get(exId);
-  if (hit) return hit;
-  // Pool-Aufgaben heißen p-<Thema-ID>-NN: Thema aus der ID lesen (so muss der große Pool nicht beim Start geladen werden)
-  const m = /^p-(.+)-\d{2,}$/.exec(exId);
-  if (m) {
-    if (!kinds) kinds = new Map<string, string>([...LESSONS.map((l) => [l.id, 'lesson'] as const), ...GRAMMAR.map((g) => [g.id, 'grammar'] as const)]);
-    const kd = kinds.get(m[1]);
-    if (kd) return `${kd}:${m[1]}`;
-  }
-  return null;
-}
 
 const OUT: Record<Res, number> = { correct: 1, almost: 0.6, wrong: 0 };
 
@@ -66,8 +43,4 @@ const HARD: Record<Exercise['type'], number> = { choice: 0, match: 0, order: 1, 
 export function targetHardness(m: number | undefined): number { return m === undefined ? 1 : m < 0.5 ? 0 : m > 0.85 ? 2 : 1; }
 export const hardnessOf = (e: Exercise) => HARD[e.type];
 
-export function topicTitle(key: string): string {
-  const [kind, id] = key.split(':');
-  return (kind === 'lesson' ? LESSONS.find((l) => l.id === id)?.title : GRAMMAR.find((g) => g.id === id)?.title) ?? id;
-}
 export const topicHref = (key: string) => { const [kind, id] = key.split(':'); return kind === 'lesson' ? `/lektion/${id}` : `/grammatik/${id}`; };

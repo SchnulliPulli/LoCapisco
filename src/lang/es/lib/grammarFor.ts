@@ -7,7 +7,7 @@ import { lessonById } from '../content/lessons';
 import { tenseById } from '../content/tenses';
 import { SE, PP } from '../content/quick';
 import { EX_TOPIC } from '../content/exTopics';
-import { topicOfExercise } from '@/lib/mastery';
+import { topicOfExercise } from '@/lib/topics';
 import type { Exercise } from '@/types';
 
 /** Grammatikthema zu einer Zeitform – nimmt eine Tense-ID („indef“) oder einen Namen („Pretérito indefinido“, „Subjuntivo presente“) */

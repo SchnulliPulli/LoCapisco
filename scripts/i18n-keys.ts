@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { courseOf, fillTokens } from './tokens';
-import { NAV_GROUPS, TABBAR } from '@/components/nav';
+import { ALL_ITEMS, SECTIONS, TRAINING } from '@/components/nav';
 import { COURSE } from '@lang/content/course';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { LEVEL_INFO } from '@/types';
@@ -24,8 +24,9 @@ export function sourceKeys(root = 'src'): Set<string> {
 }
 export function dataKeys(): Set<string> {
   const k = new Set<string>();
-  NAV_GROUPS.forEach((g) => { if (g.title) k.add(g.title); g.items.forEach(([, , l, sub]) => { k.add(l); if (sub) k.add(sub); }); });
-  TABBAR.forEach((t) => k.add(t.label));
+  [...ALL_ITEMS, ...SECTIONS.flatMap((s) => s.items)].forEach(([, , l, sub]) => { k.add(l); if (sub) k.add(sub); });
+  SECTIONS.forEach((s) => k.add(s.label));
+  TRAINING.forEach((g) => k.add(g.title));
   Object.values(LEVEL_INFO).forEach((l) => { k.add(l.name); k.add(l.desc); });
   Object.values(COURSE).flat().forEach((u) => u && k.add(u.title));
   ACHIEVEMENTS.forEach((a) => { k.add(a.title); k.add(a.desc); });

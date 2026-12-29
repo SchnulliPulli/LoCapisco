@@ -68,6 +68,8 @@ scripts/        tokens.ts (Platzhalter), Inhaltsprüfung, Importe
 
 - `@/…` zeigt auf `src/`, `@lang/…` auf das Paket des gebauten Kurses (`--mode es|it`). Gemeinsamer Code importiert Sprachliches nur über `@lang/…`.
 - Platzhalter wie `@App@`, `@Buddy@`, `@Sprache@` im gemeinsamen Code ersetzt der Build (`scripts/tokens.ts`).
+- Navigation: fünf Bereiche mit ihren Unterseiten, alles in `src/components/nav.ts` (Seitenleiste, Handyleiste, „Üben“ und Startseiten-Kacheln lesen daraus).
+- Startpaket: `App`, `Layout` und `store` dürfen keinen Lernstoff (`@lang/content/…`) importieren – Inhalte kommen mit den Seiten, Themen-Funktionen stehen in `src/lib/topics.ts`.
 - Gemeinsame Namen: Feld `l2` = Kurssprache, Richtungen `de-l2` / `l2-de`.
 - **Neue Sprache**: Paket unter `src/lang/<id>/` anlegen, Kurs in `scripts/tokens.ts`, `src/lib/courses.ts`, `package.json` und auf der Startseite `public/index.html` eintragen.
 

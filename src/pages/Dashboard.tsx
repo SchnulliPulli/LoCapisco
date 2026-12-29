@@ -13,7 +13,7 @@ import { tr } from '../lib/i18n';
 import { gameOfDay } from '../games';
 import { nextUp } from '../lib/nextUp';
 import { actions, useLevel, useProgress, useT } from '../store';
-import { NAV_GROUPS } from '../components/nav';
+import { ALL_ITEMS } from '../components/nav';
 import { LEVELS } from '../types';
 import { MasteryPanel } from '../components/MasteryPanel';
 import { dailyPlan } from '../lib/weg';
@@ -25,20 +25,20 @@ function greeting() {
   return h < 6 ? tr('Noch wach?') : L.greeting(h);
 }
 
-const DEFAULT_LAYOUT = ['@buddy@', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 'plan', 'mastery', 't:/mix', 't:/fehler', 't:/aufwaermen', 't:/lernpartner', 'road', 'quests'];
+const DEFAULT_LAYOUT = ['@buddy@', 'next', 'stats', 't:/vokabeltrainer', 'gotd', 't:/wiederholen', 't:/verbentrainer', 't:/spiele', 't:/fehler', 'plan', 'mastery', 'quests'];
 /** Breite auf dem PC (12-Spalten-Raster): halb = 6 Spalten; „desk“ = nur auf großen Bildschirmen (Handy bleibt ohne Scrollen) */
-const HALF = new Set(['@buddy@', 'next', 'plan', 'mastery']);
-const DESK = new Set(['plan', 'mastery', 'road', 't:/aufwaermen', 't:/lernpartner']);
+const HALF = new Set(['@buddy@', 'next', 'stats', 'plan', 'mastery']);
+const DESK = new Set(['plan', 'mastery']);
 
 export default function Dashboard() {
   const p = useProgress();
   const t = useT();
   const level = useLevel();
   const hasLevel = !!p.settings.courseLevel;
-  const due = dueIds(p).length;
+  const due = useMemo(() => dueIds(p).length, [p]);
   const { today, streak } = useDay(p);
   const goalPct = today / p.settings.dailyGoalXp;
-  const nx = nextUp(p);
+  const nx = useMemo(() => nextUp(p), [p]);
   const mins = roundMinOf(p);
   const round = useMemo(loadRound, []);
   const doneRound = roundDone(round);
@@ -118,8 +118,7 @@ export default function Dashboard() {
       ) },
       { id: 'gotd', icon: game.icon, label: game.title, render: () => tile(`/spiele/${game.id}`, game.icon, game.title, t('Spiel des Tages')) },
     ];
-    for (const g of NAV_GROUPS) for (const [to, icon, label, sub] of g.items) {
-      if (to === '/') continue;
+    for (const [to, icon, label, sub] of ALL_ITEMS) {
       const hot = (to === '/vokabeltrainer' && due > 0) || (to === '/fehler' && openMistakes > 0);
       const s2 = to === '/vokabeltrainer' ? (due ? t('{n} fällig', { n: due }) : t('alles erledigt')) : to === '/fehler' && openMistakes > 0 ? t('{n} offen', { n: openMistakes }) : sub ? t(sub) : undefined;
       w.push({ id: `t:${to}`, icon, label: t(label), render: () => tile(to, icon, t(label), s2, hot) });
@@ -138,7 +137,7 @@ export default function Dashboard() {
     <div className="dash" ref={fit}>
       <div className="page-head">
         <h1 className="greet">{playful ? greeting() : t('Übersicht')}</h1>
-        <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>
+        {(p.settings.courseName || p.settings.courseUnit) && <Link className="chip level-chip" to="/einstellungen" title={t('Mein Kurs-Niveau')}>{p.settings.courseName || `${t('Kurs')} ${level}`}{p.settings.courseUnit ? ` · ${t('E')}${p.settings.courseUnit}` : ''}</Link>}
       </div>
       <WidgetGrid layout={layout} byId={byId} hidden={hidden} onChange={save} onReset={() => actions.setSettings({ dashLayout: undefined })} />
       <StorageNote xp={p.xp} />
@@ -204,7 +203,7 @@ function WidgetGrid({ layout, byId, hidden, onChange, onReset }: {
           const w = byId(id); if (!w) return null;
           const node = w.render(); if (!node && !edit) return null;
           return (
-            <div key={id} data-id={id} className={`dw${w.wide ? ' wide' : ''}${HALF.has(id) ? ' half' : ''}${DESK.has(id) && !edit ? ' desk' : ''}${ghost?.id === id ? ' ghosted' : ''}`}
+            <div key={id} data-id={id} className={`dw${w.wide ? ' wide' : ''}${HALF.has(id) ? ' half' : ''}${id === 'next' ? ' tall' : ''}${DESK.has(id) && !edit ? ' desk' : ''}${ghost?.id === id ? ' ghosted' : ''}`}
               onPointerDown={(e) => down(e, id)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
               {node ?? <div className="card muted small center">{w.icon} {w.label} ({t('im verspielten Stil')})</div>}
               {edit && <button type="button" className="dw-x" aria-label={t('Entfernen')} onClick={() => remove(id)}>✕</button>}

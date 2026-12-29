@@ -12,6 +12,7 @@ import { checkText, expandAnswers, norm, shownAnswer, shuffle, similarity, style
 import { accentSlips, tildeReason } from '@lang/lib/accent';
 import { listen, speak, sttSupported, ttsSupported } from '../lib/speech';
 import { grammarById } from '@lang/content/grammar';
+import { topicOfExercise } from '../lib/topics';
 import { GrammarDrop } from '../games/kit';
 import { grammarOfExercise } from '@lang/lib/grammarFor';
 import { actions, useProgress, useStrictness, useT } from '../store';
@@ -139,7 +140,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
       // Wiederholungsversuch: nur Gedächtnismodell & Heilung, keine Wertung
       sfx(res); fx(res === 'wrong' ? 'bad' : 'ok');
       setFb({ res, shown, slips, line: buddyLine(res === 'correct' ? 'correct' : res) });
-      if (track) { actions.recordAnswer(ex.id, res); if (res === 'correct') actions.healStep(ex.id); }
+      if (track) { actions.recordAnswer(topicOfExercise(ex.id), res); if (res === 'correct') actions.healStep(ex.id); }
       return;
     }
     if (res !== 'wrong') stats.current.correct += res === 'correct' ? 1 : 0.5;
@@ -159,7 +160,7 @@ export function ExercisePlayer({ exercises, onFinish, onAnswer, grammarIds = [],
     setFb({ res, shown, slips, calib: cal, line: buddyLine(res === 'correct' ? (c >= 3 && c % 3 === 0 ? 'combo' : 'correct') : res) });
     // Fragen zu einem Text (rq-) sind ohne den Text nicht lösbar → nicht ins Fehlertraining
     if (track) { if (res === 'wrong' && !ex.id.startsWith('rq-')) actions.logMistake(ex, ex.id.startsWith('vocab:') ? 'Vokabeln' : ex.id.startsWith('verb:') ? 'Verben' : source); else if (res === 'correct') actions.healStep(ex.id); }
-    if (track) actions.recordAnswer(ex.id, cal === 'lucky' ? 'almost' : res); // geraten + richtig = noch nicht gefestigt
+    if (track) actions.recordAnswer(topicOfExercise(ex.id), cal === 'lucky' ? 'almost' : res); // geraten + richtig = noch nicht gefestigt
     onAnswer?.(ex, res);
   };
   const next = () => {

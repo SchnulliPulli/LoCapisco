@@ -3,11 +3,22 @@
  * Fassung in der Kurssprache. Platzhalter: {n}. Ein Test prüft, dass jeder t('…')-Text
  * im Quellcode eine Übersetzung hat.
  */
-import { L2 } from '@lang/lib/i18n-l2';
-import { NOTES, PROMPTS } from '@lang/lib/prompts';
 
 export type UiLang = 'de' | '@l2@';
 let current: UiLang = 'de';
+/** Texte der Kurssprache werden nur geladen, wenn die Oberfläche sie braucht */
+let L2: Record<string, string> = {};
+let NOTES: [RegExp, string][] = [], PROMPTS: [RegExp, string][] = [];
+let loaded = false;
+export const hasUiLang = (l: UiLang) => l === 'de' || loaded;
+export async function loadUiLang(l: UiLang) {
+  if (hasUiLang(l)) return;
+  try {
+    const [a, b] = await Promise.all([import('@lang/lib/i18n-l2'), import('@lang/lib/prompts')]);
+    L2 = a.L2; NOTES = b.NOTES; PROMPTS = b.PROMPTS;
+  } catch { /* offline: Oberfläche bleibt deutsch */ }
+  loaded = true;
+}
 export const setUiLang = (l: UiLang) => { current = l; if (typeof document !== 'undefined') { document.documentElement.lang = l; document.documentElement.setAttribute('translate', 'no'); } };
 export const uiLang = () => current;
 

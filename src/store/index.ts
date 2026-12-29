@@ -7,9 +7,9 @@ import type { Grade } from '../lib/srs';
 import { newCard, review } from '../lib/srs';
 import { ACHIEVEMENTS } from '../lib/achievements';
 import { celebrate } from '../lib/celebrate';
-import { topicOfExercise, updateMastery, type Res } from '../lib/mastery';
+import { updateMastery, type Res } from '../lib/mastery';
 import { daysBetween, levelFromXp, todayKey } from '../lib/xp';
-import { setUiLang, tr } from '../lib/i18n';
+import { hasUiLang, loadUiLang, setUiLang, tr } from '../lib/i18n';
 import { LEVELS, type Level, type ProgressState, type Settings, type Skill, type WritingEntry, type Exercise, type ExamResult } from '../types';
 
 const KEY = '@app@:v1';
@@ -67,11 +67,19 @@ const subs = new Set<() => void>();
 const changeSubs = new Set<() => void>();
 /** Wird nur bei lokalen Änderungen gerufen (Auto-Sync), nicht bei Sync-Importen. */
 export const onLocalChange = (f: () => void) => (changeSubs.add(f), () => changeSubs.delete(f));
+let saving = false;
+/** Speichern am Ende des laufenden Schritts: eine Antwort löst mehrere Änderungen aus, geschrieben wird nur einmal */
+function save() {
+  if (saving) return;
+  saving = true;
+  queueMicrotask(() => { saving = false; try { localStorage.setItem(KEY, JSON.stringify(toStored(state))); } catch { /* voll/privat */ } });
+}
 function set(next: ProgressState, remote = false) {
   if (!remote) next = detect(state, next);
   state = remote ? next : { ...next, updatedAt: Date.now() };
   setUiLang(state.settings.uiLang);
-  try { localStorage.setItem(KEY, JSON.stringify(toStored(state))); } catch { /* voll/privat */ }
+  save();
+  if (!hasUiLang(state.settings.uiLang)) void loadUiLang(state.settings.uiLang).then(() => { state = { ...state }; subs.forEach((f) => f()); });
   subs.forEach((f) => f());
   if (!remote) changeSubs.forEach((f) => f());
 }
@@ -155,7 +163,10 @@ export const actions = {
   setPlacement(level: Level, adopt = false) {
     set({ ...state, placement: { level, at: Date.now() }, settings: adopt ? { ...state.settings, courseLevel: level } : state.settings });
   },
-  setSettings(p: Partial<Settings>) { set({ ...state, settings: { ...state.settings, ...p } }); },
+  setSettings(p: Partial<Settings>) {
+    const go = () => set({ ...state, settings: { ...state.settings, ...p } });
+    if (p.uiLang && !hasUiLang(p.uiLang)) void loadUiLang(p.uiLang).then(go); else go(); // Texte erst laden, dann umschalten
+  },
   gradeVerb(key: string, ok: boolean) {
     const p = state.verbs[key] ?? { ok: 0, fail: 0, at: 0 };
     const t = todayKey(), d = state.dayCount[t] ?? { cards: 0, verbs: 0 };
@@ -198,8 +209,7 @@ export const actions = {
     actions.addXp(8, 'grammar');
   },
   /** Kompetenzmodell: Antwort auf eine Aufgabe dem Thema (Lektion/Grammatik) gutschreiben */
-  recordAnswer(exId: string, res: Res) {
-    const key = topicOfExercise(exId);
+  recordAnswer(key: string | null, res: Res) {
     if (!key) return;
     const mastery = state.mastery ?? {};
     set({ ...state, mastery: { ...mastery, [key]: updateMastery(mastery[key], res) } });
