@@ -1,29 +1,31 @@
 import { L } from '@lang/config';
 import { MicConsent } from './MicConsent';
-import { Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { actions, useLevel, useProgress, useT } from '../store';
 import { levelFromXp } from '../lib/xp';
 import { Celebrations } from './Celebrations';
-import { NAV_GROUPS, TABBAR } from './nav';
-import { Tour } from './Tour';
+import { activeItem, sectionOf, SECTIONS, type Section } from './nav';
 import { CoursePill, CourseSwitch } from './CourseSwitch';
 import { useDay } from '../lib/courses';
-import { BuddyPeek } from './BuddyPeek';
 import { ImmersiveBar, ImmersiveBg } from './Immersive';
 import { FxLayer } from './FxLayer';
+import { idle } from '../lib/idle';
 import { useImmersiveState } from '../lib/immersive';
+
+// Figur und Tour erst nachladen, wenn die Seite steht
+const Tour = lazy(() => import('./Tour').then((m) => ({ default: m.Tour })));
+const BuddyPeek = lazy(() => idle().then(() => import('./BuddyPeek')).then((m) => ({ default: m.BuddyPeek })));
 
 export function Layout() {
   const p = useProgress();
   const t = useT();
   const imm = useImmersiveState();
   const focus = imm.n > 0;
-  const [more, setMore] = useState(false);
   const [mini, setMini] = useState(() => localStorage.getItem('@app@:side') === 'mini');
   const toggleSide = () => setMini((m) => { localStorage.setItem('@app@:side', m ? 'full' : 'mini'); return !m; });
   const loc = useLocation();
-  useEffect(() => { setMore(false); window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   // Eingabefeld bleibt über der Handy-Tastatur sichtbar
   useEffect(() => {
     const isField = (el: Element | null): el is HTMLElement =>
@@ -60,20 +62,21 @@ export function Layout() {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let tiltEl: HTMLElement | null = null;
     const TILT = '.tile, .hub-tile, .game-tile, .card.hero, .here-card, .fcard, .buddy-pick button';
-    const tilt = (e: PointerEvent) => {
+    let tiltRaf = 0, tiltEv: PointerEvent | null = null;
+    const tilt = (e: PointerEvent) => { tiltEv = e; if (!tiltRaf) tiltRaf = requestAnimationFrame(() => { tiltRaf = 0; if (tiltEv) applyTilt(tiltEv); }); };
+    const applyTilt = (e: PointerEvent) => {
       if (calm || document.documentElement.dataset.style === 'academic') return;
       const el = (e.target as HTMLElement | null)?.closest?.(TILT) as HTMLElement | null;
       if (tiltEl && tiltEl !== el) { tiltEl.style.transform = ''; tiltEl.classList.remove('tilting'); }
       tiltEl = el;
-      if (!el || (e.pointerType !== 'mouse' && e.buttons === 0 && e.type === 'pointermove')) return;
+      if (!el || !el.isConnected) return;
       const r = el.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
       el.classList.add('tilting');
       el.style.transform = `perspective(700px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 11).toFixed(2)}deg) translateZ(0) scale(1.015)`;
     };
-    const untilt = () => { if (tiltEl) { tiltEl.style.transform = ''; tiltEl.classList.remove('tilting'); tiltEl = null; } };
-    document.addEventListener('pointermove', tilt, { passive: true });
-    document.addEventListener('pointerdown', tilt, { passive: true });
+    const untilt = () => { tiltEv = null; if (tiltEl) { tiltEl.style.transform = ''; tiltEl.classList.remove('tilting'); tiltEl = null; } };
+    if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', tilt, { passive: true });
     document.addEventListener('pointerup', untilt);
     document.addEventListener('pointercancel', untilt);
     document.documentElement.addEventListener('pointerleave', untilt);
@@ -84,7 +87,7 @@ export function Layout() {
       document.removeEventListener('focusin', kbFlag); document.removeEventListener('focusout', kbFlag);
     document.removeEventListener('click', unstick);
     document.removeEventListener('pointerup', unfocus);
-    document.removeEventListener('pointermove', tilt); document.removeEventListener('pointerdown', tilt);
+    document.removeEventListener('pointermove', tilt); cancelAnimationFrame(tiltRaf);
     document.removeEventListener('pointerup', untilt); document.removeEventListener('pointercancel', untilt);
     document.documentElement.removeEventListener('pointerleave', untilt);
     document.removeEventListener('pointerdown', noFill, true);
@@ -97,10 +100,10 @@ export function Layout() {
   const { lvl } = levelFromXp(p.xp);
   const level = useLevel();
   const { today, streak } = useDay(p);
-  const inTab = (m: string[]) => m.some((x) => (x === '/' ? loc.pathname === '/' : loc.pathname.startsWith(x)));
-  const tabActive = TABBAR.some((t) => inTab(t.match));
+  const sec = sectionOf(loc.pathname);
+  const act = activeItem(sec, loc.pathname, loc.search);
   return (
-    <div className={`shell${mini ? ' side-mini' : ''}${focus ? ` imm imm-${imm.theme} sty-${p.settings.style}` : ''}`}>
+    <div className={`shell${mini ? ' side-mini' : ''}${act.exact ? ' sub-exact' : ''}${focus ? ` imm imm-${imm.theme} sty-${p.settings.style}` : ''}`}>
       {focus && p.settings.style === 'playful' && imm.theme !== 'grammar' && <ImmersiveBg theme={imm.theme} />}
       {!focus && p.settings.style === 'playful' && (p.settings.look ?? 'aurora') === 'aurora' && <div className="orbs" aria-hidden><i /><i /><i /><i /><i /></div>}
       {focus && <ImmersiveBar />}
@@ -111,62 +114,58 @@ export function Layout() {
         </div>
         <CourseSwitch names={!mini} />
         <nav aria-label={t('Hauptnavigation')} className="side-nav">
-          {NAV_GROUPS.map((g, gi) => (
-            <div key={gi} className="nav-group">
-              {g.title && <p className="nav-title">{t(g.title)}</p>}
-              {g.items.map(([to, icon, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} title={mini ? t(label) : undefined} className={({ isActive }) => (isActive ? 'active' : '')}>
-                  <span aria-hidden>{icon}</span><span>{t(label)}</span>
-                </NavLink>
-              ))}
+          {SECTIONS.map((x) => (
+            <div key={x.to} className="nav-group">
+              <Link to={x.to} title={mini ? t(x.label) : undefined} className={x === sec ? 'active' : ''} aria-current={x === sec && x.items.length < 2 ? 'page' : undefined}><span aria-hidden>{x.icon}</span><span>{t(x.label)}</span></Link>
+              {x === sec && x.items.length > 1 && (
+                <div className="nav-sub">
+                  {x.items.map(([to, , label]) => <Link key={to} to={to} className={to === act.to ? 'on' : ''} aria-current={to === act.to && act.exact ? 'page' : undefined}>{t(label)}</Link>)}
+                </div>
+              )}
             </div>
           ))}
         </nav>
       </aside>
       <nav className="tabbar" aria-label={t('Hauptnavigation')}>
-        {TABBAR.map((tb) => (
-          <NavLink key={tb.to} to={tb.to} className={() => (inTab(tb.match) && !more ? 'active' : '')}><span aria-hidden>{tb.icon}</span><span>{t(tb.label)}</span></NavLink>
+        {SECTIONS.map((x) => (
+          <Link key={x.to} to={x.to} className={x === sec ? 'active' : ''} aria-current={x === sec ? 'page' : undefined}><span aria-hidden>{x.icon}</span><span>{t(x.label)}</span></Link>
         ))}
-        <button type="button" className={more || !tabActive ? 'active' : ''} aria-expanded={more} onClick={() => setMore(!more)}><span aria-hidden>{more ? '✕' : '☰'}</span><span>{t('Mehr')}</span></button>
       </nav>
-      {more && (
-        <>
-          <div className="scrim" onClick={() => setMore(false)} />
-          <div className="sheet" role="menu">
-            <CourseSwitch />
-            {NAV_GROUPS.filter((g) => g.title).map((g) => (
-              <div key={g.title} className="sheet-group">
-                <p className="nav-title">{t(g.title!)}</p>
-                <div className="sheet-grid">
-                  {g.items.map(([to, icon, label]) => (
-                    <NavLink key={to} to={to} role="menuitem" className={({ isActive }) => (isActive ? 'active' : '')}><span aria-hidden>{icon}</span><span>{t(label)}</span></NavLink>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
       <div className="main">
         <header className="top">
           <NavLink to="/" className="brand mobile-brand">{L.logo}</NavLink>
           <CoursePill />
           <div className="stat-pills">
-            <NavLink to="/nachschlagen" className="spill search-pill" title={t('Grammatik nachschlagen')} aria-label={t('Nachschlagen')}>🔍</NavLink>
-            <span className={`spill fire ${streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {streak}</span>
+            <NavLink to="/fortschritt" className={`spill fire ${streak > 0 && today > 0 ? 'lit' : ''}`} title={t('Tage in Folge')}>🔥 {streak}</NavLink>
             <span className="spill goal-pill" title={t('Heute / Tagesziel')}>🎯 {Math.min(today, p.settings.dailyGoalXp)}/{p.settings.dailyGoalXp}</span>
-            <NavLink to="/fortschritt" className="spill" title={t('Gesamt-XP')}>⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
+            <NavLink to="/fortschritt" className="spill xp-pill" title={t('Gesamt-XP')}>⭐ {p.xp} <small>Lv {lvl}</small></NavLink>
             <NavLink to="/einstellungen" className="spill lvl" title={t('Mein Kurs-Level')}>{level}</NavLink>
           </div>
           <span className="day-bar" title={t('Heute / Tagesziel')}><span className={today >= p.settings.dailyGoalXp ? 'full' : ''} style={{ width: `${Math.min(100, (today / p.settings.dailyGoalXp) * 100)}%` }} /></span>
         </header>
+        {sec.items.length > 1 && <SubNav sec={sec} active={act.to} exact={act.exact} />}
         <main className="content" key={p.settings.uiLang}>{!focus && /[?&]von=pruefung/.test(loc.search) && <p className="small back-exam"><Link to="/pruefungen?auswertung=1">← {t('Zur Auswertung')}</Link></p>}<Suspense fallback={<div className="page-load" aria-label={t('Lädt …')}><i /></div>}><Outlet /></Suspense></main>
         <MicConsent />
       </div>
       <Celebrations />
       <FxLayer />
-      <BuddyPeek />
-      {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Tour onDone={() => actions.setSettings({ tourDone: true })} />}
+      <Suspense fallback={null}><BuddyPeek /></Suspense>
+      {!p.settings.tourDone && loc.pathname !== '/datenschutz' && <Suspense fallback={null}><Tour onDone={() => actions.setSettings({ tourDone: true })} /></Suspense>}
     </div>
+  );
+}
+
+/** Unterseiten des Bereichs als eine Zeile (Handy und eingeklappte Seitenleiste; sonst stehen sie links) */
+function SubNav({ sec, active, exact }: { sec: Section; active: string | undefined; exact: boolean }) {
+  const t = useT();
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const r = row.current, on = r?.querySelector<HTMLElement>('.on');
+    if (r && on) r.scrollLeft = on.offsetLeft - (r.clientWidth - on.offsetWidth) / 2;
+  }, [active]);
+  return (
+    <nav className="subnav" aria-label={t(sec.label)} ref={row}>
+      {sec.items.map(([to, , label]) => <Link key={to} to={to} className={to === active ? 'on' : ''} aria-current={to === active && exact ? 'page' : undefined}>{to === active && !exact ? '‹ ' : ''}{t(label)}</Link>)}
+    </nav>
   );
 }

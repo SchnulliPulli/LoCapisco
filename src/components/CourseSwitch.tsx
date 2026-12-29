@@ -3,7 +3,7 @@ import { tr } from '../lib/i18n';
 
 const goTo = () => tr('Zu {s} wechseln', { s: tr(OTHER.label) });
 
-/** Beide Kurse nebeneinander (Seitenleiste, „Mehr“, Einstellungen) */
+/** Beide Kurse nebeneinander (Seitenleiste, Einstellungen) */
 export const CourseSwitch = ({ names = true }: { names?: boolean }) => (
   <div className={`course-switch${names ? '' : ' slim'}`} role="group" aria-label={tr('Kurs wechseln')}>
     {COURSES.map((c) => c === CURRENT

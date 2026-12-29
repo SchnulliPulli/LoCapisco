@@ -2,7 +2,9 @@ import { lazy, useEffect } from 'react';
 import { setPreferredVoice } from './lib/speech';
 import { HashRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
-import Dashboard from './pages/Dashboard';
+import { useProgress } from './store';
+import { idle } from './lib/idle';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Foerdern = lazy(() => import('./pages/Foerdern'));
 const Runde = lazy(() => import('./pages/Runde'));
 const Aufwaermen = lazy(() => import('./pages/Aufwaermen'));
@@ -36,13 +38,23 @@ const Vocab = lazy(() => import('./pages/Vocab'));
 const VocabTrainer = lazy(() => import('./pages/VocabTrainer'));
 const Writing = lazy(() => import('./pages/Writing'));
 
-// Seiten im Leerlauf vorladen, damit Links (auch aus Hinweisen) sofort öffnen
-const prefetchPages = () => { import('@lang/lib/wordlook').catch(() => {}); import('./pages/Exams').catch(() => {}); import('./pages/Practice').catch(() => {}); import('./pages/Reference').catch(() => {}); import('./pages/LessonPage').catch(() => {}); import('./pages/Listening').catch(() => {}); import('./pages/Partner').catch(() => {}); import('./pages/Privacy').catch(() => {}); import('./pages/Path').catch(() => {}); import('./pages/Placement').catch(() => {}); import('./pages/Progress').catch(() => {}); import('./pages/Reading').catch(() => {}); import('./pages/Settings').catch(() => {}); import('./pages/Speaking').catch(() => {}); import('./pages/Sync').catch(() => {}); import('./pages/VerbTrainer').catch(() => {}); import('./pages/Mistakes').catch(() => {}); import('./pages/Mix').catch(() => {}); import('./pages/Translator').catch(() => {}); import('./pages/VerbMap').catch(() => {}); import('./pages/Vocab').catch(() => {}); import('./pages/VocabTrainer').catch(() => {}); import('./pages/Writing').catch(() => {}); };
-if (typeof window !== 'undefined') {
-  const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback;
-  window.addEventListener('load', () => (idle ? idle(prefetchPages) : window.setTimeout(prefetchPages, 1500)));
+/** Übrige Seiten nacheinander im Leerlauf laden: Links öffnen sofort und die App läuft offline, ohne den Start zu bremsen */
+const LATER = [
+  () => import('./pages/Practice'), () => import('./pages/Path'), () => import('./pages/LessonPage'), () => import('./pages/Runde'), () => import('./pages/VocabTrainer'),
+  () => import('./pages/Grammar'), () => import('./pages/Games'), () => import('./pages/Reference'), () => import('./pages/Progress'), () => import('./pages/Settings'),
+  () => import('@lang/lib/wordlook'), () => import('./pages/VerbTrainer'), () => import('./pages/Review'), () => import('./pages/Mix'), () => import('./pages/Mistakes'),
+  () => import('./pages/Aufwaermen'), () => import('./pages/Foerdern'), () => import('./pages/MeinWeg'), () => import('./pages/Satz'), () => import('./pages/Listening'), () => import('./pages/Reading'),
+  () => import('./pages/Speaking'), () => import('./pages/Writing'), () => import('./pages/Partner'), () => import('./pages/Vocab'), () => import('./pages/VerbMap'),
+  () => import('./pages/Exams'), () => import('./pages/Placement'), () => import('./pages/Translator'), () => import('./pages/Sync'), () => import('./pages/Privacy'),
+];
+async function prefetchPages() {
+  if ((navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  await new Promise((r) => window.setTimeout(r, 1500));
+  for (const load of LATER) { await idle(); await load().catch(() => undefined); }
 }
-import { useProgress } from './store';
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'complete') void prefetchPages(); else window.addEventListener('load', () => void prefetchPages(), { once: true });
+}
 
 export default function App() {
   const { settings } = useProgress();

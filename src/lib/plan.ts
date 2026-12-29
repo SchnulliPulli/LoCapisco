@@ -19,12 +19,34 @@ export interface UnitPlan {
 /** Regionen der Reise – jedes Niveau ist eine Etappe */
 export const REGIONS = L.regions;
 
+interface UnitStatic { u: CourseUnit; lessons: Lesson[]; grammar: GrammarTopic[]; ws: string[] }
+const statics = new Map<Level, UnitStatic[]>();
+/** Lernstoff je Einheit: ändert sich nie, wird je Niveau einmal zusammengestellt */
+function staticUnits(level: Level): UnitStatic[] {
+  let s = statics.get(level);
+  if (!s) {
+    const ws = VOCAB.filter((v) => v.level === level);
+    s = (COURSE[level] ?? []).map((u) => ({
+      u, lessons: LESSONS.filter((l) => l.level === level && l.unit === u.n),
+      grammar: u.grammarIds.map(grammarById).filter((g): g is GrammarTopic => !!g),
+      ws: ws.filter((v) => v.units?.includes(u.n)).map((v) => v.id),
+    }));
+    statics.set(level, s);
+  }
+  return s;
+}
+/** Ergebnis je Lernstand merken (Lernstände sind unveränderlich) – Karte und Startseite fragen vielfach dasselbe */
+const cache = new WeakMap<ProgressState, Map<Level, UnitPlan[]>>();
 export function unitsOf(p: ProgressState, level: Level): UnitPlan[] {
-  return (COURSE[level] ?? []).map((u) => {
-    const lessons = LESSONS.filter((l) => l.level === level && l.unit === u.n);
-    const grammar = u.grammarIds.map(grammarById).filter((g): g is GrammarTopic => !!g);
-    const ws = VOCAB.filter((v) => v.level === level && v.units?.includes(u.n));
-    const learned = ws.filter((v) => p.cards[v.id]).length;
+  let m = cache.get(p);
+  if (!m) cache.set(p, (m = new Map()));
+  let us = m.get(level);
+  if (!us) m.set(level, (us = plan(p, level)));
+  return us;
+}
+function plan(p: ProgressState, level: Level): UnitPlan[] {
+  return staticUnits(level).map(({ u, lessons, grammar, ws }) => {
+    const learned = ws.filter((id) => p.cards[id]).length;
     const done = lessons.filter((l) => p.lessons[l.id]).length + grammar.filter((g) => p.grammar[g.id]).length;
     const total = lessons.length + grammar.length;
     const wPct = ws.length ? Math.min(1, learned / Math.min(40, Math.max(10, ws.length * 0.6))) : 1;

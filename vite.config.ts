@@ -22,13 +22,28 @@ const tokens = (c: Course, dev: boolean): Plugin => ({
   },
 });
 
+/** Startseite samt Lernstoff schon beim Laden der Seite anfordern (nachrangig): das Grundgerüst erscheint sofort, der Inhalt ohne Umweg */
+const preloadStart = (): Plugin => ({
+  name: 'lolanguage-preload',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }) => {
+      const files = new Set<string>();
+      const add = (f: string) => { const c = bundle?.[f]; if (c?.type !== 'chunk' || c.isEntry || files.has(f)) return; files.add(f); c.imports.forEach(add); };
+      for (const c of Object.values(bundle ?? {})) if (c.type === 'chunk' && c.facadeModuleId?.endsWith('/pages/Dashboard.tsx')) add(c.fileName);
+      return [...files].filter((f) => !f.includes('vendor')).map((f) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, fetchpriority: 'low', href: `./${f}` }, injectTo: 'head' as const }));
+    },
+  },
+});
+
 // Zwei Kurse aus einem Quellcode: `--mode es` und `--mode it`, gebaut nach dist/es und dist/it.
 // base './' => funktioniert auf GitHub Pages, eigener Domain und lokal (HashRouter)
 export default defineConfig(({ mode, command }) => {
   const c = courseOf(mode);
   return {
     base: './',
-    plugins: [tokens(c, command === 'serve'), react()],
+    plugins: [tokens(c, command === 'serve'), preloadStart(), react()],
+    json: { stringify: true }, // große Wortlisten als JSON.parse: startet schneller
     resolve: { alias: [{ find: /^@lang\//, replacement: `${src}/lang/${c}/` }, { find: /^@\//, replacement: `${src}/` }] },
     publicDir: command === 'serve' ? 'public' : false,
     build: {

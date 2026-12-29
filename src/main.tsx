@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import '@lang/theme.css';
 import './styles.css';
+import { getState } from './store';
+import { loadUiLang } from './lib/i18n';
 import { rememberCourse } from './lib/courses';
 import { startAutoSync } from './lib/sync/engine';
 import { installKeepKeyboard } from './lib/keepFocus';
@@ -11,7 +13,7 @@ import { installKeepKeyboard } from './lib/keepFocus';
 installKeepKeyboard();
 rememberCourse();
 startAutoSync();
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+void loadUiLang(getState().settings.uiLang).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>));
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   const hadCtrl = !!navigator.serviceWorker.controller;

@@ -21,7 +21,7 @@ export const L: LangConfig = {
     jokeNext: '¿Y…?', tellJoke: mark('😂 Lola, cuéntame un chiste'), letsTalk: '¡Hablemos!', goal: mark('{n} XP heute – ¡genial!'), writeHere: 'Escribe aquí…',
     voiceTest: 'Hola, ¿cómo estás? Me alegro de verte.', updated: ['Nueva versión cargada', 'La app se recarga…'],
   },
-  tour: { hello: mark('¡Hola! Ich bin Lola 🐾'), games: mark('18 Lernspiele – vom 60-Sekunden-Wortblitz bis zur Escalera. Perfekt für zwischendurch.') },
+  tour: { hello: mark('¡Hola! Ich bin Lola 🐾') },
   ui: {
     verbHint: mark('“ ist kein spanischer Infinitiv (-ar, -er, -ir).'), verbSearch: mark('Verb (z. B. tener, caminar) oder deutsches Wort'),
     lookup: mark('Nachschlagen: z. B. subjuntivo, por para, tener …'), search: mark('🔍 Suche: z. B. subjuntivo, por para, Akzent, tener …'),

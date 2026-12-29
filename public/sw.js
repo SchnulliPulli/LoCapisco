@@ -1,7 +1,7 @@
 // Offline-Cache. HTML immer zuerst aus dem Netz (damit nach einem Update nie eine alte/kaputte Seite hängen bleibt),
 // gehashte Dateien (assets/…) aus dem Cache, Rest stale-while-revalidate.
 // Gilt für die Startseite und beide Kurse (es/, it/); ein Kurs wird erst beim ersten Öffnen gespeichert.
-const CACHE = 'lolanguage-v1';
+const CACHE = 'lolanguage-v2';
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './img/lola.webp', './img/gina.webp'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
